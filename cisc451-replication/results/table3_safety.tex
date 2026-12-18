@@ -1,0 +1,17 @@
+\begin{tabular}{@{}l rrr rrr rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Raw-pointer decls.} & \multicolumn{3}{c}{Raw-pointer derefs.}
+& \multicolumn{3}{c}{Unsafe lines} & \multicolumn{3}{c}{Unsafe calls} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Program & Base & Ours & $\Delta$ & Base & Ours & $\Delta$ & Base & Ours & $\Delta$ & Base & Ours & $\Delta$ \\
+\midrule
+pwd   & 38 & 39 & $-2.6$ & 85 & 77 & 9.4 & 704 & 441 & 37.4 & 217 & 191 & 12.0 \\
+uniq  & 85 & 87 & $-2.4$ & 156 & 146 & 6.4 & 3,027 & 1,935 & 36.1 & 569 & 484 & 14.9 \\
+head  & 87 & 88 & $-1.1$ & 340 & 300 & 11.8 & 3,724 & 2,654 & 28.7 & 903 & 729 & 19.3 \\
+tail  & 147 & 146 & 0.7 & 568 & 529 & 6.9 & 7,203 & 5,589 & 22.4 & 1,559 & 1,309 & 16.0 \\
+split & 141 & 139 & 1.4 & 463 & 407 & 12.1 & 6,836 & 4,784 & 30.0 & 1,405 & 1,143 & 18.6 \\
+\midrule
+Mean of $\Delta$ & & $-0.8$ & & & 9.3 & & & 30.9 & & & 16.2 \\
+Pooled & 498 & 499 & $-0.2$ & 1,612 & 1,459 & 9.5 & 21,494 & 15,403 & 28.3 & 4,653 & 3,856 & 17.1 \\
+\bottomrule
+\end{tabular}

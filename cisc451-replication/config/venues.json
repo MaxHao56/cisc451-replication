@@ -1,0 +1,165 @@
+{
+  "_note": "Order matters: first matching rule wins. Edit to match the protocol's venue list.",
+  "rules": [
+    {
+      "pattern": "\\b(ESEC/FSE|SIGSOFT FSE|ESEC_FSE|Foundations of Software Engineering|\\bFSE\\b)",
+      "label": "FSE",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(ICSE|International Conference on Software Engineering)\\b(?!.*(Workshop|Companion|SEIP))",
+      "label": "ICSE",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bICSE\\b.*SEIP|Software Engineering in Practice",
+      "label": "ICSE-SEIP",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(ASE|Automated Software Engineering)\\b",
+      "label": "ASE",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(ISSTA|Software Testing and Analysis)\\b",
+      "label": "ISSTA",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(OOPSLA|Proc\\. ACM Program\\. Lang\\..*OOPSLA)",
+      "label": "OOPSLA",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(PLDI|Programming Language Design and Implementation)\\b",
+      "label": "PLDI",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bPOPL\\b|Principles of Programming Languages",
+      "label": "POPL",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(TSE|IEEE Trans(actions)?\\.? (on )?Software Eng)",
+      "label": "TSE",
+      "type": "journal"
+    },
+    {
+      "pattern": "\\b(TOSEM|ACM Trans(actions)?\\.? (on )?Softw(are)?\\.? Eng)",
+      "label": "TOSEM",
+      "type": "journal"
+    },
+    {
+      "pattern": "\\b(EMSE|Empirical Software Engineering)\\b",
+      "label": "EMSE",
+      "type": "journal"
+    },
+    {
+      "pattern": "\\bICSME\\b|Software Maintenance and Evolution",
+      "label": "ICSME",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bSANER\\b|Software Analysis, Evolution and Reengineering",
+      "label": "SANER",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bMSR\\b|Mining Software Repositories",
+      "label": "MSR",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bCAV\\b|Computer Aided Verification",
+      "label": "CAV",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bLCTES\\b",
+      "label": "LCTES",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bNDSS\\b|Network and Distributed System Security",
+      "label": "NDSS",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bUSENIX Security\\b",
+      "label": "USENIX Security",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(CCS|Computer and Communications Security)\\b",
+      "label": "CCS",
+      "type": "conference"
+    },
+    {
+      "pattern": "IEEE Security (&|and) Privacy|IEEE Secur\\. Priv\\.",
+      "label": "IEEE S&P Magazine",
+      "type": "journal"
+    },
+    {
+      "pattern": "\\b(S&P|Symposium on Security and Privacy)\\b",
+      "label": "IEEE S&P",
+      "type": "conference"
+    },
+    {
+      "pattern": "Findings of (the )?(Association for Computational Linguistics|ACL)",
+      "label": "ACL Findings",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bACL\\b|Association for Computational Linguistics",
+      "label": "ACL",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bEMNLP\\b",
+      "label": "EMNLP",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\b(NeurIPS|Neural Information Processing)\\b",
+      "label": "NeurIPS",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bICLR\\b",
+      "label": "ICLR",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bICML\\b",
+      "label": "ICML",
+      "type": "conference"
+    },
+    {
+      "pattern": "\\bCoRR\\b|arXiv",
+      "label": "arXiv",
+      "type": "preprint"
+    }
+  ],
+  "top_tier": [
+    "ICSE",
+    "FSE",
+    "ASE",
+    "ISSTA",
+    "TSE",
+    "TOSEM",
+    "OOPSLA",
+    "PLDI",
+    "POPL",
+    "NDSS",
+    "USENIX Security",
+    "CCS",
+    "IEEE S&P",
+    "ACL",
+    "EMNLP",
+    "NeurIPS",
+    "ICLR",
+    "ICML"
+  ]
+}

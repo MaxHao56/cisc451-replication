@@ -1,0 +1,21 @@
+{
+  "_note": "",
+  "edge_weights": {"call": 3.0, "global": 2.0, "file": 1.0},
+  "restarts": 10,
+  "bundle_size": 3,
+  "max_attempts": 3,
+  "run_tests": true,
+  "build_timeout_s": 600,
+  "test_timeout_s": 900,
+  "llm": {
+    "provider": "openai",
+    "model": "SET-MODEL-NAME",
+    "temperature": 0,
+    "api_key_env": "OPENAI_API_KEY",
+    "replay_dir": "runs/archived_llm"
+  },
+  "fuzz": {
+    "iterations": 1000,
+    "per_test_timeout_s": 120
+  }
+}

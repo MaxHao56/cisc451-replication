@@ -1,0 +1,74 @@
+{
+  "safety": {
+    "raw_ptr_decls": {
+      "per_program": {
+        "pwd": -2.6,
+        "uniq": -2.4,
+        "head": -1.1,
+        "tail": 0.7,
+        "split": 1.4
+      },
+      "mean_delta": -0.8,
+      "pooled_baseline": 498,
+      "pooled_cluster": 499,
+      "pooled_delta": -0.2,
+      "programs_reduced": 2,
+      "programs_increased": 3,
+      "sign_test_p": 1.0
+    },
+    "raw_ptr_derefs": {
+      "per_program": {
+        "pwd": 9.4,
+        "uniq": 6.4,
+        "head": 11.8,
+        "tail": 6.9,
+        "split": 12.1
+      },
+      "mean_delta": 9.3,
+      "pooled_baseline": 1612,
+      "pooled_cluster": 1459,
+      "pooled_delta": 9.5,
+      "programs_reduced": 5,
+      "programs_increased": 0,
+      "sign_test_p": 0.0625
+    },
+    "unsafe_lines": {
+      "per_program": {
+        "pwd": 37.4,
+        "uniq": 36.1,
+        "head": 28.7,
+        "tail": 22.4,
+        "split": 30.0
+      },
+      "mean_delta": 30.9,
+      "pooled_baseline": 21494,
+      "pooled_cluster": 15403,
+      "pooled_delta": 28.3,
+      "programs_reduced": 5,
+      "programs_increased": 0,
+      "sign_test_p": 0.0625
+    },
+    "unsafe_calls": {
+      "per_program": {
+        "pwd": 12.0,
+        "uniq": 14.9,
+        "head": 19.3,
+        "tail": 16.0,
+        "split": 18.6
+      },
+      "mean_delta": 16.2,
+      "pooled_baseline": 4653,
+      "pooled_cluster": 3856,
+      "pooled_delta": 17.1,
+      "programs_reduced": 5,
+      "programs_increased": 0,
+      "sign_test_p": 0.0625
+    }
+  },
+  "baseline_totals": {
+    "raw_ptr_decls": 498,
+    "raw_ptr_derefs": 1612,
+    "unsafe_lines": 21494,
+    "unsafe_calls": 4653
+  }
+}
