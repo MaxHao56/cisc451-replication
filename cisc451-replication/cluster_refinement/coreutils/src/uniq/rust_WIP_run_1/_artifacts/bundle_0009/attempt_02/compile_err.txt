@@ -1,0 +1,22 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:237:36
+    |
+237 |     let pa = unsafe { xrealloc(pa, nbytes as size_t) };
+    |                       --------     ^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:114:8
+    |
+114 | pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^ --------------------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+237 |     let pa = unsafe { xrealloc(pa, (nbytes as size_t).try_into().unwrap()) };
+    |                                    +                +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

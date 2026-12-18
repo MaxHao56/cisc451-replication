@@ -1,0 +1,82 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -528,44 +528,39 @@
+ }
+ #[inline]
+ unsafe extern "C" fn write_error() {
+-    let mut saved_errno: libc::c_int = *__errno_location();
++    let saved_errno: libc::c_int = *__errno_location();
+     fflush_unlocked(stdout);
+     fpurge(stdout);
+     clearerr_unlocked(stdout);
+-    if 0 != 0 {
++    if false {
+         error(
+-            1 as libc::c_int,
++            1,
+             saved_errno,
+             gettext(b"write error\0" as *const u8 as *const libc::c_char),
+         );
+-        if 1 as libc::c_int != 0 as libc::c_int {
++        if 1 != 0 {
+             unreachable!();
+-        } else {};
++        }
+     } else {
+-        ({
+-            let __errstatus: libc::c_int = 1 as libc::c_int;
+-            error(
+-                __errstatus,
+-                saved_errno,
+-                gettext(b"write error\0" as *const u8 as *const libc::c_char),
+-            );
+-            if __errstatus != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-            
+-        });
+-        ({
+-            let __errstatus: libc::c_int = 1 as libc::c_int;
+-            error(
+-                __errstatus,
+-                saved_errno,
+-                gettext(b"write error\0" as *const u8 as *const libc::c_char),
+-            );
+-            if __errstatus != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-            
+-        });
++        let __errstatus: libc::c_int = 1;
++        error(
++            __errstatus,
++            saved_errno,
++            gettext(b"write error\0" as *const u8 as *const libc::c_char),
++        );
++        if __errstatus != 0 {
++            unreachable!();
++        }
++
++        let __errstatus: libc::c_int = 1;
++        error(
++            __errstatus,
++            saved_errno,
++            gettext(b"write error\0" as *const u8 as *const libc::c_char),
++        );
++        if __errstatus != 0 {
++            unreachable!();
++        }
+     };
+ }
+ #[inline]
+@@ -868,8 +863,8 @@
+     },
+ ];
+ #[inline]
+-unsafe extern "C" fn ignorable(mut err: libc::c_int) -> bool {
+-    return !filter_command.is_null() && err == 32 as libc::c_int;
++unsafe extern "C" fn ignorable(err: libc::c_int) -> bool {
++    !filter_command.is_null() && err == 32
+ }
+ unsafe extern "C" fn set_suffix_length(
+     mut n_units: intmax_t,

@@ -1,0 +1,5 @@
+<FUNC 1>
+pub fn mbszero(ps: &mut mbstate_t) {
+    *ps = mbstate_t::default();
+}
+</FUNC 1>

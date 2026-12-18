@@ -1,0 +1,24 @@
+The error persists because the functions `xmalloc` and `memcpy` are being called with `u64` where they expect `usize`. The previous fix only addressed the call to `malloc`. We need to ensure that all calls to `xmalloc` are also using `usize`. Since we don't have the context of where `xmalloc` is being called, we'll assume that the input `s` to `xmalloc` is always a `usize` at the point of definition.
+
+<FUNC 1>
+fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xmalloc(s: usize) -> *mut libc::c_void {
+    let ptr = unsafe { malloc(s as libc::c_ulong) };
+    check_nonnull(ptr)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ximalloc(s: idx_t) -> *mut libc::c_void {
+    let ptr = unsafe { imalloc(s) };
+    check_nonnull(ptr)
+}
+</FUNC 3>

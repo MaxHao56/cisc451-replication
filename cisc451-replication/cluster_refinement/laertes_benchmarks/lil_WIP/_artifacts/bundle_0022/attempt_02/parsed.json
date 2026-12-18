@@ -1,0 +1,21 @@
+{
+  "bundle": 22,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:51:15.401351",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:2870:1: 2875:2 (#0)",
+    "lil.rs:4407:1: 4421:2 (#0)",
+    "lil.rs:4396:1: 4406:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_alloc_integer(num: lilint_t) -> lil_value_t {\n    let mut buff = [0i8; 128];\n    let format_str = b\"%lli\\x00\";\n\n    let result = unsafe {\n        sprintf(\n            buff.as_mut_ptr(),\n            format_str as *const u8 as *const i8,\n            num,\n        )\n    };\n\n    if result < 0 {\n        panic!(\"sprintf failed\");\n    }\n\n    alloc_value(buff.as_mut_ptr())\n}",
+    "unsafe extern \"C\" fn fnc_streq(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 {\n        return 0 as lil_value_t;\n    }\n\n    let arg0 = *argv.offset(0);\n    let arg1 = *argv.offset(1);\n\n    let str0 = lil_to_string(arg0);\n    let str1 = lil_to_string(arg1);\n\n    let result = strcmp(str0, str1);\n\n    lil_alloc_integer(if result != 0 { 0 } else { 1 })\n}",
+    "unsafe extern \"C\" fn fnc_strcmp(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 {\n        return 0 as lil_value_t;\n    }\n\n    let arg0 = *argv.offset(0);\n    let arg1 = *argv.offset(1);\n\n    let str0 = lil_to_string(arg0);\n    let str1 = lil_to_string(arg1);\n\n    let result = strcmp(str0, str1);\n\n    lil_alloc_integer(result as lilint_t)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

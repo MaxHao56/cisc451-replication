@@ -1,0 +1,84 @@
+The error "the name `CStr` is defined multiple times" persists because the `use std::ffi::CStr;` statement is still repeated in each function's scope. It should only be present once at the beginning of the file (or module). The error "non-primitive cast: `&[u8]` as `&[i8]`" arises because you're trying to directly cast a `&[u8]` (slice of unsigned 8-bit integers) to a `&[libc::c_char]` (which is typically a slice of signed 8-bit integers, `&[i8]`). Rust doesn't allow this kind of direct casting between slices of different primitive types. Instead, you need to use `std::mem::transmute_copy` to reinterpret the underlying memory.
+
+<FUNC 1>
+use std::ffi::CStr;
+
+pub fn locale_charset() -> &'static str {
+    let codeset_ptr = unsafe { nl_langinfo(CODESET as libc::c_int) };
+
+    if codeset_ptr.is_null() {
+        return "";
+    }
+
+    let codeset = unsafe { CStr::from_ptr(codeset_ptr).to_str().unwrap_or("") };
+
+    if codeset.is_empty() {
+        return "ASCII";
+    }
+
+    codeset
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::ffi::CStr;
+
+pub fn setlocale_null_unlocked(category: libc::c_int) -> Option<&'static CStr> {
+    let result = unsafe { setlocale(category, std::ptr::null()) };
+    if result.is_null() {
+        None
+    } else {
+        unsafe { Some(CStr::from_ptr(result)) }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+use std::ffi::CStr;
+use std::mem;
+
+pub fn setlocale_null_r_unlocked(
+    category: libc::c_int,
+    buf: &mut [libc::c_char],
+) -> libc::c_int {
+    let bufsize = buf.len();
+    match setlocale_null_unlocked(category) {
+        None => {
+            if bufsize > 0 {
+                buf[0] = 0;
+            }
+            22
+        }
+        Some(result) => {
+            let bytes = result.to_bytes();
+            let length = bytes.len();
+
+            if length < bufsize {
+                unsafe {
+                    std::ptr::copy_nonoverlapping(
+                        bytes.as_ptr() as *const libc::c_char,
+                        buf.as_mut_ptr(),
+                        length,
+                    );
+                }
+                if length < bufsize {
+                    buf[length] = 0;
+                }
+                0
+            } else {
+                if bufsize > 0 {
+                    unsafe {
+                        std::ptr::copy_nonoverlapping(
+                            bytes.as_ptr() as *const libc::c_char,
+                            buf.as_mut_ptr(),
+                            bufsize - 1,
+                        );
+                    }
+                    buf[bufsize - 1] = 0;
+                }
+                34
+            }
+        }
+    }
+}
+</FUNC 3>

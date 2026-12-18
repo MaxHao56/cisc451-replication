@@ -1,0 +1,60 @@
+<FUNC 1>
+fn fnc_index(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 2 { return std::ptr::null_mut() }
+    let list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });
+    let index = lil_to_integer(unsafe { *argv.offset(1) }) as usize;
+
+    let r = if index >= unsafe { (*list).c.try_into().unwrap() } {
+        std::ptr::null_mut()
+    } else {
+        unsafe { lil_clone_value(*(*list).v.offset(index as isize)) }
+    };
+
+    lil_free_list(list);
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_indexof(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 2 { return std::ptr::null_mut() }
+
+    let list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });
+    let mut index: usize = 0;
+    let mut r: lil_value_t = std::ptr::null_mut();
+
+    while index < unsafe { (*list).c.try_into().unwrap() } {
+        unsafe {
+            if strcmp(lil_to_string(*(*list).v.offset(index as isize)),
+                      lil_to_string(*argv.offset(1))) == 0 {
+                r = lil_alloc_integer(index as lilint_t);
+                break;
+            } else {
+                index = index.wrapping_add(1);
+            }
+        }
+    }
+
+    lil_free_list(list);
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_count(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc == 0 {
+        return alloc_value(b"0\x00" as *const u8 as *const std::os::raw::c_char);
+    }
+
+    let list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });
+    let mut buff: [std::os::raw::c_char; 64] = [0; 64];
+
+    unsafe {
+        sprintf(buff.as_mut_ptr(), b"%u\x00" as *const u8 as *const std::os::raw::c_char,
+                (*list).c as std::os::raw::c_uint);
+    }
+
+    lil_free_list(list);
+    alloc_value(buff.as_mut_ptr())
+}
+</FUNC 3>

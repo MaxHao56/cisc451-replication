@@ -1,0 +1,13 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -567,8 +567,8 @@
+     }) as libc::c_int;
+ }
+ #[inline]
+-unsafe extern "C" fn stdc_leading_zeros_ull(mut n: libc::c_ulonglong) -> libc::c_uint {
+-    return __gl_stdbit_clzll(n) as libc::c_uint;
++unsafe extern "C" fn stdc_leading_zeros_ull(n: libc::c_ulonglong) -> libc::c_uint {
++    __gl_stdbit_clzll(n) as libc::c_uint
+ }
+ #[inline]
+ unsafe extern "C" fn io_blksize(mut st: *const stat) -> idx_t {

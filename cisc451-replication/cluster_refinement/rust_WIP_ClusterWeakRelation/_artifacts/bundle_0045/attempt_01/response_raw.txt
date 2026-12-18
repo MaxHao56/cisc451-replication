@@ -1,0 +1,61 @@
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_free() {
+    let mut sv: *mut slotvec = slotvec;
+    let mut i: libc::c_int = 1;
+    while i < nslots {
+        free((*sv.offset(i as isize)).val as *mut libc::c_void);
+        i += 1;
+    }
+    if (*sv.offset(0 as libc::c_int as isize)).val != slot0.as_mut_ptr() {
+        free((*sv.offset(0 as libc::c_int as isize)).val as *mut libc::c_void);
+        slotvec0.size = ::core::mem::size_of::<[libc::c_char; 256]>() as libc::c_ulong;
+        slotvec0.val = slot0.as_mut_ptr();
+    }
+    if sv != &mut slotvec0 as *mut slotvec {
+        free(sv as *mut libc::c_void);
+        slotvec = &mut slotvec0;
+    }
+    nslots = 1;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn set_program_name(mut argv0: *const libc::c_char) {
+    let mut slash: *const libc::c_char = std::ptr::null();
+    let mut base: *const libc::c_char = std::ptr::null();
+    if argv0.is_null() {
+        fputs(
+            b"A NULL argv[0] was passed through an exec system call.\n\0" as *const u8
+                as *const libc::c_char,
+            stderr,
+        );
+        abort();
+    }
+    slash = strrchr(argv0, '/' as i32);
+    base = if !slash.is_null() {
+        slash.offset(1)
+    } else {
+        argv0
+    };
+    if base.offset_from(argv0) as libc::c_long >= 7
+        && strncmp(
+            base.offset(-(7 as libc::c_int as isize)),
+            b"/.libs/\0" as *const u8 as *const libc::c_char,
+            7,
+        ) == 0
+    {
+        argv0 = base;
+        if strncmp(
+            base,
+            b"lt-\0" as *const u8 as *const libc::c_char,
+            3,
+        ) == 0
+        {
+            argv0 = base.offset(3);
+            program_invocation_short_name = argv0 as *mut libc::c_char;
+        }
+    }
+    program_name = argv0;
+    program_invocation_name = argv0 as *mut libc::c_char;
+}
+</FUNC 2>

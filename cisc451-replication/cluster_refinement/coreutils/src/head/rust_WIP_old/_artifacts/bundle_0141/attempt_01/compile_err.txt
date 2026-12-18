@@ -1,0 +1,17 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error: `<` is interpreted as a start of generic arguments for `uintmax_t`, not a comparison
+   --> src/head.rs:908:9
+    |
+908 |         < n_elide_0.wrapping_add(8192 as libc::c_int as libc::c_ulong)
+    |         ^ ---------- interpreted as generic arguments
+    |         |
+    |         not interpreted as comparison
+    |
+help: try comparing the cast value
+    |
+907 |     if (usize::MAX as uintmax_t)
+    |        +                       +
+
+error: could not compile `rust` due to previous error
+

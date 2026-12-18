@@ -1,0 +1,17 @@
+{
+  "bundle": 138,
+  "attempt": 2,
+  "timestamp": "2026-01-17T05:04:26.113863",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:397:1: 399:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn hash_reset_tuning(tuning: &mut Hash_tuning) {\n    unsafe { *tuning = default_tuning; }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

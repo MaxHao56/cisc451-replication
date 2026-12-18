@@ -1,0 +1,21 @@
+{
+  "bundle": 57,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:02:17.224096",
+  "imports_block": "",
+  "spans": [
+    "src/bitrotate.rs:35:1: 38:2 (#0)",
+    "src/bitrotate.rs:28:1: 31:2 (#0)",
+    "src/bitrotate.rs:21:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn rotl16(x: u16, n: i32) -> u16 {\n    x.rotate_left(n as u32)\n}",
+    "pub fn rotr16(x: u16, n: i32) -> u16 {\n    x.rotate_right(n as u32)\n}",
+    "pub fn rotl8(x: u8, n: i32) -> u8 {\n    x.rotate_left(n as u32)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

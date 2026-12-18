@@ -1,0 +1,54 @@
+<FUNC 1>
+fn rpl_fseeko(mut fp: *mut FILE, mut offset: off_t, mut whence: libc::c_int) -> libc::c_int {
+    unsafe {
+        if (*fp)._IO_read_end == (*fp)._IO_read_ptr
+            && (*fp)._IO_write_ptr == (*fp)._IO_write_base
+            && ((*fp)._IO_save_base).is_null()
+        {
+            let pos = lseek(fileno(fp), offset, whence);
+            if pos == -(1 as libc::c_int) as libc::c_long {
+                return -(1 as libc::c_int);
+            }
+            (*fp)._flags &= !(0x10 as libc::c_int);
+            (*fp)._offset = pos;
+            return 0 as libc::c_int;
+        }
+        fseeko(fp, offset, whence)
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_custom_mem(
+    mut left_quote: *const libc::c_char,
+    mut right_quote: *const libc::c_char,
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *mut libc::c_char {
+    unsafe {
+        quotearg_n_custom_mem(
+            0 as libc::c_int,
+            left_quote,
+            right_quote,
+            arg,
+            argsize,
+        )
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn locale_charset() -> *const libc::c_char {
+    unsafe {
+        let mut codeset: *const libc::c_char = 0 as *const libc::c_char;
+        codeset = nl_langinfo(CODESET as libc::c_int);
+        if codeset.is_null() {
+            codeset = b"\0" as *const u8 as *const libc::c_char;
+        }
+        if *codeset.offset(0 as libc::c_int as isize) as libc::c_int == '\0' as i32 {
+            codeset = b"ASCII\0" as *const u8 as *const libc::c_char;
+        }
+        codeset
+    }
+}
+</FUNC 3>

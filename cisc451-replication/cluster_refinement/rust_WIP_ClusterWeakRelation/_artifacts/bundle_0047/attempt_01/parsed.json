@@ -1,0 +1,19 @@
+{
+  "bundle": 47,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:15:39.436237",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:156:1: 164:2 (#0)",
+    "src/xmalloc.rs:158:1: 160:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_toupper(c: libc::c_int) -> libc::c_int {\n    match c {\n        97..=122 => c - 'a' as i32 + 'A' as i32,\n        _ => c,\n    }\n}",
+    "pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    xireallocarray(std::ptr::null_mut(), n, s)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

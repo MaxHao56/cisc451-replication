@@ -1,0 +1,71 @@
+<FUNC 1>
+fn lil_clone_value(src: lil_value_t) -> lil_value_t {
+    if src.is_null() {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        let val: lil_value_t = calloc(1, std::mem::size_of::<_lil_value_t>().try_into().unwrap()) as lil_value_t;
+        if val.is_null() {
+            return std::ptr::null_mut();
+        }
+
+        (*val).l = (*src).l;
+
+        if (*src).l != 0 {
+            (*val).d = malloc((*val).l.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;
+            if (*val).d.is_null() {
+                free(val as *mut std::os::raw::c_void);
+                return std::ptr::null_mut();
+            }
+            memcpy(
+                (*val).d as *mut std::os::raw::c_void,
+                (*src).d as *const std::os::raw::c_void,
+                (*val).l.wrapping_add(1).try_into().unwrap(),
+            );
+        } else {
+            (*val).d = std::ptr::null_mut();
+        }
+
+        val
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_return(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    unsafe {
+        (*(*lil).env).breakrun = 1;
+        lil_free_value((*(*lil).env).retval);
+        (*(*lil).env).retval = if argc < 1 {
+            std::ptr::null_mut()
+        } else {
+            lil_clone_value(*argv.offset(0))
+        };
+        (*(*lil).env).retval_set = 1;
+        if argc < 1 {
+            std::ptr::null_mut()
+        } else {
+            lil_clone_value(*argv.offset(0))
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_result(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    unsafe {
+        if argc > 0 {
+            lil_free_value((*(*lil).env).retval);
+            (*(*lil).env).retval = lil_clone_value(*argv.offset(0));
+            (*(*lil).env).retval_set = 1;
+        }
+
+        if (*(*lil).env).retval_set != 0 {
+            lil_clone_value((*(*lil).env).retval)
+        } else {
+            std::ptr::null_mut()
+        }
+    }
+}
+</FUNC 3>

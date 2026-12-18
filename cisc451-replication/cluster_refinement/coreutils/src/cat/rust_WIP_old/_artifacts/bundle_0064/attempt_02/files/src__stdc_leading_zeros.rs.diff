@@ -1,0 +1,28 @@
+--- src/stdc_leading_zeros.rs.old
++++ src/stdc_leading_zeros.rs
+@@ -35,17 +35,15 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn stdc_leading_zeros_uc(mut n: libc::c_uchar) -> libc::c_uint {
+-    return (stdc_leading_zeros_ui(n as libc::c_uint) as libc::c_ulong)
+-        .wrapping_sub(
+-            (8 as libc::c_int as libc::c_ulong)
+-                .wrapping_mul(
+-                    (::core::mem::size_of::<libc::c_uint>() as libc::c_ulong)
+-                        .wrapping_sub(
+-                            ::core::mem::size_of::<libc::c_uchar>() as libc::c_ulong,
+-                        ),
++pub fn stdc_leading_zeros_uc(n: u8) -> u32 {
++    unsafe {
++        (stdc_leading_zeros_ui(n as u32) as u64)
++            .wrapping_sub(
++                (8u64).wrapping_mul(
++                    (core::mem::size_of::<u32>() as u64).wrapping_sub(core::mem::size_of::<u8>() as u64),
+                 ),
+-        ) as libc::c_uint;
++            ) as u32
++    }
+ }
+ #[no_mangle]
+ #[inline]

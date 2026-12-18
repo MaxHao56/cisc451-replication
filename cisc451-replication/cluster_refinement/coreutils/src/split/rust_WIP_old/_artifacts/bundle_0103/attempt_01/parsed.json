@@ -1,0 +1,17 @@
+{
+  "bundle": 103,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:26:20.092367",
+  "imports_block": "",
+  "spans": [
+    "src/fd_reopen.rs:11:1: 27:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn fd_reopen(\n    desired_fd: libc::c_int,\n    file: *const libc::c_char,\n    flags: libc::c_int,\n    mode: mode_t,\n) -> libc::c_int {\n    let fd = open(file, flags, mode);\n    if fd == desired_fd || fd < 0 {\n        return fd;\n    } else {\n        let fd2 = dup2(fd, desired_fd);\n        let saved_errno = *__errno_location();\n        close(fd);\n        *__errno_location() = saved_errno;\n        return fd2;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

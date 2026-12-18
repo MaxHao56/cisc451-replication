@@ -1,0 +1,21 @@
+{
+  "bundle": 33,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:29:01.960889",
+  "imports_block": "",
+  "spans": [
+    "indicators/qstick.rs:36:1: 86:2 (#0)",
+    "indicators/psar.rs:30:1: 33:2 (#0)",
+    "indicators/psar.rs:35:1: 138:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_qstick(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let open = inputs[0];\n    let close = inputs[1];\n    let output = &mut outputs[0];\n    let period = options[0] as i32;\n    let scale = 1.0 / period as f64;\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_qstick_start(options.as_ptr()) {\n        return 0;\n    }\n\n    let mut sum = 0.0;\n    for i in 0..period {\n        sum += close[i as usize] - open[i as usize];\n    }\n\n    output[0] = sum * scale;\n\n    for i in period..size {\n        sum += close[i as usize] - open[i as usize];\n        sum -= close[(i - period) as usize] - open[(i - period) as usize];\n        output[(i - period + 1) as usize] = sum * scale;\n    }\n\n    assert_eq!(\n        output.len(),\n        (size - ti_qstick_start(options.as_ptr())) as usize,\n        \"output - outputs[0] == size - ti_qstick_start(options)\"\n    );\n\n    0\n}",
+    "pub fn ti_psar_start(options: *const f64) -> i32 {\n    1\n}",
+    "pub fn ti_psar(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let high = inputs[0];\n    let low = inputs[1];\n    let accel_step = options[0];\n    let accel_max = options[1];\n    let output = &mut outputs[0];\n\n    if accel_step <= 0.0 {\n        return 1;\n    }\n    if accel_max <= accel_step {\n        return 1;\n    }\n    if size < 2 {\n        return 0;\n    }\n\n    // Try to choose if we start as short or long.\n    // There is really no right answer here.\n    let lng = if high[0] + low[0] <= high[1] + low[1] {\n        1\n    } else {\n        0\n    };\n\n    let mut sar;\n    let mut extreme;\n    if lng != 0 {\n        extreme = high[0];\n        sar = low[0];\n    } else {\n        extreme = low[0];\n        sar = high[0];\n    }\n\n    let mut accel = accel_step;\n\n    for i in 1..size {\n        sar = (extreme - sar) * accel + sar;\n\n        if lng != 0 {\n            if i >= 2 && sar > low[(i - 2) as usize] {\n                sar = low[(i - 2) as usize];\n            }\n            if sar > low[(i - 1) as usize] {\n                sar = low[(i - 1) as usize];\n            }\n            if accel < accel_max && high[i as usize] > extreme {\n                accel += accel_step;\n                if accel > accel_max {\n                    accel = accel_max;\n                }\n            }\n            if high[i as usize] > extreme {\n                extreme = high[i as usize];\n            }\n        } else {\n            if i >= 2 && sar < high[(i - 2) as usize] {\n                sar = high[(i - 2) as usize];\n            }\n            if sar < high[(i - 1) as usize] {\n                sar = high[(i - 1) as usize];\n            }\n            if accel < accel_max && low[i as usize] < extreme {\n                accel += accel_step;\n                if accel > accel_max {\n                    accel = accel_max;\n                }\n            }\n            if low[i as usize] < extreme {\n                extreme = low[i as usize];\n            }\n        }\n\n        if lng != 0 && low[i as usize] < sar || lng == 0 && high[i as usize] > sar {\n            accel = accel_step;\n            sar = extreme;\n            let lng_bool = lng == 0;\n            let lng = if lng_bool { 1 } else { 0 };\n\n            if lng == 0 {\n                extreme = low[i as usize];\n            } else {\n                extreme = high[i as usize];\n            }\n        }\n\n        output[i as usize] = sar;\n    }\n\n    assert_eq!(\n        output.len(),\n        (size - ti_psar_start(options.as_ptr())) as usize,\n        \"output - outputs[0] == size - ti_psar_start(options)\"\n    );\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

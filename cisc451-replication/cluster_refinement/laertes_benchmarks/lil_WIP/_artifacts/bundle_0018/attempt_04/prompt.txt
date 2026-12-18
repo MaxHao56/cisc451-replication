@@ -1,0 +1,457 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn ee_compare(mut ee: *mut expreval_t) {
+    ee_shift(ee);
+    ee_skip_spaces(ee);
+    while (*ee).head < (*ee).len && (*ee).error == 0 &&
+              (*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                   '<' as i32 &&
+                   ee_invalidpunct(*(*ee).code.offset((*ee).head.wrapping_add(1
+                                                                                  as
+                                                                                  std::os::raw::c_int
+                                                                                  as
+                                                                                  std::os::raw::c_ulong)
+                                                          as isize) as
+                                       std::os::raw::c_int) == 0 ||
+                   *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                       '>' as i32 &&
+                       ee_invalidpunct(*(*ee).code.offset((*ee).head.wrapping_add(1
+                                                                                      as
+                                                                                      std::os::raw::c_int
+                                                                                      as
+                                                                                      std::os::raw::c_ulong)
+                                                              as isize) as
+                                           std::os::raw::c_int) == 0 ||
+                   *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                       '<' as i32 &&
+                       *(*ee).code.offset((*ee).head.wrapping_add(1 as
+                                                                      std::os::raw::c_int
+                                                                      as
+                                                                      std::os::raw::c_ulong)
+                                              as isize) as std::os::raw::c_int ==
+                           '=' as i32 ||
+                   *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                       '>' as i32 &&
+                       *(*ee).code.offset((*ee).head.wrapping_add(1 as
+                                                                      std::os::raw::c_int
+                                                                      as
+                                                                      std::os::raw::c_ulong)
+                                              as isize) as std::os::raw::c_int ==
+                           '=' as i32) {
+        let mut odval: std::os::raw::c_double = (*ee).dval;
+        let mut oival: lilint_t = (*ee).ival;
+        let mut op: std::os::raw::c_int = 4 as std::os::raw::c_int;
+        if *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+               '<' as i32 &&
+               ee_invalidpunct(*(*ee).code.offset((*ee).head.wrapping_add(1 as
+                                                                              std::os::raw::c_int
+                                                                              as
+                                                                              std::os::raw::c_ulong)
+                                                      as isize) as
+                                   std::os::raw::c_int) == 0 {
+            op = 1 as std::os::raw::c_int
+        } else if *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                      '>' as i32 &&
+                      ee_invalidpunct(*(*ee).code.offset((*ee).head.wrapping_add(1
+                                                                                     as
+                                                                                     std::os::raw::c_int
+                                                                                     as
+                                                                                     std::os::raw::c_ulong)
+                                                             as isize) as
+                                          std::os::raw::c_int) == 0 {
+            op = 2 as std::os::raw::c_int
+        } else if *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                      '<' as i32 &&
+                      *(*ee).code.offset((*ee).head.wrapping_add(1 as
+                                                                     std::os::raw::c_int
+                                                                     as
+                                                                     std::os::raw::c_ulong)
+                                             as isize) as std::os::raw::c_int ==
+                          '=' as i32 {
+            op = 3 as std::os::raw::c_int
+        }
+        (*ee).head =
+            ((*ee).head as
+                 std::os::raw::c_ulong).wrapping_add(if op > 2 as std::os::raw::c_int {
+                                                 2 as std::os::raw::c_int
+                                             } else { 1 as std::os::raw::c_int } as
+                                                 std::os::raw::c_ulong) as size_t as
+                size_t;
+        match op {
+            1 => {
+                match (*ee).type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if odval < (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if odval < (*ee).ival as std::os::raw::c_double {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if (oival as std::os::raw::c_double) < (*ee).dval
+                                       {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if oival < (*ee).ival {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            2 => {
+                match (*ee).type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if odval > (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if odval > (*ee).ival as std::os::raw::c_double {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if oival as std::os::raw::c_double > (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if oival > (*ee).ival {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            3 => {
+                match (*ee).type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if odval <= (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if odval <= (*ee).ival as std::os::raw::c_double {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if oival as std::os::raw::c_double <= (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if oival <= (*ee).ival {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            4 => {
+                match (*ee).type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if odval >= (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if odval >= (*ee).ival as std::os::raw::c_double {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if oival as std::os::raw::c_double >= (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if oival >= (*ee).ival {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            _ => { }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn ee_equals(mut ee: *mut expreval_t) {
+    ee_compare(ee);
+    ee_skip_spaces(ee);
+    while (*ee).head < (*ee).len && (*ee).error == 0 &&
+              (*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                   '=' as i32 &&
+                   *(*ee).code.offset((*ee).head.wrapping_add(1 as std::os::raw::c_int
+                                                                  as
+                                                                  std::os::raw::c_ulong)
+                                          as isize) as std::os::raw::c_int ==
+                       '=' as i32 ||
+                   *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                       '!' as i32 &&
+                       *(*ee).code.offset((*ee).head.wrapping_add(1 as
+                                                                      std::os::raw::c_int
+                                                                      as
+                                                                      std::os::raw::c_ulong)
+                                              as isize) as std::os::raw::c_int ==
+                           '=' as i32) {
+        let mut odval: std::os::raw::c_double = (*ee).dval;
+        let mut oival: lilint_t = (*ee).ival;
+        let mut op: std::os::raw::c_int =
+            if *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                   '=' as i32 {
+                1 as std::os::raw::c_int
+            } else { 2 as std::os::raw::c_int };
+        (*ee).head =
+            ((*ee).head as
+                 std::os::raw::c_ulong).wrapping_add(2 as std::os::raw::c_int as
+                                                 std::os::raw::c_ulong) as size_t as
+                size_t;
+        match op {
+            1 => {
+                match (*ee).type_0 {
+                    1 => {
+                        ee_compare(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if odval == (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if odval == (*ee).ival as std::os::raw::c_double {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    0 => {
+                        ee_compare(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if oival as std::os::raw::c_double == (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if oival == (*ee).ival {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            2 => {
+                match (*ee).type_0 {
+                    1 => {
+                        ee_compare(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if odval != (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if odval != (*ee).ival as std::os::raw::c_double {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    0 => {
+                        ee_compare(ee);
+                        if (*ee).error != 0 { return }
+                        match (*ee).type_0 {
+                            1 => {
+                                (*ee).ival =
+                                    if oival as std::os::raw::c_double != (*ee).dval {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t;
+                                (*ee).type_0 = 0 as std::os::raw::c_int
+                            }
+                            0 => {
+                                (*ee).ival =
+                                    if oival != (*ee).ival {
+                                        1 as std::os::raw::c_int
+                                    } else { 0 as std::os::raw::c_int } as lilint_t
+                            }
+                            _ => { (*ee).error = 2 as std::os::raw::c_int }
+                        }
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            _ => { }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn ee_bitand(mut ee: *mut expreval_t) {
+    ee_equals(ee);
+    ee_skip_spaces(ee);
+    while (*ee).head < (*ee).len && (*ee).error == 0 &&
+              (*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                   '&' as i32 &&
+                   ee_invalidpunct(*(*ee).code.offset((*ee).head.wrapping_add(1
+                                                                                  as
+                                                                                  std::os::raw::c_int
+                                                                                  as
+                                                                                  std::os::raw::c_ulong)
+                                                          as isize) as
+                                       std::os::raw::c_int) == 0) {
+        let mut odval: std::os::raw::c_double = (*ee).dval;
+        let mut oival: lilint_t = (*ee).ival;
+        (*ee).head = (*ee).head.wrapping_add(1);
+        match (*ee).type_0 {
+            1 => {
+                ee_equals(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival =
+                            odval as lilint_t & (*ee).dval as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => { (*ee).ival = odval as lilint_t & (*ee).ival }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            0 => {
+                ee_equals(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival = oival & (*ee).dval as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => { (*ee).ival = oival & (*ee).ival }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            _ => { (*ee).error = 2 as std::os::raw::c_int }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

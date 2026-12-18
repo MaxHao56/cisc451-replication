@@ -1,0 +1,24 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn imalloc(mut s: idx_t) -> *mut libc::c_void {
+    return if s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong {
+        malloc(s as libc::c_ulong)
+    } else {
+        _gl_alloc_nomem()
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xmalloc(mut s: size_t) -> *mut libc::c_void {
+    return check_nonnull(malloc(s));
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

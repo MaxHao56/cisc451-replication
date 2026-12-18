@@ -1,0 +1,43 @@
+<FUNC 1>
+pub unsafe extern "C" fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+    fd = fileno(fp);
+    if fd < 0 {
+        return fclose(fp);
+    }
+    if (!(__freading(fp) != 0)
+        || lseek(fileno(fp), 0 as libc::c_int as __off_t, 1 as libc::c_int)
+            != -(1 as libc::c_int) as libc::c_long)
+        && rpl_fflush(fp) != 0
+    {
+        saved_errno = *__errno_location();
+    }
+    result = fclose(fp);
+    if saved_errno != 0 {
+        *__errno_location() = saved_errno;
+        result = -(1 as libc::c_int);
+    }
+    return result;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn close_stream(mut stream: *mut FILE) -> libc::c_int {
+    let some_pending: bool = __fpending(stream) != 0 as libc::c_ulong;
+    let prev_fail: bool = ferror_unlocked(stream) != 0;
+    let fclose_fail: bool = rpl_fclose(stream) != 0;
+    if prev_fail
+        || fclose_fail
+            && (some_pending
+                || *__errno_location() != 9)
+    {
+        if !fclose_fail {
+            *__errno_location() = 0;
+        }
+        return -(1 as libc::c_int);
+    }
+    return 0;
+}
+</FUNC 2>

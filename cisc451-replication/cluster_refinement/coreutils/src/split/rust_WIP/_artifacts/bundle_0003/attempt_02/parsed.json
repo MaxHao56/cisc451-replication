@@ -1,0 +1,21 @@
+{
+  "bundle": 3,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:14:32.972963",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:372:1: 374:2 (#0)",
+    "src/split.rs:386:1: 394:2 (#0)",
+    "src/split.rs:376:1: 384:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn psame_inode(a: &stat, b: &stat) -> bool {\n    a.st_dev ^ b.st_dev | a.st_ino ^ b.st_ino == 0\n}",
+    "fn emit_mandatory_arg_note() {\n    unsafe {\n        let msg = gettext(\n            b\"\\nMandatory arguments to long options are mandatory for short options too.\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        );\n        fputs_unlocked(msg, stdout);\n    }\n}",
+    "fn emit_stdin_note() {\n    unsafe {\n        let msg = gettext(\n            b\"\\nWith no FILE, or when FILE is -, read standard input.\\n\\0\".as_ptr()\n                as *const libc::c_char,\n        );\n        fputs_unlocked(msg, stdout);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

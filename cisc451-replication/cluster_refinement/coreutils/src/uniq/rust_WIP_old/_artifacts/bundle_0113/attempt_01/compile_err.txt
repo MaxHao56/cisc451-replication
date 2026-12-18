@@ -1,0 +1,11 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `ptr`
+   --> src/xmalloc.rs:150:19
+    |
+150 |     xreallocarray(ptr::null_mut(), n, s)
+    |                   ^^^ use of undeclared crate or module `ptr`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `rust` due to previous error
+

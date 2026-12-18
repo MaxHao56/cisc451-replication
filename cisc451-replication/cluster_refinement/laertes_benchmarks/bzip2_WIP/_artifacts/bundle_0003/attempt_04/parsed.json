@@ -1,0 +1,21 @@
+{
+  "bundle": 3,
+  "attempt": 4,
+  "timestamp": "2026-03-06T05:21:07.484909",
+  "imports_block": "",
+  "spans": [
+    "compress.rs:88:1: 98:2 (#0)",
+    "compress.rs:114:1: 116:2 (#0)",
+    "compress.rs:100:1: 112:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn bsW(s: *mut EState, n: i32, v: u32) {\n    unsafe {\n        while (*s).bsLive >= 8 {\n            *(*s).zbits.offset((*s).numZ as isize) = ((*s).bsBuff >> 24) as u8;\n            (*s).numZ += 1;\n            (*s).bsBuff <<= 8;\n            (*s).bsLive -= 8;\n        }\n        (*s).bsBuff |= v << (32 - (*s).bsLive - n);\n        (*s).bsLive += n;\n    }\n}",
+    "fn bsPutUChar(s: *mut EState, c: u8) {\n    bsW(s, 8, c as u32);\n}",
+    "fn bsPutUInt32(s: *mut EState, u: u32) {\n    bsW(s, 8, (u >> 24) & 0xff);\n    bsW(s, 8, (u >> 16) & 0xff);\n    bsW(s, 8, (u >> 8) & 0xff);\n    bsW(s, 8, u & 0xff);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

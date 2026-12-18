@@ -1,0 +1,25 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0604]: only `u8` can be cast as `char`, not `u32`
+   --> src/skipchars.rs:120:13
+    |
+120 |     mcel_ch(ch as char, len.try_into().unwrap())
+    |             ^^^^^^^^^^
+    |             |
+    |             invalid cast
+    |             help: try `char::from_u32` instead: `char::from_u32(ch)`
+
+error[E0308]: mismatched types
+   --> src/skipchars.rs:149:9
+    |
+149 |         ch,
+    |         ^^ expected `u32`, found `char`
+    |
+help: you can cast a `char` to a `u32`, since a `char` always occupies 4 bytes
+    |
+149 |         ch: ch as u32,
+    |         +++    ++++++
+
+Some errors have detailed explanations: E0308, E0604.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

@@ -1,0 +1,21 @@
+{
+  "bundle": 14,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:43:08.808535",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:98:1: 100:2 (#0)",
+    "src/xmalloc.rs:915:1: 920:2 (#0)",
+    "src/xmalloc.rs:940:1: 945:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xmalloc(s: usize) -> *mut libc::c_void {\n    check_nonnull(unsafe { malloc(s) })\n}",
+    "pub fn xmemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {\n    let ptr = xmalloc(s);\n    unsafe { memcpy(ptr, p, s) };\n    ptr\n}",
+    "pub fn xstrdup(string: *const libc::c_char) -> *mut libc::c_char {\n    let len = unsafe { strlen(string) };\n    xmemdup(string as *const libc::c_void, len.wrapping_add(1)) as *mut libc::c_char\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

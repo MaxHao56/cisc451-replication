@@ -1,0 +1,17 @@
+{
+  "bundle": 143,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:43:40.468338",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:786:1: 813:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn copy_fd(\n    src_fd: libc::c_int,\n    mut n_bytes: uintmax_t,\n) -> Copy_fd_status {\n    let mut buf: [libc::c_char; 8192] = [0; 8192];\n    let buf_size = buf.len() as size_t;\n\n    while n_bytes > 0 {\n        let n_to_read = buf_size.min(n_bytes as size_t);\n        let n_read = safe_read(\n            src_fd,\n            buf.as_mut_ptr() as *mut libc::c_void,\n            n_to_read,\n        );\n\n        if n_read == usize::MAX {\n            return COPY_FD_READ_ERROR;\n        }\n\n        n_bytes -= n_read as uintmax_t;\n\n        if n_read == 0 && n_bytes != 0 {\n            return COPY_FD_UNEXPECTED_EOF;\n        }\n\n        xwrite_stdout(buf.as_mut_ptr(), n_read);\n    }\n\n    COPY_FD_OK\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

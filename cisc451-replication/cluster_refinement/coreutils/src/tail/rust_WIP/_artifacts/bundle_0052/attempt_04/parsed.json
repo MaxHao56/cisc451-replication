@@ -1,0 +1,21 @@
+{
+  "bundle": 52,
+  "attempt": 4,
+  "timestamp": "2026-02-09T05:59:53.775786",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:606:1: 616:2 (#0)",
+    "src/hash.rs:788:1: 853:2 (#0)",
+    "src/hash.rs:855:1: 866:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn allocate_entry(table: &mut Hash_table) -> *mut hash_entry {\n    if !table.free_entry_list.is_null() {\n        let new = table.free_entry_list;\n        table.free_entry_list = unsafe { (*new).next };\n        new\n    } else {\n        unsafe {\n            malloc(::core::mem::size_of::<hash_entry>() as libc::c_ulong) as *mut hash_entry\n        }\n    }\n}",
+    "pub fn hash_insert_if_absent(\n    table: &mut Hash_table,\n    entry: *const libc::c_void,\n    matched_ent: &mut *const libc::c_void,\n) -> libc::c_int {\n    let mut data: *mut libc::c_void = std::ptr::null_mut();\n    let mut bucket: *mut hash_entry = std::ptr::null_mut();\n\n    if entry.is_null() {\n        unsafe { abort() };\n    }\n\n    data = hash_find_entry(table, entry, &mut bucket, false);\n\n    if !data.is_null() {\n        if !matched_ent.is_null() {\n            unsafe { *matched_ent = data };\n        }\n        return 0;\n    }\n\n    if table.n_buckets_used as f32 > unsafe { (*table.tuning).growth_threshold } * table.n_buckets as f32 {\n        check_tuning(table);\n        if table.n_buckets_used as f32 > unsafe { (*table.tuning).growth_threshold } * table.n_buckets as f32 {\n            let tuning = unsafe { &*table.tuning };\n            let candidate: f32 = if tuning.is_n_buckets {\n                table.n_buckets as f32 * tuning.growth_factor\n            } else {\n                table.n_buckets as f32 * tuning.growth_factor * tuning.growth_threshold\n            };\n\n            if u64::MAX as f32 <= candidate {\n                unsafe { *__errno_location() = 12 };\n                return -1;\n            }\n\n            if !hash_rehash(table, candidate as size_t) {\n                return -1;\n            }\n\n            if !hash_find_entry(table, entry, &mut bucket, false).is_null() {\n                unsafe { abort() };\n            }\n        }\n    }\n\n    if !unsafe { (*bucket).data }.is_null() {\n        let mut new_entry = allocate_entry(table);\n        if new_entry.is_null() {\n            return -1;\n        }\n\n        unsafe {\n            (*new_entry).data = entry as *mut libc::c_void;\n            (*new_entry).next = (*bucket).next;\n            (*bucket).next = new_entry;\n        }\n\n        table.n_entries = table.n_entries.wrapping_add(1);\n        return 1;\n    }\n\n    unsafe { (*bucket).data = entry as *mut libc::c_void };\n    table.n_entries = table.n_entries.wrapping_add(1);\n    table.n_buckets_used = table.n_buckets_used.wrapping_add(1);\n    1\n}",
+    "pub fn hash_insert(\n    table: &mut Hash_table,\n    entry: *const libc::c_void,\n) -> *mut libc::c_void {\n    let mut matched_ent: *const libc::c_void = std::ptr::null();\n    let _err: libc::c_int = hash_insert_if_absent(table, entry, &mut matched_ent);\n    if _err == -1 {\n        std::ptr::null_mut()\n    } else if _err == 0 {\n        matched_ent as *mut libc::c_void\n    } else {\n        entry as *mut libc::c_void\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

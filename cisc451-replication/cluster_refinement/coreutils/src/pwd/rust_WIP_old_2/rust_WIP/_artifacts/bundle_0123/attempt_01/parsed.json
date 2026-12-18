@@ -1,0 +1,17 @@
+{
+  "bundle": 123,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:34:45.261687",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:76:1: 79:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn _gl_alloc_nomem() -> *mut libc::c_void {\n    *__errno_location() = libc::ENOMEM as libc::c_int;\n    std::ptr::null_mut()\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

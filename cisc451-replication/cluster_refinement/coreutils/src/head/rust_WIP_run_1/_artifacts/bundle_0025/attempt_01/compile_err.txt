@@ -1,0 +1,41 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:929:37
+    |
+929 |     unsafe { memcpy(ximalloc(s), p, s as usize) }
+    |              ------                 ^^^^^^^^^^ expected `u64`, found `usize`
+    |              |
+    |              arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:13:8
+    |
+13  |     fn memcpy(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+929 |     unsafe { memcpy(ximalloc(s), p, (s as usize).try_into().unwrap()) }
+    |                                     +          +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:938:48
+    |
+938 |         memcpy(result as *mut libc::c_void, p, s as usize) as *mut libc::c_char
+    |         ------                                 ^^^^^^^^^^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:13:8
+    |
+13  |     fn memcpy(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+938 |         memcpy(result as *mut libc::c_void, p, (s as usize).try_into().unwrap()) as *mut libc::c_char
+    |                                                +          +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

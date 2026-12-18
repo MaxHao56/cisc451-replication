@@ -1,0 +1,71 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn fnc_concat(mut lil: lil_t, mut argc: size_t,
+                                mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut list: lil_list_t = 0 as *mut _lil_list_t;
+    let mut r: lil_value_t = 0 as *mut _lil_value_t;
+    let mut tmp: lil_value_t = 0 as *mut _lil_value_t;
+    let mut i: size_t = 0;
+    if argc < 1 as std::os::raw::c_int as std::os::raw::c_ulong { return 0 as lil_value_t }
+    r = lil_alloc_string(b"\x00" as *const u8 as *const std::os::raw::c_char);
+    i = 0 as std::os::raw::c_int as size_t;
+    while i < argc {
+        list = lil_subst_to_list(lil, *argv.offset(i as isize));
+        tmp = lil_list_to_value(list, 1 as std::os::raw::c_int);
+        lil_free_list(list);
+        lil_append_val(r, tmp);
+        lil_free_value(tmp);
+        i = i.wrapping_add(1)
+    }
+    return r;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn lil_freemem(mut ptr: *mut std::os::raw::c_void) {
+    free(ptr);
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn fnc_substr(mut lil: lil_t, mut argc: size_t,
+                                mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut str: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+    let mut r: lil_value_t = 0 as *mut _lil_value_t;
+    let mut start: size_t = 0;
+    let mut end: size_t = 0;
+    let mut i: size_t = 0;
+    let mut slen: size_t = 0;
+    if argc < 2 as std::os::raw::c_int as std::os::raw::c_ulong { return 0 as lil_value_t }
+    str = lil_to_string(*argv.offset(0 as std::os::raw::c_int as isize));
+    if *str.offset(0 as std::os::raw::c_int as isize) == 0 { return 0 as lil_value_t }
+    slen = strlen(str);
+    start =
+        atoll(lil_to_string(*argv.offset(1 as std::os::raw::c_int as isize))) as
+            size_t;
+    end =
+        if argc > 2 as std::os::raw::c_int as std::os::raw::c_ulong {
+            atoll(lil_to_string(*argv.offset(2 as std::os::raw::c_int as isize))) as
+                size_t
+        } else { slen };
+    if end > slen { end = slen }
+    if start >= end { return 0 as lil_value_t }
+    r = lil_alloc_string(b"\x00" as *const u8 as *const std::os::raw::c_char);
+    i = start;
+    while i < end {
+        lil_append_char(r, *str.offset(i as isize));
+        i = i.wrapping_add(1)
+    }
+    return r;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

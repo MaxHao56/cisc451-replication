@@ -1,0 +1,19 @@
+<FUNC 1>
+pub unsafe extern "C" fn mcel_ch(ch: char32_t, len: size_t) -> mcel_t {
+    if 0 < len {} else {
+        unreachable!();
+    }
+    if len <= MCEL_LEN_MAX as size_t {} else {
+        unreachable!();
+    }
+    if ch <= MCEL_CHAR_MAX as char32_t {} else {
+        unreachable!();
+    }
+
+    mcel_t {
+        ch,
+        err: 0,
+        len: len as libc::c_uchar,
+    }
+}
+</FUNC 1>

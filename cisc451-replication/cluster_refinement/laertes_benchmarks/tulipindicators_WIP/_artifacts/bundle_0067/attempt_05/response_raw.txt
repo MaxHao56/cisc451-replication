@@ -1,0 +1,88 @@
+```rust
+<FUNC 1>
+pub fn ti_stoch_start(options: &[f64]) -> i32 {
+    let kperiod = options[0] as i32;
+    let kslow = options[1] as i32;
+    let dperiod = options[2] as i32;
+    kperiod + kslow + dperiod - 3
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_cci_start(options: &[f64]) -> i32 {
+    let period = options[0] as i32;
+    (period - 1) * 2
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_cci(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [f64],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let close = inputs[2];
+    let period = options[0] as i32;
+    let scale = 1.0 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_cci_start(options) {
+        return 0;
+    }
+
+    let sum = ti_buffer_new(period);
+    let mut i = 0;
+    let mut j: i32;
+
+    i = 0;
+    while i < size {
+        let today = (high[i as usize] + low[i as usize] + close[i as usize]) * (1.0 / 3.0);
+
+        unsafe {
+            if (*sum).pushes >= (*sum).size {
+                (*sum).sum -= (*sum).vals[(*sum).index as usize];
+            }
+            (*sum).sum += today;
+            (*sum).vals[(*sum).index as usize] = today;
+            (*sum).pushes += 1;
+            (*sum).index = (*sum).index + 1;
+            if (*sum).index >= (*sum).size {
+                (*sum).index = 0;
+            }
+        }
+
+        let avg = unsafe { (*sum).sum * scale };
+
+        if i >= period * 2 - 2 {
+            let mut acc = 0.0;
+            j = 0;
+            while j < period {
+                acc += fabs(avg - unsafe { (*sum).vals[j as usize] });
+                j += 1;
+            }
+
+            let mut cci = acc * scale;
+            cci *= 0.015;
+            cci = (today - avg) / cci;
+            outputs[(i - ti_cci_start(options)) as usize] = cci;
+        }
+        i += 1;
+    }
+
+    ti_buffer_free(sum);
+
+    assert_eq!(
+        outputs.len() as i32,
+        (size - ti_cci_start(options)),
+        "output - outputs[0] == size - ti_cci_start(options)"
+    );
+
+    0
+}
+</FUNC 3>
+```

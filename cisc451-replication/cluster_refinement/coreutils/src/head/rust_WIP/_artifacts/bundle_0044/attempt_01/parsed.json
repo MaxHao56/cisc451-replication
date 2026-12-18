@@ -1,0 +1,21 @@
+{
+  "bundle": 44,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:45:36.510574",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:191:1: 896:2 (#0)",
+    "src/fclose.rs:52:1: 72:2 (#0)",
+    "src/close_stream.rs:50:1: 65:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[no_mangle]\npub fn xpalloc(\n    pa: *mut libc::c_void,\n    pn: *mut i64,\n    n_incr_min: i64,\n    n_max: isize,\n    s: i64,\n) -> *mut libc::c_void {\n    let n0 = unsafe { *pn };\n    let mut n: i64;\n    let (fresh2, fresh3) = n0.overflowing_add(n0 >> 1);\n    n = fresh2;\n    if fresh3 {\n        n = i64::MAX;\n    }\n    if 0 <= n_max && n_max < n as isize {\n        n = n_max as i64;\n    }\n\n    let mut nbytes: i64;\n    let adjusted_nbytes: i64 = if (i64::MIN < -1 && (n - 1) < 0 && (s - 1) < 0 && (s < 0 && n < 0 && ((i64::MIN + s) - 1) < 0 && n < i64::MIN / s)\n        || (s < 0 && n >= 0 && (i64::MIN + s) - 1 < 0 && s == i64::MIN && (n - 1) < 0 && (0 / s < n))\n        || (s >= 0 && n < 0 && (i64::MIN + n) - 1 < 0 && n == i64::MIN && (s - 1) < 0 && (0 / n < s))\n        || (s >= 0 && n >= 0 && i64::MIN / s < n))\n    {\n        let (fresh8, _fresh9) = n.overflowing_mul(s);\n        nbytes = fresh8;\n        1\n    } else {\n        let (fresh10, fresh11) = n.overflowing_mul(s);\n        nbytes = fresh10;\n        fresh11 as i32\n    } != 0\n    {\n        if (i64::MAX as u64) < u64::MAX {\n            i64::MAX as u64\n        } else {\n            u64::MAX\n        }\n    } else {\n        (if nbytes < DEFAULT_MXFAST_0 as i64 {\n            DEFAULT_MXFAST_0\n        } else {\n            0\n        }) as u64\n    } as i64;\n\n    if adjusted_nbytes != 0 {\n        n = adjusted_nbytes / s;\n        nbytes = adjusted_nbytes - adjusted_nbytes % s;\n    }\n\n    if pa.is_null() {\n        unsafe { *pn = 0 };\n    }\n\n    if n - n0 < n_incr_min\n        && {\n            let (fresh12, fresh13) = n0.overflowing_add(n_incr_min);\n            n = fresh12;\n            fresh13 as i32 != 0\n                || 0 <= n_max && n_max < n as isize\n                || (i64::MIN < -1 && (n - 1) < 0 && (s - 1) < 0 && (s < 0 && n < 0 && ((i64::MIN + s) - 1) < 0 && n < i64::MIN / s)\n                    || (s < 0 && n >= 0 && (i64::MIN + s) - 1 < 0 && s == i64::MIN && (n - 1) < 0 && (0 / s < n))\n                    || (s >= 0 && n < 0 && (i64::MIN + n) - 1 < 0 && n == i64::MIN && (s - 1) < 0 && (0 / n < s))\n                    || (s >= 0 && n >= 0 && i64::MIN / s < n))\n        }\n    {\n        xalloc_die();\n    }\n\n    let pa = xrealloc(pa, nbytes as usize);\n    unsafe { *pn = n };\n    pa\n}",
+    "#[no_mangle]\npub fn rpl_fclose(fp: *mut FILE) -> libc::c_int {\n    let mut saved_errno: libc::c_int = 0;\n    let mut fd: libc::c_int = 0;\n    let mut result: libc::c_int = 0;\n\n    fd = unsafe { fileno(fp) };\n\n    if fd < 0 {\n        return unsafe { fclose(fp) };\n    }\n\n    if unsafe { __freading(fp) == 0 }\n        || unsafe { lseek(fileno(fp), 0, 1) } == -1\n        && rpl_fflush(fp) != 0\n    {\n        saved_errno = unsafe { *__errno_location() };\n    }\n\n    result = unsafe { fclose(fp) };\n\n    if saved_errno != 0 {\n        unsafe { *__errno_location() = saved_errno };\n        result = -1;\n    }\n\n    result\n}",
+    "#[no_mangle]\npub fn close_stream(stream: *mut FILE) -> libc::c_int {\n    let some_pending: bool = unsafe { __fpending(stream) != 0 };\n    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };\n    let fclose_fail: bool = rpl_fclose(stream) != 0;\n\n    if prev_fail || (fclose_fail && (some_pending || unsafe { *__errno_location() != 9 })) {\n        if !fclose_fail {\n            unsafe { *__errno_location() = 0 };\n        }\n        return -1;\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

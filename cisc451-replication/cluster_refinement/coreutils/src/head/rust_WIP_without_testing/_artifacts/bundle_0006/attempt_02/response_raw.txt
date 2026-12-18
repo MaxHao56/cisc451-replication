@@ -1,0 +1,86 @@
+<FUNC 1>
+pub fn rpl_fclose(fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+    fd = unsafe { fileno(fp) };
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+    if unsafe { __freading(fp) == 0 }
+        || unsafe { lseek(fileno(fp), 0, 1) } == -1
+        && unsafe { rpl_fflush(fp) } != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+    result = unsafe { fclose(fp) };
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+    return result;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn umaxtostr(mut i: uintmax_t, buf: *mut libc::c_char) -> *mut libc::c_char {
+    let mut p: *mut libc::c_char = unsafe {
+        buf.offset(
+            (::core::mem::size_of::<uintmax_t>() as libc::c_ulong)
+                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                .wrapping_sub(
+                    !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
+                        as libc::c_int as libc::c_ulong,
+                )
+                .wrapping_mul(146 as libc::c_int as libc::c_ulong)
+                .wrapping_add(484 as libc::c_int as libc::c_ulong)
+                .wrapping_div(485 as libc::c_int as libc::c_ulong)
+                .wrapping_add(
+                    !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
+                        as libc::c_int as libc::c_ulong,
+                ) as isize,
+        )
+    };
+    unsafe { *p = 0 as libc::c_int as libc::c_char };
+    if i < 0 {
+        loop {
+            unsafe {
+                p = p.offset(-1);
+                *p = ('0' as i32 as libc::c_ulong)
+                    .wrapping_sub(i.wrapping_rem(10 as libc::c_int as libc::c_ulong))
+                    as libc::c_char;
+                i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)
+                    as uintmax_t as uintmax_t;
+                if !(i != 0) {
+                    break;
+                }
+            }
+        }
+        unsafe {
+            p = p.offset(-1);
+            *p = '-' as i32 as libc::c_char;
+        }
+    } else {
+        loop {
+            unsafe {
+                p = p.offset(-1);
+                *p = ('0' as i32 as libc::c_ulong)
+                    .wrapping_add(i.wrapping_rem(10 as libc::c_int as libc::c_ulong))
+                    as libc::c_char;
+                i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)
+                    as uintmax_t as uintmax_t;
+                if !(i != 0) {
+                    break;
+                }
+            }
+        }
+    }
+    return p;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_colon_mem(arg: *const libc::c_char, argsize: size_t) -> *mut libc::c_char {
+    return unsafe { quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char) };
+}
+</FUNC 3>

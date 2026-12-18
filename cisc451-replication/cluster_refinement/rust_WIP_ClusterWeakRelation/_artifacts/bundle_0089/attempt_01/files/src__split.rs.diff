@@ -1,0 +1,534 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -2783,76 +2783,69 @@
+     mut bufsize: idx_t,
+ ) {
+     let mut n_read: ssize_t = 0;
+-    let mut n_out: intmax_t = 0 as libc::c_int as intmax_t;
+-    let mut n_hold: idx_t = 0 as libc::c_int as idx_t;
+-    let mut hold: *mut libc::c_char = 0 as *mut libc::c_char;
+-    let mut hold_size: idx_t = 0 as libc::c_int as idx_t;
+-    let mut split_line: bool = 0 as libc::c_int != 0;
++    let mut n_out: intmax_t = 0;
++    let mut n_hold: idx_t = 0;
++    let mut hold: *mut libc::c_char = core::ptr::null_mut();
++    let mut hold_size: idx_t = 0;
++    let mut split_line: bool = false;
+     loop {
+-        n_read = read(0 as libc::c_int, buf as *mut libc::c_void, bufsize as size_t);
+-        if n_read < 0 as libc::c_int as libc::c_long {
++        n_read = read(0, buf as *mut libc::c_void, bufsize as size_t);
++        if n_read < 0 {
+             if 0 != 0 {
+                 error(
+-                    1 as libc::c_int,
++                    1,
+                     *__errno_location(),
+                     b"%s\0" as *const u8 as *const libc::c_char,
+                     quotearg_n_style_colon(
+-                        0 as libc::c_int,
++                        0,
+                         shell_escape_quoting_style,
+                         infile,
+                     ),
+                 );
+-                if 1 as libc::c_int != 0 as libc::c_int {
++                if 1 != 0 {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        b"%s\0" as *const u8 as *const libc::c_char,
+-                        quotearg_n_style_colon(
+-                            0 as libc::c_int,
+-                            shell_escape_quoting_style,
+-                            infile,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        b"%s\0" as *const u8 as *const libc::c_char,
+-                        quotearg_n_style_colon(
+-                            0 as libc::c_int,
+-                            shell_escape_quoting_style,
+-                            infile,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
++                let __errstatus: libc::c_int = 1;
++                error(
++                    __errstatus,
++                    *__errno_location(),
++                    b"%s\0" as *const u8 as *const libc::c_char,
++                    quotearg_n_style_colon(
++                        0,
++                        shell_escape_quoting_style,
++                        infile,
++                    ),
++                );
++                if __errstatus != 0 {
++                    unreachable!();
++                }
++
++                let __errstatus: libc::c_int = 1;
++                error(
++                    __errstatus,
++                    *__errno_location(),
++                    b"%s\0" as *const u8 as *const libc::c_char,
++                    quotearg_n_style_colon(
++                        0,
++                        shell_escape_quoting_style,
++                        infile,
++                    ),
++                );
++                if __errstatus != 0 {
++                    unreachable!();
++                }
+             };
+         }
+-        let mut n_left: idx_t = n_read;
++        let mut n_left: idx_t = n_read as idx_t;
+         let mut sob: *mut libc::c_char = buf;
+         while n_left != 0 {
+-            let mut split_rest: idx_t = 0 as libc::c_int as idx_t;
+-            let mut eoc: *mut libc::c_char = 0 as *mut libc::c_char;
+-            let mut eol: *mut libc::c_char = 0 as *mut libc::c_char;
+-            if n_bytes - n_out - n_hold <= n_left {
+-                split_rest = n_bytes - n_out - n_hold;
+-                eoc = sob
+-                    .offset(split_rest as isize)
+-                    .offset(-(1 as libc::c_int as isize));
++            let mut split_rest: idx_t = 0;
++            let mut eoc: *mut libc::c_char = core::ptr::null_mut();
++            let mut eol: *mut libc::c_char = core::ptr::null_mut();
++            if n_bytes - n_out - n_hold <= n_left as intmax_t {
++                split_rest = (n_bytes - n_out - n_hold) as idx_t;
++                eoc = sob.offset(split_rest as isize).offset(-1);
+                 eol = memrchr(sob as *const libc::c_void, eolchar, split_rest as size_t)
+                     as *mut libc::c_char;
+             } else {
+@@ -2860,16 +2853,15 @@
+                     as *mut libc::c_char;
+             }
+             if n_hold != 0 && !(eol.is_null() && n_out != 0) {
+-                cwrite(n_out == 0 as libc::c_int as libc::c_long, hold, n_hold);
+-                n_out += n_hold;
+-                n_hold = 0 as libc::c_int as idx_t;
++                cwrite(n_out == 0, hold, n_hold);
++                n_out += n_hold as intmax_t;
++                n_hold = 0;
+             }
+             if !eol.is_null() {
+-                split_line = 1 as libc::c_int != 0;
+-                let mut n_write: idx_t = eol.offset_from(sob) as libc::c_long
+-                    + 1 as libc::c_int as libc::c_long;
+-                cwrite(n_out == 0 as libc::c_int as libc::c_long, sob, n_write);
+-                n_out += n_write;
++                split_line = true;
++                let mut n_write: idx_t = eol.offset_from(sob) as idx_t + 1;
++                cwrite(n_out == 0, sob, n_write);
++                n_out += n_write as intmax_t;
+                 n_left -= n_write;
+                 sob = sob.offset(n_write as isize);
+                 if !eoc.is_null() {
+@@ -2882,8 +2874,8 @@
+                 } else {
+                     n_left
+                 };
+-                cwrite(n_out == 0 as libc::c_int as libc::c_long, sob, n_write_0);
+-                n_out += n_write_0;
++                cwrite(n_out == 0, sob, n_write_0);
++                n_out += n_write_0 as intmax_t;
+                 n_left -= n_write_0;
+                 sob = sob.offset(n_write_0 as isize);
+                 if !eoc.is_null() {
+@@ -2897,7 +2889,7 @@
+                         hold as *mut libc::c_void,
+                         &mut hold_size,
+                         n_buf - (hold_size - n_hold),
+-                        -(1 as libc::c_int) as ptrdiff_t,
++                        -1,
+                         ::core::mem::size_of::<libc::c_char>() as libc::c_ulong as idx_t,
+                     ) as *mut libc::c_char;
+                 }
+@@ -2911,8 +2903,8 @@
+                 sob = sob.offset(n_buf as isize);
+             }
+             if !eoc.is_null() {
+-                n_out = 0 as libc::c_int as intmax_t;
+-                split_line = 0 as libc::c_int != 0;
++                n_out = 0;
++                split_line = false;
+             }
+         }
+         if !(n_read != 0) {
+@@ -2920,7 +2912,7 @@
+         }
+     }
+     if n_hold != 0 {
+-        cwrite(n_out == 0 as libc::c_int as libc::c_long, hold, n_hold);
++        cwrite(n_out == 0, hold, n_hold);
+     }
+     free(hold as *mut libc::c_void);
+ }
+@@ -3230,7 +3222,7 @@
+ ) {
+     let mut start: off_t = 0;
+     let mut end: off_t = 0;
+-    if (0 as libc::c_int as libc::c_long) < k && k <= n {} else {
++    if 0 < k && k <= n {} else {
+         __assert_fail(
+             b"0 < k && k <= n\0" as *const u8 as *const libc::c_char,
+             b"split.c\0" as *const u8 as *const libc::c_char,
+@@ -3244,32 +3236,30 @@
+                 .as_ptr(),
+         );
+     }
+-    'c_14132: {
+-        if (0 as libc::c_int as libc::c_long) < k && k <= n {} else {
+-            __assert_fail(
+-                b"0 < k && k <= n\0" as *const u8 as *const libc::c_char,
+-                b"split.c\0" as *const u8 as *const libc::c_char,
+-                1009 as libc::c_int as libc::c_uint,
+-                (*::core::mem::transmute::<
+-                    &[u8; 76],
+-                    &[libc::c_char; 76],
+-                >(
+-                    b"void bytes_chunk_extract(intmax_t, intmax_t, char *, idx_t, ssize_t, off_t)\0",
+-                ))
+-                    .as_ptr(),
+-            );
+-        }
++    if 0 < k && k <= n {} else {
++        __assert_fail(
++            b"0 < k && k <= n\0" as *const u8 as *const libc::c_char,
++            b"split.c\0" as *const u8 as *const libc::c_char,
++            1009 as libc::c_int as libc::c_uint,
++            (*::core::mem::transmute::<
++                &[u8; 76],
++                &[libc::c_char; 76],
++            >(
++                b"void bytes_chunk_extract(intmax_t, intmax_t, char *, idx_t, ssize_t, off_t)\0",
++            ))
++                .as_ptr(),
++        );
+     };
+-    start = (k - 1 as libc::c_int as libc::c_long) * (file_size / n)
+-        + (if (k - 1 as libc::c_int as libc::c_long) < file_size % n {
+-            k - 1 as libc::c_int as libc::c_long
++    start = (k - 1) * (file_size / n)
++        + if (k - 1) < file_size % n {
++            k - 1
+         } else {
+             file_size % n
+-        });
++        };
+     end = if k == n {
+         file_size
+     } else {
+-        k * (file_size / n) + (if k < file_size % n { k } else { file_size % n })
++        k * (file_size / n) + if k < file_size % n { k } else { file_size % n }
+     };
+     if start < initial_read {
+         memmove(
+@@ -3280,178 +3270,162 @@
+         initial_read -= start;
+     } else {
+         if initial_read < start
+-            && lseek(0 as libc::c_int, start - initial_read, 1 as libc::c_int)
+-                < 0 as libc::c_int as libc::c_long
++            && lseek(0, start - initial_read, 1) < 0
+         {
+             if 0 != 0 {
+                 error(
+-                    1 as libc::c_int,
++                    1,
+                     *__errno_location(),
+                     b"%s\0" as *const u8 as *const libc::c_char,
+                     quotearg_n_style_colon(
+-                        0 as libc::c_int,
++                        0,
+                         shell_escape_quoting_style,
+                         infile,
+                     ),
+                 );
+-                if 1 as libc::c_int != 0 as libc::c_int {
++                if 1 != 0 {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
++                let __errstatus: libc::c_int = 1;
++                error(
++                    __errstatus,
++                    *__errno_location(),
++                    b"%s\0" as *const u8 as *const libc::c_char,
++                    quotearg_n_style_colon(
++                        0,
++                        shell_escape_quoting_style,
++                        infile,
++                    ),
++                );
++                if __errstatus != 0 {
++                    unreachable!();
++                }
++
++                let __errstatus: libc::c_int = 1;
++                error(
++                    __errstatus,
++                    *__errno_location(),
++                    b"%s\0" as *const u8 as *const libc::c_char,
++                    quotearg_n_style_colon(
++                        0,
++                        shell_escape_quoting_style,
++                        infile,
++                    ),
++                );
++                if __errstatus != 0 {
++                    unreachable!();
++                }
++            };
++        }
++        initial_read = -1;
++    }
++    while start < end {
++        let mut n_read: ssize_t = 0;
++        if initial_read >= 0 {
++            n_read = initial_read;
++            initial_read = -1;
++        } else {
++            n_read = read(0, buf as *mut libc::c_void, bufsize as size_t);
++            if n_read < 0 {
++                if 0 != 0 {
++                    error(
++                        1,
++                        *__errno_location(),
++                        b"%s\0" as *const u8 as *const libc::c_char,
++                        quotearg_n_style_colon(
++                            0,
++                            shell_escape_quoting_style,
++                            infile,
++                        ),
++                    );
++                    if 1 != 0 {
++                        unreachable!();
++                    }
++                } else {
++                    let __errstatus: libc::c_int = 1;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             infile,
+                         ),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
++                    }
++
++                    let __errstatus: libc::c_int = 1;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             infile,
+                         ),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
+-        }
+-        initial_read = -(1 as libc::c_int) as ssize_t;
+-    }
+-    while start < end {
+-        let mut n_read: ssize_t = 0;
+-        if 0 as libc::c_int as libc::c_long <= initial_read {
+-            n_read = initial_read;
+-            initial_read = -(1 as libc::c_int) as ssize_t;
+-        } else {
+-            n_read = read(0 as libc::c_int, buf as *mut libc::c_void, bufsize as size_t);
+-            if n_read < 0 as libc::c_int as libc::c_long {
+-                if 0 != 0 {
+-                    error(
+-                        1 as libc::c_int,
+-                        *__errno_location(),
+-                        b"%s\0" as *const u8 as *const libc::c_char,
+-                        quotearg_n_style_colon(
+-                            0 as libc::c_int,
+-                            shell_escape_quoting_style,
+-                            infile,
+-                        ),
+-                    );
+-                    if 1 as libc::c_int != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                } else {
+-                    ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
+-                        error(
+-                            __errstatus,
+-                            *__errno_location(),
+-                            b"%s\0" as *const u8 as *const libc::c_char,
+-                            quotearg_n_style_colon(
+-                                0 as libc::c_int,
+-                                shell_escape_quoting_style,
+-                                infile,
+-                            ),
+-                        );
+-                        if __errstatus != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                        
+-                    });
+-                    ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
+-                        error(
+-                            __errstatus,
+-                            *__errno_location(),
+-                            b"%s\0" as *const u8 as *const libc::c_char,
+-                            quotearg_n_style_colon(
+-                                0 as libc::c_int,
+-                                shell_escape_quoting_style,
+-                                infile,
+-                            ),
+-                        );
+-                        if __errstatus != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                        
+-                    });
++                    }
+                 };
+             }
+         }
+-        if n_read == 0 as libc::c_int as libc::c_long {
++        if n_read == 0 {
+             break;
+         }
+         n_read = if n_read < end - start { n_read } else { end - start };
+-        if full_write(1 as libc::c_int, buf as *const libc::c_void, n_read as size_t)
++        if full_write(1, buf as *const libc::c_void, n_read as size_t)
+             != n_read as libc::c_ulong && !ignorable(*__errno_location())
+         {
+             if 0 != 0 {
+                 error(
+-                    1 as libc::c_int,
++                    1,
+                     *__errno_location(),
+                     b"%s\0" as *const u8 as *const libc::c_char,
+                     quotearg_n_style_colon(
+-                        0 as libc::c_int,
++                        0,
+                         shell_escape_quoting_style,
+                         b"-\0" as *const u8 as *const libc::c_char,
+                     ),
+                 );
+-                if 1 as libc::c_int != 0 as libc::c_int {
++                if 1 != 0 {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        b"%s\0" as *const u8 as *const libc::c_char,
+-                        quotearg_n_style_colon(
+-                            0 as libc::c_int,
+-                            shell_escape_quoting_style,
+-                            b"-\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        b"%s\0" as *const u8 as *const libc::c_char,
+-                        quotearg_n_style_colon(
+-                            0 as libc::c_int,
+-                            shell_escape_quoting_style,
+-                            b"-\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
++                let __errstatus: libc::c_int = 1;
++                error(
++                    __errstatus,
++                    *__errno_location(),
++                    b"%s\0" as *const u8 as *const libc::c_char,
++                    quotearg_n_style_colon(
++                        0,
++                        shell_escape_quoting_style,
++                        b"-\0" as *const u8 as *const libc::c_char,
++                    ),
++                );
++                if __errstatus != 0 {
++                    unreachable!();
++                }
++
++                let __errstatus: libc::c_int = 1;
++                error(
++                    __errstatus,
++                    *__errno_location(),
++                    b"%s\0" as *const u8 as *const libc::c_char,
++                    quotearg_n_style_colon(
++                        0,
++                        shell_escape_quoting_style,
++                        b"-\0" as *const u8 as *const libc::c_char,
++                    ),
++                );
++                if __errstatus != 0 {
++                    unreachable!();
++                }
+             };
+         }
+         start += n_read;

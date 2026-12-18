@@ -1,0 +1,17 @@
+{
+  "bundle": 118,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:46:52.204275",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:114:1: 123:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xrealloc(\n    p: *mut libc::c_void,\n    s: size_t,\n) -> *mut libc::c_void {\n    let r = realloc(p, s);\n    if r.is_null() && (p.is_null() || s != 0) {\n        xalloc_die();\n    }\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

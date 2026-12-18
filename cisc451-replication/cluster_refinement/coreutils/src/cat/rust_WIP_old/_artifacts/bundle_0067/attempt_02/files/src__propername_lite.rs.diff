@@ -1,0 +1,35 @@
+--- src/propername_lite.rs.old
++++ src/propername_lite.rs
+@@ -5,20 +5,22 @@
+     fn locale_charset() -> *const libc::c_char;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn proper_name_lite(
+-    mut name_ascii: *const libc::c_char,
+-    mut name_utf8: *const libc::c_char,
++pub fn proper_name_lite(
++    name_ascii: *const libc::c_char,
++    name_utf8: *const libc::c_char,
+ ) -> *const libc::c_char {
+-    let mut translation: *const libc::c_char = gettext(name_ascii);
+-    return if translation != name_ascii {
++    let translation = unsafe { gettext(name_ascii) };
++    if translation != name_ascii {
+         translation
+-    } else if c_strcasecmp(
+-        locale_charset(),
+-        b"UTF-8\0" as *const u8 as *const libc::c_char,
+-    ) == 0 as libc::c_int
++    } else if unsafe {
++        c_strcasecmp(
++            locale_charset(),
++            b"UTF-8\0" as *const u8 as *const libc::c_char,
++        )
++    } == 0
+     {
+         name_utf8
+     } else {
+         name_ascii
+-    };
++    }
+ }

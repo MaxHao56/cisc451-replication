@@ -1,0 +1,30 @@
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_n_custom(
+    mut n: libc::c_int,
+    mut left_quote: *const libc::c_char,
+    mut right_quote: *const libc::c_char,
+    mut arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    return quotearg_n_custom_mem(
+        n,
+        left_quote,
+        right_quote,
+        arg,
+        u64::MAX,
+    );
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn irealloc(
+    mut p: *mut libc::c_void,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    if (s as u64) <= u64::MAX {
+        p = realloc(p, ((s | ((s == 0) as i32) as idx_t) as usize).try_into().unwrap());
+        return p;
+    } else {
+        return _gl_alloc_nomem()
+    };
+}
+</FUNC 2>

@@ -1,0 +1,33 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn xgetcwd() -> *mut libc::c_char {
+    let mut cwd: *mut libc::c_char = getcwd(
+        0 as *mut libc::c_char,
+        0 as libc::c_int as size_t,
+    );
+    if cwd.is_null() && *__errno_location() == 12 as libc::c_int {
+        xalloc_die();
+    }
+    return cwd;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn c_tolower(mut c: libc::c_int) -> libc::c_int {
+    match c {
+        65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80
+        | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 => {
+            return c - 'A' as i32 + 'a' as i32;
+        }
+        _ => return c,
+    };
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

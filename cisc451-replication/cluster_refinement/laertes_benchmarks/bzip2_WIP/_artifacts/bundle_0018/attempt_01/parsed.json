@@ -1,0 +1,21 @@
+{
+  "bundle": 18,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:36:30.923195",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:1972:1: 1989:2 (#0)",
+    "bzlib.rs:2360:1: 2374:2 (#0)",
+    "bzlib.rs:2353:1: 2357:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn BZ2_bzReadClose(mut bzerror: Option<&mut i32>, mut b: *mut bzFile) {\n    if let Some(err) = bzerror.as_mut() {\n        *err = 0;\n    }\n\n    if b.is_null() {\n        if let Some(err) = bzerror.as_mut() {\n            *err = 0;\n        }\n        return;\n    }\n\n    unsafe {\n        if (*b).writing != 0 {\n            if let Some(err) = bzerror.as_mut() {\n                *err = -1;\n            }\n            (*b).lastErr = -1;\n            return;\n        }\n\n        if (*b).initialisedOk != 0 {\n            BZ2_bzDecompressEnd(&mut (*b).strm);\n        }\n        free(b as *mut std::os::raw::c_void);\n    }\n}",
+    "pub fn BZ2_bzclose(mut b: *mut bzFile) {\n    if b.is_null() {\n        return;\n    }\n\n    unsafe {\n        let fp: *mut FILE = (*b).handle;\n        if (*b).writing != 0 {\n            let mut bzerr: i32 = 0;\n            BZ2_bzWriteClose(\n                Some(&mut bzerr),\n                b,\n                0,\n                std::ptr::null_mut(),\n                std::ptr::null_mut(),\n            );\n            if bzerr != 0 {\n                BZ2_bzWriteClose(\n                    None,\n                    b,\n                    1,\n                    std::ptr::null_mut(),\n                    std::ptr::null_mut(),\n                );\n            }\n        } else {\n            let mut bzerr: i32 = 0;\n            BZ2_bzReadClose(Some(&mut bzerr), b);\n        }\n\n        if fp != __stdinp && fp != __stdoutp {\n            fclose(fp);\n        }\n    }\n}",
+    "pub fn BZ2_bzflush(mut b: *mut std::os::raw::c_void) -> i32 {\n    /* do nothing now... */\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

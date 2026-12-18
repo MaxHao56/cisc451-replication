@@ -1,0 +1,22 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:403:75
+    |
+403 |     while 18446744073709551615 as libc::c_ulong != candidate && !is_prime(candidate) {
+    |                                                                  -------- ^^^^^^^^^ expected `usize`, found `u64`
+    |                                                                  |
+    |                                                                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:374:22
+    |
+374 | unsafe extern "C" fn is_prime(candidate: usize) -> bool {
+    |                      ^^^^^^^^ ----------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+403 |     while 18446744073709551615 as libc::c_ulong != candidate && !is_prime(candidate.try_into().unwrap()) {
+    |                                                                                    ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

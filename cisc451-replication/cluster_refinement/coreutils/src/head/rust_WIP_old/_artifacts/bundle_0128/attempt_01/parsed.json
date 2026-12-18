@@ -1,0 +1,17 @@
+{
+  "bundle": 128,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:39:54.720753",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:1230:1: 1273:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn elide_tail_bytes_file(\n    mut filename: *const libc::c_char,\n    mut fd: libc::c_int,\n    mut n_elide: uintmax_t,\n    mut st: *const stat,\n    mut current_pos: off_t,\n) -> bool {\n    let mut size: off_t = (*st).st_size;\n    if presume_input_pipe as libc::c_int != 0\n        || current_pos < 0 as libc::c_int as libc::c_long\n        || size\n            <= (if (0 as libc::c_int) < (*st).st_blksize\n                && (*st).st_blksize as libc::c_ulong\n                    <= (-(1 as libc::c_int) as size_t)\n                        .wrapping_div(8 as libc::c_int as libc::c_ulong)\n                        .wrapping_add(1 as libc::c_int as libc::c_ulong)\n            {\n                (*st).st_blksize\n            } else {\n                512 as libc::c_int\n            }) as libc::c_long\n    {\n        return elide_tail_bytes_pipe(filename, fd, n_elide, current_pos);\n    } else {\n        let mut diff: off_t = size - current_pos;\n        let mut bytes_remaining: off_t = if diff < 0 as libc::c_int as libc::c_long {\n            0 as libc::c_int as libc::c_long\n        } else {\n            diff\n        };\n        if (bytes_remaining as libc::c_ulong) <= n_elide {\n            return true;\n        }\n        let mut err: Copy_fd_status = copy_fd(\n            fd,\n            (bytes_remaining as libc::c_ulong).wrapping_sub(n_elide),\n        );\n        if err as libc::c_uint == COPY_FD_OK as libc::c_int as libc::c_uint {\n            return true;\n        }\n        diagnose_copy_fd_failure(err, filename);\n        return false;\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

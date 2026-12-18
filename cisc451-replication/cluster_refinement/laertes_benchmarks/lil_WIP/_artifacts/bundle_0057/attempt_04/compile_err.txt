@@ -1,0 +1,159 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `empty` on type `*mut _lil_t`
+   --> lil.rs:894:56
+    |
+894 |     unsafe { lil_get_var_or(lil, name.as_ptr(), (*lil).empty) }
+    |                                                 -------^^^^^
+    |                                                 |
+    |                                                 help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).empty`
+
+error[E0308]: mismatched types
+   --> lil.rs:894:29
+    |
+894 |     unsafe { lil_get_var_or(lil, name.as_ptr(), (*lil).empty) }
+    |              -------------- ^^^ expected struct `_lil_t`, found *-ptr
+    |              |
+    |              arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*mut _lil_t`
+            found mutable reference `&mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:897:26
+    |
+897 | pub unsafe extern "C" fn lil_get_var_or(mut lil: lil_t,
+    |                          ^^^^^^^^^^^^^^ --------------
+898 |                                         mut name: *const std::os::raw::c_char,
+    |                                         -------------------------------------
+899 |                                         mut defvalue: lil_value_t)
+    |                                         -------------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3484:36
+     |
+3484 |               return lil_clone_value(lil_get_var(lil,
+     |                                      ^^^^^^^^^^^ ---
+     |                                                  |
+     |                                                  expected `&mut *mut _lil_t`, found *-ptr
+     |                                                  help: consider mutably borrowing here: `&mut lil`
+3485 | /                                                lil_to_string(*argv.offset(i as
+3486 | |                                                                               isize))))
+     | |_____________________________________________________________________________________- expected `&CStr`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &std::ffi::CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  ---------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3619:33
+     |
+3619 |                   lil_clone_value(lil_get_var(lil,
+     |                                   ^^^^^^^^^^^ ---
+     |                                               |
+     |                                               expected `&mut *mut _lil_t`, found *-ptr
+     |                                               help: consider mutably borrowing here: `&mut lil`
+3620 | /                                             lil_to_string(lil_list_get(invars,
+3621 | |                                                                        i))));
+     | |__________________________________________________________________________- expected `&CStr`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &std::ffi::CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  ---------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3655:37
+     |
+3655 |                       lil_clone_value(lil_get_var(lil,
+     |                                       ^^^^^^^^^^^ ---
+     |                                                   |
+     |                                                   expected `&mut *mut _lil_t`, found *-ptr
+     |                                                   help: consider mutably borrowing here: `&mut lil`
+3656 | /                                                 lil_to_string(lil_list_get(outvars,
+3657 | |                                                                            i))));
+     | |______________________________________________________________________________- expected `&CStr`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &std::ffi::CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  ---------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3665:37
+     |
+3665 |                       lil_clone_value(lil_get_var(lil,
+     |                                       ^^^^^^^^^^^ ---
+     |                                                   |
+     |                                                   expected `&mut *mut _lil_t`, found *-ptr
+     |                                                   help: consider mutably borrowing here: `&mut lil`
+3666 | /                                                 lil_to_string(lil_list_get(invars,
+3667 | |                                                                            i))));
+     | |______________________________________________________________________________- expected `&CStr`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &std::ffi::CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  ---------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3795:35
+     |
+3795 |     list = lil_subst_to_list(lil, lil_get_var(lil, varname));
+     |                                   ^^^^^^^^^^^ ---  ------- expected `&CStr`, found *-ptr
+     |                                               |
+     |                                               expected `&mut *mut _lil_t`, found *-ptr
+     |                                               help: consider mutably borrowing here: `&mut lil`
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &std::ffi::CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  ---------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4004:31
+     |
+4004 |     let mut pv: lil_value_t = lil_get_var(lil, varname);
+     |                               ^^^^^^^^^^^ ---  ------- expected `&CStr`, found *-ptr
+     |                                           |
+     |                                           expected `&mut *mut _lil_t`, found *-ptr
+     |                                           help: consider mutably borrowing here: `&mut lil`
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &std::ffi::CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  ---------------------
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 8 previous errors
+

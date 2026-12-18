@@ -1,0 +1,21 @@
+{
+  "bundle": 48,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:01:21.356131",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3474:1: 3505:2 (#0)",
+    "lil.rs:3506:1: 3519:2 (#0)",
+    "lil.rs:4080:1: 4115:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_set(mut lil: lil_t, mut argc: size_t, mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 0 {\n        return 0 as lil_value_t;\n    }\n\n    let mut i: size_t = 0;\n    let mut var: lil_var_t = 0 as lil_var_t;\n    let mut access: i32 = 1;\n\n    unsafe {\n        let first_arg = lil_to_string(*argv.offset(0));\n        if strcmp(first_arg, b\"global\\x00\" as *const u8 as *const std::os::raw::c_char) == 0 {\n            i = 1;\n            access = 0;\n        }\n\n        while i < argc {\n            if argc == i.wrapping_add(1) {\n                let var_name = lil_to_string(*argv.offset(i as isize));\n                return lil_clone_value(lil_get_var(lil, var_name));\n            }\n\n            let var_name = lil_to_string(*argv.offset(i as isize));\n            let var_value = *argv.offset(i.wrapping_add(1) as isize);\n            var = lil_set_var(lil, var_name, var_value, access);\n\n            i = i.wrapping_add(2);\n        }\n\n        if !var.is_null() {\n            lil_clone_value((*var).v)\n        } else {\n            0 as lil_value_t\n        }\n    }\n}",
+    "fn fnc_local(mut lil: lil_t, mut argc: size_t, mut argv: *mut lil_value_t) -> lil_value_t {\n    let mut i: size_t = 0;\n\n    unsafe {\n        while i < argc {\n            let varname = lil_to_string(*argv.offset(i as isize));\n            if lil_find_local_var(lil, (*lil).env, varname).is_null() {\n                lil_set_var(lil, varname, (*lil).empty, 2);\n            }\n            i = i.wrapping_add(1);\n        }\n    }\n\n    0 as lil_value_t\n}",
+    "fn fnc_store(mut lil: lil_t, mut argc: size_t, mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 {\n        return 0 as lil_value_t;\n    }\n\n    unsafe {\n        if let Some(callback) = (*lil).callback[3] {\n            let proc_0: lil_store_callback_proc_t = std::mem::transmute(callback);\n            let filename = lil_to_string(*argv.offset(0));\n            let buffer = lil_to_string(*argv.offset(1));\n            proc_0(lil, filename, buffer);\n        } else {\n            let filename = lil_to_string(*argv.offset(0));\n            let f = fopen(filename, b\"wb\\x00\" as *const u8 as *const std::os::raw::c_char);\n            if f.is_null() {\n                return 0 as lil_value_t;\n            }\n            let buffer = lil_to_string(*argv.offset(1));\n            fwrite(\n                buffer as *const std::os::raw::c_void,\n                1,\n                strlen(buffer),\n                f,\n            );\n            fclose(f);\n        }\n        lil_clone_value(*argv.offset(1))\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

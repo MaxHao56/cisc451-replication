@@ -1,0 +1,21 @@
+{
+  "bundle": 2,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:14:10.278817",
+  "imports_block": "",
+  "spans": [
+    "src/hard_locale.rs:12:1: 30:2 (#0)",
+    "src/xbinary_io.rs:22:1: 27:2 (#0)",
+    "src/xbinary_io.rs:15:1: 20:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn hard_locale(category: libc::c_int) -> bool {\n    let mut locale: [libc::c_char; 257] = [0; 257];\n    unsafe {\n        if setlocale_null_r(\n            category,\n            locale.as_mut_ptr(),\n            core::mem::size_of::<[libc::c_char; 257]>() as libc::c_ulong,\n        ) != 0\n        {\n            return false;\n        }\n        if strcmp(locale.as_mut_ptr(), b\"C\\0\" as *const u8 as *const libc::c_char) == 0\n            || strcmp(locale.as_mut_ptr(), b\"POSIX\\0\" as *const u8 as *const libc::c_char) == 0\n        {\n            return false;\n        }\n    }\n    true\n}",
+    "fn __gl_setmode(_fd: libc::c_int, _mode: libc::c_int) -> libc::c_int {\n    0\n}",
+    "fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {\n    __gl_setmode(fd, mode)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,32 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/cat/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1519:9
+     |
+1516 |     quotearg_n_options(
+     |     ------------------ arguments to this function are incorrect
+...
+1519 |         usize::MAX,
+     |         ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/quotearg.rs:1320:22
+     |
+1320 | unsafe extern "C" fn quotearg_n_options(
+     |                      ^^^^^^^^^^^^^^^^^^
+1321 |     mut n: libc::c_int,
+     |     ------------------
+1322 |     mut arg: *const libc::c_char,
+     |     ----------------------------
+1323 |     mut argsize: size_t,
+     |     -------------------
+1324 |     mut options: *const quoting_options,
+     |     -----------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1519 |         usize::MAX.try_into().unwrap(),
+     |                   ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

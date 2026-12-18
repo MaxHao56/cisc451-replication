@@ -1,0 +1,89 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1284:26
+     |
+1284 |     let tmp: *mut FILE = fopen(name, b"rb\x00" as *const u8 as *const std::os::raw::c_char);
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1287:9
+     |
+1287 |         fclose(tmp);
+     |         ^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1304:10
+     |
+1304 |       fh = open(
+     |  __________^
+1305 | |         name,
+1306 | |         0x1 | 0x200 | 0x800,
+1307 | |         0o200 | 0o400,
+1308 | |     );
+     | |_____^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1312:10
+     |
+1312 |     fp = fdopen(fh, mode);
+     |          ^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1314:9
+     |
+1314 |         close(fh);
+     |         ^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:2183:15
+     |
+2183 |     envbase = getenv(varName);
+     |               ^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:2206:21
+     |
+2206 |                     tmpName[j as usize] = unsafe { *p.offset(j as isize) };
+     |                     ^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:2206:21
+     |
+2206 |                     tmpName[j as usize] = unsafe { *p.offset(j as isize) };
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:2209:17
+     |
+2209 |                 tmpName[k as usize] = 0;
+     |                 ^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:2209:17
+     |
+2209 |                 tmpName[k as usize] = 0;
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 10 previous errors
+

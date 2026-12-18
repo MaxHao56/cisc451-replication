@@ -1,0 +1,21 @@
+{
+  "bundle": 42,
+  "attempt": 2,
+  "timestamp": "2026-02-13T20:07:06.115164",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null.rs:20:1: 24:2 (#0)",
+    "src/quotearg.rs:1498:1: 1503:2 (#0)",
+    "src/setlocale_null.rs:12:1: 18:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn setlocale_null(category: i32) -> *const i8 {\n    setlocale_null_unlocked(category)\n}",
+    "pub fn quotearg_colon_mem(arg: *const i8, argsize: usize) -> *mut i8 {\n    quotearg_char_mem(arg, argsize.try_into().unwrap(), ':' as i32 as i8)\n}",
+    "pub fn setlocale_null_r(category: i32, buf: *mut i8, bufsize: usize) -> i32 {\n    setlocale_null_r_unlocked(category, buf, bufsize.try_into().unwrap())\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,18 @@
+<FUNC 1>
+pub unsafe extern "C" fn __gl_stdbit_ctz(n: libc::c_uint) -> libc::c_int {
+    if n != 0 {
+        n.trailing_zeros() as i32
+    } else {
+        (8 * core::mem::size_of::<libc::c_uint>()) as libc::c_int
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn c_ispunct(c: libc::c_int) -> bool {
+    match c {
+        33..=47 | 58..=64 | 91..=96 | 123..=126 => true,
+        _ => false,
+    }
+}
+</FUNC 2>

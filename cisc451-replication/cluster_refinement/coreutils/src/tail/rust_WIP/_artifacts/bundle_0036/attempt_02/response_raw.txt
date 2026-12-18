@@ -1,0 +1,65 @@
+<FUNC 1>
+pub fn set_custom_quoting(
+    o: Option<&mut quoting_options>,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+) {
+    let mut o = match o {
+        Some(o) => o,
+        None => &mut default_quoting_options,
+    };
+
+    o.style = custom_quoting_style;
+    if left_quote.is_null() || right_quote.is_null() {
+        abort();
+    }
+    o.left_quote = left_quote;
+    o.right_quote = right_quote;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn setlocale_null_unlocked(category: libc::c_int) -> *const libc::c_char {
+    setlocale(category, std::ptr::null())
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn setlocale_null_r_unlocked(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    let result = setlocale_null_unlocked(category);
+    if result.is_null() {
+        if bufsize > 0 {
+            unsafe { *buf = 0 };
+        }
+        22
+    } else {
+        let length = unsafe { strlen(result) };
+        if length < bufsize {
+            unsafe {
+                memcpy(
+                    buf as *mut libc::c_void,
+                    result as *const libc::c_void,
+                    length.wrapping_add(1),
+                );
+            }
+            0
+        } else {
+            if bufsize > 0 {
+                unsafe {
+                    memcpy(
+                        buf as *mut libc::c_void,
+                        result as *const libc::c_void,
+                        bufsize.wrapping_sub(1),
+                    );
+                    *buf.add(bufsize.wrapping_sub(1).try_into().unwrap()) = 0;
+                }
+            }
+            34
+        }
+    }
+}
+</FUNC 3>

@@ -1,0 +1,21 @@
+--- src/stdbit.rs.old
++++ src/stdbit.rs
+@@ -45,13 +45,12 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn __gl_stdbit_ctzl(mut n: libc::c_ulong) -> libc::c_int {
+-    return (if n != 0 {
+-        n.trailing_zeros() as i32 as libc::c_ulong
++pub fn __gl_stdbit_ctzl(n: libc::c_ulong) -> libc::c_int {
++    if n != 0 {
++        n.trailing_zeros() as i32
+     } else {
+-        (8 as libc::c_int as libc::c_ulong)
+-            .wrapping_mul(::core::mem::size_of::<libc::c_ulong>() as libc::c_ulong)
+-    }) as libc::c_int;
++        (8 * std::mem::size_of::<libc::c_ulong>()) as libc::c_int
++    }
+ }
+ #[no_mangle]
+ #[inline]

@@ -1,0 +1,17 @@
+{
+  "bundle": 64,
+  "attempt": 1,
+  "timestamp": "2026-01-28T05:05:57.009544",
+  "imports_block": "",
+  "spans": [
+    "src/stdc_leading_zeros.rs:38:1: 49:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn stdc_leading_zeros_uc(n: u8) -> u32 {\n    (stdc_leading_zeros_ui(n as u32) as u64)\n        .wrapping_sub(\n            (8u64).wrapping_mul(\n                (core::mem::size_of::<u32>() as u64).wrapping_sub(core::mem::size_of::<u8>() as u64),\n            ),\n        ) as u32\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,620 @@
+```rust
+use std::ffi::{CStr, CString};
+
+<FUNC 1>
+fn gettext_quote(msgid: &str, s: quoting_style) -> &'static str {
+    let c_msgid = CString::new(msgid).unwrap();
+    let translation = gettext(c_msgid.as_ptr());
+    let translation_str = unsafe { CStr::from_ptr(translation).to_str().unwrap() };
+
+    if translation_str != msgid {
+        return translation_str;
+    }
+
+    let locale_code = locale_charset();
+    let locale_code_str = unsafe { CStr::from_ptr(locale_code).to_str().unwrap() };
+
+    if locale_code_str.eq_ignore_ascii_case("UTF-8") {
+        if msgid.starts_with('`') {
+            "‘"
+        } else {
+            "’"
+        }
+    } else if locale_code_str.eq_ignore_ascii_case("GB18030") {
+        if msgid.starts_with('`') {
+            "¡\x07e"
+        } else {
+            "¡ª"
+        }
+    } else if s as u32 == clocale_quoting_style as i32 as u32 {
+        "\""
+    } else {
+        "'"
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_buffer_restyled(
+    buffer: &mut [u8],
+    arg: &str,
+    quoting_style: quoting_style,
+    flags: i32,
+    quote_these_too: Option<&[u32]>,
+    left_quote: &str,
+    right_quote: &str,
+) -> usize {
+    let mut pending_shell_escape_end = false;
+    let mut i = 0;
+    let mut len = 0;
+    let mut orig_buffersize = 0;
+    let mut quote_string = "";
+    let mut quote_string_len = 0;
+    let mut backslash_escapes = false;
+    let unibyte_locale = unsafe { __ctype_get_mb_cur_max() == 1 };
+    let mut elide_outer_quotes = flags & QA_ELIDE_OUTER_QUOTES as i32 != 0;
+    let mut encountered_single_quote = false;
+    let mut all_c_and_shell_quote_compat = true;
+    let buffersize = buffer.len();
+
+    'outer: loop {
+        pending_shell_escape_end = false;
+
+        match quoting_style as u32 {
+            6 => {
+                elide_outer_quotes = true;
+            }
+            5 => {}
+            7 => {
+                backslash_escapes = true;
+                elide_outer_quotes = false;
+            }
+            8 | 9 | 10 => {
+                let mut mutable_left_quote = left_quote;
+                let mut mutable_right_quote = right_quote;
+                if quoting_style as u32 != custom_quoting_style as i32 as u32 {
+                    mutable_left_quote = gettext_quote("`", quoting_style);
+                    mutable_right_quote = gettext_quote("'", quoting_style);
+                }
+                if !elide_outer_quotes {
+                    quote_string = mutable_left_quote;
+                    for &c in quote_string.as_bytes() {
+                        if len < buffersize {
+                            buffer[len] = c;
+                        }
+                        len += 1;
+                    }
+                }
+                backslash_escapes = true;
+                quote_string = mutable_right_quote;
+                quote_string_len = quote_string.len();
+            }
+            3 => {
+                backslash_escapes = true;
+            }
+            1 => {}
+            4 => {
+                if !elide_outer_quotes {
+                    backslash_escapes = true;
+                }
+            }
+            2 => {
+                if !elide_outer_quotes {
+                    if len < buffersize {
+                        buffer[len] = '\'' as u8;
+                    }
+                    len += 1;
+                }
+                quote_string = "'";
+                quote_string_len = 1;
+            }
+            0 => {
+                elide_outer_quotes = false;
+            }
+            _ => {
+                abort();
+            }
+        }
+
+        i = 0;
+        while i < arg.len() {
+            let mut c = arg.as_bytes()[i];
+            let mut esc: u8;
+            let mut is_right_quote = false;
+            let mut escaping = false;
+            let mut c_and_shell_quote_compat = false;
+
+            if backslash_escapes
+                && quoting_style as u32 != shell_always_quoting_style as i32 as u32
+                && quote_string_len != 0
+                && i + quote_string_len <= arg.len()
+                && arg[i..].starts_with(quote_string)
+            {
+                if elide_outer_quotes {
+                    break 'outer;
+                }
+                is_right_quote = true;
+            }
+
+            match c as i32 {
+                0 => {
+                    if backslash_escapes {
+                        if elide_outer_quotes {
+                            break 'outer;
+                        }
+                        escaping = true;
+                        if quoting_style as u32 == shell_always_quoting_style as i32 as u32
+                            && !pending_shell_escape_end
+                        {
+                            if len < buffersize {
+                                buffer[len] = '\'' as u8;
+                            }
+                            len += 1;
+                            if len < buffersize {
+                                buffer[len] = '$' as u8;
+                            }
+                            len += 1;
+                            if len < buffersize {
+                                buffer[len] = '\'' as u8;
+                            }
+                            len += 1;
+                            pending_shell_escape_end = true;
+                        }
+                        if len < buffersize {
+                            buffer[len] = '\\' as u8;
+                        }
+                        len += 1;
+                        if quoting_style as u32 != shell_always_quoting_style as i32 as u32
+                            && i + 1 < arg.len()
+                            && arg.as_bytes()[i + 1].is_ascii_digit()
+                        {
+                            if len < buffersize {
+                                buffer[len] = '0' as u8;
+                            }
+                            len += 1;
+                            if len < buffersize {
+                                buffer[len] = '0' as u8;
+                            }
+                            len += 1;
+                        }
+                        c = '0' as u8;
+                    } else if flags & QA_ELIDE_NULL_BYTES as i32 != 0 {
+                    }
+                }
+                63 => {
+                    match quoting_style as u32 {
+                        2 => {
+                            if flags & QA_SPLIT_TRIGRAPHS as i32 != 0
+                                && i + 2 < arg.len()
+                                && arg.as_bytes()[i + 1] == '?' as u8
+                            {
+                                match arg.as_bytes()[i + 2] as i32 {
+                                    33 | 39 | 40 | 41 | 45 | 47 | 60 | 61 | 62 => {
+                                        if elide_outer_quotes {
+                                            break 'outer;
+                                        }
+                                        c = arg.as_bytes()[i + 2];
+                                        i += 2;
+                                        if len < buffersize {
+                                            buffer[len] = '?' as u8;
+                                        }
+                                        len += 1;
+                                        if len < buffersize {
+                                            buffer[len] = '"' as u8;
+                                        }
+                                        len += 1;
+                                        if len < buffersize {
+                                            buffer[len] = '"' as u8;
+                                        }
+                                        len += 1;
+                                        if len < buffersize {
+                                            buffer[len] = '?' as u8;
+                                        }
+                                        len += 1;
+                                    }
+                                    _ => {}
+                                }
+                            }
+                        }
+                        5 => {
+                            if flags & QA_SPLIT_TRIGRAPHS as i32 != 0
+                                && i + 2 < arg.len()
+                                && arg.as_bytes()[i + 1] == '?' as u8
+                            {
+                                match arg.as_bytes()[i + 2] as i32 {
+                                    33 | 39 | 40 | 41 | 45 | 47 | 60 | 61 | 62 => {
+                                        if elide_outer_quotes {
+                                            break 'outer;
+                                        }
+                                        c = arg.as_bytes()[i + 2];
+                                        i += 2;
+                                        if len < buffersize {
+                                            buffer[len] = '?' as u8;
+                                        }
+                                        len += 1;
+                                        if len < buffersize {
+                                            buffer[len] = '"' as u8;
+                                        }
+                                        len += 1;
+                                        if len < buffersize {
+                                            buffer[len] = '"' as u8;
+                                        }
+                                        len += 1;
+                                        if len < buffersize {
+                                            buffer[len] = '?' as u8;
+                                        }
+                                        len += 1;
+                                    }
+                                    _ => {}
+                                }
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                7 => {
+                    esc = 'a' as u8;
+                }
+                8 => {
+                    esc = 'b' as u8;
+                }
+                12 => {
+                    esc = 'f' as u8;
+                }
+                10 => {
+                    esc = 'n' as u8;
+                }
+                13 => {
+                    esc = 'r' as u8;
+                }
+                9 => {
+                    esc = 't' as u8;
+                }
+                11 => {
+                    esc = 'v' as u8;
+                }
+                92 => {
+                    esc = c;
+                    if quoting_style as u32 == shell_always_quoting_style as i32 as u32 {
+                        if elide_outer_quotes {
+                            break 'outer;
+                        }
+                    } else if backslash_escapes && elide_outer_quotes && quote_string_len != 0 {
+                    } else {
+                    }
+                }
+                123 | 125 => {
+                    if arg.len() != 1 {
+                    } else {
+                    }
+                }
+                35 | 126 => {
+                    if i != 0 {
+                    } else {
+                    }
+                }
+                32 => {
+                    c_and_shell_quote_compat = true;
+                }
+                33 => {}
+                34 | 36 | 38 | 40 | 41 | 42 | 59 | 60 | 61 => {}
+                62 | 91 | 94 => {}
+                96 | 124 => {
+                    if quoting_style as u32 == shell_always_quoting_style as i32 as u32
+                        && elide_outer_quotes
+                    {
+                        break 'outer;
+                    }
+                }
+                39 => {
+                    encountered_single_quote = true;
+                    c_and_shell_quote_compat = true;
+                    if quoting_style as u32 == shell_always_quoting_style as i32 as u32 {
+                        if elide_outer_quotes {
+                            break 'outer;
+                        }
+                        if buffersize != 0 && orig_buffersize == 0 {
+                            orig_buffersize = buffersize;
+                        }
+                        if len < buffersize {
+                            buffer[len] = '\'' as u8;
+                        }
+                        len += 1;
+                        if len < buffersize {
+                            buffer[len] = '\\' as u8;
+                        }
+                        len += 1;
+                        if len < buffersize {
+                            buffer[len] = '\'' as u8;
+                        }
+                        len += 1;
+                        pending_shell_escape_end = false;
+                    }
+                }
+                37 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56
+                | 57 | 58 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74 | 75 | 76
+                | 77 | 78 | 79 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90
+                | 93 | 95 | 97 | 98 | 99 | 100 | 101 | 102 | 103 | 104 | 105 | 106 | 107
+                | 108 | 109 | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119
+                | 120 | 121 | 122 => {
+                    c_and_shell_quote_compat = true;
+                }
+                _ => {
+                    let mut m: usize = 0;
+                    let mut printable = false;
+                    if unibyte_locale {
+                        m = 1;
+                        printable = unsafe {
+                            (*(*__ctype_b_loc()).offset(c as isize) as i32
+                                & _ISprint as i32 as libc::c_ushort as i32)
+                                != 0
+                        };
+                    } else {
+                        let mut mbstate: mbstate_t = mbstate_t {
+                            __count: 0,
+                            __value: C2RustUnnamed { __wch: 0 },
+                        };
+                        mbszero(&mut mbstate);
+                        m = 0;
+                        printable = true;
+                        let mut w: char32_t = 0;
+                        let bytes = unsafe {
+                            rpl_mbrtoc32(
+                                &mut w,
+                                arg.as_ptr().offset(i.wrapping_add(m) as isize) as *const i8,
+                                arg.len().wrapping_sub(i.wrapping_add(m)).try_into().unwrap(),
+                                &mut mbstate,
+                            )
+                        };
+                        if bytes != 0 {
+                            if bytes == usize::MAX.try_into().unwrap() {
+                                printable = false;
+                            } else if bytes == (usize::MAX - 1).try_into().unwrap() {
+                                printable = false;
+                                while i.wrapping_add(m) < arg.len()
+                                    && arg.as_bytes()[i.wrapping_add(m)] != 0
+                                {
+                                    m = m.wrapping_add(1);
+                                }
+                            } else {
+                                if '[' as i32 == 0x5b as i32
+                                    && elide_outer_quotes
+                                    && quoting_style as u32
+                                        == shell_always_quoting_style as i32 as u32
+                                {
+                                    let mut j: usize = 0;
+                                    j = 1;
+                                    while j < bytes.try_into().unwrap() {
+                                        match arg.as_bytes()[i.wrapping_add(m).wrapping_add(j)]
+                                            as i32
+                                        {
+                                            91 | 92 | 94 | 96 | 124 => {
+                                                break 'outer;
+                                            }
+                                            _ => {}
+                                        }
+                                        j = j.wrapping_add(1);
+                                    }
+                                }
+                                if c32isprint(w) == 0 {
+                                    printable = false;
+                                }
+                                m = m.wrapping_add(bytes.try_into().unwrap());
+                            }
+                        }
+                    }
+                    c_and_shell_quote_compat = printable;
+                    if 1 < m || backslash_escapes && !printable {
+                        let mut ilim = i.wrapping_add(m);
+                        loop {
+                            if backslash_escapes && !printable {
+                                if elide_outer_quotes {
+                                    break 'outer;
+                                }
+                                escaping = true;
+                                if quoting_style as u32 == shell_always_quoting_style as i32 as u32
+                                    && !pending_shell_escape_end
+                                {
+                                    if len < buffersize {
+                                        buffer[len] = '\'' as u8;
+                                    }
+                                    len += 1;
+                                    if len < buffersize {
+                                        buffer[len] = '$' as u8;
+                                    }
+                                    len += 1;
+                                    if len < buffersize {
+                                        buffer[len] = '\'' as u8;
+                                    }
+                                    len += 1;
+                                    pending_shell_escape_end = true;
+                                }
+                                if len < buffersize {
+                                    buffer[len] = '\\' as u8;
+                                }
+                                len += 1;
+                                if len < buffersize {
+                                    buffer[len] = ('0' as i32 + (c as i32 >> 6)) as u8;
+                                }
+                                len += 1;
+                                if len < buffersize {
+                                    buffer[len] =
+                                        ('0' as i32 + (c as i32 >> 3 & 7)) as u8;
+                                }
+                                len += 1;
+                                c = ('0' as i32 + (c as i32 & 7)) as u8;
+                            } else if is_right_quote {
+                                if len < buffersize {
+                                    buffer[len] = '\\' as u8;
+                                }
+                                len += 1;
+                                is_right_quote = false;
+                            }
+                            if ilim <= i.wrapping_add(1) {
+                                break;
+                            }
+                            if pending_shell_escape_end && !escaping {
+                                if len < buffersize {
+                                    buffer[len] = '\'' as u8;
+                                }
+                                len += 1;
+                                if len < buffersize {
+                                    buffer[len] = '\'' as u8;
+                                }
+                                len += 1;
+                                pending_shell_escape_end = false;
+                            }
+                            if len < buffersize {
+                                buffer[len] = c;
+                            }
+                            len += 1;
+                            i = i.wrapping_add(1);
+                            c = arg.as_bytes()[i];
+                        }
+                    }
+                }
+            }
+
+            let quote_these = quote_these_too.map_or(false, |q| {
+                q[(c as usize) / 32] >> ((c as usize) % 32) & 1 != 0
+            });
+
+            if !((backslash_escapes
+                && quoting_style as u32 != shell_always_quoting_style as i32 as u32
+                || elide_outer_quotes)
+                && quote_these)
+                && !is_right_quote
+            {
+            } else {
+                if elide_outer_quotes {
+                    break 'outer;
+                }
+                escaping = true;
+                if quoting_style as u32 == shell_always_quoting_style as i32 as u32
+                    && !pending_shell_escape_end
+                {
+                    if len < buffersize {
+                        buffer[len] = '\'' as u8;
+                    }
+                    len += 1;
+                    if len < buffersize {
+                        buffer[len] = '$' as u8;
+                    }
+                    len += 1;
+                    if len < buffersize {
+                        buffer[len] = '\'' as u8;
+                    }
+                    len += 1;
+                    pending_shell_escape_end = true;
+                }
+                if len < buffersize {
+                    buffer[len] = '\\' as u8;
+                }
+                len += 1;
+            }
+
+            if pending_shell_escape_end && !escaping {
+                if len < buffersize {
+                    buffer[len] = '\'' as u8;
+                }
+                len += 1;
+                if len < buffersize {
+                    buffer[len] = '\'' as u8;
+                }
+                len += 1;
+                pending_shell_escape_end = false;
+            }
+            if len < buffersize {
+                buffer[len] = c;
+            }
+            len += 1;
+            if !c_and_shell_quote_compat {
+                all_c_and_shell_quote_compat = false;
+            }
+
+            i += 1;
+        }
+
+        if len == 0
+            && quoting_style as u32 == shell_always_quoting_style as i32 as u32
+            && elide_outer_quotes
+        {
+            break;
+        }
+
+        if !(quoting_style as u32 == shell_always_quoting_style as i32 as u32
+            && !elide_outer_quotes
+            && encountered_single_quote)
+        {
+            break;
+        }
+
+        if all_c_and_shell_quote_compat {
+            return quotearg_buffer_restyled(
+                buffer,
+                arg,
+                c_quoting_style,
+                flags,
+                quote_these_too,
+                left_quote,
+                right_quote,
+            );
+        } else {
+            break;
+        }
+    }
+
+    if quoting_style as u32 == shell_always_quoting_style as i32 as u32 && backslash_escapes {
+        let mut mutable_quoting_style = shell_escape_always_quoting_style;
+        return quotearg_buffer_restyled(
+            buffer,
+            arg,
+            mutable_quoting_style,
+            flags & !(QA_ELIDE_OUTER_QUOTES as i32),
+            None,
+            left_quote,
+            right_quote,
+        );
+    }
+
+    if !elide_outer_quotes {
+        for &c in quote_string.as_bytes() {
+            if len < buffersize {
+                buffer[len] = c;
+            }
+            len += 1;
+        }
+    }
+    if len < buffersize {
+        buffer[len] = 0;
+    }
+    len
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_buffer(
+    buffer: &mut [u8],
+    arg: &str,
+    o: Option<&quoting_options>,
+) -> usize {
+    let p = o.unwrap_or(&default_quoting_options);
+    let e = unsafe { *__errno_location() };
+
+    let left_quote_str = unsafe { CStr::from_ptr(p.left_quote).to_str().unwrap() };
+    let right_quote_str = unsafe { CStr::from_ptr(p.right_quote).to_str().unwrap() };
+
+    let r = quotearg_buffer_restyled(
+        buffer,
+        arg,
+        p.style,
+        p.flags,
+        Some(&p.quote_these_too),
+        left_quote_str,
+        right_quote_str,
+    );
+    unsafe { *__errno_location() = e };
+    r
+}
+</FUNC 3>
+```

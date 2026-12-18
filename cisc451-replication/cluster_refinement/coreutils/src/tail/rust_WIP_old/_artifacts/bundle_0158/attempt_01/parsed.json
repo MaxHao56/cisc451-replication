@@ -1,0 +1,17 @@
+{
+  "bundle": 158,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:11:08.668616",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:3525:1: 3543:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn tailable_stdin(\n    f: *const File_spec,\n    n_files: size_t,\n) -> bool {\n    let mut i: size_t = 0;\n    while i < n_files {\n        if !(*f.offset(i as isize)).ignore\n            && strcmp(\n                (*f.offset(i as isize)).name,\n                b\"-\\0\" as *const u8 as *const libc::c_char,\n            ) == 0\n        {\n            return true;\n        }\n        i = i.wrapping_add(1);\n    }\n    false\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

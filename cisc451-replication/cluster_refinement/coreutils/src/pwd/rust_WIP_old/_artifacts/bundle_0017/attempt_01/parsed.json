@@ -1,0 +1,17 @@
+{
+  "bundle": 17,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:20:38.901814",
+  "imports_block": "",
+  "spans": [
+    "src/root_dev_ino.rs:51:1: 76:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn get_root_dev_ino(root_d_i: *mut dev_ino) -> *mut dev_ino {\n    let mut statbuf = stat {\n        st_dev: 0,\n        st_ino: 0,\n        st_mode: 0,\n        st_nlink: 0,\n        st_uid: 0,\n        st_gid: 0,\n        st_rdev: 0,\n        __pad1: 0,\n        st_size: 0,\n        st_blksize: 0,\n        __pad2: 0,\n        st_blocks: 0,\n        st_atim: timespec { tv_sec: 0, tv_nsec: 0 },\n        st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },\n        st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },\n        __glibc_reserved: [0; 2],\n    };\n\n    let path = CString::new(\"/\").unwrap();\n    if unsafe { lstat(path.as_ptr(), &mut statbuf) } != 0 {\n        return std::ptr::null_mut();\n    }\n\n    unsafe {\n        (*root_d_i).st_ino = statbuf.st_ino;\n        (*root_d_i).st_dev = statbuf.st_dev;\n    }\n    root_d_i\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

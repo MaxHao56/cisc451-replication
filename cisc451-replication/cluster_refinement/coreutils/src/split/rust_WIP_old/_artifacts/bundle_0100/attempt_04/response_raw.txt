@@ -1,0 +1,9 @@
+<FUNC 1>
+pub fn c_toupper(c: libc::c_int) -> libc::c_int {
+    if (c >= 'a' as i32) && (c <= 'z' as i32) {
+        c - 'a' as i32 + 'A' as i32
+    } else {
+        c
+    }
+}
+</FUNC 1>

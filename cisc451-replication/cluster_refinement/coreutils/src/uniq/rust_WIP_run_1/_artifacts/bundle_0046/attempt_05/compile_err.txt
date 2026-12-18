@@ -1,0 +1,82 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error: mismatched closing delimiter: `}`
+   --> src/version_etc.rs:317:25
+    |
+313 |     for &author in authors {
+    |                            - closing delimiter possibly meant for this
+...
+317 |         author_cstr.push(Some(unsafe { CStr::from_ptr(author) });
+    |                         ^ unclosed delimiter
+318 |         n_authors += 1;
+319 |     }
+    |     ^ mismatched closing delimiter
+
+error: expected one of `)`, `,`, `.`, `?`, or an operator, found `;`
+   --> src/version_etc.rs:317:25
+    |
+317 |         author_cstr.push(Some(unsafe { CStr::from_ptr(author) });
+    |                         ^ unclosed delimiter                    ^ help: `)` may belong here
+
+error: expected expression, found `)`
+   --> src/version_etc.rs:319:5
+    |
+319 |     }
+    |     ^ expected expression
+
+error[E0252]: the name `CStr` is defined multiple times
+   --> src/version_etc.rs:302:5
+    |
+65  | use std::ffi::CStr;
+    |     -------------- previous import of the type `CStr` here
+...
+302 | use std::ffi::CStr;
+    |     ^^^^^^^^^^^^^^ `CStr` reimported here
+    |
+    = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `CStr` is defined multiple times
+   --> src/version_etc.rs:324:5
+    |
+65  | use std::ffi::CStr;
+    |     -------------- previous import of the type `CStr` here
+...
+324 | use std::ffi::CStr;
+    |     ^^^^^^^^^^^^^^ `CStr` reimported here
+    |
+    = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0308]: arguments to this function are incorrect
+   --> src/version_etc.rs:362:5
+    |
+362 |     version_etc_va(stream, command_name, package, version, authors.as_va_list());
+    |     ^^^^^^^^^^^^^^         ------------  -------  ------- expected `&CStr`, found *-ptr
+    |                            |             |
+    |                            |             expected `&CStr`, found *-ptr
+    |                            expected enum `Option`, found *-ptr
+    |
+    = note:     expected enum `Option<&CStr>`
+            found raw pointer `*const i8`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+note: function defined here
+   --> src/version_etc.rs:327:4
+    |
+327 | fn version_etc_va(
+    |    ^^^^^^^^^^^^^^
+328 |     stream: *mut FILE,
+    |     -----------------
+329 |     command_name: Option<&CStr>,
+    |     ---------------------------
+330 |     package: &CStr,
+    |     --------------
+331 |     version: &CStr,
+    |     --------------
+332 |     authors: VaList,
+    |     ---------------
+
+Some errors have detailed explanations: E0252, E0308.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `rust` due to 6 previous errors
+

@@ -1,0 +1,19 @@
+{
+  "bundle": 24,
+  "attempt": 1,
+  "timestamp": "2026-01-12T16:59:11.750769",
+  "imports_block": "",
+  "spans": [
+    "src/fflush.rs:55:1: 61:2 (#0)",
+    "src/xmalloc.rs:908:1: 910:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn rpl_fflush(mut stream: *mut FILE) -> libc::c_int {\n    if stream.is_null() || __freading(stream) == 0 {\n        return fflush(stream);\n    }\n    clear_ungetc_buffer_preserving_position(stream);\n    fflush(stream)\n}",
+    "pub unsafe extern \"C\" fn xizalloc(mut s: idx_t) -> *mut libc::c_void {\n    xicalloc(s, 1)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "bundle": 22,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:36:54.521171",
+  "imports_block": "",
+  "spans": [
+    "src/full_read.rs:8:1: 30:2 (#0)",
+    "src/c_ctype.rs:76:1: 83:2 (#0)",
+    "src/c_ctype.rs:87:1: 92:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn full_read(fd: i32, buf: *mut libc::c_void, count: usize) -> usize {\n    let mut total: usize = 0;\n    let mut ptr: *mut libc::c_char = buf as *mut libc::c_char;\n    let mut remaining_count = count;\n\n    while remaining_count > 0 {\n        let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count);\n\n        if n_rw == usize::MAX {\n            break;\n        }\n\n        if n_rw == 0 {\n            unsafe { *__errno_location() = 0 };\n            break;\n        } else {\n            total += n_rw;\n            ptr = unsafe { ptr.add(n_rw) };\n            remaining_count -= n_rw;\n        }\n    }\n    total\n}",
+    "pub fn c_ispunct(c: i32) -> bool {\n    match c {\n        33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58\n        | 59 | 60 | 61 | 62 | 63 | 64 | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125\n        | 126 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isspace(c: i32) -> bool {\n    match c {\n        32 | 9 | 10 | 11 | 12 | 13 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

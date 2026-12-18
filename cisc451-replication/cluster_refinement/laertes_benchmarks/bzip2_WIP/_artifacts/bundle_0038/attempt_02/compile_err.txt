@@ -1,0 +1,12 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzlib.rs:1664:5
+     |
+1664 | /     {
+1665 | |         unsafe { BZ2_bz__AssertH__fail(6001 as std::os::raw::c_int) };
+1666 | |     }
+     | |_____^ expected `i32`, found `()`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to previous error
+

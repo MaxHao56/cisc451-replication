@@ -1,0 +1,25 @@
+<FUNC 1>
+pub fn xinmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    xireallocarray(ptr::null_mut(), n, s)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn irealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    if s <= usize::MAX {
+        let size = if s == 0 { 1 } else { s };
+        unsafe {
+            let p = realloc(p, size);
+            p
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xirealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    check_nonnull(irealloc(p, s))
+}
+</FUNC 3>

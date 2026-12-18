@@ -1,0 +1,12 @@
+<FUNC 1>
+unsafe extern "C" fn is_prime(candidate: usize) -> bool {
+    let mut divisor: usize = 3;
+    let mut square: usize = divisor.wrapping_mul(divisor);
+    while square < candidate && candidate.wrapping_rem(divisor) != 0 {
+        divisor = divisor.wrapping_add(1);
+        square = square.wrapping_add(4usize.wrapping_mul(divisor));
+        divisor = divisor.wrapping_add(1);
+    }
+    candidate.wrapping_rem(divisor) != 0
+}
+</FUNC 1>

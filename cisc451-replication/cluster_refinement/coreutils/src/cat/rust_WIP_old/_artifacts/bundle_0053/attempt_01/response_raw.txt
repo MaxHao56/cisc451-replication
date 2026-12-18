@@ -1,0 +1,9 @@
+<FUNC 1>
+static mut IGNORE_EPIPE: bool = false;
+
+pub fn close_stdout_set_ignore_EPIPE(ignore: bool) {
+    unsafe {
+        IGNORE_EPIPE = ignore;
+    }
+}
+</FUNC 1>

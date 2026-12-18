@@ -1,0 +1,18 @@
+--- src/c_ctype.rs.old
++++ src/c_ctype.rs
+@@ -102,11 +102,11 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn c_isspace(mut c: libc::c_int) -> bool {
++pub fn c_isspace(c: libc::c_int) -> bool {
+     match c {
+-        32 | 9 | 10 | 11 | 12 | 13 => return 1 as libc::c_int != 0,
+-        _ => return 0 as libc::c_int != 0,
+-    };
++        32 | 9 | 10 | 11 | 12 | 13 => true,
++        _ => false,
++    }
+ }
+ #[no_mangle]
+ #[inline]

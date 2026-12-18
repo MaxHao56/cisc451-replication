@@ -1,0 +1,30 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -58,21 +58,18 @@
+     mut n: idx_t,
+     mut s: idx_t,
+ ) -> *mut libc::c_void {
+-    if n as libc::c_ulong <= 18446744073709551615 as libc::c_ulong
+-        && s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong
+-    {
++    if n as libc::c_ulong <= 18446744073709551615 && s as libc::c_ulong <= 18446744073709551615 {
+         let mut nx: size_t = n as size_t;
+         let mut sx: size_t = s as size_t;
+-        if n == 0 as libc::c_int as libc::c_long || s == 0 as libc::c_int as libc::c_long
+-        {
+-            sx = 1 as libc::c_int as size_t;
++        if n == 0 || s == 0 {
++            sx = 1;
+             nx = sx;
+         }
+         p = reallocarray(p, nx, sx);
+-        return p;
++        p
+     } else {
+-        return _gl_alloc_nomem()
+-    };
++        _gl_alloc_nomem()
++    }
+ }
+ #[cold]
+ #[inline]

@@ -1,0 +1,14 @@
+--- src/version_etc.rs.old
++++ src/version_etc.rs
+@@ -254,10 +254,9 @@
+     mut authors: *const *const libc::c_char,
+ ) {
+     let mut n_authors: size_t = 0;
+-    n_authors = 0 as libc::c_int as size_t;
++    n_authors = 0;
+     while !(*authors.offset(n_authors as isize)).is_null() {
+         n_authors = n_authors.wrapping_add(1);
+-        n_authors;
+     }
+     version_etc_arn(stream, command_name, package, version, authors, n_authors);
+ }

@@ -1,0 +1,561 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+   --> lil.rs:572:9
+    |
+572 |         libc::calloc(1, std::mem::size_of::<_lil_list_t>()) as *mut _lil_list_t
+    |         ^^^^ use of undeclared crate or module `libc`
+
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+    --> lil.rs:1226:27
+     |
+1226 |                  unsafe { libc::isspace(*lil.code.add(lil.head) as i32) == 0 } && lil.error == 0) {
+     |                           ^^^^ use of undeclared crate or module `libc`
+
+error[E0308]: mismatched types
+    --> lil.rs:1210:17
+     |
+1210 |     skip_spaces(lil);
+     |     ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:967:22
+     |
+967  | unsafe extern "C" fn skip_spaces(mut lil: lil_t) {
+     |                      ^^^^^^^^^^^ --------------
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1211:15
+     |
+1211 |     while lil.head < lil.clen && ateol(lil) == 0 && lil.error == 0 {
+     |           ----^^^^
+     |           |
+     |           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1211:26
+     |
+1211 |     while lil.head < lil.clen && ateol(lil) == 0 && lil.error == 0 {
+     |                      ----^^^^
+     |                      |
+     |                      help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0308]: mismatched types
+    --> lil.rs:1211:40
+     |
+1211 |     while lil.head < lil.clen && ateol(lil) == 0 && lil.error == 0 {
+     |                                  ----- ^^^ expected struct `_lil_t`, found *-ptr
+     |                                  |
+     |                                  arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:958:22
+     |
+958  | unsafe extern "C" fn ateol(mut lil: lil_t) -> std::os::raw::c_int {
+     |                      ^^^^^ --------------
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1211:57
+     |
+1211 |     while lil.head < lil.clen && ateol(lil) == 0 && lil.error == 0 {
+     |                                                     ----^^^^^
+     |                                                     |
+     |                                                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1214:28
+     |
+1214 |             let head = lil.head;
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0308]: mismatched types
+    --> lil.rs:1215:36
+     |
+1215 |             let mut wp = next_word(lil);
+     |                          --------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                          |
+     |                          arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1093:4
+     |
+1093 | fn next_word(lil: lil_t) -> lil_value_t {
+     |    ^^^^^^^^^ ----------
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1216:28
+     |
+1216 |             if head == lil.head {
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1225:22
+     |
+1225 |             if !(lil.head < lil.clen && ateol(lil) == 0 &&
+     |                  ----^^^^
+     |                  |
+     |                  help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1225:33
+     |
+1225 |             if !(lil.head < lil.clen && ateol(lil) == 0 &&
+     |                             ----^^^^
+     |                             |
+     |                             help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0308]: mismatched types
+    --> lil.rs:1225:47
+     |
+1225 |             if !(lil.head < lil.clen && ateol(lil) == 0 &&
+     |                                         ----- ^^^ expected struct `_lil_t`, found *-ptr
+     |                                         |
+     |                                         arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:958:22
+     |
+958  | unsafe extern "C" fn ateol(mut lil: lil_t) -> std::os::raw::c_int {
+     |                      ^^^^^ --------------
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+    --> lil.rs:1226:46
+     |
+1226 |                  unsafe { libc::isspace(*lil.code.add(lil.head) as i32) == 0 } && lil.error == 0) {
+     |                                          ----^^^^
+     |                                          |
+     |                                          help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1226:59
+     |
+1226 |                  unsafe { libc::isspace(*lil.code.add(lil.head) as i32) == 0 } && lil.error == 0) {
+     |                                                       ----^^^^
+     |                                                       |
+     |                                                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1226:87
+     |
+1226 |                  unsafe { libc::isspace(*lil.code.add(lil.head) as i32) == 0 } && lil.error == 0) {
+     |                                                                                   ----^^^^^
+     |                                                                                   |
+     |                                                                                   help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0308]: mismatched types
+    --> lil.rs:1230:21
+     |
+1230 |         skip_spaces(lil);
+     |         ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:967:22
+     |
+967  | unsafe extern "C" fn skip_spaces(mut lil: lil_t) {
+     |                      ^^^^^^^^^^^ --------------
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+    --> lil.rs:1237:25
+     |
+1237 |     let save_code = lil.code;
+     |                     ----^^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1238:25
+     |
+1238 |     let save_clen = lil.clen;
+     |                     ----^^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1239:25
+     |
+1239 |     let save_head = lil.head;
+     |                     ----^^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `ignoreeol` on type `&mut *mut _lil_t`
+    --> lil.rs:1240:26
+     |
+1240 |     let save_igeol = lil.ignoreeol;
+     |                      ----^^^^^^^^^
+     |                      |
+     |                      help: `lil` is a raw pointer; try dereferencing it: `(*lil).ignoreeol`
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+    --> lil.rs:1242:9
+     |
+1242 |     lil.code = lil_to_string(code);
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1243:9
+     |
+1243 |     lil.clen = unsafe { (*code).l };
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1244:9
+     |
+1244 |     lil.head = 0;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `ignoreeol` on type `&mut *mut _lil_t`
+    --> lil.rs:1245:9
+     |
+1245 |     lil.ignoreeol = 1;
+     |     ----^^^^^^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).ignoreeol`
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+    --> lil.rs:1250:9
+     |
+1250 |     lil.code = save_code;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1251:9
+     |
+1251 |     lil.clen = save_clen;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1252:9
+     |
+1252 |     lil.head = save_head;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `ignoreeol` on type `&mut *mut _lil_t`
+    --> lil.rs:1253:9
+     |
+1253 |     lil.ignoreeol = save_igeol;
+     |     ----^^^^^^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).ignoreeol`
+
+error[E0308]: mismatched types
+    --> lil.rs:1260:51
+     |
+1260 |     let mut words: lil_list_t = lil_subst_to_list(lil, code);
+     |                                 ----------------- ^^^
+     |                                 |                 |
+     |                                 |                 expected `&mut *mut _lil_t`, found *-ptr
+     |                                 |                 help: consider mutably borrowing here: `&mut lil`
+     |                                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1291:28
+     |
+1291 |         words = substitute(lil);
+     |                 ---------- ^^^
+     |                 |          |
+     |                 |          expected `&mut *mut _lil_t`, found *-ptr
+     |                 |          help: consider mutably borrowing here: `&mut lil`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1208:4
+     |
+1208 | fn substitute(lil: &mut lil_t) -> *mut _lil_list_t {
+     |    ^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3376:31
+     |
+3376 |             lil_subst_to_list(lil, *argv.offset(1 as std::os::raw::c_int as isize));
+     |             ----------------- ^^^
+     |             |                 |
+     |             |                 expected `&mut *mut _lil_t`, found *-ptr
+     |             |                 help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3391:39
+     |
+3391 |             fargs = lil_subst_to_list(lil, tmp);
+     |                     ----------------- ^^^
+     |                     |                 |
+     |                     |                 expected `&mut *mut _lil_t`, found *-ptr
+     |                     |                 help: consider mutably borrowing here: `&mut lil`
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3399:35
+     |
+3399 |                 lil_subst_to_list(lil,
+     |                 ----------------- ^^^
+     |                 |                 |
+     |                 |                 expected `&mut *mut _lil_t`, found *-ptr
+     |                 |                 help: consider mutably borrowing here: `&mut lil`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3608:31
+     |
+3608 |             lil_subst_to_list(lil, *argv.offset(0 as std::os::raw::c_int as isize));
+     |             ----------------- ^^^
+     |             |                 |
+     |             |                 expected `&mut *mut _lil_t`, found *-ptr
+     |             |                 help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3625:35
+     |
+3625 |                 lil_subst_to_list(lil,
+     |                 ----------------- ^^^
+     |                 |                 |
+     |                 |                 expected `&mut *mut _lil_t`, found *-ptr
+     |                 |                 help: consider mutably borrowing here: `&mut lil`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3733:30
+     |
+3733 |     list = lil_subst_to_list(lil, *argv.offset(0 as std::os::raw::c_int as isize));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3745:30
+     |
+3745 |     list = lil_subst_to_list(lil, *argv.offset(0 as std::os::raw::c_int as isize));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3759:30
+     |
+3759 |     list = lil_subst_to_list(lil, *argv.offset(0 as std::os::raw::c_int as isize));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3791:30
+     |
+3791 |     list = lil_subst_to_list(lil, lil_get_var(lil, varname));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3818:30
+     |
+3818 |     list = lil_subst_to_list(lil, *argv.offset(0 as std::os::raw::c_int as isize));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3854:30
+     |
+3854 |     list = lil_subst_to_list(lil, *argv.offset(base as isize));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3904:34
+     |
+3904 |         list = lil_subst_to_list(lil, *argv.offset(i as isize));
+     |                ----------------- ^^^
+     |                |                 |
+     |                |                 expected `&mut *mut _lil_t`, found *-ptr
+     |                |                 help: consider mutably borrowing here: `&mut lil`
+     |                arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3930:30
+     |
+3930 |     list = lil_subst_to_list(lil, *argv.offset(listidx as isize));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4643:30
+     |
+4643 |     list = lil_subst_to_list(lil, *argv.offset(0 as std::os::raw::c_int as isize));
+     |            ----------------- ^^^
+     |            |                 |
+     |            |                 expected `&mut *mut _lil_t`, found *-ptr
+     |            |                 help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1236:8
+     |
+1236 | pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+     |        ^^^^^^^^^^^^^^^^^ ---------------  -----------------
+
+Some errors have detailed explanations: E0308, E0433, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 45 previous errors
+

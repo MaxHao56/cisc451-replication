@@ -1,0 +1,21 @@
+{
+  "bundle": 19,
+  "attempt": 5,
+  "timestamp": "2026-03-06T05:37:36.538132",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:1737:1: 1799:2 (#0)",
+    "bzlib.rs:2342:1: 2350:2 (#0)",
+    "bzlib.rs:2327:1: 2339:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn BZ2_bzWrite(\n    bzerror: Option<&mut i32>,\n    b: *mut std::ffi::c_void,\n    buf: *mut std::ffi::c_void,\n    len: i32,\n) {\n    let mut n: i32 = 0;\n    let mut n2: i32 = 0;\n    let mut ret: i32 = 0;\n    let bzf: *mut bzFile = b as *mut bzFile;\n\n    if let Some(err) = bzerror {\n        *err = 0;\n    }\n\n    if !bzf.is_null() {\n        unsafe { (*bzf).lastErr = 0 };\n    }\n\n    if bzf.is_null() || buf.is_null() || len < 0 {\n        if let Some(err) = bzerror {\n            *err = -2;\n        }\n        if !bzf.is_null() {\n            unsafe { (*bzf).lastErr = -2 };\n        }\n        return;\n    }\n\n    unsafe {\n        if (*bzf).writing == 0 {\n            if let Some(err) = bzerror {\n                *err = -1;\n            }\n            (*bzf).lastErr = -1;\n            return;\n        }\n\n        if ferror((*bzf).handle) != 0 {\n            if let Some(err) = bzerror {\n                *err = -6;\n            }\n            (*bzf).lastErr = -6;\n            return;\n        }\n\n        if len == 0 {\n            if let Some(err) = bzerror {\n                *err = 0;\n            }\n            (*bzf).lastErr = 0;\n            return;\n        }\n\n        (*bzf).strm.avail_in = len as u32;\n        (*bzf).strm.next_in = buf as *mut std::ffi::c_char;\n\n        loop {\n            (*bzf).strm.avail_out = 5000;\n            (*bzf).strm.next_out = (*bzf).buf.as_mut_ptr();\n            ret = BZ2_bzCompress(&mut (*bzf).strm, 0);\n\n            if ret != 1 {\n                if let Some(err) = bzerror {\n                    *err = ret;\n                }\n                (*bzf).lastErr = ret;\n                return;\n            }\n\n            if (*bzf).strm.avail_out < 5000 {\n                n = (5000 - (*bzf).strm.avail_out) as i32;\n                n2 = fwrite(\n                    (*bzf).buf.as_mut_ptr() as *mut std::ffi::c_void,\n                    std::mem::size_of::<UChar>() as u64,\n                    n as u64,\n                    (*bzf).handle,\n                ) as i32;\n\n                if n != n2 || ferror((*bzf).handle) != 0 {\n                    if let Some(err) = bzerror {\n                        *err = -6;\n                    }\n                    (*bzf).lastErr = -6;\n                    return;\n                }\n            }\n\n            if (*bzf).strm.avail_in == 0 {\n                if let Some(err) = bzerror {\n                    *err = 0;\n                }\n                (*bzf).lastErr = 0;\n                return;\n            }\n        }\n    }\n}",
+    "pub fn BZ2_bzwrite(b: *mut std::ffi::c_void, buf: *mut std::ffi::c_void, len: i32) -> i32 {\n    let mut bzerr: i32 = 0;\n    BZ2_bzWrite(Some(&mut bzerr), b, buf, len);\n    if bzerr == 0 {\n        return len;\n    } else {\n        return -1;\n    }\n}",
+    "pub fn BZ2_bzread(b: *mut std::ffi::c_void, buf: *mut std::ffi::c_void, len: i32) -> i32 {\n    let mut bzerr: i32 = 0;\n    let mut nread: i32 = 0;\n\n    unsafe {\n        if (*(b as *mut bzFile)).lastErr == 4 {\n            return 0;\n        }\n    }\n\n    let nread = unsafe {\n        BZ2_bzRead(Some(&mut bzerr), b, buf, len)\n    };\n\n    if bzerr == 0 || bzerr == 4 {\n        return nread;\n    } else {\n        return -1;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

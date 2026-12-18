@@ -1,0 +1,21 @@
+{
+  "bundle": 83,
+  "attempt": 3,
+  "timestamp": "2026-02-09T06:19:38.509595",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:3117:1: 3135:2 (#0)",
+    "src/tail.rs:3143:1: 3150:2 (#0)",
+    "src/tail.rs:3136:1: 3142:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn tailable_stdin(\n    f: *const File_spec,\n    n_files: usize,\n) -> bool {\n    for i in 0..n_files {\n        if !(*f.add(i)).ignore\n            && std::ffi::CStr::from_ptr((*f.add(i)).name)\n                .to_str()\n                .unwrap()\n                == \"-\"\n        {\n            return true;\n        }\n    }\n    false\n}",
+    "unsafe extern \"C\" fn wd_comparator(\n    e1: *const libc::c_void,\n    e2: *const libc::c_void,\n) -> bool {\n    let spec1 = e1 as *const File_spec;\n    let spec2 = e2 as *const File_spec;\n    (*spec1).wd == (*spec2).wd\n}",
+    "unsafe extern \"C\" fn wd_hasher(\n    entry: *const libc::c_void,\n    tabsize: usize,\n) -> usize {\n    let spec = entry as *const File_spec;\n    ((*spec).wd as usize) % tabsize\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

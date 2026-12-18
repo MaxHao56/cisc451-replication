@@ -1,0 +1,21 @@
+<FUNC 1>
+pub unsafe extern "C" fn base_len(name: *const libc::c_char) -> size_t {
+    let len = strlen(name);
+    let mut len = len;
+
+    while 1 < len && *name.offset(len.wrapping_sub(1) as isize) as libc::c_int == '/' as i32 {
+        len = len.wrapping_sub(1);
+    }
+
+    if false
+        && len == 1
+        && *name.offset(0) as libc::c_int == '/' as i32
+        && *name.offset(1) as libc::c_int == '/' as i32
+        && *name.offset(2) == 0
+    {
+        return 2;
+    }
+
+    len
+}
+</FUNC 1>

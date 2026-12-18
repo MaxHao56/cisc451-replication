@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0530]: let bindings cannot shadow statics
+    --> src/quotearg.rs:1296:13
+     |
+1278 | static mut nslots: libc::c_int = 1 as libc::c_int;
+     | -------------------------------------------------- the static `nslots` is defined here
+...
+1296 |     let mut nslots = unsafe { nslots };
+     |             ^^^^^^ cannot be named the same as a static
+
+error[E0530]: let bindings cannot shadow statics
+    --> src/quotearg.rs:1331:13
+     |
+1278 | static mut nslots: libc::c_int = 1 as libc::c_int;
+     | -------------------------------------------------- the static `nslots` is defined here
+...
+1331 |     let mut nslots = unsafe { nslots };
+     |             ^^^^^^ cannot be named the same as a static
+
+For more information about this error, try `rustc --explain E0530`.
+error: could not compile `rust` due to 2 previous errors
+

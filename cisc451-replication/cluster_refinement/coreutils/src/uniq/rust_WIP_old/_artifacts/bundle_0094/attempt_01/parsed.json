@@ -1,0 +1,17 @@
+{
+  "bundle": 94,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:25:21.017489",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:798:1: 801:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn strict_posix2() -> bool {\n    let posix_ver = posix2_version();\n    (200112..200809).contains(&posix_ver)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

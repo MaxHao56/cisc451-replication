@@ -1,0 +1,80 @@
+<FUNC 1>
+pub fn argmatch_to_argument(
+    value: *const libc::c_void,
+    arglist: &[*const libc::c_char],
+    vallist: *const libc::c_void,
+    valsize: usize,
+) -> *const libc::c_char {
+    let mut i: usize = 0;
+    while !arglist[i].is_null() {
+        if unsafe {
+            memcmp(
+                value,
+                (vallist as *const libc::c_char).offset((valsize * i) as isize)
+                    as *const libc::c_void,
+                valsize,
+            ) == 0
+        } {
+            return arglist[i];
+        }
+        i = i.wrapping_add(1);
+    }
+    std::ptr::null()
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xalloc_die() -> ! {
+    if false {
+        unsafe {
+            error(
+                exit_failure,
+                0,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if exit_failure != 0 {
+                unreachable!();
+            }
+        }
+    } else {
+        unsafe {
+            let __errstatus: i32 = exit_failure;
+            error(
+                __errstatus,
+                0,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if __errstatus != 0 {
+                unreachable!();
+            }
+        };
+        unsafe {
+            let __errstatus: i32 = exit_failure;
+            error(
+                __errstatus,
+                0,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if __errstatus != 0 {
+                unreachable!();
+            }
+        };
+    };
+    unsafe { abort() };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn mbszero(ps: &mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut mbstate_t as *mut libc::c_void,
+            0,
+            std::mem::size_of::<mbstate_t>(),
+        );
+    }
+}
+</FUNC 3>

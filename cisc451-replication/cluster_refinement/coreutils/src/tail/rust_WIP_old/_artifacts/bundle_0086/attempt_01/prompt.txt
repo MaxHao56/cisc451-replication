@@ -1,0 +1,22 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn get_stat_birthtime(mut _st: *const stat) -> timespec {
+    let mut t: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
+    t = {
+        let mut init = timespec {
+            tv_sec: -(1 as libc::c_int) as __time_t,
+            tv_nsec: -(1 as libc::c_int) as __syscall_slong_t,
+        };
+        init
+    };
+    return t;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

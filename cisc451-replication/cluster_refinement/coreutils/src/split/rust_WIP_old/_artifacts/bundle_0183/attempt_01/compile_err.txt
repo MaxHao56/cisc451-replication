@@ -1,0 +1,10 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: expected one of `!`, `(`, `)`, `+`, `,`, `::`, or `<`, found keyword `as`
+   --> src/split.rs:605:25
+    |
+605 |             < (i64::MAX as libc::c_ulonglong).wrapping_mul(2).wrapping_add(1)
+    |                         ^^ expected one of 7 possible tokens
+
+error: could not compile `rust` due to previous error
+

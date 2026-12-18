@@ -1,0 +1,218 @@
+<FUNC 1>
+pub fn BZ2_bzDecompressEnd(strm: *mut bz_stream) -> std::os::raw::c_int {
+    if strm.is_null() {
+        return -(2 as std::os::raw::c_int);
+    }
+
+    let s = unsafe { (*strm).state as *mut DState };
+    if s.is_null() {
+        return -(2 as std::os::raw::c_int);
+    }
+
+    if unsafe { (*s).strm } != strm {
+        return -(2 as std::os::raw::c_int);
+    }
+
+    unsafe {
+        if !(*s).tt.is_null() {
+            (*strm).bzfree.expect("non-null function pointer")(
+                (*strm).opaque,
+                (*s).tt as *mut std::os::raw::c_void,
+            );
+        }
+
+        if !(*s).ll16.is_null() {
+            (*strm).bzfree.expect("non-null function pointer")(
+                (*strm).opaque,
+                (*s).ll16 as *mut std::os::raw::c_void,
+            );
+        }
+
+        if !(*s).ll4.is_null() {
+            (*strm).bzfree.expect("non-null function pointer")(
+                (*strm).opaque,
+                (*s).ll4 as *mut std::os::raw::c_void,
+            );
+        }
+
+        (*strm).bzfree.expect("non-null function pointer")((*strm).opaque, (*strm).state);
+        (*strm).state = 0 as *mut std::os::raw::c_void;
+    }
+
+    0 as std::os::raw::c_int
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn BZ2_bzDecompress(strm: *mut bz_stream) -> std::os::raw::c_int {
+    if strm.is_null() {
+        return -(2 as std::os::raw::c_int);
+    }
+
+    let s = unsafe { (*strm).state as *mut DState };
+    if s.is_null() {
+        return -(2 as std::os::raw::c_int);
+    }
+
+    if unsafe { (*s).strm } != strm {
+        return -(2 as std::os::raw::c_int);
+    }
+
+    loop {
+        unsafe {
+            if (*s).state == 1 as std::os::raw::c_int {
+                return -(1 as std::os::raw::c_int);
+            }
+
+            if (*s).state == 2 as std::os::raw::c_int {
+                let corrupt = if (*s).smallDecompress != 0 {
+                    unRLE_obuf_to_output_SMALL(s)
+                } else {
+                    unRLE_obuf_to_output_FAST(s)
+                };
+
+                if corrupt != 0 {
+                    return -(4 as std::os::raw::c_int);
+                }
+
+                if (*s).nblock_used == (*s).save_nblock + 1 as std::os::raw::c_int
+                    && (*s).state_out_len == 0 as std::os::raw::c_int
+                {
+                    (*s).calculatedBlockCRC = !(*s).calculatedBlockCRC;
+
+                    if (*s).verbosity >= 3 as std::os::raw::c_int {
+                        fprintf(
+                            __stderrp,
+                            b" {0x%08x, 0x%08x}\x00" as *const u8 as *const std::os::raw::c_char,
+                            (*s).storedBlockCRC,
+                            (*s).calculatedBlockCRC,
+                        );
+                    }
+
+                    if (*s).verbosity >= 2 as std::os::raw::c_int {
+                        fprintf(
+                            __stderrp,
+                            b"]\x00" as *const u8 as *const std::os::raw::c_char,
+                        );
+                    }
+
+                    if (*s).calculatedBlockCRC != (*s).storedBlockCRC {
+                        return -(4 as std::os::raw::c_int);
+                    }
+
+                    (*s).calculatedCombinedCRC = (*s).calculatedCombinedCRC << 1 as std::os::raw::c_int
+                        | (*s).calculatedCombinedCRC >> 31 as std::os::raw::c_int;
+                    (*s).calculatedCombinedCRC ^= (*s).calculatedBlockCRC;
+                    (*s).state = 14 as std::os::raw::c_int;
+                } else {
+                    return 0 as std::os::raw::c_int;
+                }
+            }
+
+            if (*s).state >= 10 as std::os::raw::c_int {
+                let r: Int32 = BZ2_decompress(s);
+                if r == 4 as std::os::raw::c_int {
+                    if (*s).verbosity >= 3 as std::os::raw::c_int {
+                        fprintf(
+                            __stderrp,
+                            b"\n    combined CRCs: stored = 0x%08x, computed = 0x%08x\x00"
+                                as *const u8 as *const std::os::raw::c_char,
+                            (*s).storedCombinedCRC,
+                            (*s).calculatedCombinedCRC,
+                        );
+                    }
+
+                    if (*s).calculatedCombinedCRC != (*s).storedCombinedCRC {
+                        return -(4 as std::os::raw::c_int);
+                    }
+
+                    return r;
+                }
+
+                if (*s).state != 2 as std::os::raw::c_int {
+                    return r;
+                }
+            }
+        }
+    }
+
+    #[cfg(debug_assertions)]
+    {
+        unsafe { BZ2_bz__AssertH__fail(6001 as std::os::raw::c_int) };
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn BZ2_bzBuffToBuffDecompress(
+    dest: *mut std::os::raw::c_char,
+    destLen: *mut std::os::raw::c_uint,
+    source: *mut std::os::raw::c_char,
+    sourceLen: std::os::raw::c_uint,
+    small: std::os::raw::c_int,
+    verbosity: std::os::raw::c_int,
+) -> std::os::raw::c_int {
+    let mut strm: bz_stream = bz_stream {
+        next_in: 0 as *mut std::os::raw::c_char,
+        avail_in: 0,
+        total_in_lo32: 0,
+        total_in_hi32: 0,
+        next_out: 0 as *mut std::os::raw::c_char,
+        avail_out: 0,
+        total_out_lo32: 0,
+        total_out_hi32: 0,
+        state: 0 as *mut std::os::raw::c_void,
+        bzalloc: None,
+        bzfree: None,
+        opaque: 0 as *mut std::os::raw::c_void,
+    };
+    let mut ret: std::os::raw::c_int = 0;
+
+    if dest.is_null()
+        || destLen.is_null()
+        || source.is_null()
+        || (small != 0 as std::os::raw::c_int && small != 1 as std::os::raw::c_int)
+        || verbosity < 0 as std::os::raw::c_int
+        || verbosity > 4 as std::os::raw::c_int
+    {
+        return -(2 as std::os::raw::c_int);
+    }
+
+    strm.bzalloc = None;
+    strm.bzfree = None;
+    strm.opaque = 0 as *mut std::os::raw::c_void;
+
+    ret = BZ2_bzDecompressInit(&mut strm, verbosity, small);
+    if ret != 0 as std::os::raw::c_int {
+        return ret;
+    }
+
+    strm.next_in = source;
+    strm.next_out = dest;
+    strm.avail_in = sourceLen;
+    let destLen_val = unsafe { *destLen };
+    strm.avail_out = destLen_val;
+
+    ret = BZ2_bzDecompress(&mut strm);
+
+    if ret == 0 as std::os::raw::c_int {
+        if strm.avail_out > 0 as std::os::raw::c_int as std::os::raw::c_uint {
+            BZ2_bzDecompressEnd(&mut strm);
+            return -(7 as std::os::raw::c_int);
+        } else {
+            BZ2_bzDecompressEnd(&mut strm);
+            return -(8 as std::os::raw::c_int);
+        }
+    } else if ret != 4 as std::os::raw::c_int {
+        BZ2_bzDecompressEnd(&mut strm);
+        return ret;
+    } else {
+        /* normal termination */
+        unsafe {
+            *destLen = destLen_val.wrapping_sub(strm.avail_out);
+        }
+        BZ2_bzDecompressEnd(&mut strm);
+        return 0 as std::os::raw::c_int;
+    };
+}
+</FUNC 3>

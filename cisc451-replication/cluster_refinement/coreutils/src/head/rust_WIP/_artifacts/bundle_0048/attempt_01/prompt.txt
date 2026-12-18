@@ -1,0 +1,275 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn diagnose_copy_fd_failure(
+    mut err: Copy_fd_status,
+    mut filename: *const libc::c_char,
+) {
+    match err as libc::c_uint {
+        1 => {
+            if 0 != 0 {
+                error(
+                    0 as libc::c_int,
+                    *__errno_location(),
+                    gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, filename),
+                );
+                if 0 as libc::c_int != 0 as libc::c_int {
+                    unreachable!();
+                } else {};
+            } else {
+                ({
+                    let __errstatus: libc::c_int = 0 as libc::c_int;
+                    error(
+                        __errstatus,
+                        *__errno_location(),
+                        gettext(
+                            b"error reading %s\0" as *const u8 as *const libc::c_char,
+                        ),
+                        quotearg_style(shell_escape_always_quoting_style, filename),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    } else {};
+                    
+                });
+                ({
+                    let __errstatus: libc::c_int = 0 as libc::c_int;
+                    error(
+                        __errstatus,
+                        *__errno_location(),
+                        gettext(
+                            b"error reading %s\0" as *const u8 as *const libc::c_char,
+                        ),
+                        quotearg_style(shell_escape_always_quoting_style, filename),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    } else {};
+                    
+                });
+            };
+        }
+        2 => {
+            if 0 != 0 {
+                error(
+                    0 as libc::c_int,
+                    *__errno_location(),
+                    gettext(
+                        b"%s: file has shrunk too much\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    quotearg_n_style_colon(
+                        0 as libc::c_int,
+                        shell_escape_quoting_style,
+                        filename,
+                    ),
+                );
+                if 0 as libc::c_int != 0 as libc::c_int {
+                    unreachable!();
+                } else {};
+            } else {
+                ({
+                    let __errstatus: libc::c_int = 0 as libc::c_int;
+                    error(
+                        __errstatus,
+                        *__errno_location(),
+                        gettext(
+                            b"%s: file has shrunk too much\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        quotearg_n_style_colon(
+                            0 as libc::c_int,
+                            shell_escape_quoting_style,
+                            filename,
+                        ),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    } else {};
+                    
+                });
+                ({
+                    let __errstatus: libc::c_int = 0 as libc::c_int;
+                    error(
+                        __errstatus,
+                        *__errno_location(),
+                        gettext(
+                            b"%s: file has shrunk too much\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        quotearg_n_style_colon(
+                            0 as libc::c_int,
+                            shell_escape_quoting_style,
+                            filename,
+                        ),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    } else {};
+                    
+                });
+            };
+        }
+        _ => {
+            __assert_fail(
+                b"0\0" as *const u8 as *const libc::c_char,
+                b"head.c\0" as *const u8 as *const libc::c_char,
+                162 as libc::c_int as libc::c_uint,
+                (*::core::mem::transmute::<
+                    &[u8; 65],
+                    &[libc::c_char; 65],
+                >(b"void diagnose_copy_fd_failure(enum Copy_fd_status, const char *)\0"))
+                    .as_ptr(),
+            );
+            'c_7166: {
+                __assert_fail(
+                    b"0\0" as *const u8 as *const libc::c_char,
+                    b"head.c\0" as *const u8 as *const libc::c_char,
+                    162 as libc::c_int as libc::c_uint,
+                    (*::core::mem::transmute::<
+                        &[u8; 65],
+                        &[libc::c_char; 65],
+                    >(
+                        b"void diagnose_copy_fd_failure(enum Copy_fd_status, const char *)\0",
+                    ))
+                        .as_ptr(),
+                );
+            };
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn copy_fd(
+    mut src_fd: libc::c_int,
+    mut n_bytes: uintmax_t,
+) -> Copy_fd_status {
+    let mut buf: [libc::c_char; 8192] = [0; 8192];
+    let buf_size: size_t = ::core::mem::size_of::<[libc::c_char; 8192]>()
+        as libc::c_ulong;
+    while (0 as libc::c_int as libc::c_ulong) < n_bytes {
+        let mut n_to_read: size_t = if buf_size < n_bytes { buf_size } else { n_bytes };
+        let mut n_read: size_t = safe_read(
+            src_fd,
+            buf.as_mut_ptr() as *mut libc::c_void,
+            n_to_read,
+        );
+        if n_read == -(1 as libc::c_int) as size_t {
+            return COPY_FD_READ_ERROR;
+        }
+        n_bytes = (n_bytes as libc::c_ulong).wrapping_sub(n_read) as uintmax_t
+            as uintmax_t;
+        if n_read == 0 as libc::c_int as libc::c_ulong
+            && n_bytes != 0 as libc::c_int as libc::c_ulong
+        {
+            return COPY_FD_UNEXPECTED_EOF;
+        }
+        xwrite_stdout(buf.as_mut_ptr(), n_read);
+    }
+    return COPY_FD_OK;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn elseek(
+    mut fd: libc::c_int,
+    mut offset: off_t,
+    mut whence: libc::c_int,
+    mut filename: *const libc::c_char,
+) -> off_t {
+    let mut new_offset: off_t = lseek(fd, offset, whence);
+    let mut buf: [libc::c_char; 21] = [0; 21];
+    if new_offset < 0 as libc::c_int as libc::c_long {
+        if 0 != 0 {
+            error(
+                0 as libc::c_int,
+                *__errno_location(),
+                gettext(
+                    if whence == 0 as libc::c_int {
+                        b"%s: cannot seek to offset %s\0" as *const u8
+                            as *const libc::c_char
+                    } else {
+                        b"%s: cannot seek to relative offset %s\0" as *const u8
+                            as *const libc::c_char
+                    },
+                ),
+                quotearg_n_style_colon(
+                    0 as libc::c_int,
+                    shell_escape_quoting_style,
+                    filename,
+                ),
+                offtostr(offset, buf.as_mut_ptr()),
+            );
+            if 0 as libc::c_int != 0 as libc::c_int {
+                unreachable!();
+            } else {};
+        } else {
+            ({
+                let __errstatus: libc::c_int = 0 as libc::c_int;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(
+                        if whence == 0 as libc::c_int {
+                            b"%s: cannot seek to offset %s\0" as *const u8
+                                as *const libc::c_char
+                        } else {
+                            b"%s: cannot seek to relative offset %s\0" as *const u8
+                                as *const libc::c_char
+                        },
+                    ),
+                    quotearg_n_style_colon(
+                        0 as libc::c_int,
+                        shell_escape_quoting_style,
+                        filename,
+                    ),
+                    offtostr(offset, buf.as_mut_ptr()),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                } else {};
+                
+            });
+            ({
+                let __errstatus: libc::c_int = 0 as libc::c_int;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(
+                        if whence == 0 as libc::c_int {
+                            b"%s: cannot seek to offset %s\0" as *const u8
+                                as *const libc::c_char
+                        } else {
+                            b"%s: cannot seek to relative offset %s\0" as *const u8
+                                as *const libc::c_char
+                        },
+                    ),
+                    quotearg_n_style_colon(
+                        0 as libc::c_int,
+                        shell_escape_quoting_style,
+                        filename,
+                    ),
+                    offtostr(offset, buf.as_mut_ptr()),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                } else {};
+                
+            });
+        };
+    }
+    return new_offset;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Make sure bits of input and output are optimlized
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

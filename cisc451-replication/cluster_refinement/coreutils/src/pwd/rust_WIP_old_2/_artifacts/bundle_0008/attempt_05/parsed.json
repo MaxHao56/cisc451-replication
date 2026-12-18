@@ -1,0 +1,19 @@
+{
+  "bundle": 8,
+  "attempt": 5,
+  "timestamp": "2026-01-12T16:54:47.153376",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:106:1: 114:2 (#0)",
+    "src/xmalloc.rs:944:1: 949:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xcharalloc(n: size_t) -> *mut libc::c_char {\n    if core::mem::size_of::<libc::c_char>() as libc::c_ulong == 1 {\n        xmalloc(n) as *mut libc::c_char\n    } else {\n        xnmalloc(n, core::mem::size_of::<libc::c_char>() as libc::c_ulong) as *mut libc::c_char\n    }\n}",
+    "pub unsafe extern \"C\" fn xstrdup(string: *const libc::c_char) -> *mut libc::c_char {\n    xmemdup(string as *const libc::c_void, strlen(string).wrapping_add(1)) as *mut libc::c_char\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

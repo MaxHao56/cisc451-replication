@@ -1,0 +1,17 @@
+{
+  "bundle": 38,
+  "attempt": 1,
+  "timestamp": "2026-01-28T05:00:39.089276",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:157:1: 162:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn x2realloc(mut p: *mut libc::c_void, mut ps: *mut size_t) -> *mut libc::c_void {\n    x2nrealloc(p, ps, 1)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

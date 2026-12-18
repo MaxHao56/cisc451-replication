@@ -1,0 +1,87 @@
+<FUNC 1>
+pub fn lil_alloc_string(str: *const std::os::raw::c_char) -> lil_value_t {
+    unsafe {
+        alloc_value(str)
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn fnc_readline(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {
+    let mut len: usize = 0;
+    let mut size: usize = 64;
+    let mut buffer: *mut std::os::raw::c_char;
+    buffer = malloc(size.try_into().unwrap()) as *mut std::os::raw::c_char;
+    let mut ch: std::os::raw::c_schar = 0;
+    let mut retval: lil_value_t = 0 as *mut _lil_value_t;
+    loop {
+        ch = fgetc(__stdinp) as std::os::raw::c_schar;
+        if ch as std::os::raw::c_int == -1 {
+            break;
+        }
+        if ch as std::os::raw::c_int == '\r' as i32 {
+            continue;
+        }
+        if ch as std::os::raw::c_int == '\n' as i32 {
+            break;
+        }
+        if len >= size {
+            size = size.wrapping_add(64);
+            buffer = realloc(buffer as *mut std::os::raw::c_void, size.try_into().unwrap()) as *mut std::os::raw::c_char;
+        }
+        *buffer.offset(len as isize) = ch as std::os::raw::c_char;
+        len = len.wrapping_add(1);
+    }
+    buffer = realloc(buffer as *mut std::os::raw::c_void, len.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;
+    *buffer.offset(len as isize) = 0;
+    retval = lil_alloc_string(buffer);
+    free(buffer as *mut std::os::raw::c_void);
+    retval
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_read(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    let mut f: *mut FILE = 0 as *mut FILE;
+    let mut size: usize = 0;
+    let mut buffer: *mut std::os::raw::c_char = 0 as *mut std::os::raw::c_char;
+    let mut r: lil_value_t = 0 as *mut _lil_value_t;
+    if argc < 1 {
+        return 0 as lil_value_t;
+    }
+
+    unsafe {
+        if (*lil).callback[2].is_some() {
+            let proc_0: lil_read_callback_proc_t =
+                std::mem::transmute::<lil_callback_proc_t, lil_read_callback_proc_t>((*lil).callback[2]);
+            buffer = proc_0.expect("non-null function pointer")(
+                lil,
+                lil_to_string(*argv.offset(0)),
+            );
+        } else {
+            f = fopen(
+                lil_to_string(*argv.offset(0)),
+                b"rb\x00" as *const u8 as *const std::os::raw::c_char,
+            );
+            if f.is_null() {
+                return 0 as lil_value_t;
+            }
+            fseek(f, 0, 2);
+            size = ftell(f) as usize;
+            fseek(f, 0, 0);
+            buffer = malloc(size.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;
+            fread(
+                buffer as *mut std::os::raw::c_void,
+                1,
+                size.try_into().unwrap(),
+                f,
+            );
+            *buffer.offset(size as isize) = 0;
+            fclose(f);
+        }
+        r = lil_alloc_string(buffer);
+        free(buffer as *mut std::os::raw::c_void);
+    }
+    r
+}
+</FUNC 3>

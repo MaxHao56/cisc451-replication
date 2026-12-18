@@ -1,0 +1,500 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> blocksort.rs:982:13
+    |
+982 |             BZ2_bz__AssertH__fail(1001);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> blocksort.rs:990:16
+    |
+990 |             if *budget < 0 {
+    |                ^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> blocksort.rs:995:33
+    |
+995 |                 *block.offset((*ptr.offset(lo as isize)).wrapping_add(d as u32) as isize),
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> blocksort.rs:995:31
+    |
+995 |                 *block.offset((*ptr.offset(lo as isize)).wrapping_add(d as u32) as isize),
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> blocksort.rs:995:18
+    |
+995 |                 *block.offset((*ptr.offset(lo as isize)).wrapping_add(d as u32) as isize),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> blocksort.rs:995:17
+    |
+995 |                 *block.offset((*ptr.offset(lo as isize)).wrapping_add(d as u32) as isize),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> blocksort.rs:996:33
+    |
+996 |                 *block.offset((*ptr.offset(hi as isize)).wrapping_add(d as u32) as isize),
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> blocksort.rs:996:31
+    |
+996 |                 *block.offset((*ptr.offset(hi as isize)).wrapping_add(d as u32) as isize),
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> blocksort.rs:996:18
+    |
+996 |                 *block.offset((*ptr.offset(hi as isize)).wrapping_add(d as u32) as isize),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> blocksort.rs:996:17
+    |
+996 |                 *block.offset((*ptr.offset(hi as isize)).wrapping_add(d as u32) as isize),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> blocksort.rs:997:33
+    |
+997 |                 *block.offset((*ptr.offset((lo + hi >> 1) as isize)).wrapping_add(d as u32) as isize),
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> blocksort.rs:997:31
+    |
+997 |                 *block.offset((*ptr.offset((lo + hi >> 1) as isize)).wrapping_add(d as u32) as isize),
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> blocksort.rs:997:18
+    |
+997 |                 *block.offset((*ptr.offset((lo + hi >> 1) as isize)).wrapping_add(d as u32) as isize),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> blocksort.rs:997:17
+    |
+997 |                 *block.offset((*ptr.offset((lo + hi >> 1) as isize)).wrapping_add(d as u32) as isize),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1008:41
+     |
+1008 |                     n = *block.offset((*ptr.offset(unLo as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1008:39
+     |
+1008 |                     n = *block.offset((*ptr.offset(unLo as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1008:26
+     |
+1008 |                     n = *block.offset((*ptr.offset(unLo as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1008:25
+     |
+1008 |                     n = *block.offset((*ptr.offset(unLo as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1010:47
+     |
+1010 |                         let mut zztmp: i32 = *ptr.offset(unLo as isize) as i32;
+     |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1010:46
+     |
+1010 |                         let mut zztmp: i32 = *ptr.offset(unLo as isize) as i32;
+     |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1011:55
+     |
+1011 |                         *ptr.offset(unLo as isize) = *ptr.offset(ltLo as isize);
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1011:54
+     |
+1011 |                         *ptr.offset(unLo as isize) = *ptr.offset(ltLo as isize);
+     |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1011:26
+     |
+1011 |                         *ptr.offset(unLo as isize) = *ptr.offset(ltLo as isize);
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1011:25
+     |
+1011 |                         *ptr.offset(unLo as isize) = *ptr.offset(ltLo as isize);
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1012:26
+     |
+1012 |                         *ptr.offset(ltLo as isize) = zztmp as u32;
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1012:25
+     |
+1012 |                         *ptr.offset(ltLo as isize) = zztmp as u32;
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1026:41
+     |
+1026 |                     n = *block.offset((*ptr.offset(unHi as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1026:39
+     |
+1026 |                     n = *block.offset((*ptr.offset(unHi as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1026:26
+     |
+1026 |                     n = *block.offset((*ptr.offset(unHi as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1026:25
+     |
+1026 |                     n = *block.offset((*ptr.offset(unHi as isize)).wrapping_add(d as u32) as isize) as i32 - med;
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1028:49
+     |
+1028 |                         let mut zztmp_0: i32 = *ptr.offset(unHi as isize) as i32;
+     |                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1028:48
+     |
+1028 |                         let mut zztmp_0: i32 = *ptr.offset(unHi as isize) as i32;
+     |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1029:55
+     |
+1029 |                         *ptr.offset(unHi as isize) = *ptr.offset(gtHi as isize);
+     |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1029:54
+     |
+1029 |                         *ptr.offset(unHi as isize) = *ptr.offset(gtHi as isize);
+     |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1029:26
+     |
+1029 |                         *ptr.offset(unHi as isize) = *ptr.offset(gtHi as isize);
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1029:25
+     |
+1029 |                         *ptr.offset(unHi as isize) = *ptr.offset(gtHi as isize);
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1030:26
+     |
+1030 |                         *ptr.offset(gtHi as isize) = zztmp_0 as u32;
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1030:25
+     |
+1030 |                         *ptr.offset(gtHi as isize) = zztmp_0 as u32;
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1043:41
+     |
+1043 |                 let mut zztmp_1: i32 = *ptr.offset(unLo as isize) as i32;
+     |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1043:40
+     |
+1043 |                 let mut zztmp_1: i32 = *ptr.offset(unLo as isize) as i32;
+     |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1044:47
+     |
+1044 |                 *ptr.offset(unLo as isize) = *ptr.offset(unHi as isize);
+     |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1044:46
+     |
+1044 |                 *ptr.offset(unLo as isize) = *ptr.offset(unHi as isize);
+     |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1044:18
+     |
+1044 |                 *ptr.offset(unLo as isize) = *ptr.offset(unHi as isize);
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1044:17
+     |
+1044 |                 *ptr.offset(unLo as isize) = *ptr.offset(unHi as isize);
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1045:18
+     |
+1045 |                 *ptr.offset(unHi as isize) = zztmp_1 as u32;
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1045:17
+     |
+1045 |                 *ptr.offset(unHi as isize) = zztmp_1 as u32;
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1064:45
+     |
+1064 |                     let mut zztmp_2: i32 = *ptr.offset(yyp1 as isize) as i32;
+     |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1064:44
+     |
+1064 |                     let mut zztmp_2: i32 = *ptr.offset(yyp1 as isize) as i32;
+     |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1065:51
+     |
+1065 |                     *ptr.offset(yyp1 as isize) = *ptr.offset(yyp2 as isize);
+     |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1065:50
+     |
+1065 |                     *ptr.offset(yyp1 as isize) = *ptr.offset(yyp2 as isize);
+     |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1065:22
+     |
+1065 |                     *ptr.offset(yyp1 as isize) = *ptr.offset(yyp2 as isize);
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1065:21
+     |
+1065 |                     *ptr.offset(yyp1 as isize) = *ptr.offset(yyp2 as isize);
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1066:22
+     |
+1066 |                     *ptr.offset(yyp2 as isize) = zztmp_2 as u32;
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1066:21
+     |
+1066 |                     *ptr.offset(yyp2 as isize) = zztmp_2 as u32;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1080:45
+     |
+1080 |                     let mut zztmp_3: i32 = *ptr.offset(yyp1_0 as isize) as i32;
+     |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1080:44
+     |
+1080 |                     let mut zztmp_3: i32 = *ptr.offset(yyp1_0 as isize) as i32;
+     |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1081:53
+     |
+1081 |                     *ptr.offset(yyp1_0 as isize) = *ptr.offset(yyp2_0 as isize);
+     |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1081:52
+     |
+1081 |                     *ptr.offset(yyp1_0 as isize) = *ptr.offset(yyp2_0 as isize);
+     |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1081:22
+     |
+1081 |                     *ptr.offset(yyp1_0 as isize) = *ptr.offset(yyp2_0 as isize);
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1081:21
+     |
+1081 |                     *ptr.offset(yyp1_0 as isize) = *ptr.offset(yyp2_0 as isize);
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> blocksort.rs:1082:22
+     |
+1082 |                     *ptr.offset(yyp2_0 as isize) = zztmp_3 as u32;
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> blocksort.rs:1082:21
+     |
+1082 |                     *ptr.offset(yyp2_0 as isize) = zztmp_3 as u32;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 62 previous errors
+

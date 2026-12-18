@@ -1,0 +1,89 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+  --> src/skipchars.rs:81:28
+   |
+81 |             return mcel_ch(*p as char, 1);
+   |                            ^^^^^^^^^^ invalid cast
+   |
+help: try casting from `u8` instead
+  --> src/skipchars.rs:81:28
+   |
+81 |             return mcel_ch(*p as char, 1);
+   |                            ^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/skipchars.rs:111:13
+    |
+108 |         mbrtoc32(
+    |         -------- arguments to this function are incorrect
+...
+111 |             lim.offset_from(p) as libc::c_long as usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/skipchars.rs:3:8
+    |
+3   |     fn mbrtoc32(
+    |        ^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+111 |             (lim.offset_from(p) as libc::c_long as usize).try_into().unwrap(),
+    |             +                                           +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/skipchars.rs:116:27
+    |
+116 |     if (usize::MAX / 2) < len {
+    |                           ^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+116 |     if (usize::MAX / 2) < len.try_into().unwrap() {
+    |                              ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/skipchars.rs:120:5
+    |
+120 |     mcel_ch(ch, len)
+    |     ^^^^^^^ --  --- expected `usize`, found `u64`
+    |             |
+    |             expected `char`, found `u32`
+    |
+note: function defined here
+   --> src/skipchars.rs:143:4
+    |
+143 | fn mcel_ch(ch: char, len: usize) -> mcel_t {
+    |    ^^^^^^^ --------  ----------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+120 |     mcel_ch(ch, len.try_into().unwrap())
+    |                    ++++++++++++++++++++
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+  --> src/skipchars.rs:98:24
+   |
+98 |         return mcel_ch(c as char, 1);
+   |                        ^^^^^^^^^ invalid cast
+   |
+help: try casting from `u8` instead
+  --> src/skipchars.rs:98:24
+   |
+98 |         return mcel_ch(c as char, 1);
+   |                        ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/skipchars.rs:149:9
+    |
+149 |         ch,
+    |         ^^ expected `u32`, found `char`
+    |
+help: you can cast a `char` to a `u32`, since a `char` always occupies 4 bytes
+    |
+149 |         ch: ch as u32,
+    |         +++    ++++++
+
+Some errors have detailed explanations: E0308, E0604.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

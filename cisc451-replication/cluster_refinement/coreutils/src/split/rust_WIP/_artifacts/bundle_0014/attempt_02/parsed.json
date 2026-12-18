@@ -1,0 +1,21 @@
+{
+  "bundle": 14,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:19:22.404451",
+  "imports_block": "",
+  "spans": [
+    "src/fd_safer.rs:8:1: 17:2 (#0)",
+    "src/split.rs:637:1: 642:2 (#0)",
+    "src/split.rs:644:1: 649:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fd_safer(mut fd: libc::c_int) -> libc::c_int {\n    if 0 <= fd && fd <= 2 {\n        let mut f = unsafe { dup_safer(fd) };\n        let mut e = unsafe { *__errno_location() };\n        unsafe { close(fd) };\n        unsafe { *__errno_location() = e };\n        fd = f;\n    }\n    fd\n}",
+    "fn __gl_setmode(mut _fd: libc::c_int, mut _mode: libc::c_int) -> libc::c_int {\n    0\n}",
+    "fn set_binary_mode(mut fd: libc::c_int, mut mode: libc::c_int) -> libc::c_int {\n    __gl_setmode(fd, mode)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

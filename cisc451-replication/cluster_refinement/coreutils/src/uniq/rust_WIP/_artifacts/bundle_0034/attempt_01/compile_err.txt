@@ -1,0 +1,85 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:103:17
+    |
+103 |         xmalloc(n) as *mut libc::c_char
+    |         ------- ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:93:8
+    |
+93  | pub fn xmalloc(s: size_t) -> *mut libc::c_void {
+    |        ^^^^^^^ ---------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+103 |         xmalloc(n.try_into().unwrap()) as *mut libc::c_char
+    |                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:105:21
+    |
+105 |         xnmalloc(n, std::mem::size_of::<libc::c_char>() as u64) as *mut libc::c_char
+    |         --------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:133:8
+    |
+133 | pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^ --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+105 |         xnmalloc(n, (std::mem::size_of::<libc::c_char>() as u64).try_into().unwrap()) as *mut libc::c_char
+    |                     +                                          +++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:122:22
+    |
+122 |     let r = unsafe { reallocarray(p, n, s) };
+    |                      ^^^^^^^^^^^^    -  - expected `u64`, found `usize`
+    |                                      |
+    |                                      expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/xmalloc.rs:6:8
+    |
+6   |     fn reallocarray(
+    |        ^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+122 |     let r = unsafe { reallocarray(p, n.try_into().unwrap(), s) };
+    |                                       ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+122 |     let r = unsafe { reallocarray(p, n, s.try_into().unwrap()) };
+    |                                          ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:171:9
+    |
+171 |     p = xreallocarray(p, n, s);
+    |         ^^^^^^^^^^^^^    -  - expected `usize`, found `u64`
+    |                          |
+    |                          expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:121:8
+    |
+121 | pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^^^^^^ --------------------  --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+171 |     p = xreallocarray(p, n.try_into().unwrap(), s);
+    |                           ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+171 |     p = xreallocarray(p, n, s.try_into().unwrap());
+    |                              ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

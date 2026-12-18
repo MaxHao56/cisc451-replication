@@ -1,0 +1,64 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn hm_destroy(mut hm: *mut hashmap_t) {
+    let mut i: size_t = 0;
+    let mut j: size_t = 0;
+    i = 0 as std::os::raw::c_int as size_t;
+    while i < 256 as std::os::raw::c_int as std::os::raw::c_ulong {
+        j = 0 as std::os::raw::c_int as size_t;
+        while j < (*hm).cell[i as usize].c {
+            free((*(*hm).cell[i as usize].e.offset(j as isize)).k as
+                     *mut std::os::raw::c_void);
+            j = j.wrapping_add(1)
+        }
+        free((*hm).cell[i as usize].e as *mut std::os::raw::c_void);
+        i = i.wrapping_add(1)
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn lil_free(mut lil: lil_t) {
+    let mut i: size_t = 0;
+    if lil.is_null() { return }
+    free((*lil).err_msg as *mut std::os::raw::c_void);
+    lil_free_value((*lil).empty);
+    while !(*lil).env.is_null() {
+        let mut next: lil_env_t = (*(*lil).env).parent;
+        lil_free_env((*lil).env);
+        (*lil).env = next
+    }
+    i = 0 as std::os::raw::c_int as size_t;
+    while i < (*lil).cmds {
+        if !(**(*lil).cmd.offset(i as isize)).argnames.is_null() {
+            lil_free_list((**(*lil).cmd.offset(i as isize)).argnames);
+        }
+        lil_free_value((**(*lil).cmd.offset(i as isize)).code);
+        free((**(*lil).cmd.offset(i as isize)).name as *mut std::os::raw::c_void);
+        free(*(*lil).cmd.offset(i as isize) as *mut std::os::raw::c_void);
+        i = i.wrapping_add(1)
+    }
+    hm_destroy(&mut (*lil).cmdmap);
+    free((*lil).cmd as *mut std::os::raw::c_void);
+    free((*lil).dollarprefix as *mut std::os::raw::c_void);
+    free((*lil).catcher as *mut std::os::raw::c_void);
+    free(lil as *mut std::os::raw::c_void);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn lil_set_data(mut lil: lil_t,
+                                      mut data: *mut std::os::raw::c_void) {
+    (*lil).data = data;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

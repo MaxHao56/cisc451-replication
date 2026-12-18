@@ -1,0 +1,7 @@
+<FUNC 1>
+static mut FILE_NAME: *const libc::c_char = std::ptr::null();
+
+pub unsafe extern "C" fn close_stdout_set_file_name(mut file: *const libc::c_char) {
+    FILE_NAME = file;
+}
+</FUNC 1>

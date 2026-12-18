@@ -1,0 +1,21 @@
+{
+  "bundle": 56,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:04:10.963715",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:520:1: 541:2 (#0)",
+    "lil.rs:543:1: 547:2 (#0)",
+    "lil.rs:504:1: 518:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_append_string_len(mut val: &mut lil_value_t, s: *const i8, len: usize) -> i32 {\n    if s.is_null() || unsafe { *s.offset(0) == 0 } {\n        return 1;\n    }\n\n    let new = unsafe {\n        realloc(\n            (*val).d as *mut std::ffi::c_void,\n            ((*val).l).wrapping_add(len as u64).wrapping_add(1) as _,\n        ) as *mut i8\n    };\n\n    if new.is_null() {\n        return 0;\n    }\n\n    unsafe {\n        memcpy(\n            new.offset((*val).l as isize) as *mut std::ffi::c_void,\n            s as *const std::ffi::c_void,\n            (len as u64).wrapping_add(1),\n        );\n    }\n\n    (*val).d = new as *mut std::ffi::c_void;\n    (*val).l = ((*val).l).wrapping_add(len as u64);\n    1\n}",
+    "pub fn lil_append_string(mut val: &mut lil_value_t, s: *const i8) -> i32 {\n    let len = unsafe { strlen(s) };\n    lil_append_string_len(val, s, len as usize)\n}",
+    "pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {\n    let new = unsafe {\n        realloc(\n            (*val).d as *mut std::ffi::c_void,\n            ((*val).l).wrapping_add(2) as _,\n        ) as *mut i8\n    };\n\n    if new.is_null() {\n        return 0;\n    }\n\n    unsafe {\n        let fresh4 = (*val).l;\n        (*val).l = ((*val).l).wrapping_add(1);\n        *new.offset(fresh4 as isize) = ch;\n        *new.offset((*val).l as isize) = 0;\n    }\n\n    (*val).d = new as *mut std::ffi::c_void;\n    1\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

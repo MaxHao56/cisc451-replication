@@ -1,0 +1,41 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/argmatch.rs:214:54
+    |
+214 |                 (vallist as *const libc::c_char).add(valsize.wrapping_mul(i))
+    |                                                  --- ^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                  |
+    |                                                  arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/const_ptr.rs:871:25
+    |
+871 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+214 |                 (vallist as *const libc::c_char).add(valsize.wrapping_mul(i).try_into().unwrap())
+    |                                                                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/argmatch.rs:224:61
+    |
+224 |             last_val = (vallist as *const libc::c_char).add(valsize.wrapping_mul(i));
+    |                                                         --- ^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                         |
+    |                                                         arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/const_ptr.rs:871:25
+    |
+871 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+224 |             last_val = (vallist as *const libc::c_char).add(valsize.wrapping_mul(i).try_into().unwrap());
+    |                                                                                    ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

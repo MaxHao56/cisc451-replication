@@ -1,0 +1,10 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: only foreign or `unsafe extern "C"` functions may be C-variadic
+  --> src/fcntl.rs:19:40
+   |
+19 | pub fn rpl_fcntl(fd: i32, action: i32, args: ...) -> i32 {
+   |                                        ^^^^^^^^^
+
+error: could not compile `rust` due to previous error
+

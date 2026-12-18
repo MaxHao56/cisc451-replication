@@ -1,0 +1,247 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `cmdmap` on type `*mut _lil_t`
+   --> lil.rs:731:33
+    |
+731 |     unsafe { hm_get(&mut (*lil).cmdmap, name) as lil_func_t }
+    |                          -------^^^^^^
+    |                          |
+    |                          help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmdmap`
+
+error[E0308]: mismatched types
+   --> lil.rs:737:20
+    |
+737 |     cmd = find_cmd(lil, name);
+    |           -------- ^^^
+    |           |        |
+    |           |        expected `&mut *mut _lil_t`, found *-ptr
+    |           |        help: consider mutably borrowing here: `&mut lil`
+    |           arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_t`
+                     found raw pointer `*mut _lil_t`
+note: function defined here
+   --> lil.rs:730:4
+    |
+730 | fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {
+    |    ^^^^^^^^ ---------------  ---------------------------------
+
+error[E0609]: no field `cmds` on type `*mut _lil_t`
+   --> lil.rs:773:44
+    |
+773 |     let mut index: usize = unsafe { (*lil).cmds };
+    |                                     -------^^^^
+    |                                     |
+    |                                     help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmds`
+
+error[E0609]: no field `cmds` on type `*mut _lil_t`
+   --> lil.rs:775:31
+    |
+775 |     while i < unsafe { (*lil).cmds } {
+    |                        -------^^^^
+    |                        |
+    |                        help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmds`
+
+error[E0609]: no field `cmd` on type `*mut _lil_t`
+   --> lil.rs:776:29
+    |
+776 |         if unsafe { *(*lil).cmd.offset(i as isize) } == cmd {
+    |                      -------^^^
+    |                      |
+    |                      help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmd`
+
+error[E0609]: no field `cmds` on type `*mut _lil_t`
+   --> lil.rs:783:33
+    |
+783 |     if index == unsafe { (*lil).cmds } {
+    |                          -------^^^^
+    |                          |
+    |                          help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmds`
+
+error[E0609]: no field `cmdmap` on type `*mut _lil_t`
+   --> lil.rs:787:28
+    |
+787 |         hm_put(&mut (*lil).cmdmap, (*cmd).name, 0 as *mut std::os::raw::c_void);
+    |                     -------^^^^^^
+    |                     |
+    |                     help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmdmap`
+
+error[E0609]: no field `cmds` on type `*mut _lil_t`
+   --> lil.rs:795:21
+    |
+795 |     unsafe { (*lil).cmds = (*lil).cmds.wrapping_sub(1) };
+    |              -------^^^^
+    |              |
+    |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmds`
+
+error[E0609]: no field `cmds` on type `*mut _lil_t`
+   --> lil.rs:795:35
+    |
+795 |     unsafe { (*lil).cmds = (*lil).cmds.wrapping_sub(1) };
+    |                            -------^^^^
+    |                            |
+    |                            help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmds`
+
+error[E0609]: no field `cmds` on type `*mut _lil_t`
+   --> lil.rs:797:31
+    |
+797 |     while i < unsafe { (*lil).cmds } {
+    |                        -------^^^^
+    |                        |
+    |                        help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmds`
+
+error[E0609]: no field `cmd` on type `*mut _lil_t`
+   --> lil.rs:799:21
+    |
+799 |             *(*lil).cmd.offset(i as isize) = *(*lil).cmd.offset(i.wrapping_add(1) as isize);
+    |              -------^^^
+    |              |
+    |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmd`
+
+error[E0609]: no field `cmd` on type `*mut _lil_t`
+   --> lil.rs:799:54
+    |
+799 |             *(*lil).cmd.offset(i as isize) = *(*lil).cmd.offset(i.wrapping_add(1) as isize);
+    |                                               -------^^^
+    |                                               |
+    |                                               help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmd`
+
+error[E0308]: mismatched types
+    --> lil.rs:1300:26
+     |
+1300 |                 find_cmd(lil,
+     |                 -------- ^^^
+     |                 |        |
+     |                 |        expected `&mut *mut _lil_t`, found *-ptr
+     |                 |        help: consider mutably borrowing here: `&mut lil`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:730:4
+     |
+730  | fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {
+     |    ^^^^^^^^ ---------------  ---------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1480:40
+     |
+1480 |     let mut cmd: lil_func_t = find_cmd(lil, funcname);
+     |                               -------- ^^^
+     |                               |        |
+     |                               |        expected `&mut *mut _lil_t`, found *-ptr
+     |                               |        help: consider mutably borrowing here: `&mut lil`
+     |                               arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:730:4
+     |
+730  | fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {
+     |    ^^^^^^^^ ---------------  ---------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2799:21
+     |
+2799 |         if find_cmd(lil, name).is_null() {
+     |            -------- ^^^
+     |            |        |
+     |            |        expected `&mut *mut _lil_t`, found *-ptr
+     |            |        help: consider mutably borrowing here: `&mut lil`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:730:4
+     |
+730  | fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {
+     |    ^^^^^^^^ ---------------  ---------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3210:22
+     |
+3210 |             find_cmd(lil,
+     |             -------- ^^^
+     |             |        |
+     |             |        expected `&mut *mut _lil_t`, found *-ptr
+     |             |        help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:730:4
+     |
+730  | fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {
+     |    ^^^^^^^^ ---------------  ---------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3222:22
+     |
+3222 |             find_cmd(lil,
+     |             -------- ^^^
+     |             |        |
+     |             |        expected `&mut *mut _lil_t`, found *-ptr
+     |             |        help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:730:4
+     |
+730  | fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {
+     |    ^^^^^^^^ ---------------  ---------------------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3436:13
+     |
+3436 |             lil_set_error_at(lil, &mut *lil, msg);
+     |             ^^^^^^^^^^^^^^^^ ---  --------- expected `u64`, found `&mut *mut _lil_t`
+     |                              |
+     |                              expected struct `_lil_t`, found *-ptr
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+     = note:           expected type `u64`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1552:26
+     |
+1552 | pub unsafe extern "C" fn lil_set_error_at(mut lil: lil_t, mut pos: size_t,
+     |                          ^^^^^^^^^^^^^^^^ --------------  ---------------
+1553 |                                           mut msg: *const std::os::raw::c_char) {
+     |                                           ------------------------------------
+
+error[E0609]: no field `cmdmap` on type `*mut _lil_t`
+    --> lil.rs:3444:32
+     |
+3444 |             hm_put(&mut (*lil).cmdmap, oldname, 0 as *mut std::os::raw::c_void);
+     |                         -------^^^^^^
+     |                         |
+     |                         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmdmap`
+
+error[E0609]: no field `cmdmap` on type `*mut _lil_t`
+    --> lil.rs:3445:32
+     |
+3445 |             hm_put(&mut (*lil).cmdmap, newname, func as *mut std::os::raw::c_void);
+     |                         -------^^^^^^
+     |                         |
+     |                         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmdmap`
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r mut *mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_rename}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4737:23
+     |
+4737 |                    Some(fnc_rename as
+     |  _______________________^
+4738 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4739 | |                                                _: *mut lil_value_t)
+4740 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 21 previous errors
+

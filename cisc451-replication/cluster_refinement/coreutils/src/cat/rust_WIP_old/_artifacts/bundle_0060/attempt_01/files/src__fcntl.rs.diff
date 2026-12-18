@@ -1,0 +1,18 @@
+--- src/fcntl.rs.old
++++ src/fcntl.rs
+@@ -193,11 +193,11 @@
+     }
+     return result;
+ }
+-unsafe extern "C" fn run_static_initializers() {
+-    have_dupfd_cloexec = if 0 as libc::c_int != 0 {
+-        -(1 as libc::c_int)
++fn run_static_initializers() {
++    have_dupfd_cloexec = if false {
++        -1
+     } else {
+-        0 as libc::c_int
++        0
+     };
+ }
+ #[used]

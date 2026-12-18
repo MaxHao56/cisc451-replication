@@ -1,0 +1,27 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_atr_start(options: *const f64) -> i32 {
+    (*options.offset(0)) as i32 - 1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_abs_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn ti_abs(size: i32,
+                                inputs: *const *const f64,
+                                options: *const f64,
+                                outputs: *const *mut f64)
+                                -> i32 {
+    let in1 = *inputs.offset(0) as *const f64;
+    let output = *outputs.offset(0) as *mut f64;
+
+    for i in 0..size {
+        *output.offset(i as isize) = fabs(*in1.offset(i as isize));
+    }
+    0
+}
+</FUNC 3>

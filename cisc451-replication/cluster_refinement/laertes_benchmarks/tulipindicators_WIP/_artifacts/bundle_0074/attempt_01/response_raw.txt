@@ -1,0 +1,54 @@
+<FUNC 1>
+pub fn ti_kvo_start(options: *const f64) -> i32 {
+    1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_wad(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let high: *const f64 = *inputs.offset(0);
+        let low: *const f64 = *inputs.offset(1);
+        let close: *const f64 = *inputs.offset(2);
+
+        if size <= ti_wad_start(options) {
+            return 0;
+        }
+
+        let mut output: *mut f64 = *outputs.offset(0);
+        let mut sum: f64 = 0.0;
+        let mut yc: f64 = *close.offset(0);
+
+        for i in 1..size {
+            let c: f64 = *close.offset(i as isize);
+
+            if c > yc {
+                sum += c - if yc < *low.offset(i as isize) { yc } else { *low.offset(i as isize) };
+            } else if c < yc {
+                sum += c - if yc > *high.offset(i as isize) { yc } else { *high.offset(i as isize) };
+            }
+
+            *output = sum;
+            output = output.offset(1);
+            yc = *close.offset(i as isize);
+        }
+
+        if output.offset_from(*outputs.offset(0)) as i64 != (size - ti_wad_start(options)) as i64 {
+            __assert_rtn(
+                (b"ti_wad\x00" as *const u8).cast(),
+                (b"indicators/wad.c\x00" as *const u8).cast(),
+                66,
+                (b"output - outputs[0] == size - ti_wad_start(options)\x00" as *const u8).cast(),
+            );
+        }
+
+        0
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_wad_start(options: *const f64) -> i32 {
+    1
+}
+</FUNC 3>

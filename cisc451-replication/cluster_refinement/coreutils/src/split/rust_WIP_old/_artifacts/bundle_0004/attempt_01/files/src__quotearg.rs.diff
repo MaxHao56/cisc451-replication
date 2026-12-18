@@ -1,0 +1,20 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1203,13 +1203,13 @@
+     mut argsize: size_t,
+     mut o: *const quoting_options,
+ ) -> size_t {
+-    let mut p: *const quoting_options = if !o.is_null() {
++    let p: *const quoting_options = if !o.is_null() {
+         o
+     } else {
+-        &mut default_quoting_options as *mut quoting_options as *const quoting_options
++        &default_quoting_options
+     };
+-    let mut e: libc::c_int = *__errno_location();
+-    let mut r: size_t = quotearg_buffer_restyled(
++    let e: libc::c_int = *__errno_location();
++    let r: size_t = quotearg_buffer_restyled(
+         buffer,
+         buffersize,
+         arg,

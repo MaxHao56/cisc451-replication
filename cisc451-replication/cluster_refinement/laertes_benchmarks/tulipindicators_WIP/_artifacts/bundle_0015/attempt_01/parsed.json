@@ -1,0 +1,21 @@
+{
+  "bundle": 15,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:20:59.256324",
+  "imports_block": "",
+  "spans": [
+    "indicators/msw.rs:38:1: 41:2 (#0)",
+    "indicators/marketfi.rs:30:1: 33:2 (#0)",
+    "indicators/msw.rs:43:1: 128:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_msw_start(options: &[f64]) -> i32 {\n    options[0] as i32\n}",
+    "pub fn ti_marketfi_start(options: &[f64]) -> i32 {\n    0\n}",
+    "pub fn ti_msw(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let input = inputs[0];\n    let sine = &mut outputs[0];\n    let lead = &mut outputs[1];\n    let period = options[0] as i32;\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_msw_start(options) {\n        return 0;\n    }\n\n    let pi = 3.1415926f64;\n    let tpi = 2.0 * pi;\n    let mut weight: f64;\n    let mut phase: f64;\n    let mut rp: f64;\n    let mut ip: f64;\n\n    let start_index = ti_msw_start(options) as usize;\n\n    for i in start_index..size as usize {\n        rp = 0.0;\n        ip = 0.0;\n\n        for j in 0..period as usize {\n            weight = input[i - j];\n            rp = rp + cos(tpi * j as f64 / period as f64) * weight;\n            ip = ip + sin(tpi * j as f64 / period as f64) * weight;\n        }\n\n        phase = if fabs(rp) > 0.001 {\n            atan(ip / rp)\n        } else {\n            tpi / 2.0\n                * if ip < 0.0 {\n                    -1.0\n                } else {\n                    1.0\n                }\n        };\n\n        if rp < 0.0 {\n            phase += pi;\n        }\n        phase += pi / 2.0;\n        if phase < 0.0 {\n            phase += tpi;\n        }\n        if phase > tpi {\n            phase -= tpi;\n        }\n\n        sine[i - start_index] = sin(phase);\n        lead[i - start_index] = sin(phase + pi / 4.0);\n    }\n\n    assert_eq!(sine.len(), (size as usize) - start_index);\n    assert_eq!(lead.len(), (size as usize) - start_index);\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

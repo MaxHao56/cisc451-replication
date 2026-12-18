@@ -1,0 +1,29 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:100:44
+    |
+100 |         if !d.is_null() && direxists(d) != 0 {
+    |                                            ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:102:57
+    |
+102 |         } else if !(!dir.is_null() && direxists(dir) != 0) {
+    |                                                         ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:108:72
+    |
+108 |         if direxists(b"/tmp\0" as *const u8 as *const libc::c_char) != 0 {
+    |                                                                        ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:114:76
+    |
+114 |             && direxists(b"/tmp\0" as *const u8 as *const libc::c_char) != 0
+    |                                                                            ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

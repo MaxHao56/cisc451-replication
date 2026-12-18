@@ -1,0 +1,62 @@
+<FUNC 1>
+fn mcel_ch(ch: char, len: usize) -> mcel_t {
+    assert!(len > 0);
+    assert!(len <= MCEL_LEN_MAX as usize);
+    assert!(ch as u32 <= MCEL_CHAR_MAX as u32);
+
+    mcel_t {
+        ch: ch as u32,
+        err: 0,
+        len: len as u8,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mcel_scan(p: *const i8, lim: *const i8) -> mcel_t {
+    let c = unsafe { *p };
+    if mcel_isbasic(c) {
+        return mcel_ch(c as u8 as char, 1);
+    }
+
+    let mut mbs = mbstate_t {
+        __count: 0,
+        __value: C2RustUnnamed { __wch: 0 },
+    };
+
+    let mut ch: char32_t = 0;
+    let len = unsafe {
+        mbrtoc32(
+            &mut ch,
+            p,
+            (lim.offset_from(p) as libc::c_long as usize).try_into().unwrap(),
+            &mut mbs,
+        )
+    };
+
+    if (usize::MAX / 2) < len.try_into().unwrap() {
+        return mcel_err(c as u8);
+    }
+
+    mcel_ch(ch, len.try_into().unwrap())
+}
+</FUNC 2>
+
+<FUNC 3>
+fn mcel_scant(p: *const i8, terminator: i8) -> mcel_t {
+    unsafe {
+        if mcel_isbasic(*p) {
+            return mcel_ch(*p as u8 as char, 1);
+        }
+
+        let mut lim = p.offset(1);
+        let mut i = 0;
+        while i < MCEL_LEN_MAX as i32 - 1 {
+            lim = lim.offset(((*lim as i32 != terminator as i32) as i32) as isize);
+            i += 1;
+        }
+
+        mcel_scan(p, lim)
+    }
+}
+</FUNC 3>

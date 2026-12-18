@@ -1,0 +1,49 @@
+<FUNC 1>
+pub unsafe extern "C" fn rpl_mbrtoc32(
+    mut pwc: *mut char32_t,
+    mut s: *const libc::c_char,
+    mut n: size_t,
+    mut ps: *mut mbstate_t,
+) -> size_t {
+    if s.is_null() {
+        pwc = std::ptr::null_mut();
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1 as libc::c_int as size_t;
+    }
+    if ps.is_null() {
+        ps = &mut internal_state;
+    }
+    let mut ret: size_t = mbrtoc32(pwc, s, n, ps);
+    if ret < (-(3 as libc::c_int) as size_t) && mbsinit(ps) == 0 {
+        mbszero(ps);
+    }
+    if ret == (-(3 as libc::c_int) as size_t) {
+        abort();
+    }
+    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 as libc::c_int as libc::c_ulong
+        && !hard_locale(0 as libc::c_int)
+    {
+        if !pwc.is_null() {
+            *pwc = *s as libc::c_uchar as char32_t;
+        }
+        return 1 as libc::c_int as size_t;
+    }
+    return ret;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn fd_safer_flag(
+    mut fd: libc::c_int,
+    mut flag: libc::c_int,
+) -> libc::c_int {
+    if 0 as libc::c_int <= fd && fd <= 2 as libc::c_int {
+        let mut f: libc::c_int = dup_safer_flag(fd, flag);
+        let mut e: libc::c_int = *__errno_location();
+        close(fd);
+        *__errno_location() = e;
+        fd = f;
+    }
+    return fd;
+}
+</FUNC 2>

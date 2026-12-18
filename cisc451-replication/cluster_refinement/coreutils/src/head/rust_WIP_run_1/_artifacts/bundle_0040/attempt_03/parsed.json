@@ -1,0 +1,21 @@
+{
+  "bundle": 40,
+  "attempt": 3,
+  "timestamp": "2026-02-13T20:06:40.815717",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:310:1: 328:2 (#0)",
+    "src/quotearg.rs:1610:1: 1612:2 (#0)",
+    "src/version_etc.rs:298:1: 308:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn emit_bug_reporting_address() {\n    let out = unsafe { stdout };\n    unsafe {\n        fputs_unlocked(b\"\\n\\0\".as_ptr() as *const libc::c_char, out);\n        printf(\n            gettext(b\"Report bugs to: %s\\n\\0\".as_ptr() as *const libc::c_char),\n            b\"bug-coreutils@gnu.org\\0\".as_ptr() as *const libc::c_char,\n        );\n        printf(\n            gettext(b\"%s home page: <%s>\\n\\0\".as_ptr() as *const libc::c_char),\n            b\"GNU coreutils\\0\".as_ptr() as *const libc::c_char,\n            b\"https://www.gnu.org/software/coreutils/\\0\".as_ptr() as *const libc::c_char,\n        );\n        printf(\n            gettext(\n                b\"General help using GNU software: <%s>\\n\\0\".as_ptr() as *const libc::c_char,\n            ),\n            b\"https://www.gnu.org/gethelp/\\0\".as_ptr() as *const libc::c_char,\n        );\n    }\n}",
+    "pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {\n    unsafe { quote_n(0, arg) }\n}",
+    "use core::ffi::VaList;\n\npub unsafe extern \"C\" fn version_etc(\n    mut stream: *mut FILE,\n    mut command_name: *const libc::c_char,\n    mut package: *const libc::c_char,\n    mut version: *const libc::c_char,\n    mut args: ...\n) {\n    let authors = args.clone();\n    version_etc_va(stream, command_name, package, version, authors);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

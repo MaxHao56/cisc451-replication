@@ -1,0 +1,43 @@
+<FUNC 1>
+pub fn close_stream(stream: *mut FILE) -> libc::c_int {
+    let some_pending: bool = unsafe { __fpending(stream) != 0 as libc::c_int as libc::c_ulong };
+    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 as libc::c_int };
+    let fclose_fail: bool = unsafe { rpl_fclose(stream) != 0 as libc::c_int };
+    if prev_fail as libc::c_int != 0
+        || fclose_fail as libc::c_int != 0
+            && (some_pending as libc::c_int != 0
+                || unsafe { *__errno_location() != 9 as libc::c_int })
+    {
+        if !fclose_fail {
+            unsafe { *__errno_location() = 0 as libc::c_int };
+        }
+        return -(1 as libc::c_int);
+    }
+    0 as libc::c_int
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_isalnum(c: libc::c_int) -> bool {
+    match c {
+        48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 97 | 98 | 99 | 100 | 101 | 102
+        | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110 | 111 | 112 | 113 | 114 | 115
+        | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72
+        | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88
+        | 89 | 90 => true,
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isalpha(c: libc::c_int) -> bool {
+    match c {
+        97 | 98 | 99 | 100 | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110
+        | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 65 | 66
+        | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80 | 81 | 82
+        | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 => true,
+        _ => false,
+    }
+}
+</FUNC 3>

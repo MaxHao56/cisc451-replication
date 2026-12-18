@@ -1,0 +1,12 @@
+--- src/version_etc.rs.old
++++ src/version_etc.rs
+@@ -297,8 +297,7 @@
+     mut version: *const libc::c_char,
+     mut args: ...
+ ) {
+-    let mut authors: ::core::ffi::VaListImpl;
+-    authors = args.clone();
++    let authors = args.clone();
+     version_etc_va(stream, command_name, package, version, authors.as_va_list());
+ }
+ #[no_mangle]

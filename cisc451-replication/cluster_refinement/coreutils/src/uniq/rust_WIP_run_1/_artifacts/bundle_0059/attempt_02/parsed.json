@@ -1,0 +1,19 @@
+{
+  "bundle": 59,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:33:04.567288",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:108:1: 114:2 (#0)",
+    "src/quotearg.rs:104:1: 106:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mbszero(ps: &mut mbstate_t) {\n    let ps_ptr = ps as *mut mbstate_t as *mut u8;\n    let size = ::core::mem::size_of::<mbstate_t>();\n    unsafe {\n        ps_ptr.write_bytes(0, size);\n    }\n}",
+    "fn c32isprint(wc: wint_t) -> libc::c_int {\n    iswprint(wc)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,473 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1316:8
+     |
+1316 |     if filter_command.is_null() {
+     |        ^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1317:12
+     |
+1317 |         if verbose {
+     |            ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1385:17
+     |
+1385 | /                 error(
+1386 | |                     1,
+1387 | |                     unsafe { *__errno_location() },
+1388 | |                     unsafe { gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char) },
+1389 | |                     unsafe { quotearg_style(shell_escape_always_quoting_style, name) },
+1390 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1393:24
+     |
+1393 |         if psame_inode(&mut in_stat_buf, &mut out_stat_buf) {
+     |                        ^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1408:17
+     |
+1408 | /                 error(
+1409 | |                     1,
+1410 | |                     0,
+1411 | |                     unsafe { gettext(b"%s would overwrite input; aborting\0" as *const u8 as *const libc::c_char) },
+1412 | |                     unsafe { quotearg_style(shell_escape_always_quoting_style, name) },
+1413 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1437:17
+     |
+1437 | /                 error(
+1438 | |                     1,
+1439 | |                     unsafe { *__errno_location() },
+1440 | |                     unsafe { gettext(b"%s: error truncating\0" as *const u8 as *const libc::c_char) },
+1441 | |                     unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, name) },
+1442 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1469:17
+     |
+1469 | /                 error(
+1470 | |                     1,
+1471 | |                     unsafe { *__errno_location() },
+1472 | |                     unsafe { gettext(b"failed to set FILE environment variable\0" as *const u8 as *const libc::c_char) },
+1473 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1476:12
+     |
+1476 |         if verbose {
+     |            ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1504:17
+     |
+1504 | /                 error(
+1505 | |                     1,
+1506 | |                     unsafe { *__errno_location() },
+1507 | |                     unsafe { gettext(b"failed to create pipe\0" as *const u8 as *const libc::c_char) },
+1508 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1515:23
+     |
+1515 |             while j < n_open_pipes {
+     |                       ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1529:25
+     |
+1529 | /                         error(
+1530 | |                             1,
+1531 | |                             unsafe { *__errno_location() },
+1532 | |                             unsafe { gettext(b"closing prior pipe\0" as *const u8 as *const libc::c_char) },
+1533 | |                         );
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1551:21
+     |
+1551 | /                     error(
+1552 | |                         1,
+1553 | |                         unsafe { *__errno_location() },
+1554 | |                         unsafe { gettext(b"closing output pipe\0" as *const u8 as *const libc::c_char) },
+1555 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1572:25
+     |
+1572 | /                         error(
+1573 | |                             1,
+1574 | |                             unsafe { *__errno_location() },
+1575 | |                             unsafe { gettext(b"moving input pipe\0" as *const u8 as *const libc::c_char) },
+1576 | |                         );
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1592:25
+     |
+1592 | /                         error(
+1593 | |                             1,
+1594 | |                             unsafe { *__errno_location() },
+1595 | |                             unsafe { gettext(b"closing input pipe\0" as *const u8 as *const libc::c_char) },
+1596 | |                         );
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1600:16
+     |
+1600 |             if default_SIGPIPE {
+     |                ^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1632:21
+     |
+1632 |                     filter_command,
+     |                     ^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1627:17
+     |
+1627 | /                 error(
+1628 | |                     1,
+1629 | |                     unsafe { *__errno_location() },
+1630 | |                     unsafe { gettext(b"failed to run command: \"%s -c %s\"\0" as *const u8 as *const libc::c_char) },
+1631 | |                     shell_prog,
+1632 | |                     filter_command,
+1633 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1649:17
+     |
+1649 | /                 error(
+1650 | |                     1,
+1651 | |                     unsafe { *__errno_location() },
+1652 | |                     unsafe { gettext(b"fork system call failed\0" as *const u8 as *const libc::c_char) },
+1653 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1670:17
+     |
+1670 | /                 error(
+1671 | |                     1,
+1672 | |                     unsafe { *__errno_location() },
+1673 | |                     unsafe { gettext(b"failed to close input pipe\0" as *const u8 as *const libc::c_char) },
+1674 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1677:9
+     |
+1677 |         filter_pid = child_pid;
+     |         ^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1678:12
+     |
+1678 |         if n_open_pipes as libc::c_long == open_pipes_alloc {
+     |            ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1678:44
+     |
+1678 |         if n_open_pipes as libc::c_long == open_pipes_alloc {
+     |                                            ^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1679:13
+     |
+1679 | /             open_pipes = unsafe {
+1680 | |                 xpalloc(
+1681 | |                     open_pipes as *mut libc::c_void,
+1682 | |                     &mut open_pipes_alloc,
+...    |
+1692 | |                 ) as *mut libc::c_int
+1693 | |             };
+     | |_____________^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1695:23
+     |
+1695 |         let fresh15 = n_open_pipes;
+     |                       ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1696:24
+     |
+1696 |         n_open_pipes = n_open_pipes + 1;
+     |                        ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1696:9
+     |
+1696 |         n_open_pipes = n_open_pipes + 1;
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1725:13
+     |
+1725 | /             error(
+1726 | |                 1,
+1727 | |                 unsafe { *__errno_location() },
+1728 | |                 unsafe { b"%s\0" as *const u8 as *const libc::c_char },
+1729 | |                 unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, name) },
+1730 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1750:17
+     |
+1750 | /                 error(
+1751 | |                     1,
+1752 | |                     unsafe { *__errno_location() },
+1753 | |                     unsafe { b"%s\0" as *const u8 as *const libc::c_char },
+1754 | |                     unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, name) },
+1755 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1760:19
+     |
+1760 |         while j < n_open_pipes {
+     |                   ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1762:17
+     |
+1762 |                 n_open_pipes -= 1;
+     |                 ^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1789:17
+     |
+1789 | /                 error(
+1790 | |                     1,
+1791 | |                     unsafe { *__errno_location() },
+1792 | |                     unsafe { gettext(b"waiting for child process\0" as *const u8 as *const libc::c_char) },
+1793 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1835:25
+     |
+1835 |                         filter_command,
+     |                         ^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1829:21
+     |
+1829 | /                     error(
+1830 | |                         sig + 128,
+1831 | |                         0,
+1832 | |                         unsafe { gettext(b"with FILE=%s, signal %s from command: %s\0" as *const u8 as *const libc::c_char) },
+...    |
+1835 | |                         filter_command,
+1836 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1868:25
+     |
+1868 |                         filter_command,
+     |                         ^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1862:21
+     |
+1862 | /                     error(
+1863 | |                         ex,
+1864 | |                         0,
+1865 | |                         unsafe { gettext(b"with FILE=%s, exit %d from command: %s\0" as *const u8 as *const libc::c_char) },
+...    |
+1868 | |                         filter_command,
+1869 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1887:17
+     |
+1887 | /                 error(
+1888 | |                     1,
+1889 | |                     0,
+1890 | |                     unsafe { gettext(b"unknown status from command (0x%X)\0" as *const u8 as *const libc::c_char) },
+1891 | |                     (wstatus as libc::c_uint).wrapping_add(0),
+1892 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1903:42
+     |
+1903 |         if bp.is_null() && bytes == 0 && elide_empty_files {
+     |                                          ^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1906:34
+     |
+1906 |         closeout(0 as *mut FILE, output_desc, filter_pid, outfile);
+     |                                  ^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1906:47
+     |
+1906 |         closeout(0 as *mut FILE, output_desc, filter_pid, outfile);
+     |                                               ^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1906:59
+     |
+1906 |         closeout(0 as *mut FILE, output_desc, filter_pid, outfile);
+     |                                                           ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1907:9
+     |
+1907 |         next_file_name();
+     |         ^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1908:30
+     |
+1908 |         output_desc = create(outfile);
+     |                              ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1908:9
+     |
+1908 |         output_desc = create(outfile);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:1909:12
+     |
+1909 |         if output_desc < 0 {
+     |            ^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1925:17
+     |
+1925 | /                 error(
+1926 | |                     1,
+1927 | |                     unsafe { *__errno_location() },
+1928 | |                     unsafe { b"%s\0" as *const u8 as *const libc::c_char },
+1929 | |                     unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, outfile) },
+1930 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:1955:17
+     |
+1955 | /                 error(
+1956 | |                     1,
+1957 | |                     unsafe { *__errno_location() },
+1958 | |                     unsafe { b"%s\0" as *const u8 as *const libc::c_char },
+1959 | |                     unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, outfile) },
+1960 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 46 previous errors
+

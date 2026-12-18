@@ -1,0 +1,24 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1255:26
+     |
+1255 |       let bufsize: usize = unsafe {
+     |  __________________-----___^
+     | |                  |
+     | |                  expected due to this
+1256 | |         quotearg_buffer_restyled(
+1257 | |             0 as *mut libc::c_char,
+1258 | |             0,
+...    |
+1267 | |     }
+1268 | |     .wrapping_add(1);
+     | |____________________^ expected `usize`, found `u64`
+     |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1268 |     .wrapping_add(1).try_into().unwrap();
+     |                     ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

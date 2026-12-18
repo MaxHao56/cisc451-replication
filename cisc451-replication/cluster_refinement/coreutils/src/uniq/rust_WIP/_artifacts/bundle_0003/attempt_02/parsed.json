@@ -1,0 +1,19 @@
+{
+  "bundle": 3,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:47:15.620804",
+  "imports_block": "",
+  "spans": [
+    "src/fclose.rs:52:1: 72:2 (#0)",
+    "src/mcel.rs:46:1: 48:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn rpl_fclose(fp: *mut FILE) -> libc::c_int {\n    let mut saved_errno: libc::c_int = 0;\n    let mut fd: libc::c_int = 0;\n    let mut result: libc::c_int = 0;\n\n    unsafe {\n        fd = fileno(fp);\n    }\n    if fd < 0 {\n        unsafe {\n            return fclose(fp);\n        }\n    }\n\n    if unsafe { !(__freading(fp) != 0)\n        || lseek(fileno(fp), 0, 1) != -1\n    } && rpl_fflush(fp) != 0\n    {\n        saved_errno = unsafe { *__errno_location() };\n    }\n\n    unsafe {\n        result = fclose(fp);\n    }\n\n    if saved_errno != 0 {\n        unsafe { *__errno_location() = saved_errno };\n        result = -1;\n    }\n\n    return result;\n}",
+    "fn mcel_scanz(p: *const libc::c_char) -> mcel_t {\n    mcel_scant(p, 0 as libc::c_char)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

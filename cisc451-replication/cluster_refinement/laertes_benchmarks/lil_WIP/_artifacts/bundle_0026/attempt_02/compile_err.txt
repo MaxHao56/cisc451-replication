@@ -1,0 +1,13 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0530]: let bindings cannot shadow statics
+   --> main.rs:415:9
+    |
+137 | static mut exit_code: std::os::raw::c_int = 0 as std::os::raw::c_int;
+    | --------------------------------------------------------------------- the static `exit_code` is defined here
+...
+415 |     let exit_code = main_0(args.len() as i32, arg_ptrs.as_ptr() as *mut *const i8);
+    |         ^^^^^^^^^ cannot be named the same as a static
+
+For more information about this error, try `rustc --explain E0530`.
+error: could not compile `c2rust_out` due to previous error
+

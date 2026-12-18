@@ -1,0 +1,51 @@
+--- src/ialloc.rs.old
++++ src/ialloc.rs
+@@ -21,37 +21,34 @@
+     mut n: idx_t,
+     mut s: idx_t,
+ ) -> *mut libc::c_void {
+-    if n as libc::c_ulong <= 18446744073709551615 as libc::c_ulong
+-        && s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong
+-    {
++    if (n as u64) <= (u64::MAX) && (s as u64) <= (u64::MAX) {
+         let mut nx: size_t = n as size_t;
+         let mut sx: size_t = s as size_t;
+-        if n == 0 as libc::c_int as libc::c_long || s == 0 as libc::c_int as libc::c_long
+-        {
+-            sx = 1 as libc::c_int as size_t;
++        if n == 0 || s == 0 {
++            sx = 1 as size_t;
+             nx = sx;
+         }
+         p = reallocarray(p, nx, sx);
+         return p;
+     } else {
+-        return _gl_alloc_nomem()
+-    };
++        return _gl_alloc_nomem();
++    }
+ }
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+ pub unsafe extern "C" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+-    if (18446744073709551615 as libc::c_ulong) < n as libc::c_ulong {
+-        if s != 0 as libc::c_int as libc::c_long {
++    if (u64::MAX) < n as u64 {
++        if s != 0 {
+             return _gl_alloc_nomem();
+         }
+-        n = 0 as libc::c_int as idx_t;
++        n = 0;
+     }
+-    if (18446744073709551615 as libc::c_ulong) < s as libc::c_ulong {
+-        if n != 0 as libc::c_int as libc::c_long {
++    if (u64::MAX) < s as u64 {
++        if n != 0 {
+             return _gl_alloc_nomem();
+         }
+-        s = 0 as libc::c_int as idx_t;
++        s = 0;
+     }
+     return calloc(n as libc::c_ulong, s as libc::c_ulong);
+ }

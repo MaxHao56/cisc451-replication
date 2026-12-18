@@ -1,0 +1,19 @@
+{
+  "bundle": 40,
+  "attempt": 5,
+  "timestamp": "2026-03-06T04:57:39.360725",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:947:2: 955:2 (#0)",
+    "lil.rs:956:1: 964:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn islilspecial(ch: u8) -> i32 {\n    (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '\"' || ch as char == '\\'' || ch as char == ';') as i32\n}",
+    "fn ateol(lil: &mut lil_t) -> i32 {\n    unsafe {\n        ((*lil).ignoreeol == 0 &&\n            ((*(*lil).code.add((*lil).head as usize) as *mut u8).read() as char == '\\n' ||\n             (*(*lil).code.add((*lil).head as usize) as *mut u8).read() as char == '\\r' ||\n             (*(*lil).code.add((*lil).head as usize) as *mut u8).read() as char == ';')) as i32\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,47 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+    --> src/split.rs:1103:34
+     |
+1103 |         if usable_st_size(st) != 0 && (*st).st_size < size
+     |                                  ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/split.rs:1182:35
+     |
+1182 |                 if suffix_auto != 0 && i_0 == 0
+     |                                   ^ expected `bool`, found integer
+
+error[E0614]: type `i64` cannot be dereferenced
+    --> src/split.rs:1261:21
+     |
+1261 |                     *OUTFILE_LENGTH = new_outfile_length;
+     |                     ^^^^^^^^^^^^^^^
+
+error[E0614]: type `i64` cannot be dereferenced
+    --> src/split.rs:1264:62
+     |
+1264 |                     let (new_outfile_length, new_overflow) = (*OUTFILE_LENGTH).overflowing_add(2);
+     |                                                              ^^^^^^^^^^^^^^^^^
+
+error[E0614]: type `i64` cannot be dereferenced
+    --> src/split.rs:1265:21
+     |
+1265 |                     *OUTFILE_LENGTH = new_outfile_length;
+     |                     ^^^^^^^^^^^^^^^
+
+error[E0614]: type `i64` cannot be dereferenced
+    --> src/split.rs:1271:56
+     |
+1271 |                 let (new_outfile_size, new_overflow) = (*OUTFILE_LENGTH).overflowing_add(1);
+     |                                                        ^^^^^^^^^^^^^^^^^
+
+error[E0614]: type `i64` cannot be dereferenced
+    --> src/split.rs:1309:33
+     |
+1309 |                 *outfile.offset(*OUTFILE_LENGTH as isize) = 0;
+     |                                 ^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0308, E0614.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 7 previous errors
+

@@ -1,0 +1,132 @@
+<FUNC 1>
+fn lil_free_env(mut env: *mut lil_env_t) {
+    if env.is_null() {
+        return;
+    }
+
+    unsafe {
+        lil_free_value((*env).retval);
+        hm_destroy(&mut (*env).varmap);
+
+        for i in 0..(*env).vars {
+            let var_ptr = (*env).var.offset(i as isize);
+            free((**var_ptr).n as *mut std::os::raw::c_void);
+            lil_free_value((**var_ptr).v);
+            free((**var_ptr).w as *mut std::os::raw::c_void);
+            free(*var_ptr as *mut std::os::raw::c_void);
+        }
+
+        free((*env).var as *mut std::os::raw::c_void);
+        free(env as *mut std::os::raw::c_void);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn lil_pop_env(mut lil: *mut lil_t) {
+    unsafe {
+        if !(*(*lil).env).parent.is_null() {
+            let next: *mut lil_env_t = (*(*lil).env).parent;
+            lil_free_env((*lil).env);
+            (*lil).env = next;
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_enveval(mut lil: *mut lil_t, mut argc: usize,
+                                 mut argv: *mut *mut lil_value_t) -> *mut lil_value_t {
+    let mut r: *mut lil_value_t = std::ptr::null_mut();
+    let mut invars: *mut lil_list_t = std::ptr::null_mut();
+    let mut outvars: *mut lil_list_t = std::ptr::null_mut();
+    let mut varvalues: *mut *mut lil_value_t = std::ptr::null_mut();
+    let mut codeindex: i32 = 0;
+    let mut i: usize = 0;
+
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        if argc == 1 {
+            codeindex = 0;
+        } else if argc >= 2 {
+            invars = lil_subst_to_list(lil, *argv.offset(0));
+            varvalues = malloc((std::mem::size_of::<*mut lil_value_t>() as u64).wrapping_mul(lil_list_size(invars) as u64) as usize) as *mut *mut lil_value_t;
+
+            i = 0;
+            while i < lil_list_size(invars) as usize {
+                *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+                i = i.wrapping_add(1);
+            }
+
+            if argc > 2 {
+                codeindex = 2;
+                outvars = lil_subst_to_list(lil, *argv.offset(1));
+            } else {
+                codeindex = 1;
+            }
+        }
+
+        lil_push_env(lil);
+
+        if !invars.is_null() {
+            i = 0;
+            while i < lil_list_size(invars) as usize {
+                lil_set_var(lil, lil_to_string(lil_list_get(invars, i as u64)), *varvalues.offset(i as isize), 2);
+                lil_free_value(*varvalues.offset(i as isize));
+                i = i.wrapping_add(1);
+            }
+        }
+
+        r = lil_parse_value(lil, *argv.offset(codeindex as isize), 0);
+
+        if !invars.is_null() || !outvars.is_null() {
+            if !outvars.is_null() {
+                varvalues = realloc(varvalues as *mut std::os::raw::c_void, (std::mem::size_of::<*mut lil_value_t>() as u64).wrapping_mul(lil_list_size(outvars) as u64) as usize) as *mut *mut lil_value_t;
+
+                i = 0;
+                while i < lil_list_size(outvars) as usize {
+                    *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(outvars, i as u64))));
+                    i = i.wrapping_add(1);
+                }
+            } else {
+                i = 0;
+                while i < lil_list_size(invars) as usize {
+                    *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+                    i = i.wrapping_add(1);
+                }
+            }
+        }
+
+        lil_pop_env(lil);
+
+        if !invars.is_null() {
+            if !outvars.is_null() {
+                i = 0;
+                while i < lil_list_size(outvars) as usize {
+                    lil_set_var(lil, lil_to_string(lil_list_get(outvars, i as u64)), *varvalues.offset(i as isize), 1);
+                    lil_free_value(*varvalues.offset(i as isize));
+                    i = i.wrapping_add(1);
+                }
+            } else {
+                i = 0;
+                while i < lil_list_size(invars) as usize {
+                    lil_set_var(lil, lil_to_string(lil_list_get(invars, i as u64)), *varvalues.offset(i as isize), 1);
+                    lil_free_value(*varvalues.offset(i as isize));
+                    i = i.wrapping_add(1);
+                }
+            }
+
+            lil_free_list(invars);
+            if !outvars.is_null() {
+                lil_free_list(outvars);
+            }
+            free(varvalues as *mut std::os::raw::c_void);
+        }
+    }
+
+    return r;
+}
+</FUNC 3>

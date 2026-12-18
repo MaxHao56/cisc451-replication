@@ -1,0 +1,17 @@
+{
+  "bundle": 147,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:40:37.983367",
+  "imports_block": "",
+  "spans": [
+    "src/sig2str.rs:379:1: 447:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn str2signum(mut signame: *const libc::c_char) -> libc::c_int {\n    if (*signame as libc::c_uint).wrapping_sub('0' as i32 as libc::c_uint)\n        <= 9 as libc::c_int as libc::c_uint\n    {\n        let mut endp: *mut libc::c_char = 0 as *mut libc::c_char;\n        let mut n: libc::c_long = strtol(signame, &mut endp, 10 as libc::c_int);\n        if *endp == 0\n            && n\n                <= (64 as libc::c_int + 1 as libc::c_int - 1 as libc::c_int)\n                    as libc::c_long\n        {\n            return n as libc::c_int;\n        }\n    } else {\n        let mut i: libc::c_uint = 0;\n        i = 0 as libc::c_int as libc::c_uint;\n        while (i as libc::c_ulong)\n            < (::core::mem::size_of::<[numname; 35]>() as libc::c_ulong)\n                .wrapping_div(::core::mem::size_of::<numname>() as libc::c_ulong)\n        {\n            if strcmp((numname_table[i as usize].name).as_ptr(), signame)\n                == 0 as libc::c_int\n            {\n                return numname_table[i as usize].num;\n            }\n            i = i.wrapping_add(1);\n            i;\n        }\n        let mut endp_0: *mut libc::c_char = 0 as *mut libc::c_char;\n        let mut rtmin: libc::c_int = __libc_current_sigrtmin();\n        let mut rtmax: libc::c_int = __libc_current_sigrtmax();\n        if (0 as libc::c_int) < rtmin\n            && strncmp(\n                signame,\n                b\"RTMIN\\0\" as *const u8 as *const libc::c_char,\n                5 as libc::c_int as libc::c_ulong,\n            ) == 0 as libc::c_int\n        {\n            let mut n_0: libc::c_long = strtol(\n                signame.offset(5 as libc::c_int as isize),\n                &mut endp_0,\n                10 as libc::c_int,\n            );\n            if *endp_0 == 0 && 0 as libc::c_int as libc::c_long <= n_0\n                && n_0 <= (rtmax - rtmin) as libc::c_long\n            {\n                return (rtmin as libc::c_long + n_0) as libc::c_int;\n            }\n        } else if (0 as libc::c_int) < rtmax\n            && strncmp(\n                signame,\n                b\"RTMAX\\0\" as *const u8 as *const libc::c_char,\n                5 as libc::c_int as libc::c_ulong,\n            ) == 0 as libc::c_int\n        {\n            let mut n_1: libc::c_long = strtol(\n                signame.offset(5 as libc::c_int as isize),\n                &mut endp_0,\n                10 as libc::c_int,\n            );\n            if *endp_0 == 0 && (rtmin - rtmax) as libc::c_long <= n_1\n                && n_1 <= 0 as libc::c_int as libc::c_long\n            {\n                return (rtmax as libc::c_long + n_1) as libc::c_int;\n            }\n        }\n    }\n    return -(1 as libc::c_int);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

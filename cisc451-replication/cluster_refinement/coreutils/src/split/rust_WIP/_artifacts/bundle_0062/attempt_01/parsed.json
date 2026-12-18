@@ -1,0 +1,21 @@
+{
+  "bundle": 62,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:51:06.599862",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1561:1: 1574:2 (#0)",
+    "src/fd_safer_flag.rs:8:1: 20:2 (#0)",
+    "src/quotearg.rs:215:1: 226:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_custom_mem(\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *mut libc::c_char {\n    quotearg_n_custom_mem(\n        0,\n        left_quote,\n        right_quote,\n        arg,\n        argsize,\n    )\n}",
+    "pub fn fd_safer_flag(\n    mut fd: libc::c_int,\n    flag: libc::c_int,\n) -> libc::c_int {\n    if 0 <= fd && fd <= 2 {\n        let f = dup_safer_flag(fd, flag);\n        let e = unsafe { *__errno_location() };\n        close(fd);\n        unsafe { *__errno_location() = e };\n        fd = f;\n    }\n    fd\n}",
+    "pub fn set_quoting_flags(\n    mut o: *mut quoting_options,\n    i: libc::c_int,\n) -> libc::c_int {\n    let mut r: libc::c_int = 0;\n    let mut o_local: quoting_options;\n    let o_ptr: *mut quoting_options = if o.is_null() {\n        &mut default_quoting_options\n    } else {\n        o\n    };\n    r = unsafe { (*o_ptr).flags };\n    unsafe { (*o_ptr).flags = i };\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

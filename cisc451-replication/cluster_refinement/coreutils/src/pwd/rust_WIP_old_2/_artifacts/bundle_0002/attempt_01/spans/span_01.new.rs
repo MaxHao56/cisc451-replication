@@ -1,0 +1,7 @@
+pub fn c_isupper(c: libc::c_int) -> bool {
+    match c {
+        65..=90 => true,
+        _ => false,
+    }
+}
+#

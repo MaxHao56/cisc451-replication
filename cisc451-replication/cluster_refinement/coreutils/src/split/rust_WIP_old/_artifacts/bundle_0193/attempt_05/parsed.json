@@ -1,0 +1,17 @@
+{
+  "bundle": 193,
+  "attempt": 5,
+  "timestamp": "2026-01-15T05:58:25.238574",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:2374:1: 2500:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn cwrite(\n    mut new_file_flag: bool,\n    mut bp: *const libc::c_char,\n    mut bytes: idx_t,\n) -> bool {\n    if new_file_flag {\n        if bp.is_null() && bytes == 0 && elide_empty_files != 0 {\n            return true;\n        }\n        closeout(0 as *mut FILE, output_desc, filter_pid, outfile);\n        next_file_name();\n        output_desc = create(outfile);\n        if output_desc < 0 {\n            error(\n                1,\n                *__errno_location(),\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                quotearg_n_style_colon(0, shell_escape_quoting_style, outfile),\n            );\n        }\n    }\n    if full_write(output_desc, bp as *const libc::c_void, bytes as size_t) == bytes as libc::c_ulong {\n        return true;\n    } else {\n        if !ignorable(*__errno_location()) {\n            error(\n                1,\n                *__errno_location(),\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                quotearg_n_style_colon(0, shell_escape_quoting_style, outfile),\n            );\n        }\n        return false;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

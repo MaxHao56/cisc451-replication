@@ -1,0 +1,17 @@
+{
+  "bundle": 40,
+  "attempt": 3,
+  "timestamp": "2026-02-09T05:52:46.034819",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:298:1: 308:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn version_etc(\n    mut stream: *mut FILE,\n    mut command_name: *const libc::c_char,\n    mut package: *const libc::c_char,\n    mut version: *const libc::c_char,\n    mut args: ...\n) {\n    let mut authors: ::core::ffi::VaListImpl;\n    authors = args.clone();\n    version_etc_va(stream, command_name, package, version, authors.as_va_list());\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

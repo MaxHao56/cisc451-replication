@@ -1,0 +1,47 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:103:44
+    |
+103 |         if !d.is_null() && direxists(d) != 0 {
+    |                                            ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:105:57
+    |
+105 |         } else if !(!dir.is_null() && direxists(dir) != 0) {
+    |                                                         ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:111:68
+    |
+111 |         if direxists(b"/tmp\0".as_ptr() as *const libc::c_char) != 0 {
+    |                                                                    ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/tmpdir.rs:117:72
+    |
+117 |             && direxists(b"/tmp\0".as_ptr() as *const libc::c_char) != 0
+    |                                                                        ^ expected `bool`, found integer
+
+error[E0308]: `if` and `else` have incompatible types
+   --> src/tmpdir.rs:146:9
+    |
+143 |       let format_string = if !add_slash {
+    |  _________________________-
+144 | |         b"/%.*sXXXXXX\0".as_ptr()
+    | |         ------------------------- expected because of this
+145 | |     } else {
+146 | |         b"%.*sXXXXXX\0".as_ptr();
+    | |         ^^^^^^^^^^^^^^^^^^^^^^^^-
+    | |         |                       |
+    | |         |                       help: consider removing this semicolon
+    | |         expected *-ptr, found `()`
+147 | |     };
+    | |_____- `if` and `else` have incompatible types
+    |
+    = note: expected raw pointer `*const u8`
+                 found unit type `()`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 5 previous errors
+

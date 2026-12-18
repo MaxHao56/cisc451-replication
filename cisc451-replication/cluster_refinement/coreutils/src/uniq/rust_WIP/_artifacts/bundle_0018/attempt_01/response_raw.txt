@@ -1,0 +1,28 @@
+<FUNC 1>
+fn mcel_isbasic(c: i8) -> bool {
+    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn locale_charset() -> &'static str {
+    let codeset_ptr = unsafe { nl_langinfo(CODESET as i32) };
+    if codeset_ptr.is_null() {
+        return "";
+    }
+
+    let codeset = unsafe { std::ffi::CStr::from_ptr(codeset_ptr) }.to_str().unwrap_or("ASCII");
+
+    if codeset.is_empty() {
+        return "ASCII";
+    }
+
+    codeset
+}
+</FUNC 2>
+
+<FUNC 3>
+fn mcel_scanz(p: *const libc::c_char) -> mcel_t {
+    unsafe { mcel_scant(p, 0) }
+}
+</FUNC 3>

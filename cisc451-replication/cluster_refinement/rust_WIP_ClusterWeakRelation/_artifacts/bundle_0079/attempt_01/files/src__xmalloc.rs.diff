@@ -1,0 +1,59 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -142,11 +142,11 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xireallocarray(
+-    mut p: *mut libc::c_void,
+-    mut n: idx_t,
+-    mut s: idx_t,
++    p: *mut libc::c_void,
++    n: idx_t,
++    s: idx_t,
+ ) -> *mut libc::c_void {
+-    return check_nonnull(ireallocarray(p, n, s));
++    check_nonnull(ireallocarray(p, n, s))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xnmalloc(mut n: size_t, mut s: size_t) -> *mut libc::c_void {
+@@ -162,31 +162,26 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn x2nrealloc(
+-    mut p: *mut libc::c_void,
+-    mut pn: *mut size_t,
+-    mut s: size_t,
++    p: *mut libc::c_void,
++    pn: *mut size_t,
++    s: size_t,
+ ) -> *mut libc::c_void {
+     let mut n: size_t = *pn;
+     if p.is_null() {
+         if n == 0 {
+             n = (DEFAULT_MXFAST as libc::c_int as libc::c_ulong).wrapping_div(s);
+-            n = (n as libc::c_ulong)
+-                .wrapping_add((n == 0) as libc::c_int as libc::c_ulong) as size_t
+-                as size_t;
++            n = n.wrapping_add((n == 0) as libc::c_int as libc::c_ulong);
+         }
+     } else {
+-        let (fresh0, fresh1) = n
+-            .overflowing_add(
+-                (n >> 1 as libc::c_int).wrapping_add(1 as libc::c_int as libc::c_ulong),
+-            );
+-        *(&mut n as *mut size_t) = fresh0;
+-        if fresh1 {
++        let (new_n, overflow) = n.overflowing_add(n >> 1 + 1);
++        n = new_n;
++        if overflow {
+             xalloc_die();
+         }
+     }
+-    p = xreallocarray(p, n, s);
++    let p = xreallocarray(p, n, s);
+     *pn = n;
+-    return p;
++    p
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xpalloc(

@@ -1,0 +1,36 @@
+<FUNC 1>
+pub fn ti_find_indicator(name: *const std::os::raw::c_char) -> Option<&'static ti_indicator_info> {
+    let mut imin: usize = 0;
+    let mut imax: usize = ti_indicators.len().saturating_sub(1);
+
+    /*Binary search.*/
+    while imax >= imin {
+        let i: usize = imin + (imax - imin) / 2;
+        let c: std::cmp::Ordering = unsafe { std::ffi::CStr::from_ptr(name) }.to_str().unwrap().cmp(unsafe { std::ffi::CStr::from_ptr(ti_indicators[i].name) }.to_str().unwrap());
+        match c {
+            std::cmp::Ordering::Equal => {
+                return Some(&ti_indicators[i]);
+            }
+            std::cmp::Ordering::Greater => {
+                imin = i + 1;
+            }
+            std::cmp::Ordering::Less => {
+                imax = i.saturating_sub(1);
+            }
+        }
+    }
+    None
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_build() -> i64 {
+    1537377628i32 as i64
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_version() -> *const std::os::raw::c_char {
+    b"0.8.4\x00" as *const u8 as *const std::os::raw::c_char
+}
+</FUNC 3>

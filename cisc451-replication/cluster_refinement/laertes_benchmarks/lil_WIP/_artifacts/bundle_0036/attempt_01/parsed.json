@@ -1,0 +1,19 @@
+{
+  "bundle": 36,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:56:14.997733",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:4018:1: 4028:2 (#0)",
+    "lil.rs:689:1: 697:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_dec(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 1 { return 0 as lil_value_t }\n    let decrement = if argc > 1 {\n        lil_to_double(*argv.offset(1)) as f32\n    } else {\n        1.0\n    };\n    real_inc(lil, lil_to_string(*argv.offset(0)), -decrement)\n}",
+    "pub fn lil_alloc_env(parent: lil_env_t) -> lil_env_t {\n    let env: lil_env_t;\n    unsafe {\n        env =\n            calloc(1, ::std::mem::size_of::<_lil_env_t>() as std::os::raw::c_ulong) as\n                lil_env_t;\n        (*env).parent = parent;\n    }\n    env\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

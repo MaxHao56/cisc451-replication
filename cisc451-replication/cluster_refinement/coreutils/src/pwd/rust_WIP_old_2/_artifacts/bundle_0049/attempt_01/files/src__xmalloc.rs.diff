@@ -1,0 +1,19 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -180,12 +180,10 @@
+                 as size_t;
+         }
+     } else {
+-        let (fresh0, fresh1) = n
+-            .overflowing_add(
+-                (n >> 1 as libc::c_int).wrapping_add(1 as libc::c_int as libc::c_ulong),
+-            );
+-        *(&mut n as *mut size_t) = fresh0;
+-        if fresh1 {
++        let (new_n, overflow) = n.overflowing_add((n >> 1).wrapping_add(1));
++        n = new_n;
++        *(&mut n as *mut size_t) = n;
++        if overflow {
+             xalloc_die();
+         }
+     }

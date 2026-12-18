@@ -1,0 +1,5 @@
+<FUNC 1>
+unsafe extern "C" fn rotr_sz(x: usize, n: libc::c_int) -> usize {
+    (x as u64).rotate_right(n as u32) as usize
+}
+</FUNC 1>

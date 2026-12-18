@@ -1,0 +1,73 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_cvi}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:3079:45
+     |
+3079 |   ...                   Some(ti_cvi as
+     |  ____________________________^
+3080 | | ...                            unsafe extern "C" fn(_:
+3081 | | ...                                                     std::os::raw::c_int,
+3082 | | ...                                                 _:
+...    |
+3087 | | ...                                                     *const *mut std::os::raw::c_double)
+3088 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_mfi_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:6039:45
+     |
+6039 |   ...                   Some(ti_mfi_start as
+     |  ____________________________^
+6040 | | ...                            unsafe extern "C" fn(_:
+6041 | | ...                                                     *const std::os::raw::c_double)
+6042 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_mfi}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:6044:45
+     |
+6044 |   ...                   Some(ti_mfi as
+     |  ____________________________^
+6045 | | ...                            unsafe extern "C" fn(_:
+6046 | | ...                                                     std::os::raw::c_int,
+6047 | | ...                                                 _:
+...    |
+6052 | | ...                                                     *const *mut std::os::raw::c_double)
+6053 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/cvi.rs:61:29
+   |
+61 |     if size <= ti_cvi_start(options) {
+   |                ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/cvi.rs:39:26
+   |
+39 | pub unsafe extern "C" fn ti_cvi_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+  --> indicators/cvi.rs:96:89
+   |
+96 |     if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_cvi_start(options)) as isize {
+   |                                                                            ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                                                                            |
+   |                                                                            arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/cvi.rs:39:26
+   |
+39 | pub unsafe extern "C" fn ti_cvi_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

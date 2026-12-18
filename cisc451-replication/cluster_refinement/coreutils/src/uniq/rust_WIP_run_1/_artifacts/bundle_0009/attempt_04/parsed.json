@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 4,
+  "timestamp": "2026-02-09T04:13:16.827821",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:106:1: 114:2 (#0)",
+    "src/xmalloc.rs:116:1: 125:2 (#0)",
+    "src/xmalloc.rs:127:1: 132:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xcharalloc(n: usize) -> *mut i8 {\n    if core::mem::size_of::<i8>() as u64 == 1 {\n        unsafe { xmalloc(n.try_into().unwrap()) as *mut i8 }\n    } else {\n        unsafe { xnmalloc(n.try_into().unwrap(), core::mem::size_of::<i8>() as u64) as *mut i8 }\n    }\n}",
+    "pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {\n    let r = unsafe { realloc(p, s.try_into().unwrap()) };\n    if r.is_null() && (!p.is_null() || s != 0) {\n        xalloc_die();\n    }\n    r\n}",
+    "pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    check_nonnull(irealloc(p, s))\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

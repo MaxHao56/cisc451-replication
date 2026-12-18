@@ -1,0 +1,96 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0 as libc::c_int;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0 as libc::c_int;
+    fd = fileno(fp);
+    if fd < 0 as libc::c_int {
+        return fclose(fp);
+    }
+    if (!(__freading(fp) != 0 as libc::c_int)
+        || lseek(fileno(fp), 0 as libc::c_int as __off_t, 1 as libc::c_int)
+            != -(1 as libc::c_int) as libc::c_long) && rpl_fflush(fp) != 0
+    {
+        saved_errno = *__errno_location();
+    }
+    result = fclose(fp);
+    if saved_errno != 0 as libc::c_int {
+        *__errno_location() = saved_errno;
+        result = -(1 as libc::c_int);
+    }
+    return result;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn umaxtostr(
+    mut i: uintmax_t,
+    mut buf: *mut libc::c_char,
+) -> *mut libc::c_char {
+    let mut p: *mut libc::c_char = buf
+        .offset(
+            (::core::mem::size_of::<uintmax_t>() as libc::c_ulong)
+                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                .wrapping_sub(
+                    !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
+                        as libc::c_int as libc::c_ulong,
+                )
+                .wrapping_mul(146 as libc::c_int as libc::c_ulong)
+                .wrapping_add(484 as libc::c_int as libc::c_ulong)
+                .wrapping_div(485 as libc::c_int as libc::c_ulong)
+                .wrapping_add(
+                    !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
+                        as libc::c_int as libc::c_ulong,
+                ) as isize,
+        );
+    *p = 0 as libc::c_int as libc::c_char;
+    if i < 0 as libc::c_int as libc::c_ulong {
+        loop {
+            p = p.offset(-1);
+            *p = ('0' as i32 as libc::c_ulong)
+                .wrapping_sub(i.wrapping_rem(10 as libc::c_int as libc::c_ulong))
+                as libc::c_char;
+            i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)
+                as uintmax_t as uintmax_t;
+            if !(i != 0 as libc::c_int as libc::c_ulong) {
+                break;
+            }
+        }
+        p = p.offset(-1);
+        *p = '-' as i32 as libc::c_char;
+    } else {
+        loop {
+            p = p.offset(-1);
+            *p = ('0' as i32 as libc::c_ulong)
+                .wrapping_add(i.wrapping_rem(10 as libc::c_int as libc::c_ulong))
+                as libc::c_char;
+            i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)
+                as uintmax_t as uintmax_t;
+            if !(i != 0 as libc::c_int as libc::c_ulong) {
+                break;
+            }
+        }
+    }
+    return p;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn quotearg_colon_mem(
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *mut libc::c_char {
+    return quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

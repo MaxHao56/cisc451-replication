@@ -1,0 +1,17 @@
+{
+  "bundle": 82,
+  "attempt": 3,
+  "timestamp": "2026-01-15T04:29:53.356234",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:2465:1: 2483:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn main() {\n    let args: Vec<String> = std::env::args().collect();\n    let c_args: Vec<CString> = args.iter().map(|arg| CString::new(arg.as_str()).expect(\"Failed to convert argument into CString.\")).collect();\n    let mut arg_ptrs: Vec<*mut libc::c_char> = c_args.iter().map(|arg| arg.as_ptr() as *mut libc::c_char).collect();\n    arg_ptrs.push(std::ptr::null_mut());\n\n    let exit_code = unsafe {\n        main_0(\n            (arg_ptrs.len() - 1) as libc::c_int,\n            arg_ptrs.as_mut_ptr() as *mut *mut libc::c_char,\n        )\n    };\n    std::process::exit(exit_code as i32);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

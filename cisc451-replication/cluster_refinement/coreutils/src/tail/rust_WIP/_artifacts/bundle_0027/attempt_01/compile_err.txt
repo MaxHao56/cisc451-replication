@@ -1,0 +1,330 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0384]: cannot assign to immutable argument `n_bytes`
+    --> src/tail.rs:4666:9
+     |
+4578 |     n_bytes: uintmax_t,
+     |     ------- help: consider making this binding mutable: `mut n_bytes`
+...
+4666 |         n_bytes = 18446744073709551615;
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4599:8
+     |
+4599 |     if fstat(fd, &mut stats) != 0 {
+     |        ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4604:17
+     |
+4604 |                 gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4605:17
+     |
+4605 |                 quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4601:13
+     |
+4601 | /             error(
+4602 | |                 0,
+4603 | |                 unsafe { *__errno_location() },
+4604 | |                 gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+4605 | |                 quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+4606 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4616:21
+     |
+4616 |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4617:21
+     |
+4617 |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4613:17
+     |
+4613 | /                 error(
+4614 | |                     __errstatus,
+4615 | |                     unsafe { *__errno_location() },
+4616 | |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+4617 | |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+4618 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4628:21
+     |
+4628 |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4629:21
+     |
+4629 |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4625:17
+     |
+4625 | /                 error(
+4626 | |                     __errstatus,
+4627 | |                     unsafe { *__errno_location() },
+4628 | |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+4629 | |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+4630 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4638:8
+     |
+4638 |     if from_start {
+     |        ^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4639:13
+     |
+4639 |         if !presume_input_pipe
+     |             ^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4656:20
+     |
+4656 |                 || lseek(fd, n_bytes as __off_t, 1)
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4661:38
+     |
+4661 |             let mut t: libc::c_int = start_bytes(pretty_filename, fd, n_bytes, read_pos);
+     |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4671:13
+     |
+4671 |         if !presume_input_pipe
+     |             ^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4685:16
+     |
+4685 |             if usable_st_size(&mut stats) {
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4699:31
+     |
+4699 |                   current_pos = lseek(
+     |  _______________________________^
+4700 | |                     fd,
+4701 | |                     n_bytes.wrapping_neg() as __off_t,
+4702 | |                     2,
+4703 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4713:20
+     |
+4713 |             return pipe_bytes(pretty_filename, fd, n_bytes, read_pos);
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4763:8
+     |
+4763 |     if fstat(fd, &mut stats) != 0 {
+     |        ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4768:17
+     |
+4768 |                 gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4769:17
+     |
+4769 |                 quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4765:13
+     |
+4765 | /             error(
+4766 | |                 0,
+4767 | |                 unsafe { *__errno_location() },
+4768 | |                 gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+4769 | |                 quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+4770 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4780:21
+     |
+4780 |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4781:21
+     |
+4781 |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4777:17
+     |
+4777 | /                 error(
+4778 | |                     __errstatus,
+4779 | |                     unsafe { *__errno_location() },
+4780 | |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+4781 | |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+4782 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4792:21
+     |
+4792 |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4793:21
+     |
+4793 |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4789:17
+     |
+4789 | /                 error(
+4790 | |                     __errstatus,
+4791 | |                     unsafe { *__errno_location() },
+4792 | |                     gettext(b"cannot fstat %s\0" as *const u8 as *const libc::c_char),
+4793 | |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+4794 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4802:8
+     |
+4802 |     if from_start {
+     |        ^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4803:34
+     |
+4803 |         let mut t: libc::c_int = start_lines(pretty_filename, fd, n_lines, read_pos);
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4820:13
+     |
+4820 |         if !presume_input_pipe
+     |             ^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4828:27
+     |
+4828 |                 end_pos = lseek(fd, 0 as libc::c_int as __off_t, 2);
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4824:29
+     |
+4824 |                 start_pos = lseek(fd, 0 as libc::c_int as __off_t, 1);
+     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:4850:20
+     |
+4850 |             return pipe_lines(pretty_filename, fd, n_lines, read_pos);
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4862:8
+     |
+4862 |     if count_lines {
+     |        ^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+Some errors have detailed explanations: E0133, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 36 previous errors
+

@@ -1,0 +1,21 @@
+{
+  "bundle": 77,
+  "attempt": 2,
+  "timestamp": "2026-02-09T06:16:48.605347",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:532:1: 563:2 (#0)",
+    "src/hash.rs:370:1: 387:2 (#0)",
+    "src/hash.rs:565:1: 605:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn hash_clear(table: &mut Hash_table) {\n    let mut bucket = table.bucket;\n    while bucket < table.bucket_limit {\n        if !unsafe { (*bucket).data }.is_null() {\n            let mut cursor = unsafe { (*bucket).next };\n            while let Some(mut c) = NonNull::new(cursor) {\n                let c_ref = unsafe { c.as_mut() };\n                if let Some(data_freer) = table.data_freer {\n                    data_freer(c_ref.data);\n                }\n                c_ref.data = null_mut();\n                let next = c_ref.next;\n                c_ref.next = table.free_entry_list;\n                table.free_entry_list = cursor;\n                cursor = next;\n            }\n            if let Some(data_freer) = table.data_freer {\n                data_freer(unsafe { (*bucket).data });\n            }\n            unsafe { (*bucket).data = null_mut() };\n            unsafe { (*bucket).next = null_mut() };\n        }\n        bucket = bucket.wrapping_add(1);\n    }\n    table.n_buckets_used = 0;\n    table.n_entries = 0;\n}",
+    "fn is_prime(candidate: usize) -> bool {\n    let mut divisor: usize = 3;\n    let mut square: usize = divisor.wrapping_mul(divisor);\n    while square < candidate && candidate.wrapping_rem(divisor) != 0 {\n        divisor = divisor.wrapping_add(1);\n        square = square.wrapping_add(4usize.wrapping_mul(divisor));\n        divisor = divisor.wrapping_add(1);\n    }\n    candidate.wrapping_rem(divisor) != 0\n}",
+    "pub fn hash_free(table: *mut Hash_table) {\n    let table_ref = unsafe { &mut *table };\n    let err: libc::c_int = unsafe { *__errno_location() };\n\n    if table_ref.data_freer.is_some() && table_ref.n_entries != 0 {\n        let mut bucket = table_ref.bucket;\n        while bucket < table_ref.bucket_limit {\n            if !unsafe { (*bucket).data }.is_null() {\n                let mut cursor = bucket;\n                while let Some(mut c) = NonNull::new(cursor) {\n                    let c_ref = unsafe { c.as_mut() };\n                    if let Some(data_freer) = table_ref.data_freer {\n                        data_freer(c_ref.data);\n                    }\n                    cursor = c_ref.next;\n                }\n            }\n            bucket = bucket.wrapping_add(1);\n        }\n    }\n\n    let mut bucket = table_ref.bucket;\n    while bucket < table_ref.bucket_limit {\n        let mut cursor = unsafe { (*bucket).next };\n        while let Some(mut c) = NonNull::new(cursor) {\n            let c_ref = unsafe { c.as_mut() };\n            let next = c_ref.next;\n            unsafe { free(cursor as *mut libc::c_void) };\n            cursor = next;\n        }\n        bucket = bucket.wrapping_add(1);\n    }\n\n    let mut cursor = table_ref.free_entry_list;\n    while let Some(mut c) = NonNull::new(cursor) {\n        let c_ref = unsafe { c.as_mut() };\n        let next = c_ref.next;\n        unsafe { free(cursor as *mut libc::c_void) };\n        cursor = next;\n    }\n\n    unsafe { free(table_ref.bucket as *mut libc::c_void) };\n    unsafe { free(table as *mut libc::c_void) };\n    unsafe { *__errno_location() = err };\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

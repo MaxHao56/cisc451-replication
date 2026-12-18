@@ -1,0 +1,17 @@
+{
+  "bundle": 127,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:39:42.212937",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:824:1: 912:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn elseek(\n    mut fd: libc::c_int,\n    mut offset: off_t,\n    mut whence: libc::c_int,\n    mut filename: *const libc::c_char,\n) -> off_t {\n    let mut new_offset: off_t = lseek(fd, offset, whence);\n    let mut buf: [libc::c_char; 21] = [0; 21];\n    if new_offset < 0 {\n        if false {\n            error(\n                0,\n                *__errno_location(),\n                gettext(\n                    if whence == libc::SEEK_SET {\n                        b\"%s: cannot seek to offset %s\\0\" as *const u8\n                            as *const libc::c_char\n                    } else {\n                        b\"%s: cannot seek to relative offset %s\\0\" as *const u8\n                            as *const libc::c_char\n                    },\n                ),\n                quotearg_n_style_colon(\n                    0,\n                    shell_escape_quoting_style,\n                    filename,\n                ),\n                offtostr(offset, buf.as_mut_ptr()),\n            );\n        } else {\n            let __errstatus: libc::c_int = 0;\n            error(\n                __errstatus,\n                *__errno_location(),\n                gettext(\n                    if whence == libc::SEEK_SET {\n                        b\"%s: cannot seek to offset %s\\0\" as *const u8\n                            as *const libc::c_char\n                    } else {\n                        b\"%s: cannot seek to relative offset %s\\0\" as *const u8\n                            as *const libc::c_char\n                    },\n                ),\n                quotearg_n_style_colon(\n                    0,\n                    shell_escape_quoting_style,\n                    filename,\n                ),\n                offtostr(offset, buf.as_mut_ptr()),\n            );\n            let __errstatus: libc::c_int = 0;\n            error(\n                __errstatus,\n                *__errno_location(),\n                gettext(\n                    if whence == libc::SEEK_SET {\n                        b\"%s: cannot seek to offset %s\\0\" as *const u8\n                            as *const libc::c_char\n                    } else {\n                        b\"%s: cannot seek to relative offset %s\\0\" as *const u8\n                            as *const libc::c_char\n                    },\n                ),\n                quotearg_n_style_colon(\n                    0,\n                    shell_escape_quoting_style,\n                    filename,\n                ),\n                offtostr(offset, buf.as_mut_ptr()),\n            );\n        };\n    }\n    new_offset\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

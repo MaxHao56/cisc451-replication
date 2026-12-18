@@ -1,0 +1,19 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1491:12
+     |
+1491 |       return quotearg_n_options(
+     |  ____________^
+1492 | |         n,
+1493 | |         arg,
+1494 | |         18446744073709551615 as libc::c_ulong,
+1495 | |         &mut options,
+1496 | |     );
+     | |_____^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to previous error
+

@@ -1,0 +1,103 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+   --> lil.rs:446:19
+    |
+446 |         calloc(1, std::mem::size_of::<_lil_value_t>()) as *mut _lil_value_t;
+    |         ------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> lil.rs:13:8
+    |
+13  |     fn calloc(_: std::os::raw::c_ulong, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+446 |         calloc(1, std::mem::size_of::<_lil_value_t>().try_into().unwrap()) as *mut _lil_value_t;
+    |                                                      ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:453:24
+    |
+453 |             (*val).l = len;
+    |             --------   ^^^ expected `u64`, found `usize`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> lil.rs:454:31
+    |
+454 |             (*val).d = malloc(len.wrapping_add(1)) as *mut i8;
+    |                        ------ ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |                        |
+    |                        arguments to this function are incorrect
+    |
+note: function defined here
+   --> lil.rs:11:8
+    |
+11  |     fn malloc(_: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+454 |             (*val).d = malloc(len.wrapping_add(1).try_into().unwrap()) as *mut i8;
+    |                                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:461:20
+    |
+459 |             memcpy((*val).d as *mut std::ffi::c_void,
+    |             ------ arguments to this function are incorrect
+460 |                    str as *const std::ffi::c_void,
+461 |                    len);
+    |                    ^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> lil.rs:50:8
+    |
+50  |     fn memcpy(_: *mut std::os::raw::c_void, _: *const std::os::raw::c_void, _: std::os::raw::c_ulong)
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+461 |                    len.try_into().unwrap());
+    |                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:475:34
+    |
+475 |             alloc_value_len(str, strlen(str))
+    |             ---------------      ^^^^^^^^^^^ expected `usize`, found `u64`
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> lil.rs:444:4
+    |
+444 | fn alloc_value_len(str: *const i8, len: usize) -> *mut _lil_value_t {
+    |    ^^^^^^^^^^^^^^^ --------------  ----------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+475 |             alloc_value_len(str, strlen(str).try_into().unwrap())
+    |                                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:1202:71
+     |
+1202 |             val = alloc_value_len((*lil).code.offset(start as isize), (*lil).head.wrapping_sub(start));
+     |                   ---------------                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:444:4
+     |
+444  | fn alloc_value_len(str: *const i8, len: usize) -> *mut _lil_value_t {
+     |    ^^^^^^^^^^^^^^^ --------------  ----------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1202 |             val = alloc_value_len((*lil).code.offset(start as isize), (*lil).head.wrapping_sub(start).try_into().unwrap());
+     |                                                                                                      ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

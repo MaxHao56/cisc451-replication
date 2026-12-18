@@ -1,0 +1,19 @@
+{
+  "bundle": 1,
+  "attempt": 2,
+  "timestamp": "2026-01-18T22:00:21.349077",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:65:1: 70:2 (#0)",
+    "src/closeout.rs:72:1: 167:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn c_isdigit(c: libc::c_int) -> bool {\n    match c {\n        48..=57 => true,\n        _ => false,\n    }\n}",
+    "pub unsafe extern \"C\" fn close_stdout() {\n    if close_stream(stdout) != 0\n        && !(ignore_EPIPE != 0 && *__errno_location() == 32)\n    {\n        let write_error: *const libc::c_char = gettext(\n            b\"write error\\0\" as *const u8 as *const libc::c_char,\n        );\n        if !file_name.is_null() {\n            error(\n                0,\n                *__errno_location(),\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                quotearg_colon(file_name),\n                write_error,\n            );\n        } else {\n            error(\n                0,\n                *__errno_location(),\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                write_error,\n            );\n        }\n        _exit(exit_failure);\n    }\n    if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {\n        _exit(exit_failure);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

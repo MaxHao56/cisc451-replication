@@ -1,0 +1,74 @@
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    unsafe {
+        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, stdout);
+        printf(
+            gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char),
+            b"bug-coreutils@gnu.org\0".as_ptr() as *const libc::c_char,
+        );
+        printf(
+            gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char),
+            b"GNU coreutils\0".as_ptr() as *const libc::c_char,
+            b"https://www.gnu.org/software/coreutils/\0".as_ptr() as *const libc::c_char,
+        );
+        printf(
+            gettext(
+                b"General help using GNU software: <%s>\n\0".as_ptr()
+                    as *const libc::c_char,
+            ),
+            b"https://www.gnu.org/gethelp/\0".as_ptr() as *const libc::c_char,
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mbszero(ps: *mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_mbrtoc32(
+    pwc: *mut char32_t,
+    s: *const libc::c_char,
+    n: size_t,
+    ps: *mut mbstate_t,
+) -> size_t {
+    let mut s = s;
+    let mut n = n;
+    let mut ps = ps;
+    unsafe {
+        if s.is_null() {
+            pwc = 0 as *mut char32_t;
+            s = b"\0".as_ptr() as *const libc::c_char;
+            n = 1 as libc::c_int as size_t;
+        }
+        if ps.is_null() {
+            ps = &mut internal_state;
+        }
+        let mut ret: size_t = mbrtoc32(pwc, s, n, ps);
+        if ret < -(3 as libc::c_int) as size_t && mbsinit(ps) == 0 {
+            mbszero(ps);
+        }
+        if ret == -(3 as libc::c_int) as size_t {
+            abort();
+        }
+        if -(2 as libc::c_int) as size_t <= ret && n != 0 as libc::c_int as libc::c_ulong
+            && !hard_locale(0 as libc::c_int)
+        {
+            if !pwc.is_null() {
+                *pwc = *s as libc::c_uchar as char32_t;
+            }
+            return 1 as libc::c_int as size_t;
+        }
+        return ret;
+    }
+}
+</FUNC 3>

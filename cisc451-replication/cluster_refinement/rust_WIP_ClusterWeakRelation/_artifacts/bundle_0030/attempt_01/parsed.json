@@ -1,0 +1,19 @@
+{
+  "bundle": 30,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:10:35.844800",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:43:1: 57:2 (#0)",
+    "src/ialloc.rs:19:1: 39:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {\n    if (u64::MAX) < n as u64 {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        n = 0;\n    }\n    if (u64::MAX) < s as u64 {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        s = 0;\n    }\n    return calloc(n as libc::c_ulong, s as libc::c_ulong);\n}",
+    "pub unsafe extern \"C\" fn ireallocarray(\n    mut p: *mut libc::c_void,\n    mut n: idx_t,\n    mut s: idx_t,\n) -> *mut libc::c_void {\n    if (n as u64) <= (u64::MAX) && (s as u64) <= (u64::MAX) {\n        let mut nx: size_t = n as size_t;\n        let mut sx: size_t = s as size_t;\n        if n == 0 || s == 0 {\n            sx = 1 as size_t;\n            nx = sx;\n        }\n        p = reallocarray(p, nx, sx);\n        return p;\n    } else {\n        return _gl_alloc_nomem();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

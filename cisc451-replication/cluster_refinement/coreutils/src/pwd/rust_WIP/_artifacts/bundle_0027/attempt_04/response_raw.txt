@@ -1,0 +1,79 @@
+<FUNC 1>
+fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {
+    let mut p1 = s1 as *const libc::c_uchar;
+    let mut p2 = s2 as *const libc::c_uchar;
+    let mut c1: libc::c_uchar = 0;
+    let mut c2: libc::c_uchar = 0;
+
+    if p1 == p2 {
+        return 0;
+    }
+
+    loop {
+        c1 = c_tolower(unsafe { *p1 } as i32) as libc::c_uchar;
+        c2 = c_tolower(unsafe { *p2 } as i32) as libc::c_uchar;
+
+        if c1 as libc::c_int == '\0' as i32 {
+            break;
+        }
+
+        p1 = unsafe { p1.offset(1) };
+        p2 = unsafe { p2.offset(1) };
+
+        if c1 as libc::c_int != c2 as libc::c_int {
+            break;
+        }
+    }
+
+    if 127 * 2 + 1 <= i32::MAX {
+        c1 as libc::c_int - c2 as libc::c_int
+    } else {
+        (c1 as libc::c_int > c2 as libc::c_int) as libc::c_int
+            - ((c1 as libc::c_int) < c2 as libc::c_int) as libc::c_int
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn file_name_prepend(p: *mut file_name, s: *const libc::c_char, s_len: size_t) {
+    let p_ref: &mut file_name = unsafe { &mut *p };
+    let n_free = (p_ref.start as usize).wrapping_sub(p_ref.buf as usize) as size_t;
+
+    if n_free < 1 + s_len {
+        let half = p_ref.n_alloc.wrapping_add(1).wrapping_add(s_len);
+        let q = unsafe { xnmalloc(2, half) as *mut libc::c_char };
+        let n_used = p_ref.n_alloc.wrapping_sub(n_free);
+
+        p_ref.start = unsafe { q.offset((2 * half) as isize).offset(-(n_used as isize)) };
+        unsafe {
+            memcpy(
+                p_ref.start as *mut libc::c_void,
+                p_ref.buf.add(n_free.try_into().unwrap()) as *const libc::c_void,
+                n_used,
+            );
+        }
+        unsafe { free(p_ref.buf as *mut libc::c_void) };
+        p_ref.buf = q;
+        p_ref.n_alloc = 2 * half;
+    }
+
+    p_ref.start = unsafe { p_ref.start.offset(-((1 + s_len) as isize)) };
+    unsafe { *p_ref.start = '/' as i32 as libc::c_char };
+    unsafe {
+        memcpy(
+            p_ref.start.add(1) as *mut libc::c_void,
+            s as *const libc::c_void,
+            s_len,
+        );
+    }
+}
+</FUNC 3>

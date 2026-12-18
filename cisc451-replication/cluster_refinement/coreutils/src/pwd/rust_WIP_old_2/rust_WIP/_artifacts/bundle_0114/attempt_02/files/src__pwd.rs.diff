@@ -1,0 +1,11 @@
+--- src/pwd.rs.old
++++ src/pwd.rs
+@@ -408,7 +408,7 @@
+ ];
+ #[no_mangle]
+ pub unsafe extern "C" fn usage(mut status: libc::c_int) {
+-    if status != 0 as libc::c_int {
++    if status != 0 {
+         fprintf(
+             stderr,
+             gettext(

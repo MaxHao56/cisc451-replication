@@ -1,0 +1,9 @@
+--- src/xnanosleep.rs.old
++++ src/xnanosleep.rs
+@@ -47,5 +47,5 @@
+             return -(1 as libc::c_int);
+         }
+     }
+-    return 0 as libc::c_int;
++    0 as libc::c_int
+ }

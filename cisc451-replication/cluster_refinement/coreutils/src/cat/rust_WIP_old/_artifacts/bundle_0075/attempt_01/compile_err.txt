@@ -1,0 +1,31 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/cat/rust_WIP)
+error[E0530]: let bindings cannot shadow statics
+   --> src/version_etc.rs:305:9
+    |
+6   |     static mut stdout: *mut FILE;
+    |     ----------------------------- the static `stdout` is defined here
+...
+305 |     let stdout = unsafe { libc::stdout };
+    |         ^^^^^^ cannot be named the same as a static
+
+error[E0425]: cannot find value `stdout` in crate `libc`
+   --> src/version_etc.rs:305:33
+    |
+305 |     let stdout = unsafe { libc::stdout };
+    |                                 ^^^^^^ not found in `libc`
+    |
+help: consider importing this function
+    |
+1   | use std::io::stdout;
+    |
+help: if you import `stdout`, refer to it directly
+    |
+305 -     let stdout = unsafe { libc::stdout };
+305 +     let stdout = unsafe { stdout };
+    |
+
+Some errors have detailed explanations: E0425, E0530.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `rust` due to 2 previous errors
+

@@ -1,0 +1,27 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+    --> main.rs:140:32
+     |
+140  |     exit_code = lil_to_integer(val) as i32;
+     |                 -------------- ^^^ expected struct `_lil_value_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:2828:26
+     |
+2828 | pub unsafe extern "C" fn lil_to_integer(mut val: lil_value_t) -> lilint_t {
+     |                          ^^^^^^^^^^^^^^ --------------------
+
+error[E0605]: non-primitive cast: `fn(*mut *mut _lil_t, *mut *mut _lil_value_t) {do_exit}` as `unsafe extern "C" fn(*mut _lil_t, *mut _lil_value_t)`
+   --> main.rs:286:38
+    |
+286 |             Some(std::mem::transmute(do_exit as unsafe extern "C" fn(_: lil_t, _: lil_value_t) -> ())),
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

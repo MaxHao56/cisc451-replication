@@ -1,0 +1,17 @@
+{
+  "bundle": 109,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:32:02.010749",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1458:1: 1473:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_char_mem(\n    mut arg: *const libc::c_char,\n    mut argsize: size_t,\n    mut ch: libc::c_char,\n) -> *mut libc::c_char {\n    let mut options: quoting_options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: std::ptr::null(),\n        right_quote: std::ptr::null(),\n    };\n    options = default_quoting_options;\n    set_char_quoting(&mut options, ch, 1);\n    return quotearg_n_options(0, arg, argsize, &mut options);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

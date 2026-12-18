@@ -1,0 +1,135 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0384]: cannot assign to immutable argument `initial_read`
+    --> src/split.rs:2288:13
+     |
+2258 |     initial_read: ssize_t,
+     |     ------------ help: consider making this binding mutable: `mut initial_read`
+...
+2288 |             initial_read -= start;
+     |             ^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `initial_read`
+    --> src/split.rs:2305:17
+     |
+2258 |     initial_read: ssize_t,
+     |     ------------ help: consider making this binding mutable: `mut initial_read`
+...
+2305 |                 initial_read = -1;
+     |                 ^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `initial_read`
+    --> src/split.rs:2320:13
+     |
+2258 |     initial_read: ssize_t,
+     |     ------------ help: consider making this binding mutable: `mut initial_read`
+...
+2320 |             initial_read = -1;
+     |             ^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:2068:21
+     |
+2068 |                     infile,
+     |                     ^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:2065:17
+     |
+2065 | /                 quotearg_n_style_colon(
+2066 | |                     0,
+2067 | |                     shell_escape_quoting_style,
+2068 | |                     infile,
+2069 | |                 ),
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:2061:13
+     |
+2061 | /             error(
+2062 | |                 1,
+2063 | |                 unsafe { *__errno_location() },
+2064 | |                 b"%s\0" as *const u8 as *const libc::c_char,
+...    |
+2069 | |                 ),
+2070 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:2142:21
+     |
+2142 |                     infile,
+     |                     ^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:2139:17
+     |
+2139 | /                 quotearg_n_style_colon(
+2140 | |                     0,
+2141 | |                     shell_escape_quoting_style,
+2142 | |                     infile,
+2143 | |                 ),
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:2135:13
+     |
+2135 | /             error(
+2136 | |                 1,
+2137 | |                 unsafe { *__errno_location() },
+2138 | |                 b"%s\0" as *const u8 as *const libc::c_char,
+...    |
+2143 | |                 ),
+2144 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/split.rs:2338:25
+     |
+2338 |                         infile,
+     |                         ^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:2335:21
+     |
+2335 | /                     quotearg_n_style_colon(
+2336 | |                         0,
+2337 | |                         shell_escape_quoting_style,
+2338 | |                         infile,
+2339 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:2331:17
+     |
+2331 | /                 error(
+2332 | |                     1,
+2333 | |                     unsafe { *__errno_location() },
+2334 | |                     b"%s\0" as *const u8 as *const libc::c_char,
+...    |
+2339 | |                     ),
+2340 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 12 previous errors
+

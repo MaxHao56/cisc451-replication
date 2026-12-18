@@ -1,0 +1,43 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error: only foreign or `unsafe extern "C"` functions may be C-variadic
+   --> src/version_etc.rs:302:5
+    |
+302 | /     mut args: ...
+303 | | ) {
+    | |_
+
+error[E0308]: mismatched types
+   --> src/version_etc.rs:292:13
+    |
+286 |         version_etc_arn(
+    |         --------------- arguments to this function are incorrect
+...
+292 |             n_authors,
+    |             ^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/version_etc.rs:65:26
+    |
+65  | pub unsafe extern "C" fn version_etc_arn(
+    |                          ^^^^^^^^^^^^^^^
+66  |     mut stream: *mut FILE,
+    |     ---------------------
+67  |     mut command_name: *const libc::c_char,
+    |     -------------------------------------
+68  |     mut package: *const libc::c_char,
+    |     --------------------------------
+69  |     mut version: *const libc::c_char,
+    |     --------------------------------
+70  |     mut authors: *const *const libc::c_char,
+    |     ---------------------------------------
+71  |     mut n_authors: size_t,
+    |     ---------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+292 |             n_authors.try_into().unwrap(),
+    |                      ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

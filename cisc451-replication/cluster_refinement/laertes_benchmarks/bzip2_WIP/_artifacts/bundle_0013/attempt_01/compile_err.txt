@@ -1,0 +1,189 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> blocksort.rs:475:17
+    |
+475 |                 fallbackQSort3(fmap, eclass, l, r);
+    |                 ^^^^^^^^^^^^^^ ----  ------ expected `u32`, found slice `[u32]`
+    |                                |
+    |                                expected `u32`, found slice `[u32]`
+    |
+    = note:    expected raw pointer `*mut u32`
+            found mutable reference `&mut [u32]`
+    = note:    expected raw pointer `*mut u32`
+            found mutable reference `&mut [u32]`
+note: function defined here
+   --> blocksort.rs:182:22
+    |
+182 | unsafe extern "C" fn fallbackQSort3(mut fmap: *mut UInt32,
+    |                      ^^^^^^^^^^^^^^ ---------------------
+183 |                                     mut eclass: *mut UInt32, mut loSt: Int32,
+    |                                     -----------------------  ---------------
+184 |                                     mut hiSt: Int32) {
+    |                                     ---------------
+
+error[E0308]: arguments to this function are incorrect
+    --> blocksort.rs:1276:25
+     |
+1276 |                         mainQSort3(ptr, block, quadrant, nblock, lo, hi, 2, budget);
+     |                         ^^^^^^^^^^ ---  -----  -------- expected `u16`, found slice `[u16]`
+     |                                    |    |
+     |                                    |    expected `u8`, found slice `[u8]`
+     |                                    expected `u32`, found slice `[u32]`
+     |
+     = note:    expected raw pointer `*mut u32`
+             found mutable reference `&mut [u32]`
+     = note:    expected raw pointer `*mut u8`
+             found mutable reference `&mut [u8]`
+     = note:    expected raw pointer `*mut u16`
+             found mutable reference `&mut [u16]`
+note: function defined here
+    --> blocksort.rs:872:22
+     |
+872  | unsafe extern "C" fn mainQSort3(mut ptr: *mut UInt32, mut block: *mut UChar,
+     |                      ^^^^^^^^^^ --------------------  ---------------------
+873  |                                 mut quadrant: *mut UInt16, mut nblock: Int32,
+     |                                 -------------------------  -----------------
+874  |                                 mut loSt: Int32, mut hiSt: Int32,
+     |                                 ---------------  ---------------
+875  |                                 mut dSt: Int32, mut budget: *mut Int32) {
+     |                                 --------------  ----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> blocksort.rs:1445:9
+     |
+1445 |         fallbackSort(&mut s.arr1, &mut s.arr2, ftab, nblock, verb);
+     |         ^^^^^^^^^^^^ -----------  -----------  ---- expected slice `[u32]`, found *-ptr
+     |                      |            |
+     |                      |            expected slice `[u32]`, found *-ptr
+     |                      expected slice `[u32]`, found *-ptr
+     |
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+note: function defined here
+    --> blocksort.rs:332:4
+     |
+332  | fn fallbackSort(
+     |    ^^^^^^^^^^^^
+333  |     fmap: &mut [u32],
+     |     ----------------
+334  |     eclass: &mut [u32],
+     |     ------------------
+335  |     bhtab: &mut [u32],
+     |     -----------------
+336  |     nblock: i32,
+     |     -----------
+337  |     verb: i32,
+     |     ---------
+
+error[E0599]: no method named `as_mut_ptr` found for mutable reference `&mut *mut u8` in the current scope
+    --> blocksort.rs:1458:29
+     |
+1458 |             let ptr = block.as_mut_ptr().add(i as usize) as *mut u16;
+     |                             ^^^^^^^^^^ help: there is an associated function with a similar name: `as_mut`
+
+error[E0599]: the method `len` exists for mutable reference `&mut *mut u8`, but its trait bounds were not satisfied
+    --> blocksort.rs:1459:56
+     |
+1459 |             std::slice::from_raw_parts_mut(ptr, (block.len() - i as usize) / 2)
+     |                                                        ^^^ method cannot be called on `&mut *mut u8` due to unsatisfied trait bounds
+     |
+     = note: the following trait bounds were not satisfied:
+             `*mut u8: ExactSizeIterator`
+             which is required by `&mut *mut u8: ExactSizeIterator`
+
+error[E0308]: arguments to this function are incorrect
+    --> blocksort.rs:1478:9
+     |
+1478 |         mainSort(ptr, block, quadrant, ftab, nblock, verb, &mut budget);
+     |         ^^^^^^^^ ---  -----            ---- expected slice `[u32]`, found *-ptr
+     |                  |    |
+     |                  |    expected slice `[u8]`, found *-ptr
+     |                  expected slice `[u32]`, found *-ptr
+     |
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+     = note: expected mutable reference `&mut [u8]`
+                found mutable reference `&mut *mut u8`
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+note: function defined here
+    --> blocksort.rs:1093:4
+     |
+1093 | fn mainSort(
+     |    ^^^^^^^^
+1094 |     ptr: &mut [u32],
+     |     ---------------
+1095 |     block: &mut [u8],
+     |     ----------------
+1096 |     quadrant: &mut [u16],
+     |     --------------------
+1097 |     ftab: &mut [u32],
+     |     ----------------
+1098 |     nblock: i32,
+     |     -----------
+1099 |     verb: i32,
+     |     ---------
+1100 |     budget: &mut i32,
+     |     ----------------
+
+error[E0308]: arguments to this function are incorrect
+    --> blocksort.rs:1497:13
+     |
+1497 |             fallbackSort(&mut s.arr1, &mut s.arr2, ftab, nblock, verb);
+     |             ^^^^^^^^^^^^ -----------  -----------  ---- expected slice `[u32]`, found *-ptr
+     |                          |            |
+     |                          |            expected slice `[u32]`, found *-ptr
+     |                          expected slice `[u32]`, found *-ptr
+     |
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+     = note: expected mutable reference `&mut [u32]`
+                found mutable reference `&mut *mut u32`
+note: function defined here
+    --> blocksort.rs:332:4
+     |
+332  | fn fallbackSort(
+     |    ^^^^^^^^^^^^
+333  |     fmap: &mut [u32],
+     |     ----------------
+334  |     eclass: &mut [u32],
+     |     ------------------
+335  |     bhtab: &mut [u32],
+     |     -----------------
+336  |     nblock: i32,
+     |     -----------
+337  |     verb: i32,
+     |     ---------
+
+error[E0608]: cannot index into a value of type `&mut *mut u32`
+    --> blocksort.rs:1504:12
+     |
+1504 |         if ptr[i as usize] == 0 {
+     |            ^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> compress.rs:2462:23
+     |
+2462 |         BZ2_blockSort(s);
+     |         ------------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> blocksort.rs:1432:8
+     |
+1432 | pub fn BZ2_blockSort(s: &mut EState) {
+     |        ^^^^^^^^^^^^^ --------------
+
+Some errors have detailed explanations: E0308, E0599, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

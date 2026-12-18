@@ -1,0 +1,17 @@
+{
+  "bundle": 77,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:49:40.652212",
+  "imports_block": "",
+  "spans": [
+    "indicators/crossany.rs:30:1: 57:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_crossany(\n    size: i32,\n    inputs: &[&[f64]],\n    _options: &[f64],\n    outputs: &mut [&mut f64],\n) -> i32 {\n    let a = inputs[0];\n    let b = inputs[1];\n    let output = &mut outputs[0];\n\n    for i in 1..size as usize {\n        (*output)[i - 1] = ((a[i] > b[i] && a[i - 1] <= b[i - 1]) || (a[i] < b[i] && a[i - 1] >= b[i - 1])) as i32 as f64;\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

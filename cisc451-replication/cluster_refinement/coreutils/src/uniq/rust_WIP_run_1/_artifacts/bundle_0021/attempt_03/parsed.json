@@ -1,0 +1,21 @@
+{
+  "bundle": 21,
+  "attempt": 3,
+  "timestamp": "2026-02-09T04:16:37.683839",
+  "imports_block": "",
+  "spans": [
+    "src/mbszero.rs:25:1: 31:2 (#0)",
+    "src/uniq.rs:510:1: 528:2 (#0)",
+    "src/uniq.rs:477:1: 481:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mbszero(ps: &mut mbstate_t) {\n    unsafe {\n        memset(\n            ps as *mut mbstate_t as *mut libc::c_void,\n            0,\n            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,\n        );\n    }\n}",
+    "fn skip_buf_matching(\n    buf: *const libc::c_char,\n    lim: *const libc::c_char,\n    predicate: Option<unsafe extern \"C\" fn(mcel_t) -> bool>,\n    ok: bool,\n) -> *mut libc::c_char {\n    let mut s: *const libc::c_char = buf;\n    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };\n    unsafe {\n        while s < lim\n            && predicate.expect(\"non-null function pointer\")(g) == ok\n        {\n            g = mcel_scan(s, lim);\n            s = s.offset(g.len as isize);\n        }\n    }\n    s as *mut libc::c_char\n}",
+    "fn mcel_isbasic(c: libc::c_char) -> bool {\n    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

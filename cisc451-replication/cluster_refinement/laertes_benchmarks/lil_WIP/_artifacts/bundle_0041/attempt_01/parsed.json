@@ -1,0 +1,21 @@
+{
+  "bundle": 41,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:57:44.323136",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:570:1: 578:2 (#0)",
+    "lil.rs:1206:1: 1233:2 (#0)",
+    "lil.rs:1235:1: 1254:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_alloc_list() -> *mut _lil_list_t {\n    let list = unsafe {\n        libc::calloc(1, std::mem::size_of::<_lil_list_t>()) as *mut _lil_list_t\n    };\n    if !list.is_null() {\n        unsafe {\n            (*list).v = std::ptr::null_mut();\n        }\n    }\n    list\n}",
+    "fn substitute(lil: &mut lil_t) -> *mut _lil_list_t {\n    let mut words = lil_alloc_list();\n    skip_spaces(lil);\n    while lil.head < lil.clen && ateol(lil) == 0 && lil.error == 0 {\n        let mut w = alloc_value(std::ptr::null());\n        loop {\n            let head = lil.head;\n            let mut wp = next_word(lil);\n            if head == lil.head {\n                /* something wrong, the parser can't proceed */\n                lil_free_value(w);\n                lil_free_value(wp);\n                lil_free_list(words);\n                return std::ptr::null_mut();\n            }\n            lil_append_val(w, wp);\n            lil_free_value(wp);\n            if !(lil.head < lil.clen && ateol(lil) == 0 &&\n                 unsafe { libc::isspace(*lil.code.add(lil.head) as i32) == 0 } && lil.error == 0) {\n                break;\n            }\n        }\n        skip_spaces(lil);\n        lil_list_append(words, w);\n    }\n    words\n}",
+    "pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {\n    let save_code = lil.code;\n    let save_clen = lil.clen;\n    let save_head = lil.head;\n    let save_igeol = lil.ignoreeol;\n    let mut words;\n    lil.code = lil_to_string(code);\n    lil.clen = unsafe { (*code).l };\n    lil.head = 0;\n    lil.ignoreeol = 1;\n    words = substitute(lil);\n    if words.is_null() {\n        words = lil_alloc_list();\n    }\n    lil.code = save_code;\n    lil.clen = save_clen;\n    lil.head = save_head;\n    lil.ignoreeol = save_igeol;\n    words\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

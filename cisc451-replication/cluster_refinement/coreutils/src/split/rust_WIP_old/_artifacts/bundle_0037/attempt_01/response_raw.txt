@@ -1,0 +1,301 @@
+<FUNC 1>
+unsafe extern "C" fn temp_stream(
+    mut fp: *mut *mut FILE,
+    mut file_name: *mut *mut libc::c_char,
+) -> bool {
+    static mut TEMPFILE: *mut libc::c_char = 0 as *const libc::c_char as *mut libc::c_char;
+    static mut TMP_FP: *mut FILE = 0 as *const FILE as *mut FILE;
+
+    if TEMPFILE.is_null() {
+        's_103: {
+            let mut tempbuf: *mut libc::c_char = 0 as *mut libc::c_char;
+            let mut tempbuf_len: size_t = 128 as libc::c_int as size_t;
+
+            loop {
+                tempbuf = realloc(tempbuf as *mut libc::c_void, tempbuf_len) as *mut libc::c_char;
+                if tempbuf.is_null() {
+                    if 0 != 0 {
+                        error(
+                            0 as libc::c_int,
+                            *__errno_location(),
+                            gettext(
+                                b"failed to make temporary file name\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                        );
+                        if 0 as libc::c_int != 0 as libc::c_int {
+                            unreachable!();
+                        }
+                    } else {
+                        let __errstatus: libc::c_int = 0 as libc::c_int;
+                        error(
+                            __errstatus,
+                            *__errno_location(),
+                            gettext(
+                                b"failed to make temporary file name\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                        );
+                        if __errstatus != 0 as libc::c_int {
+                            unreachable!();
+                        }
+
+                        let __errstatus: libc::c_int = 0 as libc::c_int;
+                        error(
+                            __errstatus,
+                            *__errno_location(),
+                            gettext(
+                                b"failed to make temporary file name\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                        );
+                        if __errstatus != 0 as libc::c_int {
+                            unreachable!();
+                        }
+                    };
+                    return false;
+                }
+
+                if path_search(
+                    tempbuf,
+                    tempbuf_len,
+                    0 as *const libc::c_char,
+                    b"cutmp\0" as *const u8 as *const libc::c_char,
+                    1 as libc::c_int != 0,
+                ) == 0 as libc::c_int
+                {
+                    break;
+                }
+
+                if *__errno_location() != 22 as libc::c_int
+                    || ((4096 as libc::c_int / 2 as libc::c_int) as libc::c_ulong)
+                        < tempbuf_len
+                {
+                    if 0 != 0 {
+                        error(
+                            0 as libc::c_int,
+                            if *__errno_location() == 22 as libc::c_int {
+                                36 as libc::c_int
+                            } else {
+                                *__errno_location()
+                            },
+                            gettext(
+                                b"failed to make temporary file name\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                        );
+                        if 0 as libc::c_int != 0 as libc::c_int {
+                            unreachable!();
+                        }
+                    } else {
+                        let __errstatus: libc::c_int = 0 as libc::c_int;
+                        error(
+                            __errstatus,
+                            if *__errno_location() == 22 as libc::c_int {
+                                36 as libc::c_int
+                            } else {
+                                *__errno_location()
+                            },
+                            gettext(
+                                b"failed to make temporary file name\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                        );
+                        if __errstatus != 0 as libc::c_int {
+                            unreachable!();
+                        }
+
+                        let __errstatus: libc::c_int = 0 as libc::c_int;
+                        error(
+                            __errstatus,
+                            if *__errno_location() == 22 as libc::c_int {
+                                36 as libc::c_int
+                            } else {
+                                *__errno_location()
+                            },
+                            gettext(
+                                b"failed to make temporary file name\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                        );
+                        if __errstatus != 0 as libc::c_int {
+                            unreachable!();
+                        }
+                    };
+                    return false;
+                }
+
+                tempbuf_len = (tempbuf_len as libc::c_ulong)
+                    .wrapping_mul(2 as libc::c_int as libc::c_ulong) as size_t as size_t;
+            }
+
+            TEMPFILE = tempbuf;
+            let mut fd: libc::c_int = mkstemp_safer(TEMPFILE);
+
+            if fd < 0 as libc::c_int {
+                if 0 != 0 {
+                    error(
+                        0 as libc::c_int,
+                        *__errno_location(),
+                        gettext(
+                            b"failed to create temporary file %s\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                    );
+                    if 0 as libc::c_int != 0 as libc::c_int {
+                        unreachable!();
+                    }
+                } else {
+                    let __errstatus: libc::c_int = 0 as libc::c_int;
+                    error(
+                        __errstatus,
+                        *__errno_location(),
+                        gettext(
+                            b"failed to create temporary file %s\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    }
+
+                    let __errstatus: libc::c_int = 0 as libc::c_int;
+                    error(
+                        __errstatus,
+                        *__errno_location(),
+                        gettext(
+                            b"failed to create temporary file %s\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    }
+                };
+            } else {
+                TMP_FP = fdopen(
+                    fd,
+                    if 0 as libc::c_int != 0 {
+                        b"w+b\0" as *const u8 as *const libc::c_char
+                    } else {
+                        b"w+\0" as *const u8 as *const libc::c_char
+                    },
+                );
+
+                if TMP_FP.is_null() {
+                    if 0 != 0 {
+                        error(
+                            0 as libc::c_int,
+                            *__errno_location(),
+                            gettext(
+                                b"failed to open %s for writing\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                            quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                        );
+                        if 0 as libc::c_int != 0 as libc::c_int {
+                            unreachable!();
+                        }
+                    } else {
+                        let __errstatus: libc::c_int = 0 as libc::c_int;
+                        error(
+                            __errstatus,
+                            *__errno_location(),
+                            gettext(
+                                b"failed to open %s for writing\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                            quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                        );
+                        if __errstatus != 0 as libc::c_int {
+                            unreachable!();
+                        }
+
+                        let __errstatus: libc::c_int = 0 as libc::c_int;
+                        error(
+                            __errstatus,
+                            *__errno_location(),
+                            gettext(
+                                b"failed to open %s for writing\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                            quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                        );
+                        if __errstatus != 0 as libc::c_int {
+                            unreachable!();
+                        }
+                    };
+                    close(fd);
+                    unlink(TEMPFILE);
+                } else {
+                    record_or_unlink_tempfile(TEMPFILE, TMP_FP);
+                    break 's_103;
+                }
+            }
+            free(TEMPFILE as *mut libc::c_void);
+            TEMPFILE = 0 as *mut libc::c_char;
+            return false;
+        }
+    } else {
+        clearerr_unlocked(TMP_FP);
+        if rpl_fseeko(TMP_FP, 0 as libc::c_int as off_t, 0 as libc::c_int)
+            < 0 as libc::c_int
+            || ftruncate(fileno(TMP_FP), 0 as libc::c_int as __off_t) < 0 as libc::c_int
+        {
+            if 0 != 0 {
+                error(
+                    0 as libc::c_int,
+                    *__errno_location(),
+                    gettext(
+                        b"failed to rewind stream for %s\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                );
+                if 0 as libc::c_int != 0 as libc::c_int {
+                    unreachable!();
+                }
+            } else {
+                let __errstatus: libc::c_int = 0 as libc::c_int;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(
+                        b"failed to rewind stream for %s\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                }
+
+                let __errstatus: libc::c_int = 0 as libc::c_int;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(
+                        b"failed to rewind stream for %s\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    quotearg_style(shell_escape_always_quoting_style, TEMPFILE),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                }
+            };
+            return false;
+        }
+    }
+
+    *fp = TMP_FP;
+    if !file_name.is_null() {
+        *file_name = TEMPFILE;
+    }
+
+    true
+}
+</FUNC 1>

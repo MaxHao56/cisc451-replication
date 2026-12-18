@@ -1,0 +1,21 @@
+{
+  "bundle": 19,
+  "attempt": 5,
+  "timestamp": "2026-03-01T21:36:16.808880",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:82:1: 88:2 (#0)",
+    "src/xmalloc.rs:104:1: 112:2 (#0)",
+    "src/xmalloc.rs:924:1: 929:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn imalloc(s: i64) -> *mut libc::c_void {\n    if s >= 0 && (s as u64) <= usize::MAX as u64 {\n        unsafe { malloc(s as u64) }\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "pub fn xcharalloc(n: usize) -> *mut libc::c_char {\n    if core::mem::size_of::<libc::c_char>() == 1 {\n        unsafe { xmalloc(n.try_into().unwrap()) as *mut libc::c_char }\n    } else {\n        unsafe { xnmalloc(n.try_into().unwrap(), core::mem::size_of::<libc::c_char>().try_into().unwrap()) as *mut libc::c_char }\n    }\n}",
+    "pub fn ximemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {\n    unsafe {\n        memcpy(ximalloc(s.try_into().unwrap()), p, s.try_into().unwrap())\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": 54,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:42:55.338325",
+  "imports_block": "",
+  "spans": [
+    "src/c_strcasecmp.rs:13:1: 46:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn c_strcasecmp(\n    s1: *const libc::c_char,\n    s2: *const libc::c_char,\n) -> libc::c_int {\n    let mut p1 = s1 as *const libc::c_uchar;\n    let mut p2 = s2 as *const libc::c_uchar;\n\n    if p1 == p2 {\n        return 0;\n    }\n\n    loop {\n        let c1 = c_tolower(*p1 as libc::c_int) as libc::c_uchar;\n        let c2 = c_tolower(*p2 as libc::c_int) as libc::c_uchar;\n\n        if c1 as libc::c_int == 0 {\n            break;\n        }\n\n        p1 = p1.offset(1);\n        p2 = p2.offset(1);\n\n        if c1 != c2 {\n            break;\n        }\n    }\n\n    if 127 * 2 + 1 <= i32::MAX {\n        c1 as libc::c_int - c2 as libc::c_int\n    } else {\n        (c1 > c2) as libc::c_int - (c1 < c2) as libc::c_int\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

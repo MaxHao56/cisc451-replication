@@ -1,0 +1,17 @@
+{
+  "bundle": 162,
+  "attempt": 1,
+  "timestamp": "2026-01-17T07:04:22.071401",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:522:1: 529:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn swap_lines(\n    a: *mut *mut linebuffer,\n    b: *mut *mut linebuffer,\n) {\n    let tmp = *a;\n    *a = *b;\n    *b = tmp;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

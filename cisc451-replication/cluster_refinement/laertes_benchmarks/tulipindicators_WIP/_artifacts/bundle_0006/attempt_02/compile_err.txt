@@ -1,0 +1,60 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> fuzzer.rs:214:13
+    |
+214 |             dummy_in.as_mut_ptr()
+    |             ^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> fuzzer.rs:219:13
+    |
+219 |             dummy_in0.as_mut_ptr()
+    |             ^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> fuzzer.rs:224:13
+    |
+224 |             dummy_ot.as_mut_ptr()
+    |             ^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> fuzzer.rs:240:35
+    |
+240 |             options[j as usize] = optionsd[options_index[j as usize] as usize];
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> fuzzer.rs:377:5
+    |
+377 |     banner();
+    |     ^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> fuzzer.rs:380:20
+    |
+380 |         let info = ti_find_indicator(indicator_name);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> fuzzer.rs:385:26
+    |
+385 |         let mut info_0 = ti_indicators.as_ptr();
+    |                          ^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

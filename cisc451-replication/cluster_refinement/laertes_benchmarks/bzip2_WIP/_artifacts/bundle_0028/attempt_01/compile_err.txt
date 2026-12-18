@@ -1,0 +1,44 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1439:30
+     |
+1439 |     let ret_val = fchmod(fd, fileMetaInfo.st_mode);
+     |                              ^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1439:19
+     |
+1439 |     let ret_val = fchmod(fd, fileMetaInfo.st_mode);
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1443:16
+     |
+1443 |     fchown(fd, fileMetaInfo.st_uid, fileMetaInfo.st_gid);
+     |                ^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1443:37
+     |
+1443 |     fchown(fd, fileMetaInfo.st_uid, fileMetaInfo.st_gid);
+     |                                     ^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1443:5
+     |
+1443 |     fchown(fd, fileMetaInfo.st_uid, fileMetaInfo.st_gid);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

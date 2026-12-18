@@ -1,0 +1,41 @@
+--- src/basename_lgpl.rs.old
++++ src/basename_lgpl.rs
+@@ -5,27 +5,28 @@
+ pub type size_t = libc::c_ulong;
+ #[no_mangle]
+ pub unsafe extern "C" fn last_component(
+-    mut name: *const libc::c_char,
++    name: *const libc::c_char,
+ ) -> *mut libc::c_char {
+-    let mut base: *const libc::c_char = name.offset(0 as libc::c_int as isize);
+-    let mut p: *const libc::c_char = 0 as *const libc::c_char;
+-    let mut last_was_slash: bool = 0 as libc::c_int != 0;
++    let mut base: *const libc::c_char = name.offset(0);
++    let mut p: *const libc::c_char = std::ptr::null();
++    let mut last_was_slash: bool = false;
++
+     while *base as libc::c_int == '/' as i32 {
+         base = base.offset(1);
+-        base;
+     }
++
+     p = base;
+-    while *p != 0 {
++    while !(*p).is_null() {
+         if *p as libc::c_int == '/' as i32 {
+-            last_was_slash = 1 as libc::c_int != 0;
++            last_was_slash = true;
+         } else if last_was_slash {
+             base = p;
+-            last_was_slash = 0 as libc::c_int != 0;
++            last_was_slash = false;
+         }
+         p = p.offset(1);
+-        p;
+     }
+-    return base as *mut libc::c_char;
++
++    base as *mut libc::c_char
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn base_len(mut name: *const libc::c_char) -> size_t {

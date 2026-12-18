@@ -1,0 +1,21 @@
+{
+  "bundle": 52,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:53:20.548896",
+  "imports_block": "",
+  "spans": [
+    "src/hard_locale.rs:12:1: 30:2 (#0)",
+    "src/head.rs:644:1: 656:2 (#0)",
+    "src/head.rs:1574:1: 1644:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn hard_locale(category: libc::c_int) -> bool {\n    let mut locale = [0i8; 257];\n    if setlocale_null_r(\n        category,\n        locale.as_mut_ptr(),\n        locale.len() as libc::c_ulong,\n    ) != 0\n    {\n        return false;\n    }\n\n    let locale_str = unsafe { std::ffi::CStr::from_ptr(locale.as_ptr()) };\n    let locale_bytes = locale_str.to_bytes();\n\n    if locale_bytes == b\"C\" || locale_bytes == b\"POSIX\" {\n        return false;\n    }\n    true\n}",
+    "fn write_header(filename: *const libc::c_char) {\n    static mut FIRST_FILE: bool = true;\n\n    unsafe {\n        printf(\n            b\"%s==> %s <==\\n\\0\" as *const u8 as *const libc::c_char,\n            if FIRST_FILE {\n                b\"\\0\" as *const u8 as *const libc::c_char\n            } else {\n                b\"\\n\\0\" as *const u8 as *const libc::c_char\n            },\n            filename,\n        );\n        FIRST_FILE = false;\n    }\n}",
+    "fn head_bytes(filename: *const libc::c_char, fd: libc::c_int, mut bytes_to_write: uintmax_t) -> bool {\n    let mut buffer = [0i8; 8192];\n    let mut bytes_to_read = 8192;\n\n    while bytes_to_write != 0 {\n        if bytes_to_write < bytes_to_read as uintmax_t {\n            bytes_to_read = bytes_to_write as usize;\n        }\n\n        let bytes_read = unsafe {\n            safe_read(\n                fd,\n                buffer.as_mut_ptr() as *mut libc::c_void,\n                bytes_to_read as size_t,\n            ) as usize\n        };\n\n        if bytes_read == usize::MAX {\n            unsafe {\n                let errstatus = 0;\n                error(\n                    errstatus,\n                    *__errno_location(),\n                    gettext(b\"error reading %s\\0\" as *const u8 as *const libc::c_char),\n                    quotearg_style(shell_escape_always_quoting_style, filename),\n                );\n            }\n            return false;\n        }\n\n        if bytes_read == 0 {\n            break;\n        }\n\n        unsafe {\n            xwrite_stdout(buffer.as_mut_ptr(), bytes_read as size_t);\n        }\n        bytes_to_write -= bytes_read as uintmax_t;\n    }\n\n    true\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

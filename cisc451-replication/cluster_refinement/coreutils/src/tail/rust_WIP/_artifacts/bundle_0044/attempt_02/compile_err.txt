@@ -1,0 +1,199 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:5330:27
+     |
+802  | static mut forever: bool = false;
+     |                     ---- expected due to this type
+...
+5330 |                 forever = 1;
+     |                           ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5332:45
+     |
+799  | static mut reopen_inaccessible_files: bool = false;
+     |                                       ---- expected due to this type
+...
+5332 |                 reopen_inaccessible_files = 1;
+     |                                             ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5339:34
+     |
+804  | static mut from_start: bool = false;
+     |                        ---- expected due to this type
+...
+5339 |                     from_start = 1;
+     |                                  ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5349:43
+     |
+5349 |                         if count_lines != 0 {
+     |                                           ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5366:27
+     |
+802  | static mut forever: bool = false;
+     |                     ---- expected due to this type
+...
+5366 |                 forever = 1;
+     |                           ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5379:29
+     |
+5372 |                         __xargmatch_internal(
+     |                         -------------------- arguments to this function are incorrect
+...
+5379 |                             1,
+     |                             ^ expected `bool`, found integer
+     |
+note: function defined here
+    --> src/tail.rs:127:8
+     |
+127  |     fn __xargmatch_internal(
+     |        ^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5386:45
+     |
+799  | static mut reopen_inaccessible_files: bool = false;
+     |                                       ---- expected due to this type
+...
+5386 |                 reopen_inaccessible_files = 1;
+     |                                             ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5407:35
+     |
+815  | static mut disable_inotify: bool = false;
+     |                             ---- expected due to this type
+...
+5407 |                 disable_inotify = 1;
+     |                                   ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5452:38
+     |
+814  | static mut presume_input_pipe: bool = false;
+     |                                ---- expected due to this type
+...
+5452 |                 presume_input_pipe = 1;
+     |                                      ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5554:37
+     |
+5554 |     if reopen_inaccessible_files != 0 {
+     |                                     ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5555:23
+     |
+5555 |         if forever == 0 {
+     |                       ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5556:41
+     |
+799  | static mut reopen_inaccessible_files: bool = false;
+     |                                       ---- expected due to this type
+...
+5556 |             reopen_inaccessible_files = 0;
+     |                                         ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5578:34
+     |
+5578 |     if nbpids != 0 && forever == 0 {
+     |                                  ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5707:19
+     |
+5707 |     if forever != 0 && found_hyphen {
+     |                   ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5744:35
+     |
+5744 |     if n_units == 0 && forever == 0 && from_start == 0 {
+     |                                   ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5744:54
+     |
+5744 |     if n_units == 0 && forever == 0 && from_start == 0 {
+     |                                                      ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5772:19
+     |
+5772 |     if forever != 0 && ignore_fifo_and_pipe(F, n_files) != 0 {
+     |                   ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5801:31
+     |
+5801 |         if disable_inotify == 0
+     |                               ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5802:47
+     |
+5802 |             && (tailable_stdin(F, n_files) != 0
+     |                                               ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5803:51
+     |
+5803 |                 || any_remote_file(F, n_files) != 0
+     |                                                   ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5804:55
+     |
+5804 |                 || any_non_remote_file(F, n_files) == 0
+     |                                                       ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5805:48
+     |
+5805 |                 || any_symlinks(F, n_files) != 0
+     |                                                ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5806:56
+     |
+5806 |                 || any_non_regular_fifo(F, n_files) != 0
+     |                                                        ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5809:31
+     |
+815  | static mut disable_inotify: bool = false;
+     |                             ---- expected due to this type
+...
+5809 |             disable_inotify = 1;
+     |                               ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5811:31
+     |
+5811 |         if disable_inotify == 0 {
+     |                               ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5832:27
+     |
+815  | static mut disable_inotify: bool = false;
+     |                             ---- expected due to this type
+...
+5832 |         disable_inotify = 1;
+     |                           ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 26 previous errors
+

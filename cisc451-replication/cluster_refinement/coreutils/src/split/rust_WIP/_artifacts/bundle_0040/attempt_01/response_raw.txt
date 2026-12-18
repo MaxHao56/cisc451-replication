@@ -1,0 +1,31 @@
+<FUNC 1>
+pub fn _gl_alloc_nomem() -> *mut libc::c_void {
+    unsafe {
+        *__errno_location() = 12;
+    }
+    std::ptr::null_mut()
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if (s as u64) <= 18446744073709551615 {
+        unsafe { malloc(s as u64) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if (s as u64) <= 18446744073709551615 {
+        let adjusted_s = if s == 0 { 1 } else { s };
+        unsafe {
+            realloc(p, adjusted_s as u64)
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 3>

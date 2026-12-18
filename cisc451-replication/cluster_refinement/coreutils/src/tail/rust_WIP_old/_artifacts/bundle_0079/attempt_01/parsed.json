@@ -1,0 +1,17 @@
+{
+  "bundle": 79,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:49:42.240702",
+  "imports_block": "",
+  "spans": [
+    "src/iopoll.rs:261:1: 263:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn iopoll_output_ok(fdout: libc::c_int) -> bool {\n    (isapipe(fdout) > 0)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

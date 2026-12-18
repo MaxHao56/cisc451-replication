@@ -1,0 +1,700 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -2298,24 +2298,24 @@
+         st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+         __glibc_reserved: [0; 2],
+     };
+-    let mut ok: bool = 1 as libc::c_int != 0;
++    let mut ok: bool = true;
+     let mut is_stdin: bool = strcmp(
+         (*f).name,
+         b"-\0" as *const u8 as *const libc::c_char,
+-    ) == 0 as libc::c_int;
++    ) == 0;
+     let mut was_tailable: bool = (*f).tailable;
+     let mut prev_errnum: libc::c_int = (*f).errnum;
+     let mut new_file: bool = false;
+-    let mut fd: libc::c_int = if is_stdin as libc::c_int != 0 {
+-        0 as libc::c_int
++    let mut fd: libc::c_int = if is_stdin {
++        0
+     } else {
+         open_safer(
+             (*f).name,
+-            0 as libc::c_int
+-                | (if blocking as libc::c_int != 0 {
+-                    0 as libc::c_int
++            0
++                | (if blocking {
++                    0
+                 } else {
+-                    0o4000 as libc::c_int
++                    0o4000
+                 }),
+         )
+     };
+@@ -2323,7 +2323,7 @@
+         __assert_fail(
+             b"valid_file_spec (f)\0" as *const u8 as *const libc::c_char,
+             b"tail.c\0" as *const u8 as *const libc::c_char,
+-            987 as libc::c_int as libc::c_uint,
++            987,
+             (*::core::mem::transmute::<
+                 &[u8; 40],
+                 &[libc::c_char; 40],
+@@ -2331,12 +2331,12 @@
+                 .as_ptr(),
+         );
+     }
+-    'c_13353: {
++    {
+         if valid_file_spec(f) {} else {
+             __assert_fail(
+                 b"valid_file_spec (f)\0" as *const u8 as *const libc::c_char,
+                 b"tail.c\0" as *const u8 as *const libc::c_char,
+-                987 as libc::c_int as libc::c_uint,
++                987,
+                 (*::core::mem::transmute::<
+                     &[u8; 40],
+                     &[libc::c_char; 40],
+@@ -2346,70 +2346,67 @@
+         }
+     };
+     (*f)
+-        .tailable = !(reopen_inaccessible_files as libc::c_int != 0
+-        && fd == -(1 as libc::c_int));
++        .tailable = reopen_inaccessible_files == 0
++        || fd != -(1 as libc::c_int);
+     if !disable_inotify && lstat((*f).name, &mut new_stats) == 0
+-        && new_stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o120000 as libc::c_int as libc::c_uint
++        && new_stats.st_mode & 0o170000 == 0o120000
+     {
+-        ok = 0 as libc::c_int != 0;
++        ok = false;
+         (*f).errnum = -(1 as libc::c_int);
+-        (*f).ignore = 1 as libc::c_int != 0;
+-        if 0 != 0 {
++        (*f).ignore = reopen_inaccessible_files != 0;
++        if false {
+             error(
+-                0 as libc::c_int,
+-                0 as libc::c_int,
++                0,
++                0,
+                 gettext(
+                     b"%s has been replaced with an untailable symbolic link\0"
+                         as *const u8 as *const libc::c_char,
+                 ),
+                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+             );
+-            if 0 as libc::c_int != 0 as libc::c_int {
++            if false {
+                 unreachable!();
+-            } else {};
++            }
+         } else {
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has been replaced with an untailable symbolic link\0"
+                             as *const u8 as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has been replaced with an untailable symbolic link\0"
+                             as *const u8 as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+         };
+-    } else if fd == -(1 as libc::c_int) || fstat(fd, &mut new_stats) < 0 as libc::c_int {
+-        ok = 0 as libc::c_int != 0;
++    } else if fd == -(1 as libc::c_int) || fstat(fd, &mut new_stats) < 0 {
++        ok = false;
+         (*f).errnum = *__errno_location();
+         if !(*f).tailable {
+             if was_tailable {
+-                if 0 != 0 {
++                if false {
+                     error(
+-                        0 as libc::c_int,
++                        0,
+                         (*f).errnum,
+                         gettext(
+                             b"%s has become inaccessible\0" as *const u8
+@@ -2417,12 +2414,12 @@
+                         ),
+                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                     );
+-                    if 0 as libc::c_int != 0 as libc::c_int {
++                    if false {
+                         unreachable!();
+-                    } else {};
++                    }
+                 } else {
+                     ({
+-                        let __errstatus: libc::c_int = 0 as libc::c_int;
++                        let __errstatus: libc::c_int = 0;
+                         error(
+                             __errstatus,
+                             (*f).errnum,
+@@ -2435,13 +2432,12 @@
+                                 pretty_name(f),
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                     ({
+-                        let __errstatus: libc::c_int = 0 as libc::c_int;
++                        let __errstatus: libc::c_int = 0;
+                         error(
+                             __errstatus,
+                             (*f).errnum,
+@@ -2454,92 +2450,85 @@
+                                 pretty_name(f),
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                 };
+             }
+         } else if prev_errnum != *__errno_location() {
+-            if 0 != 0 {
++            if false {
+                 error(
+-                    0 as libc::c_int,
++                    0,
+                     *__errno_location(),
+                     b"%s\0" as *const u8 as *const libc::c_char,
+                     quotearg_n_style_colon(
+-                        0 as libc::c_int,
++                        0,
+                         shell_escape_quoting_style,
+                         pretty_name(f),
+                     ),
+                 );
+-                if 0 as libc::c_int != 0 as libc::c_int {
++                if false {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             pretty_name(f),
+                         ),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             pretty_name(f),
+                         ),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+             };
+         }
+-    } else if !(new_stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-        == 0o100000 as libc::c_int as libc::c_uint
+-        || new_stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o10000 as libc::c_int as libc::c_uint
+-        || new_stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o140000 as libc::c_int as libc::c_uint
+-        || new_stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o20000 as libc::c_int as libc::c_uint)
++    } else if !(new_stats.st_mode & 0o170000 == 0o100000
++        || new_stats.st_mode & 0o170000 == 0o10000
++        || new_stats.st_mode & 0o170000 == 0o140000
++        || new_stats.st_mode & 0o170000 == 0o20000)
+     {
+-        ok = 0 as libc::c_int != 0;
++        ok = false;
+         (*f).errnum = -(1 as libc::c_int);
+-        (*f).tailable = 0 as libc::c_int != 0;
++        (*f).tailable = false;
+         (*f)
+-            .ignore = !(reopen_inaccessible_files as libc::c_int != 0
++            .ignore = reopen_inaccessible_files != 0
+             && follow_mode as libc::c_uint
+-                == Follow_name as libc::c_int as libc::c_uint);
++                != Follow_name as libc::c_int as libc::c_uint;
+         if was_tailable as libc::c_int != 0 || prev_errnum != (*f).errnum {
+-            if 0 != 0 {
++            if false {
+                 error(
+-                    0 as libc::c_int,
+-                    0 as libc::c_int,
++                    0,
++                    0,
+                     gettext(
+                         b"%s has been replaced with an untailable file%s\0" as *const u8
+                             as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+-                    if (*f).ignore as libc::c_int != 0 {
++                    if (*f).ignore {
+                         gettext(
+                             b"; giving up on this name\0" as *const u8
+                                 as *const libc::c_char,
+@@ -2548,15 +2537,15 @@
+                         b"\0" as *const u8 as *const libc::c_char
+                     },
+                 );
+-                if 0 as libc::c_int != 0 as libc::c_int {
++                if false {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+-                        0 as libc::c_int,
++                        0,
+                         gettext(
+                             b"%s has been replaced with an untailable file%s\0"
+                                 as *const u8 as *const libc::c_char,
+@@ -2565,7 +2554,7 @@
+                             shell_escape_always_quoting_style,
+                             pretty_name(f),
+                         ),
+-                        if (*f).ignore as libc::c_int != 0 {
++                        if (*f).ignore {
+                             gettext(
+                                 b"; giving up on this name\0" as *const u8
+                                     as *const libc::c_char,
+@@ -2574,16 +2563,15 @@
+                             b"\0" as *const u8 as *const libc::c_char
+                         },
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+-                        0 as libc::c_int,
++                        0,
+                         gettext(
+                             b"%s has been replaced with an untailable file%s\0"
+                                 as *const u8 as *const libc::c_char,
+@@ -2592,7 +2580,7 @@
+                             shell_escape_always_quoting_style,
+                             pretty_name(f),
+                         ),
+-                        if (*f).ignore as libc::c_int != 0 {
++                        if (*f).ignore {
+                             gettext(
+                                 b"; giving up on this name\0" as *const u8
+                                     as *const libc::c_char,
+@@ -2601,83 +2589,80 @@
+                             b"\0" as *const u8 as *const libc::c_char
+                         },
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+             };
+         }
+     } else {
+         (*f).remote = fremote(fd, pretty_name(f));
+-        if (*f).remote as libc::c_int != 0 && !disable_inotify {
+-            ok = 0 as libc::c_int != 0;
++        if (*f).remote != 0 {
++            ok = false;
+             (*f).errnum = -(1 as libc::c_int);
+-            if 0 != 0 {
++            if false {
+                 error(
+-                    0 as libc::c_int,
+-                    0 as libc::c_int,
++                    0,
++                    0,
+                     gettext(
+                         b"%s has been replaced with an untailable remote file\0"
+                             as *const u8 as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if 0 as libc::c_int != 0 as libc::c_int {
++                if false {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+-                        0 as libc::c_int,
++                        0,
+                         gettext(
+                             b"%s has been replaced with an untailable remote file\0"
+                                 as *const u8 as *const libc::c_char,
+                         ),
+                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+-                        0 as libc::c_int,
++                        0,
+                         gettext(
+                             b"%s has been replaced with an untailable remote file\0"
+                                 as *const u8 as *const libc::c_char,
+                         ),
+                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+             };
+-            (*f).ignore = 1 as libc::c_int != 0;
+-            (*f).remote = 1 as libc::c_int != 0;
++            (*f).ignore = true;
++            (*f).remote = true;
+         } else {
+-            (*f).errnum = 0 as libc::c_int;
+-        }
+-    }
+-    new_file = 0 as libc::c_int != 0;
++            (*f).errnum = 0;
++        }
++    }
++    new_file = false;
+     if !ok {
+         close_fd(fd, pretty_name(f));
+         close_fd((*f).fd, pretty_name(f));
+         (*f).fd = -(1 as libc::c_int);
+-    } else if prev_errnum != 0 && prev_errnum != 2 as libc::c_int {
+-        new_file = 1 as libc::c_int != 0;
++    } else if prev_errnum != 0 && prev_errnum != 2 {
++        new_file = true;
+         if (*f).fd == -(1 as libc::c_int) {} else {
+             __assert_fail(
+                 b"f->fd == -1\0" as *const u8 as *const libc::c_char,
+                 b"tail.c\0" as *const u8 as *const libc::c_char,
+-                1064 as libc::c_int as libc::c_uint,
++                1064,
+                 (*::core::mem::transmute::<
+                     &[u8; 40],
+                     &[libc::c_char; 40],
+@@ -2685,12 +2670,12 @@
+                     .as_ptr(),
+             );
+         }
+-        'c_12481: {
++        {
+             if (*f).fd == -(1 as libc::c_int) {} else {
+                 __assert_fail(
+                     b"f->fd == -1\0" as *const u8 as *const libc::c_char,
+                     b"tail.c\0" as *const u8 as *const libc::c_char,
+-                    1064 as libc::c_int as libc::c_uint,
++                    1064,
+                     (*::core::mem::transmute::<
+                         &[u8; 40],
+                         &[libc::c_char; 40],
+@@ -2699,146 +2684,140 @@
+                 );
+             }
+         };
+-        if 0 != 0 {
++        if false {
+             error(
+-                0 as libc::c_int,
+-                0 as libc::c_int,
++                0,
++                0,
+                 gettext(
+                     b"%s has become accessible\0" as *const u8 as *const libc::c_char,
+                 ),
+                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+             );
+-            if 0 as libc::c_int != 0 as libc::c_int {
++            if false {
+                 unreachable!();
+-            } else {};
++            }
+         } else {
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has become accessible\0" as *const u8 as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has become accessible\0" as *const u8 as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+         };
+     } else if (*f).fd == -(1 as libc::c_int) {
+-        new_file = 1 as libc::c_int != 0;
+-        if 0 != 0 {
++        new_file = true;
++        if false {
+             error(
+-                0 as libc::c_int,
+-                0 as libc::c_int,
++                0,
++                0,
+                 gettext(
+                     b"%s has appeared;  following new file\0" as *const u8
+                         as *const libc::c_char,
+                 ),
+                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+             );
+-            if 0 as libc::c_int != 0 as libc::c_int {
++            if false {
+                 unreachable!();
+-            } else {};
++            }
+         } else {
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has appeared;  following new file\0" as *const u8
+                             as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has appeared;  following new file\0" as *const u8
+                             as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+         };
+     } else if (*f).ino != new_stats.st_ino || (*f).dev != new_stats.st_dev {
+-        new_file = 1 as libc::c_int != 0;
+-        if 0 != 0 {
++        new_file = true;
++        if false {
+             error(
+-                0 as libc::c_int,
+-                0 as libc::c_int,
++                0,
++                0,
+                 gettext(
+                     b"%s has been replaced;  following new file\0" as *const u8
+                         as *const libc::c_char,
+                 ),
+                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+             );
+-            if 0 as libc::c_int != 0 as libc::c_int {
++            if false {
+                 unreachable!();
+-            } else {};
++            }
+         } else {
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has been replaced;  following new file\0" as *const u8
+                             as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+-                    0 as libc::c_int,
++                    0,
+                     gettext(
+                         b"%s has been replaced;  following new file\0" as *const u8
+                             as *const libc::c_char,
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+         };
+         close_fd((*f).fd, pretty_name(f));
+@@ -2849,18 +2828,17 @@
+         record_open_fd(
+             f,
+             fd,
+-            0 as libc::c_int as off_t,
++            0 as off_t,
+             &mut new_stats,
+-            if is_stdin as libc::c_int != 0 {
++            if is_stdin {
+                 -(1 as libc::c_int)
+             } else {
+                 blocking as libc::c_int
+             },
+         );
+-        if new_stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o100000 as libc::c_int as libc::c_uint
++        if new_stats.st_mode & 0o170000 == 0o100000
+         {
+-            xlseek(fd, 0 as libc::c_int as off_t, 0 as libc::c_int, pretty_name(f));
++            xlseek(fd, 0 as off_t, 0, pretty_name(f));
+         }
+     }
+ }

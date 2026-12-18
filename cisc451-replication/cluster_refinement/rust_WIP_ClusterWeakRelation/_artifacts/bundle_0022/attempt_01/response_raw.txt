@@ -1,0 +1,23 @@
+<FUNC 1>
+pub unsafe extern "C" fn locale_charset() -> *const libc::c_char {
+    let mut codeset: *const libc::c_char = std::ptr::null();
+    codeset = nl_langinfo(CODESET as libc::c_int);
+    if codeset.is_null() {
+        codeset = b"\0".as_ptr() as *const libc::c_char;
+    }
+    if *codeset.offset(0) as libc::c_int == '\0' as i32 {
+        codeset = b"ASCII\0".as_ptr() as *const libc::c_char;
+    }
+    return codeset;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn mbszero(mut ps: *mut mbstate_t) {
+    memset(
+        ps as *mut libc::c_void,
+        0,
+        std::mem::size_of::<mbstate_t>() as libc::c_ulong,
+    );
+}
+</FUNC 2>

@@ -1,0 +1,21 @@
+{
+  "bundle": 14,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:14:45.386286",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:79:1: 82:2 (#0)",
+    "src/xmalloc.rs:40:1: 54:2 (#0)",
+    "src/xmalloc.rs:56:1: 76:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn _gl_alloc_nomem() -> *mut libc::c_void {\n    unsafe {\n        *__errno_location() = 12;\n    }\n    std::ptr::null_mut()\n}",
+    "fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if u64::MAX < n as u64 {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        let n = 0;\n    }\n    if u64::MAX < s as u64 {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        let s = 0;\n    }\n    unsafe { calloc(n as usize as u64, s as usize as u64) }\n}",
+    "fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if (n as u64) <= u64::MAX && (s as u64) <= u64::MAX {\n        let mut nx: usize = n as usize;\n        let mut sx: usize = s as usize;\n        if n == 0 || s == 0 {\n            sx = 1;\n            nx = sx;\n        }\n        unsafe { reallocarray(p, nx as u64, sx as u64) }\n    } else {\n        _gl_alloc_nomem()\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

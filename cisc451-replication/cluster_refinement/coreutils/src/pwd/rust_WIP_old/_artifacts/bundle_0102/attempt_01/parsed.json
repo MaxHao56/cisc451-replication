@@ -1,0 +1,17 @@
+{
+  "bundle": 102,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:35:24.156957",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:538:1: 555:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn nth_parent(n: size_t) -> *mut libc::c_char {\n    let buf_size = 3 * n;\n    let mut buf: *mut libc::c_char = xnmalloc(3, n) as *mut libc::c_char;\n    let mut p: *mut libc::c_char = buf;\n\n    for _ in 0..n {\n        memcpy(\n            p as *mut libc::c_void,\n            b\"../\\0\" as *const u8 as *const libc::c_char as *const libc::c_void,\n            3,\n        );\n        p = p.offset(3);\n    }\n\n    *p.offset(-1) = '\\0' as i32 as libc::c_char;\n    return buf;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

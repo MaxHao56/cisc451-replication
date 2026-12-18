@@ -1,0 +1,17 @@
+{
+  "bundle": 62,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:28:16.321023",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:170:1: 175:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn set_quoting_style(\n    o: *mut quoting_options,\n    s: quoting_style,\n) {\n    let target = if o.is_null() {\n        &mut default_quoting_options\n    } else {\n        &mut *o\n    };\n    target.style = s;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

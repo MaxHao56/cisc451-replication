@@ -1,0 +1,11 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0599]: no method named `as_bytes_mut` found for mutable reference `&mut quotearg::mbstate_t` in the current scope
+   --> src/quotearg.rs:109:8
+    |
+109 |     ps.as_bytes_mut().fill(0);
+    |        ^^^^^^^^^^^^ method not found in `&mut quotearg::mbstate_t`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rust` due to previous error
+

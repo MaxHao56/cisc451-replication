@@ -1,0 +1,21 @@
+{
+  "bundle": 93,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:23:19.834980",
+  "imports_block": "",
+  "spans": [
+    "src/argmatch.rs:90:1: 92:2 (#0)",
+    "src/iopoll.rs:111:1: 224:2 (#0)",
+    "src/iopoll.rs:226:1: 232:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn __argmatch_die() {\n    usage(1);\n}",
+    "fn iopoll_internal(\n    fdin: i32,\n    fdout: i32,\n    block: bool,\n    broken_output: bool,\n) -> i32 {\n    assert!(fdin != -1 || fdout != -1);\n\n    let mut pfds: [pollfd; 2] = [\n        pollfd {\n            fd: fdin,\n            events: (0x1 | 0x80) as i16,\n            revents: 0,\n        },\n        pollfd {\n            fd: fdout,\n            events: 0x80 as i16,\n            revents: 0,\n        },\n    ];\n    let mut check_out_events: i32 = 0x8 | 0x10 | 0x20;\n    let mut ret: i32 = 0;\n    if !broken_output {\n        pfds[1].events = 0x4 as i16;\n        pfds[0].events = pfds[1].events;\n        check_out_events = 0x4;\n    }\n    while ret <= 0 || unsafe { *__errno_location() } == 4 {\n        ret = unsafe { poll(pfds.as_mut_ptr(), 2, if block { -1 } else { 0 }) };\n        if ret < 0 {\n            continue;\n        }\n        if ret == 0 && !block {\n            return 0;\n        }\n        assert!(0 < ret);\n\n        if pfds[0].revents != 0 {\n            return 0;\n        }\n        if pfds[1].revents as i32 & check_out_events != 0 {\n            return if broken_output { -2 } else { 0 };\n        }\n    }\n    return -3;\n}",
+    "pub fn iopoll(\n    fdin: i32,\n    fdout: i32,\n    block: bool,\n) -> i32 {\n    iopoll_internal(fdin, fdout, block, true)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

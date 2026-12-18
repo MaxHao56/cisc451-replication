@@ -1,0 +1,21 @@
+{
+  "bundle": 1,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:35:51.689162",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:565:1: 569:2 (#0)",
+    "lil.rs:2733:1: 2784:2 (#0)",
+    "lil.rs:3960:1: 3980:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_free_value(val: *mut LilValue) {\n    if val.is_null() {\n        return;\n    }\n\n    unsafe {\n        let val_ptr = *val;\n        free(val_ptr.d as *mut std::ffi::c_void);\n        free(val as *mut std::ffi::c_void);\n    }\n}",
+    "pub fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {\n    let mut ee = Expreval {\n        code: std::ptr::null(),\n        len: 0,\n        head: 0,\n        ival: 0,\n        dval: 0.0,\n        type_0: 0,\n        error: 0,\n    };\n\n    let mut code = lil_subst_to_value(lil, code);\n    if unsafe { (*lil).error != 0 } {\n        return std::ptr::null_mut();\n    }\n\n    ee.code = lil_to_string(code);\n\n    if unsafe { *ee.code.offset(0) == 0 } {\n        lil_free_value(code);\n        return lil_alloc_integer(0);\n    }\n\n    ee.head = 0;\n    ee.len = unsafe { (*code).l };\n    ee.ival = 0;\n    ee.dval = 0.0;\n    ee.type_0 = 0;\n    ee.error = 0;\n\n    ee_expr(&mut ee);\n    lil_free_value(code);\n\n    if ee.error != 0 {\n        unsafe {\n            match ee.error {\n                3 => {\n                    lil_set_error(lil, b\"division by zero in expression\\x00\".as_ptr() as *const i8);\n                }\n                2 => {\n                    lil_set_error(lil, b\"mixing invalid types in expression\\x00\".as_ptr() as *const i8);\n                }\n                1 => {\n                    lil_set_error(lil, b\"expression syntax error\\x00\".as_ptr() as *const i8);\n                }\n                _ => {}\n            }\n        }\n        return std::ptr::null_mut();\n    }\n\n    if ee.type_0 == 0 {\n        return lil_alloc_integer(ee.ival);\n    } else {\n        return lil_alloc_double(ee.dval);\n    }\n}",
+    "pub fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {\n    if argc == 1 {\n        return lil_eval_expr(lil, unsafe { *argv.offset(0) });\n    }\n\n    if argc > 1 {\n        let val = alloc_value(std::ptr::null());\n        let mut r: *mut LilValue = std::ptr::null_mut();\n        let mut i: usize = 0;\n\n        while i < argc {\n            if i != 0 {\n                lil_append_char(val, ' ' as i32 as i8);\n            }\n            lil_append_val(val, unsafe { *argv.offset(i as isize) });\n            i += 1;\n        }\n\n        r = lil_eval_expr(lil, val);\n        lil_free_value(val);\n        return r;\n    }\n\n    std::ptr::null_mut()\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

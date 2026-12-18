@@ -1,0 +1,20 @@
+--- src/fadvise.rs.old
++++ src/fadvise.rs
+@@ -58,13 +58,10 @@
+ pub const FADVISE_SEQUENTIAL: fadvice_t = 2;
+ pub const FADVISE_NORMAL: fadvice_t = 0;
+ #[no_mangle]
+-pub unsafe extern "C" fn fdadvise(
+-    mut fd: libc::c_int,
+-    mut offset: off_t,
+-    mut len: off_t,
+-    mut advice: fadvice_t,
+-) {
+-    posix_fadvise(fd, offset, len, advice as libc::c_int);
++pub fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) {
++    unsafe {
++        posix_fadvise(fd, offset, len, advice as libc::c_int);
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn fadvise(mut fp: *mut FILE, mut advice: fadvice_t) {

@@ -1,0 +1,19 @@
+{
+  "bundle": 62,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:20:04.487160",
+  "imports_block": "",
+  "spans": [
+    "src/binary_io.rs:14:1: 19:2 (#0)",
+    "src/quotearg.rs:1410:1: 1416:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn __gl_setmode(\n    _fd: libc::c_int,\n    _mode: libc::c_int,\n) -> libc::c_int {\n    0\n}",
+    "pub unsafe extern \"C\" fn quotearg_n_mem(\n    n: libc::c_int,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *mut libc::c_char {\n    quotearg_n_options(n, arg, argsize, &mut default_quoting_options)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

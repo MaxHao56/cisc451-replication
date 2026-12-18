@@ -1,0 +1,21 @@
+{
+  "bundle": 49,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:35:52.253654",
+  "imports_block": "",
+  "spans": [
+    "indicators/sqrt.rs:29:1: 45:2 (#0)",
+    "indicators/stddev.rs:38:1: 95:2 (#0)",
+    "indicators/sqrt.rs:47:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub extern \"C\" fn ti_sqrt(\n    size: i32,\n    inputs: *const *const f64,\n    _options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let in1 = *inputs.offset(0);\n        let output = *outputs.offset(0);\n\n        for i in 0..size {\n            *output.offset(i as isize) = sqrt(*in1.offset(i as isize));\n        }\n    }\n\n    0\n}",
+    "pub extern \"C\" fn ti_stddev(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let input = *inputs.offset(0);\n        let period = *options.offset(0) as i32;\n        let output = *outputs.offset(0);\n\n        let scale = 1.0 / period as f64;\n\n        if period < 1 {\n            return 1;\n        }\n        if size <= ti_stddev_start(options) {\n            return 0;\n        }\n\n        let mut sum = 0.0;\n        let mut sum2 = 0.0;\n\n        for i in 0..period {\n            sum += *input.offset(i as isize);\n            sum2 += *input.offset(i as isize) * *input.offset(i as isize);\n        }\n\n        let mut s2s2 = sum2 * scale - sum * scale * (sum * scale);\n        if s2s2 > 0.0 {\n            s2s2 = sqrt(s2s2);\n        }\n\n        *output.offset(0) = s2s2;\n\n        for i in period..size {\n            sum += *input.offset(i as isize);\n            sum2 += *input.offset(i as isize) * *input.offset(i as isize);\n            sum -= *input.offset((i - period) as isize);\n            sum2 -= *input.offset((i - period) as isize) * *input.offset((i - period) as isize);\n\n            let mut s2s2_0 = sum2 * scale - sum * scale * (sum * scale);\n            if s2s2_0 > 0.0 {\n                s2s2_0 = sqrt(s2s2_0);\n            }\n\n            *output.offset((i - period + 1) as isize) = s2s2_0;\n        }\n\n        assert_eq!(\n            (output.offset((size - ti_stddev_start(options) -1) as isize)).offset_from(output),\n            (size - ti_stddev_start(options) -1) as isize\n        );\n    }\n\n    0\n}",
+    "pub extern \"C\" fn ti_sqrt_start(options: *const f64) -> i32 {\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

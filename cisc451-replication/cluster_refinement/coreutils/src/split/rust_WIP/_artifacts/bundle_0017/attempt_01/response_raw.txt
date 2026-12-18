@@ -1,0 +1,57 @@
+<FUNC 1>
+pub fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+    fd = unsafe { fileno(fp) };
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+    if unsafe { __freading(fp) == 0 }
+        || unsafe { lseek(fileno(fp), 0, 1) } == -1
+        && rpl_fflush(fp) != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+    result = unsafe { fclose(fp) };
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+    return result;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn x2nrealloc(
+    mut p: *mut libc::c_void,
+    mut pn: *mut size_t,
+    mut s: size_t,
+) -> *mut libc::c_void {
+    let mut n: size_t = unsafe { *pn };
+    if p.is_null() {
+        if n == 0 {
+            n = (DEFAULT_MXFAST as usize).wrapping_div(s);
+            n = n.wrapping_add((n == 0) as usize);
+        }
+    } else {
+        let (new_n, overflow) = n.overflowing_add(n >> 1_usize).overflowing_add(1);
+        n = new_n;
+        if overflow {
+            xalloc_die();
+        }
+    }
+    let p = xreallocarray(p, n, s);
+    unsafe { *pn = n };
+    return p;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn x2realloc(
+    mut p: *mut libc::c_void,
+    mut ps: *mut size_t,
+) -> *mut libc::c_void {
+    return x2nrealloc(p, ps, 1);
+}
+</FUNC 3>

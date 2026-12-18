@@ -1,0 +1,23 @@
+--- src/tmpdir.rs.old
++++ src/tmpdir.rs
+@@ -50,7 +50,7 @@
+ pub type __uid_t = libc::c_uint;
+ pub type __nlink_t = libc::c_uint;
+ pub type __ino_t = libc::c_ulong;
+-unsafe extern "C" fn direxists(mut dir: *const libc::c_char) -> bool {
++unsafe extern "C" fn direxists(dir: *const libc::c_char) -> bool {
+     let mut buf: stat = stat {
+         st_dev: 0,
+         st_ino: 0,
+@@ -69,9 +69,8 @@
+         st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+         __glibc_reserved: [0; 2],
+     };
+-    return stat(dir, &mut buf) == 0 as libc::c_int
+-        && buf.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o40000 as libc::c_int as libc::c_uint;
++    stat(dir, &mut buf) == 0
++        && buf.st_mode & 0o170000 == 0o40000
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn path_search(

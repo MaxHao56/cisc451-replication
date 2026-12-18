@@ -1,0 +1,17 @@
+{
+  "bundle": 40,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:01:03.560770",
+  "imports_block": "",
+  "spans": [
+    "src/fadvise.rs:70:1: 79:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {\n    if !fp.is_null() {\n        let fd = unsafe { fileno(fp) };\n        fdadvise(fd, 0, 0, advice);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

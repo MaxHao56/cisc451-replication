@@ -1,0 +1,51 @@
+<FUNC 1>
+```rust
+pub unsafe extern "C" fn xnumtoumax(
+    mut n_str: *const libc::c_char,
+    mut base: libc::c_int,
+    mut min: uintmax_t,
+    mut max: uintmax_t,
+    mut suffixes: *const libc::c_char,
+    mut err: *const libc::c_char,
+    mut err_exit: libc::c_int,
+) -> uintmax_t {
+    let mut s_err: strtol_error = LONGINT_OK;
+    let mut tnum: uintmax_t = 0;
+    s_err = xstrtoumax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);
+    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {
+        if tnum < min || max < tnum {
+            s_err = LONGINT_OVERFLOW;
+            if tnum > (i32::MAX / 2) as uintmax_t {
+                *__errno_location() = 75;
+            } else {
+                *__errno_location() = 34;
+            }
+        }
+    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {
+        *__errno_location() = 75;
+    } else if s_err as libc::c_uint
+        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint
+    {
+        *__errno_location() = 0;
+    }
+    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {
+        let err_exit_val = if err_exit != 0 { err_exit } else { 1 };
+        error(
+            err_exit_val,
+            if *__errno_location() == 22 {
+                0
+            } else {
+                *__errno_location()
+            },
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            err,
+            quote(n_str),
+        );
+        if err_exit_val != 0 {
+            std::process::exit(1);
+        }
+    }
+    return tnum;
+}
+```
+</FUNC 1>

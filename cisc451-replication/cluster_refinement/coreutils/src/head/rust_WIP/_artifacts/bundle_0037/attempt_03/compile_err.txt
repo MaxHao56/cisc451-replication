@@ -1,0 +1,28 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0252]: the name `CStr` is defined multiple times
+  --> src/setlocale_null_unlocked.rs:27:5
+   |
+16 | use std::ffi::CStr;
+   |     -------------- previous import of the type `CStr` here
+...
+27 | use std::ffi::CStr;
+   |     ^^^^^^^^^^^^^^ `CStr` reimported here
+   |
+   = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0599]: no method named `as_bytes` found for reference `&[u8]` in the current scope
+  --> src/setlocale_null_unlocked.rs:46:53
+   |
+46 |                 buf[..length].copy_from_slice(bytes.as_bytes() as & [libc::c_char]);
+   |                                                     ^^^^^^^^ method not found in `&[u8]`
+
+error[E0599]: no method named `as_bytes` found for reference `&[u8]` in the current scope
+  --> src/setlocale_null_unlocked.rs:53:63
+   |
+53 |                     buf[..bufsize - 1].copy_from_slice(&bytes.as_bytes()[..bufsize - 1] as &[libc::c_char]);
+   |                                                               ^^^^^^^^ method not found in `&[u8]`
+
+Some errors have detailed explanations: E0252, E0599.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `rust` due to 3 previous errors
+

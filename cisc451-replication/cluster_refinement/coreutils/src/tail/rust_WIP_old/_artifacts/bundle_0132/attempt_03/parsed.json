@@ -1,0 +1,17 @@
+{
+  "bundle": 132,
+  "attempt": 3,
+  "timestamp": "2026-01-17T05:03:00.429430",
+  "imports_block": "",
+  "spans": [
+    "src/xstrtod.rs:6:1: 36:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xstrtod(\n    str: *const libc::c_char,\n    ptr: *mut *const libc::c_char,\n    result: *mut libc::c_double,\n    convert: Option<\n        unsafe extern \"C\" fn(\n            *const libc::c_char,\n            *mut *mut libc::c_char,\n        ) -> libc::c_double,\n    >,\n) -> bool {\n    let mut val: libc::c_double = 0.0;\n    let mut terminator: *mut libc::c_char = std::ptr::null_mut();\n    let mut ok: bool = true;\n    *__errno_location() = 0;\n    val = convert.expect(\"non-null function pointer\")(str, &mut terminator);\n    if terminator == str as *mut libc::c_char\n        || (!ptr.is_null() && (*terminator as i32) != 0)\n    {\n        ok = false;\n    } else if val != 0.0 && *__errno_location() == 34 {\n        ok = false;\n    }\n    if !ptr.is_null() {\n        *ptr = terminator;\n    }\n    *result = val;\n    ok\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

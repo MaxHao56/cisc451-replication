@@ -1,0 +1,50 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn alignalloc(
+    mut alignment: idx_t,
+    mut size: idx_t,
+) -> *mut libc::c_void {
+    if (-(1 as libc::c_int) as size_t) < alignment as libc::c_ulong {
+        alignment = -(1 as libc::c_int) as size_t as idx_t;
+    }
+    if (-(1 as libc::c_int) as size_t) < size as libc::c_ulong {
+        size = -(1 as libc::c_int) as size_t as idx_t;
+    }
+    return aligned_alloc(alignment as libc::c_ulong, size as libc::c_ulong);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn fdadvise(
+    mut fd: libc::c_int,
+    mut offset: off_t,
+    mut len: off_t,
+    mut advice: fadvice_t,
+) {
+    posix_fadvise(fd, offset, len, advice as libc::c_int);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn xalignalloc(
+    mut alignment: idx_t,
+    mut size: idx_t,
+) -> *mut libc::c_void {
+    let mut p: *mut libc::c_void = alignalloc(alignment, size);
+    if p.is_null() {
+        xalloc_die();
+    }
+    return p;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+make sure to use other the function blocks to have the correct types.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

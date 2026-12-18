@@ -1,0 +1,17 @@
+{
+  "bundle": 58,
+  "attempt": 5,
+  "timestamp": "2026-01-15T04:25:45.557232",
+  "imports_block": "",
+  "spans": [
+    "src/safe_read.rs:12:1: 34:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, mut count: size_t) -> size_t {\n    loop {\n        let result = unsafe { libc::read(fd, buf, count) };\n        if result >= 0 {\n            return result as size_t;\n        } else {\n            let errno = unsafe { *libc::__errno_location() };\n            if errno == libc::EINTR {\n                continue;\n            }\n            if errno == libc::EINVAL && count > SYS_BUFSIZE_MAX as _ {\n                count = SYS_BUFSIZE_MAX as _;\n            } else {\n                return result as size_t;\n            }\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

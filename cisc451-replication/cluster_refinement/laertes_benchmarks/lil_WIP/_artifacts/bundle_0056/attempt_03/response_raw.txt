@@ -1,0 +1,62 @@
+<FUNC 1>
+pub fn lil_append_string_len(mut val: &mut lil_value_t, s: *const i8, len: usize) -> i32 {
+    if s.is_null() || unsafe { *s.offset(0) == 0 } {
+        return 1;
+    }
+
+    let new = unsafe {
+        realloc(
+            (*val).d as *mut std::ffi::c_void,
+            ((*val).l).wrapping_add(len as u64).wrapping_add(1) as _,
+        ) as *mut i8
+    };
+
+    if new.is_null() {
+        return 0;
+    }
+
+    unsafe {
+        memcpy(
+            new.offset((*val).l as isize) as *mut std::ffi::c_void,
+            s as *const std::ffi::c_void,
+            (len as u64).wrapping_add(1),
+        );
+    }
+
+    unsafe {(*val).d = new as *mut std::ffi::c_void};
+    unsafe {(*val).l = ((*val).l).wrapping_add(len as u64)};
+    1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn lil_append_string(mut val: &mut lil_value_t, s: *const i8) -> i32 {
+    let len = unsafe { strlen(s) };
+    lil_append_string_len(val, s, len as usize)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+    let new = unsafe {
+        realloc(
+            (*val).d as *mut std::ffi::c_void,
+            ((*val).l).wrapping_add(2) as _,
+        ) as *mut i8
+    };
+
+    if new.is_null() {
+        return 0;
+    }
+
+    unsafe {
+        let fresh4 = (*val).l;
+        (*val).l = ((*val).l).wrapping_add(1);
+        *new.offset(fresh4 as isize) = ch;
+        *new.offset((*val).l as isize) = 0;
+    }
+
+    unsafe {(*val).d = new as *mut std::ffi::c_void};
+    1
+}
+</FUNC 3>

@@ -1,0 +1,21 @@
+{
+  "bundle": 30,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:53:08.920478",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:338:1: 346:2 (#0)",
+    "lil.rs:379:1: 409:2 (#0)",
+    "lil.rs:736:1: 773:2 (#0)"
+  ],
+  "func_blocks": [
+    "use std::os::raw::{c_char, c_void};\n\nfn strclone(s: *const c_char) -> *mut c_char {\n    let len = unsafe { strlen(s).wrapping_add(1) };\n    let ns = unsafe { malloc(len) as *mut c_char };\n    if ns.is_null() {\n        std::ptr::null_mut()\n    } else {\n        unsafe {\n            memcpy(ns as *mut c_void, s as *const c_void, len);\n        }\n        ns\n    }\n}",
+    "use std::os::raw::{c_char, c_void, c_ulong};\n\nfn hm_put(hm: *mut hashmap_t, key: *const c_char, value: *mut c_void) {\n    unsafe {\n        let cell = (*hm).cell.as_mut_ptr().offset((hm_hash(key) & 0xff) as isize);\n        let mut i: usize = 0;\n        while i < (*cell).c.try_into().unwrap() {\n            if strcmp(key, (*(*cell).e.offset(i as isize)).k) == 0 {\n                (*(*cell).e.offset(i as isize)).v = value;\n                return;\n            }\n            i = i.wrapping_add(1);\n        }\n        (*cell).e = realloc(\n            (*cell).e as *mut c_void,\n            (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1)).try_into().unwrap(),\n        ) as *mut hashentry_t;\n        (*(*cell).e.offset((*cell).c as isize)).k = strclone(key);\n        (*(*cell).e.offset((*cell).c as isize)).v = value;\n        (*cell).c = (*cell).c.wrapping_add(1);\n    }\n}",
+    "use std::os::raw::{c_char, c_void, c_ulong};\n\nfn add_func(lil: lil_t, name: *const c_char) -> lil_func_t {\n    unsafe {\n        let mut cmd: lil_func_t = std::ptr::null_mut();\n        cmd = find_cmd(lil, name);\n        if !cmd.is_null() {\n            if !(*cmd).argnames.is_null() {\n                lil_free_list((*cmd).argnames);\n            }\n            lil_free_value((*cmd).code);\n            (*cmd).argnames = std::ptr::null_mut();\n            (*cmd).code = std::ptr::null_mut();\n            (*cmd).proc_0 = None;\n            return cmd;\n        }\n\n        cmd = calloc(1, std::mem::size_of::<_lil_func_t>() as usize.try_into().unwrap()) as lil_func_t;\n        (*cmd).name = strclone(name);\n\n        let ncmd = realloc(\n            (*lil).cmd as *mut c_void,\n            (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1)).try_into().unwrap(),\n        ) as *mut lil_func_t;\n\n        if ncmd.is_null() {\n            free(cmd as *mut c_void);\n            return std::ptr::null_mut();\n        }\n\n        (*lil).cmd = ncmd;\n        let fresh7 = (*lil).cmds;\n        (*lil).cmds = (*lil).cmds.wrapping_add(1);\n        *ncmd.offset(fresh7 as isize) = cmd;\n        hm_put(&mut (*lil).cmdmap, name, cmd as *mut c_void);\n        return cmd;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

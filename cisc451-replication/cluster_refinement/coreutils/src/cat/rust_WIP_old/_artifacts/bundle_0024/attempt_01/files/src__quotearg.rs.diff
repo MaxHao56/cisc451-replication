@@ -1,0 +1,19 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -105,12 +105,10 @@
+     return iswprint(wc);
+ }
+ #[inline]
+-unsafe extern "C" fn mbszero(mut ps: *mut mbstate_t) {
+-    memset(
+-        ps as *mut libc::c_void,
+-        0 as libc::c_int,
+-        ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+-    );
++fn mbszero(ps: &mut mbstate_t) {
++    unsafe {
++        std::ptr::write_bytes(ps, 0, std::mem::size_of::<mbstate_t>());
++    }
+ }
+ #[no_mangle]
+ pub static mut quoting_style_args: [*const libc::c_char; 11] = [

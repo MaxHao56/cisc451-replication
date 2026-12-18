@@ -1,0 +1,26 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn fnc_downeval(mut lil: lil_t, mut argc: size_t,
+                                  mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut r: lil_value_t = 0 as *mut _lil_value_t;
+    let mut upenv: lil_env_t = (*lil).env;
+    let mut downenv: lil_env_t = (*lil).downenv;
+    if downenv.is_null() { return fnc_eval(lil, argc, argv) }
+    (*lil).downenv = 0 as lil_env_t;
+    (*lil).env = downenv;
+    r = fnc_eval(lil, argc, argv);
+    (*lil).downenv = downenv;
+    (*lil).env = upenv;
+    return r;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

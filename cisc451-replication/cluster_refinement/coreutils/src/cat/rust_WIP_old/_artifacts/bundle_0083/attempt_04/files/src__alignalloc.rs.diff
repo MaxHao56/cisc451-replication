@@ -1,0 +1,24 @@
+--- src/alignalloc.rs.old
++++ src/alignalloc.rs
+@@ -9,17 +9,10 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn alignalloc(
+-    mut alignment: idx_t,
+-    mut size: idx_t,
+-) -> *mut libc::c_void {
+-    if (-(1 as libc::c_int) as size_t) < alignment as libc::c_ulong {
+-        alignment = -(1 as libc::c_int) as size_t as idx_t;
+-    }
+-    if (-(1 as libc::c_int) as size_t) < size as libc::c_ulong {
+-        size = -(1 as libc::c_int) as size_t as idx_t;
+-    }
+-    return aligned_alloc(alignment as libc::c_ulong, size as libc::c_ulong);
++pub fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
++    let alignment = alignment.min(usize::MAX as idx_t);
++    let size = size.min(usize::MAX as idx_t);
++    unsafe { aligned_alloc(alignment as usize, size as usize) }
+ }
+ #[no_mangle]
+ #[inline]

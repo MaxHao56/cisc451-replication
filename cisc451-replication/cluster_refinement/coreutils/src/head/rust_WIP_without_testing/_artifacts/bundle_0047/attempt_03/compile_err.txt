@@ -1,0 +1,13 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0518]: attribute should be applied to function or closure
+  --> src/mbszero.rs:23:1
+   |
+23 | #[inline]
+   | ^^^^^^^^^
+24 | #[linkage = "external"]
+25 | use core::mem::MaybeUninit;
+   | --------------------------- not a function or closure
+
+For more information about this error, try `rustc --explain E0518`.
+error: could not compile `rust` due to previous error
+

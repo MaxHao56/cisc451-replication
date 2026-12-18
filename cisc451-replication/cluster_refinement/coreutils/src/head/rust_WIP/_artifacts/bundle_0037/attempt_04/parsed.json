@@ -1,0 +1,21 @@
+{
+  "bundle": 37,
+  "attempt": 4,
+  "timestamp": "2026-03-01T21:43:05.843159",
+  "imports_block": "",
+  "spans": [
+    "src/localcharset.rs:391:1: 401:2 (#0)",
+    "src/setlocale_null_unlocked.rs:16:1: 21:2 (#0)",
+    "src/setlocale_null_unlocked.rs:23:1: 58:2 (#0)"
+  ],
+  "func_blocks": [
+    "use std::ffi::CStr;\n\npub fn locale_charset() -> &'static str {\n    let codeset_ptr = unsafe { nl_langinfo(CODESET as libc::c_int) };\n\n    if codeset_ptr.is_null() {\n        return \"\";\n    }\n\n    let codeset = unsafe { CStr::from_ptr(codeset_ptr).to_str().unwrap_or(\"\") };\n\n    if codeset.is_empty() {\n        return \"ASCII\";\n    }\n\n    codeset\n}",
+    "use std::ffi::CStr;\n\npub fn setlocale_null_unlocked(category: libc::c_int) -> Option<&'static CStr> {\n    let result = unsafe { setlocale(category, std::ptr::null()) };\n    if result.is_null() {\n        None\n    } else {\n        unsafe { Some(CStr::from_ptr(result)) }\n    }\n}",
+    "use std::ffi::CStr;\n\npub fn setlocale_null_r_unlocked(\n    category: libc::c_int,\n    buf: &mut [libc::c_char],\n) -> libc::c_int {\n    let bufsize = buf.len();\n    match setlocale_null_unlocked(category) {\n        None => {\n            if bufsize > 0 {\n                buf[0] = 0;\n            }\n            22\n        }\n        Some(result) => {\n            let bytes = result.to_bytes();\n            let length = bytes.len();\n\n            if length < bufsize {\n                buf[..length].copy_from_slice(bytes as & [libc::c_char]);\n                if length < bufsize {\n                    buf[length] = 0;\n                }\n                0\n            } else {\n                if bufsize > 0 {\n                    buf[..bufsize - 1].copy_from_slice(&bytes[..bufsize - 1] as &[libc::c_char]);\n                    buf[bufsize - 1] = 0;\n                }\n                34\n            }\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

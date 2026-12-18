@@ -1,0 +1,72 @@
+<FUNC 1>
+pub fn quotearg_custom_mem(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        0,
+        left_quote,
+        right_quote,
+        arg,
+        argsize,
+    )
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn set_program_name(argv0: *const libc::c_char) {
+    if argv0.is_null() {
+        unsafe {
+            fputs(
+                b"A NULL argv[0] was passed through an exec system call.\n\0" as *const u8
+                    as *const libc::c_char,
+                stderr,
+            );
+            abort();
+        }
+    }
+
+    let slash = unsafe { strrchr(argv0, '/' as i32) };
+    let base = if !slash.is_null() {
+        unsafe { slash.offset(1) }
+    } else {
+        argv0
+    };
+
+    if unsafe { base.offset_from(argv0) } >= 7
+        && unsafe {
+            strncmp(
+                base.offset(-7),
+                b"/.libs/\0" as *const u8 as *const libc::c_char,
+                7,
+            ) == 0
+        }
+    {
+        let mut argv0_mut = argv0;
+        argv0_mut = base;
+        if unsafe {
+            strncmp(
+                base,
+                b"lt-\0" as *const u8 as *const libc::c_char,
+                3,
+            ) == 0
+        } {
+            argv0_mut = unsafe { base.offset(3) };
+            unsafe {
+                program_invocation_short_name = argv0_mut as *mut libc::c_char;
+            }
+        }
+        unsafe {
+            program_name = argv0_mut;
+            program_invocation_name = argv0_mut as *mut libc::c_char;
+        }
+    } else {
+        unsafe {
+            program_name = argv0;
+            program_invocation_name = argv0 as *mut libc::c_char;
+        }
+    }
+}
+</FUNC 2>

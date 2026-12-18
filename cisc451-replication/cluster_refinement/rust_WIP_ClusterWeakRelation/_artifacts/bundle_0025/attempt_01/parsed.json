@@ -1,0 +1,19 @@
+{
+  "bundle": 25,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:09:08.702922",
+  "imports_block": "",
+  "spans": [
+    "src/stdc_leading_zeros.rs:38:1: 49:2 (#0)",
+    "src/c_ctype.rs:156:1: 164:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn stdc_leading_zeros_uc(n: libc::c_uchar) -> libc::c_uint {\n    (stdc_leading_zeros_ui(n as libc::c_uint) as libc::c_ulong)\n        .wrapping_sub(\n            (8 as libc::c_ulong)\n                .wrapping_mul(\n                    (core::mem::size_of::<libc::c_uint>() as libc::c_ulong)\n                        .wrapping_sub(\n                            core::mem::size_of::<libc::c_uchar>() as libc::c_ulong,\n                        ),\n                ),\n        ) as libc::c_uint\n}",
+    "pub fn c_tolower(c: libc::c_int) -> libc::c_int {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

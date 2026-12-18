@@ -1,0 +1,21 @@
+{
+  "bundle": 27,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:52:26.129716",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:300:1: 306:2 (#0)",
+    "lil.rs:327:1: 329:2 (#0)",
+    "lil.rs:333:1: 335:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn __istype(_c: i32, _f: u64) -> i32 {\n    if isascii(_c) != 0 {\n        ((_DefaultRuneLocale.__runetype[_c as usize] as u64) & _f != 0) as i32\n    } else {\n        (__maskrune(_c, _f) != 0) as i32\n    }\n}",
+    "pub fn ispunct(_c: i32) -> i32 {\n    __istype(_c, 0x2000)\n}",
+    "pub fn isspace(_c: i32) -> i32 {\n    __istype(_c, 0x4000)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

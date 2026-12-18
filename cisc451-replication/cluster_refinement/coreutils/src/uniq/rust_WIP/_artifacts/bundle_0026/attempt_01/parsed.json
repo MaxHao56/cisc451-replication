@@ -1,0 +1,21 @@
+{
+  "bundle": 26,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:56:39.259841",
+  "imports_block": "",
+  "spans": [
+    "src/c_strcasecmp.rs:3:1: 11:2 (#0)",
+    "src/c_strcasecmp.rs:13:1: 46:2 (#0)",
+    "src/quotearg.rs:1297:1: 1316:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub fn c_strcasecmp(s1: *const i8, s2: *const i8) -> i32 {\n    unsafe {\n        let mut p1 = s1 as *const u8;\n        let mut p2 = s2 as *const u8;\n        let mut c1: u8 = 0;\n        let mut c2: u8 = 0;\n\n        if p1 == p2 {\n            return 0;\n        }\n\n        loop {\n            c1 = c_tolower(*p1 as i32) as u8;\n            c2 = c_tolower(*p2 as i32) as u8;\n\n            if c1 as i32 == '\\0' as i32 {\n                break;\n            }\n\n            p1 = p1.offset(1);\n            p2 = p2.offset(1);\n\n            if c1 as i32 != c2 as i32 {\n                break;\n            }\n        }\n\n        if 127 * 2 + 1 <= i32::MAX {\n            return c1 as i32 - c2 as i32;\n        } else {\n            return (c1 as i32 > c2 as i32) as i32 - ((c1 as i32) < c2 as i32) as i32;\n        }\n    }\n}",
+    "pub fn quotearg_free() {\n    unsafe {\n        let mut sv: *mut slotvec = slotvec;\n        let mut i: i32 = 0;\n        i = 1;\n        while i < nslots {\n            free((*sv.offset(i as isize)).val as *mut libc::c_void);\n            i += 1;\n        }\n        if (*sv.offset(0 as isize)).val != slot0.as_mut_ptr() {\n            free((*sv.offset(0 as isize)).val as *mut libc::c_void);\n            slotvec0.size = ::core::mem::size_of::<[libc::c_char; 256]>() as libc::c_ulong;\n            slotvec0.val = slot0.as_mut_ptr();\n        }\n        if sv != &mut slotvec0 as *mut slotvec {\n            free(sv as *mut libc::c_void);\n            slotvec = &mut slotvec0;\n        }\n        nslots = 1;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

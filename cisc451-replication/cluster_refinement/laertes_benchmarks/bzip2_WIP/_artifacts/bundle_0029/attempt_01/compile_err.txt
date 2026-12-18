@@ -1,0 +1,28 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzlib.rs:1722:28
+     |
+1722 |     (*bzf).initialisedOk = false;
+     |     --------------------   ^^^^^ expected `u8`, found `bool`
+     |     |
+     |     expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1725:22
+     |
+1725 |     (*bzf).writing = true;
+     |     --------------   ^^^^ expected `u8`, found `bool`
+     |     |
+     |     expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1745:28
+     |
+1745 |     (*bzf).initialisedOk = true;
+     |     --------------------   ^^^^ expected `u8`, found `bool`
+     |     |
+     |     expected due to the type of this binding
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

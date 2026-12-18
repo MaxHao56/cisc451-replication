@@ -1,0 +1,19 @@
+{
+  "bundle": 26,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:20:38.588976",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:2076:1: 2094:2 (#0)",
+    "src/uniq.rs:790:1: 793:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn main() {\n    let args: Vec<String> = std::env::args().collect();\n    let c_args: Vec<std::ffi::CString> = args\n        .iter()\n        .map(|arg| std::ffi::CString::new(arg.as_str()).expect(\"Failed to convert argument into CString.\"))\n        .collect();\n    let mut arg_pointers: Vec<*mut libc::c_char> = c_args\n        .iter()\n        .map(|arg| arg.as_ptr() as *mut libc::c_char)\n        .collect();\n    arg_pointers.push(std::ptr::null_mut());\n\n    let exit_code = unsafe {\n        main_0(\n            (arg_pointers.len() - 1) as libc::c_int,\n            arg_pointers.as_mut_ptr(),\n        )\n    };\n    std::process::exit(exit_code as i32);\n}",
+    "fn strict_posix2() -> bool {\n    let posix_ver = posix2_version();\n    200112 <= posix_ver && posix_ver < 200809\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

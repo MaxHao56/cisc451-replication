@@ -1,0 +1,86 @@
+<FUNC 1>
+fn make_timespec(s: time_t, ns: libc::c_long) -> timespec {
+    timespec { tv_sec: s, tv_nsec: ns }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn dtotimespec(sec: libc::c_double) -> timespec {
+    let max_time_t = if (0 as libc::c_int as time_t) < -(1 as libc::c_int) as time_t {
+        -(1 as libc::c_int) as time_t
+    } else {
+        (((1 as libc::c_int as time_t)
+            << (::core::mem::size_of::<time_t>() as libc::c_ulong)
+                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+            - 1 as libc::c_int as libc::c_long) * 2 as libc::c_int as libc::c_long
+            + 1 as libc::c_int as libc::c_long
+    };
+
+    if !(max_time_t as libc::c_double) < sec {
+        if !(sec < 1.0f64 + (max_time_t as libc::c_double)) {
+            return make_timespec(
+                max_time_t,
+                (TIMESPEC_HZ as libc::c_int - 1 as libc::c_int) as libc::c_long,
+            );
+        } else {
+            let mut s: time_t = sec as time_t;
+            let mut frac: libc::c_double =
+                TIMESPEC_HZ as libc::c_int as libc::c_double * (sec - s as libc::c_double);
+            let mut ns: libc::c_long = frac as libc::c_long;
+            ns += ((ns as libc::c_double) < frac) as libc::c_int as libc::c_long;
+            s += ns / TIMESPEC_HZ as libc::c_int as libc::c_long;
+            ns %= TIMESPEC_HZ as libc::c_int as libc::c_long;
+            if ns < 0 as libc::c_int as libc::c_long {
+                s -= 1;
+                ns += TIMESPEC_HZ as libc::c_int as libc::c_long;
+            }
+            return make_timespec(s, ns);
+        }
+    } else {
+        return make_timespec(max_time_t, 0 as libc::c_int as libc::c_long);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xnanosleep(seconds: libc::c_double) -> libc::c_int {
+    let max_time_t = if (0 as libc::c_int as time_t) < -(1 as libc::c_int) as time_t {
+        -(1 as libc::c_int) as time_t
+    } else {
+        (((1 as libc::c_int as time_t)
+            << (::core::mem::size_of::<time_t>() as libc::c_ulong)
+                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+            - 1 as libc::c_int as libc::c_long) * 2 as libc::c_int as libc::c_long
+            + 1 as libc::c_int as libc::c_long
+    };
+
+    if 1.0f64 + (max_time_t as libc::c_double) <= seconds {
+        loop {
+            pause();
+            unsafe {
+                if *__errno_location() != 4 as libc::c_int {
+                    break;
+                }
+            }
+        }
+    }
+
+    let mut ts_sleep: timespec = dtotimespec(seconds);
+    loop {
+        unsafe {
+            *__errno_location() = 0 as libc::c_int;
+            if rpl_nanosleep(&mut ts_sleep, &mut ts_sleep) == 0 as libc::c_int {
+                break;
+            }
+            if *__errno_location() != 4 as libc::c_int
+                && *__errno_location() != 0 as libc::c_int
+            {
+                return -(1 as libc::c_int);
+            }
+        }
+    }
+    return 0 as libc::c_int;
+}
+</FUNC 3>

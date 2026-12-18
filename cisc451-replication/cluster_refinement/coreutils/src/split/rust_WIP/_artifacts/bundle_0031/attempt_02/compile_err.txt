@@ -1,0 +1,31 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0384]: cannot assign to immutable argument `initial_read`
+    --> src/split.rs:3274:9
+     |
+3216 |     initial_read: ssize_t,
+     |     ------------ help: consider making this binding mutable: `mut initial_read`
+...
+3274 |         initial_read -= start;
+     |         ^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `initial_read`
+    --> src/split.rs:3312:9
+     |
+3216 |     initial_read: ssize_t,
+     |     ------------ help: consider making this binding mutable: `mut initial_read`
+...
+3312 |         initial_read = -1;
+     |         ^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `initial_read`
+    --> src/split.rs:3318:13
+     |
+3216 |     initial_read: ssize_t,
+     |     ------------ help: consider making this binding mutable: `mut initial_read`
+...
+3318 |             initial_read = -1;
+     |             ^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rust` due to 3 previous errors
+

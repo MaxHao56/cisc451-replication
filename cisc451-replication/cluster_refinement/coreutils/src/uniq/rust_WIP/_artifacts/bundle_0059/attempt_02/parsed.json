@@ -1,0 +1,21 @@
+{
+  "bundle": 59,
+  "attempt": 2,
+  "timestamp": "2026-02-13T22:11:37.260753",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:150:1: 164:2 (#0)",
+    "src/quotearg.rs:177:1: 182:2 (#0)",
+    "src/quotearg.rs:166:1: 175:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn clone_quoting_options(o: Option<&mut quoting_options>) -> Box<quoting_options> {\n    unsafe {\n        let e = *__errno_location();\n        let p = {\n            let ptr = match o {\n                Some(opt) => opt,\n                None => &mut default_quoting_options,\n            };\n            let size = std::mem::size_of::<quoting_options>();\n            let mem = xmemdup(ptr as *mut quoting_options as *const libc::c_void, size as libc::c_ulong) as *mut quoting_options;\n            Box::from_raw(mem)\n        };\n        *__errno_location() = e;\n        p\n    }\n}",
+    "pub fn set_quoting_style(o: Option<&mut quoting_options>, s: quoting_style) {\n    unsafe {\n        match o {\n            Some(opt) => opt.style = s,\n            None => default_quoting_options.style = s,\n        }\n    }\n}",
+    "pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {\n    unsafe {\n        match o {\n            Some(opt) => opt.style,\n            None => default_quoting_options.style,\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

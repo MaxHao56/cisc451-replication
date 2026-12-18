@@ -1,0 +1,1073 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0412]: cannot find type `LilT` in this scope
+   --> lil.rs:799:31
+    |
+799 | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+    |                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilFuncProcT` in this scope
+   --> lil.rs:799:57
+    |
+799 | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+    |                                                         ^^^^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilT` in this scope
+    --> lil.rs:2926:27
+     |
+2926 | pub fn lil_get_data(lil: &LilT) -> *mut std::os::raw::c_void {
+     |                           ^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilT` in this scope
+    --> lil.rs:2929:30
+     |
+2929 | fn fnc_embed_write(lil: &mut LilT, msg: &str) {
+     |                              ^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> lil.rs:800:29
+    |
+800 |     let cmd = add_func(lil, name);
+    |               --------      ^^^^ expected `i8`, found `str`
+    |               |
+    |               arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const i8`
+                 found reference `&str`
+note: function defined here
+   --> lil.rs:734:22
+    |
+734 | unsafe extern "C" fn add_func(mut lil: lil_t, mut name: *const std::os::raw::c_char)
+    |                      ^^^^^^^^ --------------  -------------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2939:13
+     |
+2936 |         memcpy(
+     |         ------ arguments to this function are incorrect
+...
+2939 |             len,
+     |             ^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> lil.rs:50:8
+     |
+50   |     fn memcpy(_: *mut std::os::raw::c_void, _: *const std::os::raw::c_void, _: std::os::raw::c_ulong)
+     |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+2939 |             len.try_into().unwrap(),
+     |                ++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `for<'r, 's> fn(&'r mut [type error], &'s str) {fnc_embed_write}` as `unsafe extern "C" fn(*mut _lil_t, *const i8)`
+    --> lil.rs:2965:59
+     |
+2965 |   ...                   lil_callback_proc_t>(Some(fnc_embed_write as
+     |  _________________________________________________^
+2966 | | ...                                                 unsafe extern "C" fn(_:
+2967 | | ...                                                                          lil_t,
+2968 | | ...                                                                      _:
+2969 | | ...                                                                          *const std::os::raw::c_char)
+2970 | | ...                                                     -> ()));
+     | |_____________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+    --> lil.rs:3715:38
+     |
+3715 |                 lil_register(sublil, (*fnc).name, (*fnc).proc_0);
+     |                 ------------         ^^^^^^^^^^^ expected `&str`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4712:23
+     |
+4712 |     lil_register(lil, b"reflect\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4717:23
+     |
+4717 |     lil_register(lil, b"func\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4722:23
+     |
+4722 |     lil_register(lil, b"rename\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4727:23
+     |
+4727 |     lil_register(lil, b"unusedname\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4732:23
+     |
+4732 |     lil_register(lil, b"quote\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4737:23
+     |
+4737 |     lil_register(lil, b"set\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4742:23
+     |
+4742 |     lil_register(lil, b"local\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4747:23
+     |
+4747 |     lil_register(lil, b"write\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4752:23
+     |
+4752 |     lil_register(lil, b"print\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4757:23
+     |
+4757 |     lil_register(lil, b"eval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4762:23
+     |
+4762 |     lil_register(lil, b"topeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4767:23
+     |
+4767 |     lil_register(lil, b"upeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4772:23
+     |
+4772 |     lil_register(lil, b"downeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4777:23
+     |
+4777 |     lil_register(lil, b"enveval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4782:23
+     |
+4782 |     lil_register(lil, b"jaileval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4787:23
+     |
+4787 |     lil_register(lil, b"count\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4792:23
+     |
+4792 |     lil_register(lil, b"index\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4797:23
+     |
+4797 |     lil_register(lil, b"indexof\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4802:23
+     |
+4802 |     lil_register(lil, b"filter\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4807:23
+     |
+4807 |     lil_register(lil, b"list\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4812:23
+     |
+4812 |     lil_register(lil, b"append\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4817:23
+     |
+4817 |     lil_register(lil, b"slice\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4822:23
+     |
+4822 |     lil_register(lil, b"subst\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4827:23
+     |
+4827 |     lil_register(lil, b"concat\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4832:23
+     |
+4832 |     lil_register(lil, b"foreach\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4837:23
+     |
+4837 |     lil_register(lil, b"return\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4842:23
+     |
+4842 |     lil_register(lil, b"result\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4847:23
+     |
+4847 |     lil_register(lil, b"expr\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4852:23
+     |
+4852 |     lil_register(lil, b"inc\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4857:23
+     |
+4857 |     lil_register(lil, b"dec\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4862:23
+     |
+4862 |     lil_register(lil, b"read\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4867:23
+     |
+4867 |     lil_register(lil, b"store\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4872:23
+     |
+4872 |     lil_register(lil, b"if\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4877:23
+     |
+4877 |     lil_register(lil, b"while\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4882:23
+     |
+4882 |     lil_register(lil, b"for\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4887:23
+     |
+4887 |     lil_register(lil, b"char\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4892:23
+     |
+4892 |     lil_register(lil, b"charat\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4897:23
+     |
+4897 |     lil_register(lil, b"codeat\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4902:23
+     |
+4902 |     lil_register(lil, b"substr\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4907:23
+     |
+4907 |     lil_register(lil, b"strpos\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4912:23
+     |
+4912 |     lil_register(lil, b"length\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4917:23
+     |
+4917 |     lil_register(lil, b"trim\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4922:23
+     |
+4922 |     lil_register(lil, b"ltrim\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4927:23
+     |
+4927 |     lil_register(lil, b"rtrim\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4932:23
+     |
+4932 |     lil_register(lil, b"strcmp\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4937:23
+     |
+4937 |     lil_register(lil, b"streq\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4942:23
+     |
+4942 |     lil_register(lil, b"repstr\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4947:23
+     |
+4947 |     lil_register(lil, b"split\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4952:23
+     |
+4952 |     lil_register(lil, b"try\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4957:23
+     |
+4957 |     lil_register(lil, b"error\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4962:23
+     |
+4962 |     lil_register(lil, b"exit\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4967:23
+     |
+4967 |     lil_register(lil, b"source\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4972:23
+     |
+4972 |     lil_register(lil, b"lmap\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4977:23
+     |
+4977 |     lil_register(lil, b"rand\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4982:23
+     |
+4982 |     lil_register(lil, b"catcher\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4987:23
+     |
+4987 |     lil_register(lil, b"watch\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+     |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+   --> main.rs:290:13
+    |
+288 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+289 |             lil,
+290 |             b"writechar\x00".as_ptr() as *const i8,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+    |
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+    |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+   --> main.rs:295:13
+    |
+293 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+294 |             lil,
+295 |             b"system\x00".as_ptr() as *const i8,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+    |
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+    |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+   --> main.rs:300:13
+    |
+298 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+299 |             lil,
+300 |             b"readline\x00".as_ptr() as *const i8,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+    |
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+    |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+   --> main.rs:358:13
+    |
+356 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+357 |             lil,
+358 |             b"writechar\x00".as_ptr() as *const i8,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+    |
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+    |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+error[E0308]: mismatched types
+   --> main.rs:363:13
+    |
+361 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+362 |             lil,
+363 |             b"system\x00".as_ptr() as *const i8,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+    |
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {
+    |        ^^^^^^^^^^^^ --------------  ----------  --------------------
+
+Some errors have detailed explanations: E0308, E0412, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 69 previous errors
+

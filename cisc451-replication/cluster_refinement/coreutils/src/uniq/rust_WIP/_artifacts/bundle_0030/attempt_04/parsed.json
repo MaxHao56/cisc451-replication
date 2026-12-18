@@ -1,0 +1,21 @@
+{
+  "bundle": 30,
+  "attempt": 4,
+  "timestamp": "2026-02-13T21:58:50.122845",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:228:1: 242:2 (#0)",
+    "src/fflush.rs:49:1: 53:2 (#0)",
+    "src/fflush.rs:55:1: 61:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_custom_quoting(\n    o: Option<&mut quoting_options>,\n    left_quote: &str,\n    right_quote: &str,\n) {\n    let mut options = match o {\n        Some(opt) => opt,\n        None => unsafe { &mut default_quoting_options },\n    };\n\n    options.style = custom_quoting_style;\n\n    if left_quote.is_empty() || right_quote.is_empty() {\n        abort();\n    }\n\n    options.left_quote = left_quote.as_ptr() as *const libc::c_char;\n    options.right_quote = right_quote.as_ptr() as *const libc::c_char;\n}",
+    "fn clear_ungetc_buffer_preserving_position(fp: &mut FILE) {\n    if fp._flags & 0x100 != 0 {\n        unsafe { rpl_fseeko(fp, 0, 1) };\n    }\n}",
+    "pub fn rpl_fflush(stream: Option<&mut FILE>) -> libc::c_int {\n    let stream = match stream {\n        Some(s) => s,\n        None => return unsafe { fflush(std::ptr::null_mut()) },\n    };\n\n    if unsafe { __freading(stream) } != 0 {\n        clear_ungetc_buffer_preserving_position(stream);\n    }\n    unsafe { fflush(stream) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

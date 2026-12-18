@@ -1,0 +1,21 @@
+{
+  "bundle": 16,
+  "attempt": 2,
+  "timestamp": "2026-02-09T05:38:37.518947",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:122:1: 124:2 (#0)",
+    "src/hash.rs:126:1: 152:2 (#0)",
+    "src/hash.rs:184:1: 213:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn hash_get_n_entries(table: &Hash_table) -> usize {\n    table.n_entries.try_into().unwrap()\n}",
+    "pub fn hash_get_max_bucket_length(table: &Hash_table) -> usize {\n    let mut max_bucket_length: usize = 0;\n    let mut bucket = table.bucket;\n\n    while bucket < table.bucket_limit {\n        unsafe {\n            if !(*bucket).data.is_null() {\n                let mut cursor = bucket;\n                let mut bucket_length: usize = 1;\n                loop {\n                    cursor = (*cursor).next;\n                    if cursor.is_null() {\n                        break;\n                    }\n                    bucket_length = bucket_length.wrapping_add(1);\n                }\n                if bucket_length > max_bucket_length {\n                    max_bucket_length = bucket_length;\n                }\n            }\n            bucket = bucket.offset(1);\n        }\n    }\n    max_bucket_length\n}",
+    "pub fn hash_print_statistics(table: &Hash_table, stream: *mut FILE) {\n    let n_entries: usize = hash_get_n_entries(table);\n    let n_buckets: usize = hash_get_n_buckets(table).try_into().unwrap();\n    let n_buckets_used: usize = hash_get_n_buckets_used(table).try_into().unwrap();\n    let max_bucket_length: usize = hash_get_max_bucket_length(table);\n\n    unsafe {\n        fprintf(\n            stream,\n            b\"# entries:         %lu\\n\\0\" as *const u8 as *const libc::c_char,\n            n_entries as libc::c_ulong,\n        );\n        fprintf(\n            stream,\n            b\"# buckets:         %lu\\n\\0\" as *const u8 as *const libc::c_char,\n            n_buckets as libc::c_ulong,\n        );\n        fprintf(\n            stream,\n            b\"# buckets used:    %lu (%.2f%%)\\n\\0\" as *const u8 as *const libc::c_char,\n            n_buckets_used as libc::c_ulong,\n            100.0f64 * n_buckets_used as libc::c_double / n_buckets as libc::c_double,\n        );\n        fprintf(\n            stream,\n            b\"max bucket length: %lu\\n\\0\" as *const u8 as *const libc::c_char,\n            max_bucket_length as libc::c_ulong,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

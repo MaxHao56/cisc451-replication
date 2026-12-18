@@ -1,0 +1,16 @@
+<FUNC 1>
+#[no_mangle]
+pub fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if n <= isize::MAX as idx_t && s <= isize::MAX as idx_t {
+        let (nx, sx) = (n as usize, s as usize);
+        let (nx, sx) = if n == 0 || s == 0 {
+            (1, 1)
+        } else {
+            (nx, sx)
+        };
+        unsafe { reallocarray(p, nx, sx) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>

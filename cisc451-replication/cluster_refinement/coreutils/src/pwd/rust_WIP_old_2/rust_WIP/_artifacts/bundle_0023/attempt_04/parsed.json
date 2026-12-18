@@ -1,0 +1,17 @@
+{
+  "bundle": 23,
+  "attempt": 4,
+  "timestamp": "2026-01-12T17:17:17.171170",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:192:1: 897:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xpalloc(\n    mut pa: *mut libc::c_void,\n    mut pn: *mut idx_t,\n    mut n_incr_min: idx_t,\n    mut n_max: ptrdiff_t,\n    mut s: idx_t,\n) -> *mut libc::c_void {\n    let mut n0: idx_t = *pn;\n    let mut n: idx_t = 0;\n    let (new_n, overflow) = n0.overflowing_add(n0 >> 1);\n    n = new_n;\n    if overflow {\n        n = idx_t::MAX;\n    }\n    if 0 <= n_max && n_max < n as ptrdiff_t {\n        n = n_max as idx_t;\n    }\n\n    let mut nbytes: idx_t;\n    let mut adjusted_nbytes: idx_t = 0;\n\n    if let Some(result) = n.checked_mul(s) {\n        nbytes = result;\n    } else {\n        if (i64::MAX as libc::c_ulong) < u64::MAX {\n            adjusted_nbytes = i64::MAX as idx_t;\n        } else {\n            adjusted_nbytes = idx_t::MAX;\n        }\n    }\n\n    if adjusted_nbytes != 0 {\n        if adjusted_nbytes < DEFAULT_MXFAST_0 as idx_t {\n            adjusted_nbytes = DEFAULT_MXFAST_0 as idx_t;\n        } else {\n            adjusted_nbytes = 0;\n        }\n    }\n\n    if adjusted_nbytes != 0 {\n        n = adjusted_nbytes / s;\n        nbytes = adjusted_nbytes - adjusted_nbytes % s;\n    } else {\n        nbytes = n * s;\n    }\n\n    if pa.is_null() {\n        *pn = 0;\n    }\n\n    if n - n0 < n_incr_min {\n        let (new_n, overflow) = n0.overflowing_add(n_incr_min);\n        if overflow || (0 <= n_max && n_max < new_n as ptrdiff_t) {\n            xalloc_die();\n        }\n        if new_n.checked_mul(s).is_none() {\n            xalloc_die();\n        }\n        n = new_n;\n        nbytes = n * s;\n    }\n\n    pa = xrealloc(pa, nbytes as size_t);\n    *pn = n;\n    return pa;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

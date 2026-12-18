@@ -1,0 +1,15 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error: expected `{`, found `}`
+  --> src/mbrtoc32.rs:85:37
+   |
+85 |         unsafe { if !hard_locale(0) } {
+   |                                     ^ expected `{`
+   |
+note: the `if` expression is missing a block after this condition
+  --> src/mbrtoc32.rs:85:21
+   |
+85 |         unsafe { if !hard_locale(0) } {
+   |                     ^^^^^^^^^^^^^^^
+
+error: could not compile `rust` due to previous error
+

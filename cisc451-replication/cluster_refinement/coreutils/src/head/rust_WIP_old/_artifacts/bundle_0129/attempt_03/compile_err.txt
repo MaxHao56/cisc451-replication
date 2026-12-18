@@ -1,0 +1,32 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/head.rs:1668:30
+     |
+1668 |     if presume_input_pipe != 0
+     |                              ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/head.rs:1673:24
+     |
+1673 |                       <= (usize::MAX
+     |  ________________________^
+1674 | |                         .wrapping_div((8 as libc::c_int as libc::c_ulong).try_into().unwrap())
+1675 | |                         .wrapping_add((1 as libc::c_int as libc::c_ulong).try_into().unwrap())) as i64
+     | |______________________________________________________________________________________________________^ expected `u64`, found `i64`
+     |
+help: you can convert an `i64` to a `u64` and panic if the converted value doesn't fit
+     |
+1673 ~                     <= ((usize::MAX
+1674 |                         .wrapping_div((8 as libc::c_int as libc::c_ulong).try_into().unwrap())
+1675 ~                         .wrapping_add((1 as libc::c_int as libc::c_ulong).try_into().unwrap())) as i64).try_into().unwrap()
+     |
+
+error[E0308]: mismatched types
+    --> src/head.rs:1685:87
+     |
+1685 |             || elide_tail_lines_seekable(filename, fd, n_elide, current_pos, size) != 0;
+     |                                                                                       ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

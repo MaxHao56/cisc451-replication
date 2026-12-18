@@ -1,0 +1,21 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -212,12 +212,14 @@
+     mut i: libc::c_int,
+ ) -> libc::c_int {
+     let mut r: libc::c_int = 0;
+-    if o.is_null() {
+-        o = &mut default_quoting_options;
+-    }
++    let o = if o.is_null() {
++        &mut default_quoting_options
++    } else {
++        o
++    };
+     r = (*o).flags;
+     (*o).flags = i;
+-    return r;
++    r
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn set_custom_quoting(

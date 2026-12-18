@@ -1,0 +1,17 @@
+{
+  "bundle": 19,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:58:32.659846",
+  "imports_block": "",
+  "spans": [
+    "src/fadvise.rs:70:1: 79:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn fadvise(mut fp: *mut FILE, mut advice: fadvice_t) {\n    if !fp.is_null() {\n        fdadvise(\n            fileno(fp),\n            0 as libc::c_int as off_t,\n            0 as libc::c_int as off_t,\n            advice,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

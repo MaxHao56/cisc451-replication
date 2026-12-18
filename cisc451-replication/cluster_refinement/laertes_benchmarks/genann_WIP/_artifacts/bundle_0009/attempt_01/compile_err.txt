@@ -1,0 +1,249 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:303:35
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+303 |                 genann_train(ann, input[j as usize].as_mut_ptr(),
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `output` as mutable, as it is not declared as mutable
+   --> test.rs:304:30
+    |
+293 |     let output: [f64; 4] = [0.0, 0.0, 0.0, 1.0];
+    |         ------ help: consider changing this to be mutable: `mut output`
+...
+304 |                              output.as_mut_ptr().offset(j as isize), 0.8f64);
+    |                              ^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:319:33
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+319 |                                 input[0].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:326:32
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+326 |                                input[0].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:333:33
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+333 |                                 input[1].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:340:32
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+340 |                                input[1].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:347:33
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+347 |                                 input[2].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:354:32
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+354 |                                input[2].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:361:33
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+361 |                                 input[3].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:368:32
+    |
+292 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+368 |                                input[3].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:387:35
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+387 |                 genann_train(ann, input[j as usize].as_mut_ptr(),
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `output` as mutable, as it is not declared as mutable
+   --> test.rs:388:30
+    |
+376 |     let output: [f64; 4] = [0.0, 1.0, 1.0, 1.0];
+    |         ------ help: consider changing this to be mutable: `mut output`
+...
+388 |                              output.as_mut_ptr().offset(j as isize), 0.8f64);
+    |                              ^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:403:33
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+403 |                                 input[0].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:410:32
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+410 |                                input[0].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:417:33
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+417 |                                 input[1].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:424:32
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+424 |                                input[1].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:431:33
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+431 |                                 input[2].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:438:32
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+438 |                                input[2].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:445:33
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+445 |                                 input[3].as_mut_ptr())) >
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:452:32
+    |
+375 |     let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+452 |                                input[3].as_mut_ptr()));
+    |                                ^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:315:5
+    |
+315 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:329:5
+    |
+329 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:343:5
+    |
+343 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:357:5
+    |
+357 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:399:5
+    |
+399 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:413:5
+    |
+413 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:427:5
+    |
+427 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:441:5
+    |
+441 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+Some errors have detailed explanations: E0133, E0596.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 28 previous errors
+

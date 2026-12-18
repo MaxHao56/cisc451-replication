@@ -1,0 +1,21 @@
+{
+  "bundle": 45,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:33:24.047361",
+  "imports_block": "",
+  "spans": [
+    "indicators/tr.rs:29:1: 32:2 (#0)",
+    "indicators/dx.rs:38:1: 156:2 (#0)",
+    "indicators/exp.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_tr_start(options: &[f64]) -> i32 {\n    0\n}",
+    "pub fn ti_dx(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let high = inputs[0];\n    let low = inputs[1];\n    let close = inputs[2];\n    let period = options[0] as i32;\n    let output = &mut outputs[0];\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_dx_start(options) {\n        return 0;\n    }\n\n    let per = (period as f64 - 1.0) / period as f64;\n    let mut atr = 0.0;\n    let mut dmup = 0.0;\n    let mut dmdown = 0.0;\n\n    for i in 1..period {\n        let l = low[i as usize];\n        let h = high[i as usize];\n        let c = close[(i - 1) as usize];\n        let ych = f64::abs(h - c);\n        let ycl = f64::abs(l - c);\n        let mut v = h - l;\n        if ych > v {\n            v = ych;\n        }\n        if ycl > v {\n            v = ycl;\n        }\n        let truerange = v;\n        atr += truerange;\n\n        let dp = high[i as usize] - high[(i - 1) as usize];\n        let dm = low[(i - 1) as usize] - low[i as usize];\n\n        let dp = if dp < 0.0 {\n            0.0\n        } else if dp > dm {\n            0.0\n        } else {\n            dp\n        };\n        let dm = if dm < 0.0 {\n            0.0\n        } else if dm > dp {\n            0.0\n        } else {\n            dm\n        };\n\n        dmup += dp;\n        dmdown += dm;\n    }\n\n    let di_up = dmup / atr;\n    let di_down = dmdown / atr;\n    let dm_diff = f64::abs(di_up - di_down);\n    let dm_sum = di_up + di_down;\n    let dx = dm_diff / dm_sum * 100.0;\n\n    output[0] = dx;\n\n    for i in period..size {\n        let l = low[i as usize];\n        let h = high[i as usize];\n        let c = close[(i - 1) as usize];\n        let ych = f64::abs(h - c);\n        let ycl = f64::abs(l - c);\n        let mut v = h - l;\n        if ych > v {\n            v = ych;\n        }\n        if ycl > v {\n            v = ycl;\n        }\n        let truerange = v;\n        atr = atr * per + truerange;\n\n        let dp = high[i as usize] - high[(i - 1) as usize];\n        let dm = low[(i - 1) as usize] - low[i as usize];\n\n        let dp = if dp < 0.0 {\n            0.0\n        } else if dp > dm {\n            0.0\n        } else {\n            dp\n        };\n        let dm = if dm < 0.0 {\n            0.0\n        } else if dm > dp {\n            0.0\n        } else {\n            dm\n        };\n\n        dmup = dmup * per + dp;\n        dmdown = dmdown * per + dm;\n\n        let di_up = dmup / atr;\n        let di_down = dmdown / atr;\n        let dm_diff = f64::abs(di_up - di_down);\n        let dm_sum = di_up + di_down;\n        let dx = dm_diff / dm_sum * 100.0;\n\n        output[(i - period + 1) as usize] = dx;\n    }\n\n    if output.len() as i32 != size - ti_dx_start(options) {\n        __assert_rtn(\n            (b\"ti_dx\\x00\").as_ptr() as *const i8,\n            b\"indicators/dx.c\\x00\" as *const u8 as *const i8,\n            101,\n            b\"output - outputs[0] == size - ti_dx_start(options)\\x00\" as *const u8 as *const i8,\n        );\n    }\n\n    0\n}",
+    "pub fn ti_exp(\n    size: i32,\n    inputs: &[&[f64]],\n    _options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let in1 = inputs[0];\n    let output = &mut outputs[0];\n\n    for i in 0..size {\n        output[i as usize] = f64::exp(in1[i as usize]);\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

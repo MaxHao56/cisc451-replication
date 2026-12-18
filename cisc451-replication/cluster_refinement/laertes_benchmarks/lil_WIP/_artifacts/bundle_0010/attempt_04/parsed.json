@@ -1,0 +1,21 @@
+{
+  "bundle": 10,
+  "attempt": 4,
+  "timestamp": "2026-03-06T04:42:38.660676",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:2834:1: 2852:2 (#0)",
+    "lil.rs:4656:1: 4689:2 (#0)",
+    "lil.rs:4640:1: 4655:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_to_boolean(val: lil_value_t) -> i32 {\n    let s = lil_to_string(val);\n    let mut i: usize = 0;\n    let mut dots: usize = 0;\n\n    if unsafe { *s.offset(0) } == 0 {\n        return 0;\n    }\n\n    i = 0;\n    while unsafe { *s.offset(i as isize) } != 0 {\n        let c = unsafe { *s.offset(i as isize) as i32 };\n        if c != '0' as i32 && c != '.' as i32 {\n            return 1;\n        }\n\n        if c == '.' as i32 {\n            if dots != 0 {\n                return 1;\n            }\n            dots = 1;\n        }\n\n        i = i.wrapping_add(1);\n    }\n\n    0\n}",
+    "fn fnc_watch(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 {\n        return 0 as lil_value_t;\n    }\n\n    let wcode = lil_to_string(unsafe { *argv.offset(argc.wrapping_sub(1) as isize) });\n\n    let mut i: usize = 0;\n    while i.wrapping_add(1) < argc {\n        let vname = lil_to_string(unsafe { *argv.offset(i as isize) });\n        let mut v: lil_var_t = 0 as *mut _lil_var_t;\n\n        unsafe {\n            if *vname.offset(0) != 0 {\n                v = lil_find_var(lil, (*lil).env, lil_to_string(*argv.offset(i as isize)));\n                if v.is_null() {\n                    v = lil_set_var(lil, vname, 0 as lil_value_t, 2);\n                }\n\n                free((*v).w as *mut std::os::raw::c_void);\n                (*v).w = if *wcode.offset(0) as i32 != 0 {\n                    strclone(wcode)\n                } else {\n                    0 as *mut std::os::raw::c_char\n                };\n            }\n        }\n        i = i.wrapping_add(1);\n    }\n\n    0 as lil_value_t\n}",
+    "fn fnc_catcher(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 0 {\n        return unsafe { lil_alloc_string((*lil).catcher) };\n    } else {\n        let catcher = lil_to_string(unsafe { *argv.offset(0) });\n        unsafe {\n            free((*lil).catcher as *mut std::os::raw::c_void);\n            (*lil).catcher = if *catcher.offset(0) as i32 != 0 {\n                strclone(catcher)\n            } else {\n                0 as *mut std::os::raw::c_char\n            };\n        }\n    }\n\n    0 as lil_value_t\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

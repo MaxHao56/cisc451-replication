@@ -1,0 +1,35 @@
+The error is due to type mismatch. The `realloc` and `malloc` functions expect `libc::c_ulong` (which is `u64` on most systems), but we are passing `usize`. We need to convert `usize` to `u64`. Since we already check that `s as u64 <= u64::MAX`, we can safely cast `s as usize` to `u64` without any potential overflow.
+
+<FUNC 1>
+fn _gl_alloc_nomem() -> *mut libc::c_void {
+    unsafe {
+        *__errno_location() = 12;
+    }
+    std::ptr::null_mut()
+}
+</FUNC 1>
+
+<FUNC 2>
+fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if s as u64 <= u64::MAX {
+        let size = (s | (if s == 0 { 1 } else { 0 })) as usize;
+        unsafe {
+            realloc(p, size as u64)
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if (s as u64) <= u64::MAX {
+        unsafe {
+            malloc((s as usize) as u64)
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 3>

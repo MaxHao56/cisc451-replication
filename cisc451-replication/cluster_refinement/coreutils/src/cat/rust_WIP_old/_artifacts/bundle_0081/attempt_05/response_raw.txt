@@ -1,0 +1,33 @@
+<FUNC 1>
+pub fn close_stdout() {
+    if unsafe { close_stream(stdout) } != 0
+        && !(unsafe { ignore_EPIPE != 0 && *__errno_location() == 32 })
+    {
+        let write_error = unsafe { gettext(b"write error\0".as_ptr() as *const libc::c_char) };
+        if !file_name.is_null() {
+            unsafe {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s: %s\0".as_ptr() as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+            }
+        } else {
+            unsafe {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s\0".as_ptr() as *const libc::c_char,
+                    write_error,
+                );
+            }
+        }
+        unsafe { _exit(exit_failure) };
+    }
+    if unsafe { SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 } {
+        unsafe { _exit(exit_failure) };
+    }
+}
+</FUNC 1>

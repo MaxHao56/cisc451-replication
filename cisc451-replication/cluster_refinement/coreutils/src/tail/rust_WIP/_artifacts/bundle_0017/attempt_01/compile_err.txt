@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:155:48
+    |
+155 |         let bucket = unsafe { table.bucket.add(i) };
+    |                                            --- ^ expected `usize`, found `u64`
+    |                                            |
+    |                                            arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+155 |         let bucket = unsafe { table.bucket.add(i.try_into().unwrap()) };
+    |                                                 ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

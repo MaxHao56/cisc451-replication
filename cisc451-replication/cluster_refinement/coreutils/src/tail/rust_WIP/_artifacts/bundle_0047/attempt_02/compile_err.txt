@@ -1,0 +1,15 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+  --> src/safe_read.rs:14:46
+   |
+14 |         let result: libc::ssize_t = unsafe { read(fd, buf, count.try_into().unwrap()) };
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `isize`, found `i64`
+   |
+help: you can convert an `i64` to an `isize` and panic if the converted value doesn't fit
+   |
+14 |         let result: libc::ssize_t = unsafe { read(fd, buf, count.try_into().unwrap()).try_into().unwrap() };
+   |                                                                                      ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

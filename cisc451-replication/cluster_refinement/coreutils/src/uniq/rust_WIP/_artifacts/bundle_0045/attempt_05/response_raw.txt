@@ -1,0 +1,88 @@
+<FUNC 1>
+fn write_error() {
+    let saved_errno: libc::c_int = unsafe { *__errno_location() };
+    unsafe {
+        fflush_unlocked(stdout);
+        fpurge(stdout);
+        clearerr_unlocked(stdout);
+    }
+    if false {
+        unsafe {
+            error(
+                1,
+                saved_errno,
+                gettext(b"write error\0" as *const u8 as *const libc::c_char),
+            );
+            if 1 != 0 {
+                unreachable!();
+            }
+        }
+    } else {
+        unsafe {
+            let errstatus: libc::c_int = 1;
+            error(
+                errstatus,
+                saved_errno,
+                gettext(b"write error\0" as *const u8 as *const libc::c_char),
+            );
+            if errstatus != 0 {
+                unreachable!();
+            }
+        }
+        unsafe {
+            let errstatus: libc::c_int = 1;
+            error(
+                errstatus,
+                saved_errno,
+                gettext(b"write error\0" as *const u8 as *const libc::c_char),
+            );
+            if errstatus != 0 {
+                unreachable!();
+            }
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn writeline(line: *const linebuffer, match_0: bool, linecount: intmax_t) {
+    let output_condition = if linecount == 0 {
+        output_unique
+    } else if !match_0 {
+        output_first_repeated
+    } else {
+        output_later_repeated
+    };
+
+    if output_condition == 0 {
+        return;
+    }
+
+    if count_occurrences {
+        unsafe {
+            printf(
+                b"%7jd \0" as *const u8 as *const libc::c_char,
+                linecount + 1,
+            );
+        }
+    }
+
+    unsafe {
+        if fwrite_unlocked(
+            (*line).buffer as *const libc::c_void,
+            ::core::mem::size_of::<libc::c_char>() as libc::c_ulong,
+            (*line).length as size_t,
+            stdout,
+        ) != (*line).length as libc::c_ulong
+        {
+            write_error();
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn c32isblank(wc: wint_t) -> libc::c_int {
+    unsafe { return iswblank(wc); }
+}
+</FUNC 3>

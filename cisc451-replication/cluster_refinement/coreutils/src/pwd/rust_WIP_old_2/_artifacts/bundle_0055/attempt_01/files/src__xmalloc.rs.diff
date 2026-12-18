@@ -1,0 +1,40 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -38,19 +38,19 @@
+ }
+ #[inline]
+ unsafe extern "C" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+-    if (18446744073709551615 as libc::c_ulong) < n as libc::c_ulong {
+-        if s != 0 as libc::c_int as libc::c_long {
++    if usize::MAX < n as usize {
++        if s != 0 {
+             return _gl_alloc_nomem();
+         }
+-        n = 0 as libc::c_int as idx_t;
+-    }
+-    if (18446744073709551615 as libc::c_ulong) < s as libc::c_ulong {
+-        if n != 0 as libc::c_int as libc::c_long {
++        n = 0;
++    }
++    if usize::MAX < s as usize {
++        if n != 0 {
+             return _gl_alloc_nomem();
+         }
+-        s = 0 as libc::c_int as idx_t;
+-    }
+-    return calloc(n as libc::c_ulong, s as libc::c_ulong);
++        s = 0;
++    }
++    calloc(n as libc::c_ulong, s as libc::c_ulong)
+ }
+ #[inline]
+ unsafe extern "C" fn ireallocarray(
+@@ -140,7 +140,7 @@
+     if r.is_null() && (p.is_null() || n != 0 && s != 0) {
+         xalloc_die();
+     }
+-    return r;
++    r
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xireallocarray(

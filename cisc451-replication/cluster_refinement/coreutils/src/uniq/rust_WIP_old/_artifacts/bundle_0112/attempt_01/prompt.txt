@@ -1,0 +1,30 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn bkm_scale_by_power(
+    mut x: *mut intmax_t,
+    mut base: libc::c_int,
+    mut power: libc::c_int,
+) -> strtol_error {
+    let mut err: strtol_error = LONGINT_OK;
+    loop {
+        let fresh8 = power;
+        power = power - 1;
+        if !(fresh8 != 0) {
+            break;
+        }
+        err = ::core::mem::transmute::<
+            libc::c_uint,
+            strtol_error,
+        >(err as libc::c_uint | bkm_scale(x, base) as libc::c_uint);
+    }
+    return err;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

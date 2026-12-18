@@ -1,0 +1,19 @@
+{
+  "bundle": 66,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:21:25.515110",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:100:1: 102:2 (#0)",
+    "src/fflush.rs:49:1: 53:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ximalloc(s: idx_t) -> *mut libc::c_void {\n    check_nonnull(imalloc(s))\n}",
+    "unsafe extern \"C\" fn clear_ungetc_buffer_preserving_position(fp: *mut FILE) {\n    if (*fp)._flags & 0x100 != 0 {\n        rpl_fseeko(fp, 0 as libc::c_int as off_t, 1 as libc::c_int);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

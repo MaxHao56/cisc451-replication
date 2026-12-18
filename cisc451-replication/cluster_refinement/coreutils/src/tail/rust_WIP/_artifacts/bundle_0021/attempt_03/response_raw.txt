@@ -1,0 +1,160 @@
+<FUNC 1>
+#[no_mangle]
+pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    let r: *mut libc::c_void = unsafe { realloc(p, s as libc::c_ulong) };
+    if r.is_null() && (!p.is_null() || s != 0) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    unsafe {
+        let mut n0: idx_t = *pn;
+        let mut n: idx_t = 0;
+        let (fresh2, fresh3) = n0.overflowing_add(n0 >> 1);
+        n = fresh2;
+        if fresh3 {
+            n = i64::MAX;
+        }
+        if 0 <= n_max && n_max < n as ptrdiff_t {
+            n = n_max as idx_t;
+        }
+        let mut nbytes: idx_t = 0;
+        let adjusted_nbytes_condition: bool = if (0 as idx_t) < idx_t::MIN
+            && ((n) - 1) < 0
+            && ((s) - 1) < 0
+            && (s < 0)
+        {
+            if n < 0 {
+                if ((s) - 1) < 0 {
+                    (n < idx_t::MIN / s)
+                } else {
+                    (s < -(s - 1) as idx_t)
+                }
+            } else {
+                if (s - 1) < 0 && s == idx_t::MIN {
+                    if (n - 1) < 0 {
+                        (0 < n)
+                    } else {
+                        (0 < n && (idx_t::MIN - 0) < n - 1)
+                    }
+                } else {
+                    (0 / s < n)
+                }
+            }
+        } else {
+            if s == 0 {
+                false
+            } else {
+                if n < 0 {
+                    if (n - 1) < 0 {
+                        (n < -(n - 1) as idx_t)
+                    } else {
+                        (0 / n < s)
+                    }
+                } else {
+                    (idx_t::MIN / s < n)
+                }
+            }
+        };
+
+        let adjusted_nbytes: idx_t = if adjusted_nbytes_condition {
+            let (fresh8, _fresh9) = n.overflowing_mul(s);
+            nbytes = fresh8;
+            if true {
+                if (i64::MAX as u64) < u64::MAX {
+                    i64::MAX as u64 as idx_t
+                } else {
+                    u64::MAX as idx_t
+                }
+            } else {
+                0
+            }
+        } else {
+            let (fresh10, fresh11) = n.overflowing_mul(s);
+            nbytes = fresh10;
+            if fresh11 {
+                if (i64::MAX as u64) < u64::MAX {
+                    i64::MAX as u64 as idx_t
+                } else {
+                    u64::MAX as idx_t
+                }
+            } else {
+                (if nbytes < DEFAULT_MXFAST_0 as i32 as i64 {
+                    DEFAULT_MXFAST_0 as i32 as i64
+                } else {
+                    0
+                }) as idx_t
+            }
+        };
+
+        if adjusted_nbytes != 0 {
+            n = adjusted_nbytes / s;
+            nbytes = adjusted_nbytes - adjusted_nbytes % s;
+        }
+        if pa.is_null() {
+            *pn = 0;
+        }
+        if n - n0 < n_incr_min
+            && {
+                let (fresh12, fresh13) = n0.overflowing_add(n_incr_min);
+                n = fresh12;
+                fresh13
+                    || 0 <= n_max && n_max < n as ptrdiff_t
+                    || (0 as idx_t) < idx_t::MIN
+                        && ((n) - 1) < 0
+                        && ((s) - 1) < 0
+                        && (s < 0)
+                    {
+                        if n < 0 {
+                            if ((s) - 1) < 0 {
+                                (n < idx_t::MIN / s)
+                            } else {
+                                (s < -(s - 1) as idx_t)
+                            }
+                        } else {
+                            if (s - 1) < 0 && s == idx_t::MIN {
+                                if (n - 1) < 0 {
+                                    (0 < n)
+                                } else {
+                                    (0 < n && (idx_t::MIN - 0) < n - 1)
+                                }
+                            } else {
+                                (0 / s < n)
+                            }
+                        }
+                    } else {
+                        if s == 0 {
+                            false
+                        } else {
+                            if n < 0 {
+                                if (n - 1) < 0 {
+                                    (n < -(n - 1) as idx_t)
+                                } else {
+                                    (0 / n < s)
+                                }
+                            } else {
+                                (idx_t::MIN / s < n)
+                            }
+                        }
+                    }
+            }
+        {
+            xalloc_die();
+        }
+        let pa = xrealloc(pa, nbytes as usize);
+        *pn = n;
+        pa
+    }
+}
+</FUNC 2>

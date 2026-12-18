@@ -1,0 +1,17 @@
+{
+  "bundle": 60,
+  "attempt": 1,
+  "timestamp": "2026-01-28T05:05:07.031194",
+  "imports_block": "",
+  "spans": [
+    "src/fcntl.rs:196:1: 202:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn run_static_initializers() {\n    have_dupfd_cloexec = if false {\n        -1\n    } else {\n        0\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

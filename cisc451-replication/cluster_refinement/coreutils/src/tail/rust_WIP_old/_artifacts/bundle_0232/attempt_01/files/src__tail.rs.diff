@@ -1,0 +1,445 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -4617,23 +4617,22 @@
+         let mut current_block_33: u64;
+         match c {
+             70 => {
+-                forever = 1 as libc::c_int != 0;
++                forever = 1 != 0;
+                 follow_mode = Follow_name;
+-                reopen_inaccessible_files = 1 as libc::c_int != 0;
++                reopen_inaccessible_files = 1 != 0;
+                 current_block_33 = 4567019141635105728;
+             }
+             99 | 110 => {
+                 count_lines = c == 'n' as i32;
+                 if *optarg as libc::c_int == '+' as i32 {
+-                    from_start = 1 as libc::c_int != 0;
++                    from_start = 1 != 0;
+                 } else if *optarg as libc::c_int == '-' as i32 {
+                     optarg = optarg.offset(1);
+-                    optarg;
+                 }
+                 *n_units = xdectoumax(
+                     optarg,
+                     0 as libc::c_int as uintmax_t,
+-                    18446744073709551615 as libc::c_ulong,
++                    18446744073709551615,
+                     b"bkKmMGTPEZYRQ0\0" as *const u8 as *const libc::c_char,
+                     if count_lines as libc::c_int != 0 {
+                         gettext(
+@@ -4651,7 +4650,7 @@
+                 current_block_33 = 4567019141635105728;
+             }
+             102 | 260 => {
+-                forever = 1 as libc::c_int != 0;
++                forever = 1 != 0;
+                 if optarg.is_null() {
+                     follow_mode = Follow_descriptor;
+                 } else {
+@@ -4662,20 +4661,20 @@
+                         follow_mode_map.as_ptr() as *const libc::c_void,
+                         ::core::mem::size_of::<Follow_mode>() as libc::c_ulong,
+                         argmatch_die,
+-                        1 as libc::c_int != 0,
++                        1 != 0,
+                     ) as usize];
+                 }
+                 current_block_33 = 4567019141635105728;
+             }
+             256 => {
+-                reopen_inaccessible_files = 1 as libc::c_int != 0;
++                reopen_inaccessible_files = 1 != 0;
+                 current_block_33 = 4567019141635105728;
+             }
+             257 => {
+                 max_n_unchanged_stats_between_opens = xdectoumax(
+                     optarg,
+                     0 as libc::c_int as uintmax_t,
+-                    18446744073709551615 as libc::c_ulong,
++                    18446744073709551615,
+                     b"\0" as *const u8 as *const libc::c_char,
+                     gettext(
+                         b"invalid maximum number of unchanged stats between opens\0"
+@@ -4686,7 +4685,7 @@
+                 current_block_33 = 4567019141635105728;
+             }
+             261 => {
+-                disable_inotify = 1 as libc::c_int != 0;
++                disable_inotify = 1 != 0;
+                 current_block_33 = 4567019141635105728;
+             }
+             258 => {
+@@ -4729,7 +4728,7 @@
+                 current_block_33 = 4567019141635105728;
+             }
+             259 => {
+-                presume_input_pipe = 1 as libc::c_int != 0;
++                presume_input_pipe = 1 != 0;
+                 current_block_33 = 4567019141635105728;
+             }
+             113 => {
+@@ -4738,7 +4737,7 @@
+             }
+             115 => {
+                 let mut s: libc::c_double = 0.;
+-                if !(xstrtod(
++                if xstrtod(
+                     optarg,
+                     0 as *mut *const libc::c_char,
+                     &mut s,
+@@ -4749,55 +4748,18 @@
+                                 *mut *mut libc::c_char,
+                             ) -> libc::c_double,
+                     ),
+-                ) as libc::c_int != 0 && 0 as libc::c_int as libc::c_double <= s)
++                ) as libc::c_int != 0 && 0.0 <= s
+                 {
+-                    if 0 != 0 {
+-                        error(
+-                            1 as libc::c_int,
+-                            0 as libc::c_int,
+-                            gettext(
+-                                b"invalid number of seconds: %s\0" as *const u8
+-                                    as *const libc::c_char,
+-                            ),
+-                            quote(optarg),
+-                        );
+-                        if 1 as libc::c_int != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                    } else {
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                0 as libc::c_int,
+-                                gettext(
+-                                    b"invalid number of seconds: %s\0" as *const u8
+-                                        as *const libc::c_char,
+-                                ),
+-                                quote(optarg),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                0 as libc::c_int,
+-                                gettext(
+-                                    b"invalid number of seconds: %s\0" as *const u8
+-                                        as *const libc::c_char,
+-                                ),
+-                                quote(optarg),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                    };
++                } else {
++                    error(
++                        1,
++                        0,
++                        gettext(
++                            b"invalid number of seconds: %s\0" as *const u8
++                                as *const libc::c_char,
++                        ),
++                        quote(optarg),
++                    );
+                 }
+                 *sleep_interval = s;
+                 current_block_33 = 4567019141635105728;
+@@ -4841,53 +4803,15 @@
+                 exit(0 as libc::c_int);
+             }
+             48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
+-                if 0 != 0 {
+-                    error(
+-                        1 as libc::c_int,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"option used in invalid context -- %c\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                        c,
+-                    );
+-                    if 1 as libc::c_int != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                } else {
+-                    ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
+-                        error(
+-                            __errstatus,
+-                            0 as libc::c_int,
+-                            gettext(
+-                                b"option used in invalid context -- %c\0" as *const u8
+-                                    as *const libc::c_char,
+-                            ),
+-                            c,
+-                        );
+-                        if __errstatus != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                        
+-                    });
+-                    ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
+-                        error(
+-                            __errstatus,
+-                            0 as libc::c_int,
+-                            gettext(
+-                                b"option used in invalid context -- %c\0" as *const u8
+-                                    as *const libc::c_char,
+-                            ),
+-                            c,
+-                        );
+-                        if __errstatus != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                        
+-                    });
+-                };
++                error(
++                    1,
++                    0,
++                    gettext(
++                        b"option used in invalid context -- %c\0" as *const u8
++                            as *const libc::c_char,
++                    ),
++                    c,
++                );
+                 current_block_33 = 17156019370052222107;
+             }
+             _ => {
+@@ -4903,193 +4827,49 @@
+     }
+     if reopen_inaccessible_files {
+         if !forever {
+-            reopen_inaccessible_files = 0 as libc::c_int != 0;
+-            if 0 != 0 {
+-                error(
+-                    0 as libc::c_int,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"warning: --retry ignored; --retry is useful only when following\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if 0 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"warning: --retry ignored; --retry is useful only when following\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"warning: --retry ignored; --retry is useful only when following\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            reopen_inaccessible_files = 0 != 0;
++            error(
++                0,
++                0,
++                gettext(
++                    b"warning: --retry ignored; --retry is useful only when following\0"
++                        as *const u8 as *const libc::c_char,
++                ),
++            );
+         } else if follow_mode as libc::c_uint
+             == Follow_descriptor as libc::c_int as libc::c_uint
+         {
+-            if 0 != 0 {
+-                error(
+-                    0 as libc::c_int,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"warning: --retry only effective for the initial open\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if 0 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"warning: --retry only effective for the initial open\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"warning: --retry only effective for the initial open\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
+-        }
+-    }
+-    if nbpids != 0 && !forever {
+-        if 0 != 0 {
+             error(
+-                0 as libc::c_int,
+-                0 as libc::c_int,
++                0,
++                0,
+                 gettext(
+-                    b"warning: PID ignored; --pid=PID is useful only when following\0"
++                    b"warning: --retry only effective for the initial open\0"
+                         as *const u8 as *const libc::c_char,
+                 ),
+             );
+-            if 0 as libc::c_int != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-        } else {
+-            ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"warning: PID ignored; --pid=PID is useful only when following\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"warning: PID ignored; --pid=PID is useful only when following\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-        };
++        }
++    }
++    if nbpids != 0 && !forever {
++        error(
++            0,
++            0,
++            gettext(
++                b"warning: PID ignored; --pid=PID is useful only when following\0"
++                    as *const u8 as *const libc::c_char,
++            ),
++        );
+     } else if nbpids != 0
+         && kill(*pids.offset(0 as libc::c_int as isize), 0 as libc::c_int)
+             != 0 as libc::c_int && *__errno_location() == 38 as libc::c_int
+     {
+-        if 0 != 0 {
+-            error(
+-                0 as libc::c_int,
+-                0 as libc::c_int,
+-                gettext(
+-                    b"warning: --pid=PID is not supported on this system\0" as *const u8
+-                        as *const libc::c_char,
+-                ),
+-            );
+-            if 0 as libc::c_int != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-        } else {
+-            ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"warning: --pid=PID is not supported on this system\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"warning: --pid=PID is not supported on this system\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-        };
++        error(
++            0,
++            0,
++            gettext(
++                b"warning: --pid=PID is not supported on this system\0" as *const u8
++                    as *const libc::c_char,
++            ),
++        );
+         nbpids = 0 as libc::c_int;
+         free(pids as *mut libc::c_void);
+     }

@@ -1,0 +1,27 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_min_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:6140:45
+     |
+6140 |   ...                   Some(ti_min_start as
+     |  ____________________________^
+6141 | | ...                            unsafe extern "C" fn(_:
+6142 | | ...                                                     *const std::os::raw::c_double)
+6143 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> unsafe fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_min}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:6145:45
+     |
+6145 |   ...                   Some(ti_min as
+     |  ____________________________^
+6146 | | ...                            unsafe extern "C" fn(_:
+6147 | | ...                                                     std::os::raw::c_int,
+6148 | | ...                                                 _:
+...    |
+6153 | | ...                                                     *const *mut std::os::raw::c_double)
+6154 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

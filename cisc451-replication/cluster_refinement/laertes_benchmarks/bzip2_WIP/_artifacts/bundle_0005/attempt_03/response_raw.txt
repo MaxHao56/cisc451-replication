@@ -1,0 +1,8 @@
+<FUNC 1>
+fn myfeof(mut f: *mut FILE) -> i32 {
+    let mut c: i32 = fgetc(f);
+    if c == -1 { return 1 }
+    ungetc(c, f);
+    return 0;
+}
+</FUNC 1>

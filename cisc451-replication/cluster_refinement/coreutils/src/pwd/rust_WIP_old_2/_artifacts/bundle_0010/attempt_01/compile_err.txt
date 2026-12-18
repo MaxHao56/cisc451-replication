@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/ialloc.rs:48:9
+   |
+43 | pub unsafe extern "C" fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+   |                                  - help: consider making this binding mutable: `mut n`
+...
+48 |         n = 0;
+   |         ^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `s`
+  --> src/ialloc.rs:54:9
+   |
+43 | pub unsafe extern "C" fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+   |                                            - help: consider making this binding mutable: `mut s`
+...
+54 |         s = 0;
+   |         ^^^^^ cannot assign to immutable argument
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rust` due to 2 previous errors
+

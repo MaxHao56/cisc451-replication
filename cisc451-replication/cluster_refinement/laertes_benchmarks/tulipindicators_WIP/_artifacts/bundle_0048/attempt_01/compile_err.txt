@@ -1,0 +1,73 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_sum}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:8514:45
+     |
+8514 |   ...                   Some(ti_sum as
+     |  ____________________________^
+8515 | | ...                            unsafe extern "C" fn(_:
+8516 | | ...                                                     std::os::raw::c_int,
+8517 | | ...                                                 _:
+...    |
+8522 | | ...                                                     *const *mut std::os::raw::c_double)
+8523 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_torad_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:8999:45
+     |
+8999 |   ...                   Some(ti_torad_start as
+     |  ____________________________^
+9000 | | ...                            unsafe extern "C" fn(_:
+9001 | | ...                                                     *const std::os::raw::c_double)
+9002 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_torad}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:9004:45
+     |
+9004 |   ...                   Some(ti_torad as
+     |  ____________________________^
+9005 | | ...                            unsafe extern "C" fn(_:
+9006 | | ...                                                     std::os::raw::c_int,
+9007 | | ...                                                 _:
+...    |
+9012 | | ...                                                     *const *mut std::os::raw::c_double)
+9013 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/sum.rs:49:29
+   |
+49 |     if size <= ti_sum_start(options) {
+   |                ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/sum.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_sum_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+  --> indicators/sum.rs:76:37
+   |
+76 |     if diff != (size - ti_sum_start(options)) as isize {
+   |                        ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                        |
+   |                        arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/sum.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_sum_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

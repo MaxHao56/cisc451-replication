@@ -1,0 +1,16 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_to_string` is private
+    --> main.rs:87:21
+     |
+87   | pub use crate::lil::lil_to_string;
+     |                     ^^^^^^^^^^^^^ private function
+     |
+note: the function `lil_to_string` is defined here
+    --> lil.rs:2818:1
+     |
+2818 | fn lil_to_string(val: lil_value_t) -> *const std::os::raw::c_char {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `c2rust_out` due to previous error
+

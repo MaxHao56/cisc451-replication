@@ -1,0 +1,61 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:135:22
+    |
+135 |     let r = unsafe { reallocarray(p, n, s) };
+    |                      ^^^^^^^^^^^^    -  - expected `u64`, found `usize`
+    |                                      |
+    |                                      expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/xmalloc.rs:6:8
+    |
+6   |     fn reallocarray(
+    |        ^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+135 |     let r = unsafe { reallocarray(p, n.try_into().unwrap(), s) };
+    |                                       ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+135 |     let r = unsafe { reallocarray(p, n, s.try_into().unwrap()) };
+    |                                          ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:151:12
+    |
+151 |     return xreallocarray(0 as *mut libc::c_void, n, s);
+    |            ^^^^^^^^^^^^^                         -  - expected `usize`, found `u64`
+    |                                                  |
+    |                                                  expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:134:8
+    |
+134 | pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^^^^^^ --------------------  --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+151 |     return xreallocarray(0 as *mut libc::c_void, n.try_into().unwrap(), s);
+    |                                                   ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+151 |     return xreallocarray(0 as *mut libc::c_void, n, s.try_into().unwrap());
+    |                                                      ++++++++++++++++++++
+
+error[E0308]: `match` arms have incompatible types
+   --> src/xmalloc.rs:172:26
+    |
+170 |           n = match n.overflowing_add((n >> 1).wrapping_add(1)) {
+    |  _____________-
+171 | |             (sum, false) => sum,
+    | |                             --- this is found to be of type `usize`
+172 | |             (_, true) => xalloc_die(),
+    | |                          ^^^^^^^^^^^^ expected `usize`, found `()`
+173 | |         };
+    | |_________- `match` arms have incompatible types
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

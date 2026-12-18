@@ -1,0 +1,688 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -1374,159 +1374,41 @@
+             __glibc_reserved: [0; 2],
+         };
+         if fstat(fd, &mut out_stat_buf) != 0 as libc::c_int {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+-                    quotearg_style(shell_escape_always_quoting_style, name),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to stat %s\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                        quotearg_style(shell_escape_always_quoting_style, name),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to stat %s\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                        quotearg_style(shell_escape_always_quoting_style, name),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                *__errno_location(),
++                gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
++                quotearg_style(shell_escape_always_quoting_style, name),
++            );
+         }
+         if psame_inode(&mut in_stat_buf, &mut out_stat_buf) {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"%s would overwrite input; aborting\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                    quotearg_style(shell_escape_always_quoting_style, name),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"%s would overwrite input; aborting\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                        quotearg_style(shell_escape_always_quoting_style, name),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"%s would overwrite input; aborting\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                        quotearg_style(shell_escape_always_quoting_style, name),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                0 as libc::c_int,
++                gettext(
++                    b"%s would overwrite input; aborting\0" as *const u8
++                        as *const libc::c_char,
++                ),
++                quotearg_style(shell_escape_always_quoting_style, name),
++            );
+         }
+         if ftruncate(fd, 0 as libc::c_int as __off_t) < 0 as libc::c_int
+             && (out_stat_buf.st_mode & 0o170000 as libc::c_int as libc::c_uint
+                 == 0o100000 as libc::c_int as libc::c_uint
+                 || (out_stat_buf.st_mode).wrapping_sub(out_stat_buf.st_mode) != 0)
+         {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"%s: error truncating\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                    quotearg_n_style_colon(
+-                        0 as libc::c_int,
+-                        shell_escape_quoting_style,
+-                        name,
+-                    ),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"%s: error truncating\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                        quotearg_n_style_colon(
+-                            0 as libc::c_int,
+-                            shell_escape_quoting_style,
+-                            name,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"%s: error truncating\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                        quotearg_n_style_colon(
+-                            0 as libc::c_int,
+-                            shell_escape_quoting_style,
+-                            name,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                *__errno_location(),
++                gettext(
++                    b"%s: error truncating\0" as *const u8 as *const libc::c_char,
++                ),
++                quotearg_n_style_colon(
++                    0 as libc::c_int,
++                    shell_escape_quoting_style,
++                    name,
++                ),
++            );
+         }
+         return fd;
+     } else {
+@@ -1541,50 +1423,14 @@
+         if setenv(b"FILE\0" as *const u8 as *const libc::c_char, name, 1 as libc::c_int)
+             != 0 as libc::c_int
+         {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"failed to set FILE environment variable\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to set FILE environment variable\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to set FILE environment variable\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                *__errno_location(),
++                gettext(
++                    b"failed to set FILE environment variable\0" as *const u8
++                        as *const libc::c_char,
++                ),
++            );
+         }
+         if verbose {
+             fprintf(
+@@ -1600,49 +1446,13 @@
+             );
+         }
+         if pipe(fd_pair.as_mut_ptr()) != 0 as libc::c_int {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"failed to create pipe\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to create pipe\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to create pipe\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                *__errno_location(),
++                gettext(
++                    b"failed to create pipe\0" as *const u8 as *const libc::c_char,
++                ),
++            );
+         }
+         child_pid = fork();
+         if child_pid == 0 as libc::c_int {
+@@ -1650,182 +1460,46 @@
+             j = 0 as libc::c_int;
+             while j < n_open_pipes {
+                 if close(*open_pipes.offset(j as isize)) != 0 as libc::c_int {
+-                    if 0 != 0 {
+-                        error(
+-                            1 as libc::c_int,
+-                            *__errno_location(),
+-                            gettext(
+-                                b"closing prior pipe\0" as *const u8 as *const libc::c_char,
+-                            ),
+-                        );
+-                        if 1 as libc::c_int != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                    } else {
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                *__errno_location(),
+-                                gettext(
+-                                    b"closing prior pipe\0" as *const u8 as *const libc::c_char,
+-                                ),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                *__errno_location(),
+-                                gettext(
+-                                    b"closing prior pipe\0" as *const u8 as *const libc::c_char,
+-                                ),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                    };
+-                }
+-                j += 1;
+-                j;
+-            }
+-            if close(fd_pair[1 as libc::c_int as usize]) != 0 {
+-                if 0 != 0 {
+                     error(
+                         1 as libc::c_int,
+                         *__errno_location(),
+                         gettext(
+-                            b"closing output pipe\0" as *const u8 as *const libc::c_char,
++                            b"closing prior pipe\0" as *const u8 as *const libc::c_char,
+                         ),
+                     );
+-                    if 1 as libc::c_int != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                } else {
+-                    ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
+-                        error(
+-                            __errstatus,
+-                            *__errno_location(),
+-                            gettext(
+-                                b"closing output pipe\0" as *const u8 as *const libc::c_char,
+-                            ),
+-                        );
+-                        if __errstatus != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                        
+-                    });
+-                    ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
+-                        error(
+-                            __errstatus,
+-                            *__errno_location(),
+-                            gettext(
+-                                b"closing output pipe\0" as *const u8 as *const libc::c_char,
+-                            ),
+-                        );
+-                        if __errstatus != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                        
+-                    });
+-                };
++                }
++                j += 1;
++                j;
++            }
++            if close(fd_pair[1 as libc::c_int as usize]) != 0 {
++                error(
++                    1 as libc::c_int,
++                    *__errno_location(),
++                    gettext(
++                        b"closing output pipe\0" as *const u8 as *const libc::c_char,
++                    ),
++                );
+             }
+             if fd_pair[0 as libc::c_int as usize] != 0 as libc::c_int {
+                 if dup2(fd_pair[0 as libc::c_int as usize], 0 as libc::c_int)
+                     != 0 as libc::c_int
+                 {
+-                    if 0 != 0 {
+-                        error(
+-                            1 as libc::c_int,
+-                            *__errno_location(),
+-                            gettext(
+-                                b"moving input pipe\0" as *const u8 as *const libc::c_char,
+-                            ),
+-                        );
+-                        if 1 as libc::c_int != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                    } else {
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                *__errno_location(),
+-                                gettext(
+-                                    b"moving input pipe\0" as *const u8 as *const libc::c_char,
+-                                ),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                *__errno_location(),
+-                                gettext(
+-                                    b"moving input pipe\0" as *const u8 as *const libc::c_char,
+-                                ),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                    };
++                    error(
++                        1 as libc::c_int,
++                        *__errno_location(),
++                        gettext(
++                            b"moving input pipe\0" as *const u8 as *const libc::c_char,
++                        ),
++                    );
+                 }
+                 if close(fd_pair[0 as libc::c_int as usize]) != 0 as libc::c_int {
+-                    if 0 != 0 {
+-                        error(
+-                            1 as libc::c_int,
+-                            *__errno_location(),
+-                            gettext(
+-                                b"closing input pipe\0" as *const u8 as *const libc::c_char,
+-                            ),
+-                        );
+-                        if 1 as libc::c_int != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                    } else {
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                *__errno_location(),
+-                                gettext(
+-                                    b"closing input pipe\0" as *const u8 as *const libc::c_char,
+-                                ),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                        ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
+-                            error(
+-                                __errstatus,
+-                                *__errno_location(),
+-                                gettext(
+-                                    b"closing input pipe\0" as *const u8 as *const libc::c_char,
+-                                ),
+-                            );
+-                            if __errstatus != 0 as libc::c_int {
+-                                unreachable!();
+-                            } else {};
+-                            
+-                        });
+-                    };
++                    error(
++                        1 as libc::c_int,
++                        *__errno_location(),
++                        gettext(
++                            b"closing input pipe\0" as *const u8 as *const libc::c_char,
++                        ),
++                    );
+                 }
+             }
+             if default_SIGPIPE {
+@@ -1838,147 +1512,35 @@
+                 filter_command,
+                 0 as *mut libc::c_void as *mut libc::c_char,
+             );
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"failed to run command: \"%s -c %s\"\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                    shell_prog,
+-                    filter_command,
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to run command: \"%s -c %s\"\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                        shell_prog,
+-                        filter_command,
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to run command: \"%s -c %s\"\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                        shell_prog,
+-                        filter_command,
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                *__errno_location(),
++                gettext(
++                    b"failed to run command: \"%s -c %s\"\0" as *const u8
++                        as *const libc::c_char,
++                ),
++                shell_prog,
++                filter_command,
++            );
+         }
+         if child_pid < 0 as libc::c_int {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"fork system call failed\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"fork system call failed\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"fork system call failed\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                *__errno_location(),
++                gettext(
++                    b"fork system call failed\0" as *const u8 as *const libc::c_char,
++                ),
++            );
+         }
+         if close(fd_pair[0 as libc::c_int as usize]) != 0 as libc::c_int {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"failed to close input pipe\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to close input pipe\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"failed to close input pipe\0" as *const u8
+-                                as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1 as libc::c_int,
++                *__errno_location(),
++                gettext(
++                    b"failed to close input pipe\0" as *const u8
++                        as *const libc::c_char,
++                ),
++            );
+         }
+         filter_pid = child_pid;
+         if n_open_pipes as libc::c_long == open_pipes_alloc {

@@ -1,0 +1,82 @@
+<FUNC 1>
+pub fn BZ2_bzBuffToBuffCompress(
+    dest: *mut i8,
+    dest_len: *mut u32,
+    source: *mut i8,
+    source_len: u32,
+    block_size_100k: i32,
+    verbosity: i32,
+    work_factor: i32,
+) -> i32 {
+    if dest.is_null()
+        || dest_len.is_null()
+        || source.is_null()
+        || block_size_100k < 1
+        || block_size_100k > 9
+        || verbosity < 0
+        || verbosity > 4
+        || work_factor < 0
+        || work_factor > 250
+    {
+        return -2;
+    }
+
+    let mut work_factor = work_factor;
+    if work_factor == 0 {
+        work_factor = 30;
+    }
+
+    let mut strm = bz_stream {
+        next_in: 0 as *mut i8,
+        avail_in: 0,
+        total_in_lo32: 0,
+        total_in_hi32: 0,
+        next_out: 0 as *mut i8,
+        avail_out: 0,
+        total_out_lo32: 0,
+        total_out_hi32: 0,
+        state: 0 as *mut std::ffi::c_void,
+        bzalloc: None,
+        bzfree: None,
+        opaque: 0 as *mut std::ffi::c_void,
+    };
+
+    strm.bzalloc = None;
+    strm.bzfree = None;
+    strm.opaque = 0 as *mut std::ffi::c_void;
+
+    let ret = BZ2_bzCompressInit(&mut strm, block_size_100k, verbosity, work_factor);
+    if ret != 0 {
+        return ret;
+    }
+
+    strm.next_in = source;
+    strm.next_out = dest;
+    strm.avail_in = source_len;
+    strm.avail_out = unsafe { *dest_len };
+
+    let ret = BZ2_bzCompress(&mut strm, 2);
+
+    if ret == 3 {
+        BZ2_bzCompressEnd(&mut strm);
+        return -8;
+    } else if ret != 4 {
+        BZ2_bzCompressEnd(&mut strm);
+        return ret;
+    } else {
+        unsafe {
+            *dest_len = (*dest_len).wrapping_sub(strm.avail_out);
+        }
+        BZ2_bzCompressEnd(&mut strm);
+        return 0;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn default_bzfree(opaque: *mut std::ffi::c_void, addr: *mut std::ffi::c_void) {
+    if !addr.is_null() {
+        unsafe { free(addr) };
+    }
+}
+</FUNC 2>

@@ -1,0 +1,45 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0425]: cannot find value `n_read_u64` in this scope
+    --> src/head.rs:1403:8
+     |
+1403 |     if n_read_u64 == usize::MAX as u64 {
+     |        ^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+    --> src/head.rs:1342:18
+     |
+1324 |     let mut n_read: size_t = 0;
+     |                     ------ expected due to this type
+...
+1342 |         n_read = n_read_u64 as usize;
+     |                  ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1379:25
+     |
+1375 |                     memcpy(
+     |                     ------ arguments to this function are incorrect
+...
+1379 |                         (*tmp).nbytes as usize,
+     |                         ^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/head.rs:39:8
+     |
+39   |     fn memcpy(
+     |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1379 |                         ((*tmp).nbytes as usize).try_into().unwrap(),
+     |                         +                      +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1602:30
+     |
+1602 |     if presume_input_pipe != 0
+     |                              ^ expected `bool`, found integer
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

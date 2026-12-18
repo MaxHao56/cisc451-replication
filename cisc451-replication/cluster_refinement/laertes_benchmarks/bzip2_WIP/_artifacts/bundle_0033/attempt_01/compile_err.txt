@@ -1,0 +1,235 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+   --> bzlib.rs:481:33
+    |
+481 |     let mut progress_in: Bool = false;
+    |                          ----   ^^^^^ expected `u8`, found `bool`
+    |                          |
+    |                          expected due to this
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:490:23
+    |
+490 |             if s.strm.avail_in == 0 {
+    |                -------^^^^^^^^
+    |                |
+    |                help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:493:27
+    |
+481 |     let mut progress_in: Bool = false;
+    |                          ---- expected due to this type
+...
+493 |             progress_in = true;
+    |                           ^^^^ expected `u8`, found `bool`
+
+error[E0609]: no field `next_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:494:39
+    |
+494 |             let zchh: UInt32 = s.strm.next_in.read_unaligned() as UInt32;
+    |                                -------^^^^^^^
+    |                                |
+    |                                help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_in`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:500:51
+    |
+500 |                 s.inUse[s.state_in_ch as usize] = true;
+    |                 -------------------------------   ^^^^ expected `u8`, found `bool`
+    |                 |
+    |                 expected due to the type of this binding
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:501:17
+    |
+501 |                 s.block[s.nblock as usize] = ch;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0609]: no field `next_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:513:20
+    |
+513 |             s.strm.next_in = s.strm.next_in.wrapping_add(1);
+    |             -------^^^^^^^
+    |             |
+    |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_in`
+
+error[E0609]: no field `next_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:513:37
+    |
+513 |             s.strm.next_in = s.strm.next_in.wrapping_add(1);
+    |                              -------^^^^^^^
+    |                              |
+    |                              help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_in`
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:514:20
+    |
+514 |             s.strm.avail_in = s.strm.avail_in.wrapping_sub(1);
+    |             -------^^^^^^^^
+    |             |
+    |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:514:38
+    |
+514 |             s.strm.avail_in = s.strm.avail_in.wrapping_sub(1);
+    |                               -------^^^^^^^^
+    |                               |
+    |                               help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0609]: no field `total_in_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:515:20
+    |
+515 |             s.strm.total_in_lo32 = s.strm.total_in_lo32.wrapping_add(1);
+    |             -------^^^^^^^^^^^^^
+    |             |
+    |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_lo32`
+
+error[E0609]: no field `total_in_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:515:43
+    |
+515 |             s.strm.total_in_lo32 = s.strm.total_in_lo32.wrapping_add(1);
+    |                                    -------^^^^^^^^^^^^^
+    |                                    |
+    |                                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_lo32`
+
+error[E0609]: no field `total_in_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:516:23
+    |
+516 |             if s.strm.total_in_lo32 == 0 {
+    |                -------^^^^^^^^^^^^^
+    |                |
+    |                help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_lo32`
+
+error[E0609]: no field `total_in_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:517:24
+    |
+517 |                 s.strm.total_in_hi32 = s.strm.total_in_hi32.wrapping_add(1);
+    |                 -------^^^^^^^^^^^^^
+    |                 |
+    |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_hi32`
+
+error[E0609]: no field `total_in_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:517:47
+    |
+517 |                 s.strm.total_in_hi32 = s.strm.total_in_hi32.wrapping_add(1);
+    |                                        -------^^^^^^^^^^^^^
+    |                                        |
+    |                                        help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_hi32`
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:528:23
+    |
+528 |             if s.strm.avail_in == 0 {
+    |                -------^^^^^^^^
+    |                |
+    |                help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:535:27
+    |
+481 |     let mut progress_in: Bool = false;
+    |                          ---- expected due to this type
+...
+535 |             progress_in = true;
+    |                           ^^^^ expected `u8`, found `bool`
+
+error[E0609]: no field `next_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:536:41
+    |
+536 |             let zchh_0: UInt32 = s.strm.next_in.read_unaligned() as UInt32;
+    |                                  -------^^^^^^^
+    |                                  |
+    |                                  help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_in`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:542:51
+    |
+542 |                 s.inUse[s.state_in_ch as usize] = true;
+    |                 -------------------------------   ^^^^ expected `u8`, found `bool`
+    |                 |
+    |                 expected due to the type of this binding
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:543:17
+    |
+543 |                 s.block[s.nblock as usize] = ch_0;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0609]: no field `next_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:555:20
+    |
+555 |             s.strm.next_in = s.strm.next_in.wrapping_add(1);
+    |             -------^^^^^^^
+    |             |
+    |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_in`
+
+error[E0609]: no field `next_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:555:37
+    |
+555 |             s.strm.next_in = s.strm.next_in.wrapping_add(1);
+    |                              -------^^^^^^^
+    |                              |
+    |                              help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_in`
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:556:20
+    |
+556 |             s.strm.avail_in = s.strm.avail_in.wrapping_sub(1);
+    |             -------^^^^^^^^
+    |             |
+    |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:556:38
+    |
+556 |             s.strm.avail_in = s.strm.avail_in.wrapping_sub(1);
+    |                               -------^^^^^^^^
+    |                               |
+    |                               help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0609]: no field `total_in_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:557:20
+    |
+557 |             s.strm.total_in_lo32 = s.strm.total_in_lo32.wrapping_add(1);
+    |             -------^^^^^^^^^^^^^
+    |             |
+    |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_lo32`
+
+error[E0609]: no field `total_in_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:557:43
+    |
+557 |             s.strm.total_in_lo32 = s.strm.total_in_lo32.wrapping_add(1);
+    |                                    -------^^^^^^^^^^^^^
+    |                                    |
+    |                                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_lo32`
+
+error[E0609]: no field `total_in_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:558:23
+    |
+558 |             if s.strm.total_in_lo32 == 0 {
+    |                -------^^^^^^^^^^^^^
+    |                |
+    |                help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_lo32`
+
+error[E0609]: no field `total_in_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:559:24
+    |
+559 |                 s.strm.total_in_hi32 = s.strm.total_in_hi32.wrapping_add(1);
+    |                 -------^^^^^^^^^^^^^
+    |                 |
+    |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_hi32`
+
+error[E0609]: no field `total_in_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:559:47
+    |
+559 |                 s.strm.total_in_hi32 = s.strm.total_in_hi32.wrapping_add(1);
+    |                                        -------^^^^^^^^^^^^^
+    |                                        |
+    |                                        help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_in_hi32`
+
+Some errors have detailed explanations: E0308, E0608, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 29 previous errors
+

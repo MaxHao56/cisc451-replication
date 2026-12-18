@@ -1,0 +1,20 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -370,7 +370,7 @@
+ }
+ #[inline]
+ unsafe extern "C" fn psame_inode(mut a: *const stat, mut b: *const stat) -> bool {
+-    return (*a).st_dev ^ (*b).st_dev | (*a).st_ino ^ (*b).st_ino == 0;
++    ((*a).st_dev ^ (*b).st_dev) | ((*a).st_ino ^ (*b).st_ino) == 0
+ }
+ #[inline]
+ unsafe extern "C" fn emit_stdin_note() {
+@@ -662,7 +662,7 @@
+     mut fd: libc::c_int,
+     mut mode: libc::c_int,
+ ) -> libc::c_int {
+-    return __gl_setmode(fd, mode);
++    __gl_setmode(fd, mode)
+ }
+ #[inline]
+ unsafe extern "C" fn xset_binary_mode_error() {}

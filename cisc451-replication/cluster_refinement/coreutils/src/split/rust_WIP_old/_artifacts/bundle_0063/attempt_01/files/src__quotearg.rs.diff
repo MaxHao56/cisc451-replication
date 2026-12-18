@@ -1,0 +1,17 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1448,10 +1448,10 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_style(
+-    mut s: quoting_style,
+-    mut arg: *const libc::c_char,
+-) -> *mut libc::c_char {
+-    return quotearg_n_style(0 as libc::c_int, s, arg);
++    s: quoting_style,
++    arg: *const libc::c_char,
++) -> *mut libc::c_char {
++    quotearg_n_style(0, s, arg)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_style_mem(

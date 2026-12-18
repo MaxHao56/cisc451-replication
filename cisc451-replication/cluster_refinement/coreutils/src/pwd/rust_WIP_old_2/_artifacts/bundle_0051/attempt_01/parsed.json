@@ -1,0 +1,19 @@
+{
+  "bundle": 51,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:05:01.732178",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:538:1: 555:2 (#0)",
+    "src/pwd.rs:335:1: 344:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn nth_parent(n: size_t) -> *mut libc::c_char {\n    let mut buf = xnmalloc(3, n) as *mut libc::c_char;\n    let mut p = buf;\n    let mut i = 0;\n    while i < n {\n        memcpy(\n            p as *mut libc::c_void,\n            b\"../\\0\".as_ptr() as *const libc::c_void,\n            3,\n        );\n        p = p.offset(3);\n        i = i.wrapping_add(1);\n    }\n    *p.offset(-1) = 0;\n    buf\n}",
+    "unsafe extern \"C\" fn readdir_ignoring_dot_and_dotdot(\n    dirp: *mut DIR,\n) -> *const dirent {\n    loop {\n        let dp = readdir(dirp);\n        if dp.is_null() || !dot_or_dotdot(((*dp).d_name).as_ptr()) {\n            return dp;\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

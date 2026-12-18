@@ -1,0 +1,44 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn BZ2_bz__AssertH__fail(mut errcode: std::os::raw::c_int) {
+    fprintf(__stderrp,
+            b"\n\nbzip2/libbzip2: internal error number %d.\nThis is a bug in bzip2/libbzip2, %s.\nPlease report it to: bzip2-devel@sourceware.org.  If this happened\nwhen you were using some program which uses libbzip2 as a\ncomponent, you should also report this bug to the author(s)\nof that program.  Please make an effort to report this bug;\ntimely and accurate bug reports eventually lead to higher\nquality software.  Thanks.\n\n\x00"
+                as *const u8 as *const std::os::raw::c_char, errcode,
+            BZ2_bzlibVersion());
+    if errcode == 1007 as std::os::raw::c_int {
+        fprintf(__stderrp,
+                b"\n*** A special note about internal error number 1007 ***\n\nExperience suggests that a common cause of i.e. 1007\nis unreliable memory or other hardware.  The 1007 assertion\njust happens to cross-check the results of huge numbers of\nmemory reads/writes, and so acts (unintendedly) as a stress\ntest of your memory system.\n\nI suggest the following: try compressing the file again,\npossibly monitoring progress in detail with the -vv flag.\n\n* If the error cannot be reproduced, and/or happens at different\n  points in compression, you may have a flaky memory system.\n  Try a memory-test program.  I have used Memtest86\n  (www.memtest86.com).  At the time of writing it is free (GPLd).\n  Memtest86 tests memory much more thorougly than your BIOSs\n  power-on test, and may find failures that the BIOS doesn\'t.\n\n* If the error can be repeatably reproduced, this is a bug in\n  bzip2, and I would very much like to hear about it.  Please\n  let me know, and, ideally, save a copy of the file causing the\n  problem -- without which I will be unable to investigate it.\n\n\x00"
+                    as *const u8 as *const std::os::raw::c_char);
+    }
+    exit(3 as std::os::raw::c_int);
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn __isctype(mut _c: __darwin_ct_rune_t,
+                               mut _f: std::os::raw::c_ulong) -> __darwin_ct_rune_t {
+    return if _c < 0 as std::os::raw::c_int ||
+                  _c >= (1 as std::os::raw::c_int) << 8 as std::os::raw::c_int {
+               0 as std::os::raw::c_int
+           } else {
+               (_DefaultRuneLocale.__runetype[_c as usize] as std::os::raw::c_ulong &
+                    _f != 0) as std::os::raw::c_int
+           };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn isdigit(mut _c: std::os::raw::c_int) -> std::os::raw::c_int {
+    return __isctype(_c, 0x400 as std::os::raw::c_long as std::os::raw::c_ulong);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

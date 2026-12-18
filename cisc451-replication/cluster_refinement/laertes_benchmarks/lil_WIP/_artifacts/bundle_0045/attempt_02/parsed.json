@@ -1,0 +1,21 @@
+{
+  "bundle": 45,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:00:06.101464",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3738:1: 3751:2 (#0)",
+    "lil.rs:3752:1: 3770:2 (#0)",
+    "lil.rs:3725:1: 3737:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_index(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 { return std::ptr::null_mut() }\n    let list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });\n    let index = lil_to_integer(unsafe { *argv.offset(1) }) as usize;\n\n    let r = if index >= unsafe { (*list).c.try_into().unwrap() } {\n        std::ptr::null_mut()\n    } else {\n        unsafe { lil_clone_value(*(*list).v.offset(index as isize)) }\n    };\n\n    lil_free_list(list);\n    r\n}",
+    "fn fnc_indexof(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 { return std::ptr::null_mut() }\n\n    let list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });\n    let mut index: usize = 0;\n    let mut r: lil_value_t = std::ptr::null_mut();\n\n    while index < unsafe { (*list).c.try_into().unwrap() } {\n        unsafe {\n            if strcmp(lil_to_string(*(*list).v.offset(index as isize)),\n                      lil_to_string(*argv.offset(1))) == 0 {\n                r = lil_alloc_integer(index as lilint_t);\n                break;\n            } else {\n                index = index.wrapping_add(1);\n            }\n        }\n    }\n\n    lil_free_list(list);\n    r\n}",
+    "fn fnc_count(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 0 {\n        return alloc_value(b\"0\\x00\" as *const u8 as *const std::os::raw::c_char);\n    }\n\n    let list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });\n    let mut buff: [std::os::raw::c_char; 64] = [0; 64];\n\n    unsafe {\n        sprintf(buff.as_mut_ptr(), b\"%u\\x00\" as *const u8 as *const std::os::raw::c_char,\n                (*list).c as std::os::raw::c_uint);\n    }\n\n    lil_free_list(list);\n    alloc_value(buff.as_mut_ptr())\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

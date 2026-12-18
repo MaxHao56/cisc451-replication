@@ -1,0 +1,11 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -115,7 +115,7 @@
+     mut p: *mut libc::c_void,
+     mut s: size_t,
+ ) -> *mut libc::c_void {
+-    let mut r: *mut libc::c_void = realloc(p, s);
++    let r: *mut libc::c_void = realloc(p, s);
+     if r.is_null() && (p.is_null() || s != 0) {
+         xalloc_die();
+     }

@@ -1,0 +1,17 @@
+{
+  "bundle": 3,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:32:33.451112",
+  "imports_block": "",
+  "spans": [
+    "grabc.rs:1048:1: 1050:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn run_static_initializers() {\n    unsafe {\n        cross_cursor = std::ptr::null_mut() as Cursor;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

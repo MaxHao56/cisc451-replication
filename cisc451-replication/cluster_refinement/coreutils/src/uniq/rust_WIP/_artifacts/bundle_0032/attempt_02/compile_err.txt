@@ -1,0 +1,15 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0618]: expected function, found `Option<unsafe extern "C" fn()>`
+   --> src/argmatch.rs:245:5
+    |
+230 |     exit_fn: argmatch_exit_fn,
+    |     ------- `exit_fn` has type `Option<unsafe extern "C" fn()>`
+...
+245 |     exit_fn();
+    |     ^^^^^^^--
+    |     |
+    |     call expression requires function
+
+For more information about this error, try `rustc --explain E0618`.
+error: could not compile `rust` due to previous error
+

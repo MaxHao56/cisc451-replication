@@ -1,0 +1,19 @@
+{
+  "bundle": 52,
+  "attempt": 2,
+  "timestamp": "2026-01-18T22:16:57.423975",
+  "imports_block": "",
+  "spans": [
+    "src/basename_lgpl.rs:7:1: 29:2 (#0)",
+    "src/hard_locale.rs:12:1: 30:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn last_component(\n    name: *const libc::c_char,\n) -> *mut libc::c_char {\n    let mut base: *const libc::c_char = name.offset(0);\n    let mut p: *const libc::c_char = std::ptr::null();\n    let mut last_was_slash: bool = false;\n\n    while *base as libc::c_int == '/' as i32 {\n        base = base.offset(1);\n    }\n\n    p = base;\n    while !p.is_null() && *p != 0 {\n        if *p as libc::c_int == '/' as i32 {\n            last_was_slash = true;\n        } else if last_was_slash {\n            base = p;\n            last_was_slash = false;\n        }\n        p = p.offset(1);\n    }\n\n    base as *mut libc::c_char\n}",
+    "pub unsafe extern \"C\" fn hard_locale(category: libc::c_int) -> bool {\n    let mut locale: [libc::c_char; 257] = [0; 257];\n    if setlocale_null_r(\n        category,\n        locale.as_mut_ptr(),\n        core::mem::size_of::<[libc::c_char; 257]>() as libc::c_ulong,\n    ) != 0\n    {\n        return false;\n    }\n\n    if strcmp(locale.as_mut_ptr(), b\"C\\0\" as *const u8 as *const libc::c_char) == 0\n        || strcmp(locale.as_mut_ptr(), b\"POSIX\\0\" as *const u8 as *const libc::c_char) == 0\n    {\n        return false;\n    }\n\n    true\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,53 @@
+```rust
+<FUNC 1>
+use core::mem::MaybeUninit;
+
+pub fn mbszero(ps: &mut mbstate_t) {
+    *ps = unsafe { MaybeUninit::zeroed().assume_init() };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {
+    let p1 = s1 as *const libc::c_uchar;
+    let p2 = s2 as *const libc::c_uchar;
+
+    if p1 == p2 {
+        return 0;
+    }
+
+    let mut i = 0;
+    loop {
+        let c1 = c_tolower(unsafe { *p1.offset(i) as i32 }) as libc::c_uchar;
+        let c2 = c_tolower(unsafe { *p2.offset(i) as i32 }) as libc::c_uchar;
+
+        if c1 == 0 {
+            break;
+        }
+
+        if c1 != c2 {
+            break;
+        }
+        i += 1;
+    }
+
+    let c1 = unsafe { *p1.offset(i) };
+    let c2 = unsafe { *p2.offset(i) };
+
+    if 127 * 2 + 1 <= i32::MAX {
+        c1 as i32 - c2 as i32
+    } else {
+        (c1 > c2) as i32 - (c1 < c2) as i32
+    }
+}
+</FUNC 3>
+```

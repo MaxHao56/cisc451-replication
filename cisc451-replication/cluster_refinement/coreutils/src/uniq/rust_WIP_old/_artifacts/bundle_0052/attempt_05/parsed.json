@@ -1,0 +1,17 @@
+{
+  "bundle": 52,
+  "attempt": 5,
+  "timestamp": "2026-01-17T06:05:51.506669",
+  "imports_block": "",
+  "spans": [
+    "src/posixver.rs:11:1: 30:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn posix2_version() -> libc::c_int {\n    let mut v: libc::c_long = 200809;\n    let s = getenv(b\"_POSIX2_VERSION\\0\" as *const u8 as *const libc::c_char);\n    if !s.is_null() && *s != 0 {\n        let mut endptr: *mut libc::c_char = core::ptr::null_mut();\n        let i = strtol(s, &mut endptr, 10);\n        if !endptr.is_null() && *endptr == 0 {\n            v = i;\n        }\n    }\n    v.clamp(libc::c_int::MIN as libc::c_long, libc::c_int::MAX as libc::c_long) as libc::c_int\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

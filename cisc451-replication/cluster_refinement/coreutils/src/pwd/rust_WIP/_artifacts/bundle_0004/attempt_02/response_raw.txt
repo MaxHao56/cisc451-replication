@@ -1,0 +1,233 @@
+<FUNC 1>
+fn rpl_fclose(fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+
+    fd = unsafe { fileno(fp) };
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+
+    if unsafe { __freading(fp) == 0 }
+        || unsafe { lseek(fileno(fp), 0, 1) == -1 } && rpl_fflush(fp) != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+
+    result = unsafe { fclose(fp) };
+
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+
+    result
+}
+</FUNC 1>
+
+<FUNC 2>
+fn version_etc_arn(
+    stream: *mut FILE,
+    command_name: *const libc::c_char,
+    package: *const libc::c_char,
+    version: *const libc::c_char,
+    authors: *const *const libc::c_char,
+    n_authors: usize,
+) {
+    unsafe {
+        if !command_name.is_null() {
+            fprintf(
+                stream,
+                b"%s (%s) %s\n\0" as *const u8 as *const libc::c_char,
+                command_name,
+                package,
+                version,
+            );
+        } else {
+            fprintf(
+                stream,
+                b"%s %s\n\0" as *const u8 as *const libc::c_char,
+                package,
+                version,
+            );
+        }
+        fprintf(
+            stream,
+            version_etc_copyright.as_ptr(),
+            gettext(b"(C)\0" as *const u8 as *const libc::c_char),
+            COPYRIGHT_YEAR as libc::c_int,
+        );
+        fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+        fprintf(
+            stream,
+            gettext(
+                b"License GPLv3+: GNU GPL version 3 or later <%s>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            b"https://gnu.org/licenses/gpl.html\0" as *const u8 as *const libc::c_char,
+        );
+        fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+        match n_authors {
+            0 => {}
+            1 => {
+                fprintf(
+                    stream,
+                    gettext(b"Written by %s.\n\0" as *const u8 as *const libc::c_char),
+                    *authors.offset(0),
+                );
+            }
+            2 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s and %s.\n\0" as *const u8 as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                );
+            }
+            3 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, and %s.\n\0" as *const u8 as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                );
+            }
+            4 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\nand %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                    *authors.offset(3),
+                );
+            }
+            5 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, and %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                    *authors.offset(3),
+                    *authors.offset(4),
+                );
+            }
+            6 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, and %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                    *authors.offset(3),
+                    *authors.offset(4),
+                    *authors.offset(5),
+                );
+            }
+            7 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, and %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                    *authors.offset(3),
+                    *authors.offset(4),
+                    *authors.offset(5),
+                    *authors.offset(6),
+                );
+            }
+            8 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, %s,\nand %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                    *authors.offset(3),
+                    *authors.offset(4),
+                    *authors.offset(5),
+                    *authors.offset(6),
+                    *authors.offset(7),
+                );
+            }
+            9 => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, and %s.\n\0"
+                            as *const u8 as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                    *authors.offset(3),
+                    *authors.offset(4),
+                    *authors.offset(5),
+                    *authors.offset(6),
+                    *authors.offset(7),
+                    *authors.offset(8),
+                );
+            }
+            _ => {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, %s, and others.\n\0"
+                            as *const u8 as *const libc::c_char,
+                    ),
+                    *authors.offset(0),
+                    *authors.offset(1),
+                    *authors.offset(2),
+                    *authors.offset(3),
+                    *authors.offset(4),
+                    *authors.offset(5),
+                    *authors.offset(6),
+                    *authors.offset(7),
+                    *authors.offset(8),
+                );
+            }
+        };
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn version_etc_ar(
+    stream: *mut FILE,
+    command_name: *const libc::c_char,
+    package: *const libc::c_char,
+    version: *const libc::c_char,
+    authors: *const *const libc::c_char,
+) {
+    let mut n_authors: u64 = 0;
+    unsafe {
+        while !(*authors.offset(n_authors as isize)).is_null() {
+            n_authors = n_authors.wrapping_add(1);
+        }
+    }
+    version_etc_arn(stream, command_name, package, version, authors, n_authors.try_into().unwrap());
+}
+</FUNC 3>

@@ -1,0 +1,19 @@
+{
+  "bundle": 58,
+  "attempt": 1,
+  "timestamp": "2026-02-13T22:11:17.544830",
+  "imports_block": "",
+  "spans": [
+    "src/skipchars.rs:43:1: 61:2 (#0)",
+    "src/skipchars.rs:65:1: 82:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn skip_buf_matching(\n    buf: *const libc::c_char,\n    lim: *const libc::c_char,\n    predicate: fn(mcel_t) -> bool,\n    ok: bool,\n) -> *mut libc::c_char {\n    let mut s = buf;\n    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };\n    unsafe {\n        while s < lim && predicate(g = mcel_scan(s, lim)) == ok {\n            s = s.offset(g.len as libc::c_int as isize);\n        }\n    }\n    s as *mut libc::c_char\n}",
+    "pub fn skip_str_matching(\n    str: *const libc::c_char,\n    predicate: fn(mcel_t) -> bool,\n    ok: bool,\n) -> *mut libc::c_char {\n    let mut s = str;\n    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };\n    unsafe {\n        while *s as libc::c_int != 0 && predicate(g = mcel_scanz(s)) == ok {\n            s = s.offset(g.len as libc::c_int as isize);\n        }\n    }\n    s as *mut libc::c_char\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

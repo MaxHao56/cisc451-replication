@@ -1,0 +1,93 @@
+<FUNC 1>
+pub fn x2nrealloc(
+    p: *mut libc::c_void,
+    pn: &mut size_t,
+    s: size_t,
+) -> *mut libc::c_void {
+    let mut n: size_t = *pn;
+    if p.is_null() {
+        if n == 0 {
+            n = (DEFAULT_MXFAST as usize).wrapping_div(s as usize) as size_t;
+            n = n.wrapping_add((n == 0) as usize as size_t) as size_t;
+        }
+    } else {
+        n = match n.checked_add(n.wrapping_shr(1).wrapping_add(1)) {
+            Some(val) => val,
+            None => {
+                xalloc_die();
+                return std::ptr::null_mut();
+            }
+        };
+    }
+    let p = xreallocarray(p, n, s);
+    *pn = n;
+    return p;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn x2realloc(
+    p: *mut libc::c_void,
+    ps: &mut size_t,
+) -> *mut libc::c_void {
+    x2nrealloc(p, ps, 1 as size_t)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: &mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0: idx_t = *pn;
+    let mut n: idx_t = 0;
+
+    n = match n0.checked_add(n0.wrapping_shr(1)) {
+        Some(val) => val,
+        None => idx_t::MAX,
+    };
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes: idx_t = if let Some(product) = n.checked_mul(s) {
+        if product < DEFAULT_MXFAST_0 as idx_t {
+            DEFAULT_MXFAST_0 as idx_t
+        } else {
+            0
+        }
+    } else {
+        if (idx_t::MAX as u64) < (u64::MAX) {
+            idx_t::MAX
+        } else {
+            -1
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        *pn = 0;
+    }
+
+    if let Some(sum) = n0.checked_add(n_incr_min) {
+        if n - n0 < n_incr_min && (sum > n_max as idx_t || sum < n) {
+            xalloc_die();
+        }
+    } else {
+        xalloc_die();
+    }
+
+    let pa = xrealloc(pa, nbytes as size_t);
+    *pn = n;
+    return pa;
+}
+</FUNC 3>

@@ -1,0 +1,21 @@
+{
+  "bundle": 28,
+  "attempt": 3,
+  "timestamp": "2026-02-13T21:28:36.337495",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:215:1: 229:2 (#0)",
+    "src/quotearg.rs:202:1: 213:2 (#0)",
+    "src/offtostr.rs:5:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_custom_quoting(\n    o: Option<&mut quoting_options>,\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n) {\n    let mut o = o.unwrap_or(&mut default_quoting_options);\n    o.style = custom_quoting_style;\n    if left_quote.is_null() || right_quote.is_null() {\n        unsafe { abort() };\n    }\n    o.left_quote = left_quote;\n    o.right_quote = right_quote;\n}",
+    "pub fn set_quoting_flags(o: Option<&mut quoting_options>, i: i32) -> i32 {\n    let mut o = o.unwrap_or(&mut default_quoting_options);\n    let r = o.flags;\n    o.flags = i;\n    r\n}",
+    "pub fn offtostr(i: off_t, buf: *mut libc::c_char) -> *mut libc::c_char {\n    unsafe {\n        let mut p: *mut libc::c_char = buf.offset(\n            (core::mem::size_of::<off_t>() as u64)\n                .wrapping_mul(8 as i32 as u64)\n                .wrapping_sub(\n                    (!(0 as off_t) < -(1 as i32) as off_t) as i32 as u64,\n                )\n                .wrapping_mul(146 as i32 as u64)\n                .wrapping_add(484 as i32 as u64)\n                .wrapping_div(485 as i32 as u64)\n                .wrapping_add(\n                    (!(0 as off_t) < -(1 as i32) as off_t) as i32 as u64,\n                ) as isize,\n        );\n        *p = 0 as i32 as libc::c_char;\n        if i < 0 as i32 as off_t {\n            loop {\n                p = p.offset(-1);\n                *p = ('0' as i32 as i64 - i % 10 as i32 as i64) as libc::c_char;\n                i /= 10 as i32 as i64;\n                if !(i != 0 as i32 as i64) {\n                    break;\n                }\n            }\n            p = p.offset(-1);\n            *p = '-' as i32 as libc::c_char;\n        } else {\n            loop {\n                p = p.offset(-1);\n                *p = ('0' as i32 as i64 + i % 10 as i32 as i64) as libc::c_char;\n                i /= 10 as i32 as i64;\n                if !(i != 0 as i32 as i64) {\n                    break;\n                }\n            }\n        }\n        p\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

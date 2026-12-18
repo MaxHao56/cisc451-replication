@@ -1,0 +1,17 @@
+{
+  "bundle": 10,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:57:34.708956",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1603:1: 1605:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quote(arg: *const libc::c_char) -> *const libc::c_char {\n    quote_n(0, arg)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

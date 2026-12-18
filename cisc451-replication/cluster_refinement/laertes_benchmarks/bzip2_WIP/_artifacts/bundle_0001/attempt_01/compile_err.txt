@@ -1,0 +1,44 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+   --> bzlib.rs:272:31
+    |
+272 |         s.inUse[i as usize] = false;
+    |         -------------------   ^^^^^ expected `u8`, found `bool`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> bzlib.rs:438:13
+    |
+438 |     init_RL(s);
+    |     ------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:278:4
+    |
+278 | fn init_RL(s: &mut EState) {
+    |    ^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:579:31
+    |
+579 |             prepare_new_block(s);
+    |             ----------------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:264:4
+    |
+264 | fn prepare_new_block(s: &mut EState) {
+    |    ^^^^^^^^^^^^^^^^^ --------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

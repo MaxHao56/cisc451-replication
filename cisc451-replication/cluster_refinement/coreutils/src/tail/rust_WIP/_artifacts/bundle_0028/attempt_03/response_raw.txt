@@ -1,0 +1,365 @@
+<FUNC 1>
+fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+    unsafe {
+        if n_bytes > 0
+            && fwrite_unlocked(
+                buffer as *const libc::c_void,
+                1,
+                n_bytes.try_into().unwrap(),
+                stdout,
+            ) < n_bytes.try_into().unwrap()
+        {
+            clearerr_unlocked(stdout);
+            if 0 != 0 {
+                error(
+                    1,
+                    *__errno_location(),
+                    gettext(b"error writing %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(
+                        shell_escape_always_quoting_style,
+                        b"standard output\0" as *const u8 as *const libc::c_char,
+                    ),
+                );
+                if 1 != 0 {
+                    unreachable!();
+                }
+            } else {
+                let __errstatus: libc::c_int = 1;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(b"error writing %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(
+                        shell_escape_always_quoting_style,
+                        b"standard output\0" as *const u8 as *const libc::c_char,
+                    ),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+                let __errstatus: libc::c_int = 1;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(b"error writing %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(
+                        shell_escape_always_quoting_style,
+                        b"standard output\0" as *const u8 as *const libc::c_char,
+                    ),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+            };
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn pipe_bytes(
+    pretty_filename: *const libc::c_char,
+    fd: libc::c_int,
+    n_bytes: uintmax_t,
+    read_pos: *mut uintmax_t,
+) -> bool {
+    unsafe {
+        let mut first: *mut CBUFFER = std::ptr::null_mut();
+        let mut last: *mut CBUFFER = std::ptr::null_mut();
+        let mut tmp: *mut CBUFFER = std::ptr::null_mut();
+        let mut i: usize = 0;
+        let mut total_bytes: usize = 0;
+        let mut ok: bool = true;
+        let mut n_read: u64 = 0;
+
+        last = xmalloc(std::mem::size_of::<CBUFFER>() as libc::c_ulong) as *mut CBUFFER;
+        first = last;
+        (*first).nbytes = 0;
+        (*first).next = std::ptr::null_mut();
+        tmp = xmalloc(std::mem::size_of::<CBUFFER>() as libc::c_ulong) as *mut CBUFFER;
+
+        loop {
+            n_read = safe_read(
+                fd,
+                ((*tmp).buffer).as_mut_ptr() as *mut libc::c_void,
+                8192,
+            );
+
+            if n_read == 0 || n_read == u64::MAX {
+                break;
+            }
+
+            *read_pos = (*read_pos).wrapping_add(n_read as uintmax_t);
+            (*tmp).nbytes = n_read;
+            (*tmp).next = std::ptr::null_mut();
+            total_bytes = total_bytes.wrapping_add((*tmp).nbytes.try_into().unwrap());
+
+            if ((*tmp).nbytes).wrapping_add((*last).nbytes) < 8192 {
+                memcpy(
+                    &mut *((*last).buffer).as_mut_ptr().offset((*last).nbytes as isize)
+                        as *mut libc::c_char as *mut libc::c_void,
+                    ((*tmp).buffer).as_mut_ptr() as *const libc::c_void,
+                    (*tmp).nbytes.try_into().unwrap(),
+                );
+                (*last).nbytes = (*last).nbytes.wrapping_add((*tmp).nbytes);
+            } else {
+                (*last).next = tmp;
+                last = (*last).next;
+                if total_bytes.wrapping_sub((*first).nbytes.try_into().unwrap()) > n_bytes as usize {
+                    tmp = first;
+                    total_bytes = total_bytes.wrapping_sub((*first).nbytes.try_into().unwrap());
+                    first = (*first).next;
+                } else {
+                    tmp = xmalloc(std::mem::size_of::<CBUFFER>() as libc::c_ulong)
+                        as *mut CBUFFER;
+                }
+            }
+        }
+
+        free(tmp as *mut libc::c_void);
+
+        if n_read == u64::MAX {
+            if 0 != 0 {
+                error(
+                    0,
+                    *__errno_location(),
+                    gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+                );
+                if 0 != 0 {
+                    unreachable!();
+                }
+            } else {
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+            };
+            ok = false;
+        } else {
+            tmp = first;
+            while total_bytes.wrapping_sub((*tmp).nbytes.try_into().unwrap()) > n_bytes as usize {
+                total_bytes = total_bytes.wrapping_sub((*tmp).nbytes.try_into().unwrap());
+                tmp = (*tmp).next;
+            }
+
+            if total_bytes > n_bytes as usize {
+                i = total_bytes.wrapping_sub(n_bytes as usize);
+            } else {
+                i = 0;
+            }
+
+            xwrite_stdout(
+                &mut *((*tmp).buffer).as_mut_ptr().offset(i as isize),
+                ((*tmp).nbytes).wrapping_sub(i.try_into().unwrap()).try_into().unwrap(),
+            );
+
+            tmp = (*tmp).next;
+            while !tmp.is_null() {
+                xwrite_stdout(((*tmp).buffer).as_mut_ptr(), (*tmp).nbytes.try_into().unwrap());
+                tmp = (*tmp).next;
+            }
+        }
+
+        let mut current = first;
+        while !current.is_null() {
+            let next = (*current).next;
+            free(current as *mut libc::c_void);
+            current = next;
+        }
+
+        ok
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn pipe_lines(
+    pretty_filename: *const libc::c_char,
+    fd: libc::c_int,
+    n_lines: uintmax_t,
+    read_pos: *mut uintmax_t,
+) -> bool {
+    unsafe {
+        let mut first: *mut LBUFFER = std::ptr::null_mut();
+        let mut last: *mut LBUFFER = std::ptr::null_mut();
+        let mut tmp: *mut LBUFFER = std::ptr::null_mut();
+        let mut total_lines: usize = 0;
+        let mut ok: bool = true;
+        let mut n_read: u64 = 0;
+
+        last = xmalloc(std::mem::size_of::<LBUFFER>() as libc::c_ulong) as *mut LBUFFER;
+        first = last;
+        (*first).nlines = 0;
+        (*first).nbytes = (*first).nlines;
+        (*first).next = std::ptr::null_mut();
+        tmp = xmalloc(std::mem::size_of::<LBUFFER>() as libc::c_ulong) as *mut LBUFFER;
+
+        loop {
+            n_read = safe_read(
+                fd,
+                ((*tmp).buffer).as_mut_ptr() as *mut libc::c_void,
+                8192,
+            );
+
+            if n_read == 0 || n_read == u64::MAX {
+                break;
+            }
+
+            (*tmp).nbytes = n_read;
+            *read_pos = (*read_pos).wrapping_add(n_read as uintmax_t);
+            (*tmp).nlines = 0;
+            (*tmp).next = std::ptr::null_mut();
+
+            let buffer_end: *const libc::c_char =
+                ((*tmp).buffer).as_mut_ptr().offset(n_read as isize);
+            let mut p: *const libc::c_char = ((*tmp).buffer).as_mut_ptr();
+
+            loop {
+                let result = memchr(
+                    p as *const libc::c_void,
+                    line_end as libc::c_int,
+                    buffer_end.offset_from(p) as libc::c_long as libc::c_ulong,
+                ) as *const libc::c_char;
+
+                p = match result.is_null() {
+                    true => break,
+                    false => {
+                        let next_p = result.offset(1);
+                        (*tmp).nlines = (*tmp).nlines.wrapping_add(1);
+                        next_p
+                    }
+                };
+            }
+
+            total_lines = total_lines.wrapping_add((*tmp).nlines.try_into().unwrap());
+
+            if ((*tmp).nbytes).wrapping_add((*last).nbytes) < 8192 {
+                memcpy(
+                    &mut *((*last).buffer).as_mut_ptr().offset((*last).nbytes as isize)
+                        as *mut libc::c_char as *mut libc::c_void,
+                    ((*tmp).buffer).as_mut_ptr() as *const libc::c_void,
+                    (*tmp).nbytes.try_into().unwrap(),
+                );
+                (*last).nbytes = (*last).nbytes.wrapping_add((*tmp).nbytes);
+                (*last).nlines = (*last).nlines.wrapping_add((*tmp).nlines);
+            } else {
+                (*last).next = tmp;
+                last = (*last).next;
+                if total_lines.wrapping_sub((*first).nlines.try_into().unwrap()) > n_lines as usize {
+                    tmp = first;
+                    total_lines = total_lines.wrapping_sub((*first).nlines.try_into().unwrap());
+                    first = (*first).next;
+                } else {
+                    tmp = xmalloc(std::mem::size_of::<LBUFFER>() as libc::c_ulong)
+                        as *mut LBUFFER;
+                }
+            }
+        }
+
+        free(tmp as *mut libc::c_void);
+
+        if n_read == u64::MAX {
+            if 0 != 0 {
+                error(
+                    0,
+                    *__errno_location(),
+                    gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+                );
+                if 0 != 0 {
+                    unreachable!();
+                }
+            } else {
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+            };
+            ok = false;
+        } else if (*last).nbytes != 0 {
+            if n_lines != 0 {
+                if (*last).buffer[((*last).nbytes).wrapping_sub(1) as usize] as libc::c_int
+                    != line_end as libc::c_int
+                {
+                    (*last).nlines = (*last).nlines.wrapping_add(1);
+                    total_lines = total_lines.wrapping_add(1);
+                }
+
+                tmp = first;
+                while total_lines.wrapping_sub((*tmp).nlines.try_into().unwrap()) > n_lines as usize {
+                    total_lines = total_lines.wrapping_sub((*tmp).nlines.try_into().unwrap());
+                    tmp = (*tmp).next;
+                }
+
+                let mut beg: *const libc::c_char = ((*tmp).buffer).as_mut_ptr();
+                let buffer_end_0: *const libc::c_char =
+                    ((*tmp).buffer).as_mut_ptr().offset((*tmp).nbytes as isize);
+
+                if total_lines > n_lines as usize {
+                    let mut j: usize = 0;
+                    j = total_lines.wrapping_sub(n_lines as usize);
+                    while j != 0 {
+                        let result = rawmemchr(beg as *const libc::c_void, line_end as libc::c_int)
+                            as *const libc::c_char;
+                        beg = result.offset(1);
+                        j = j.wrapping_sub(1);
+                    }
+                }
+
+                xwrite_stdout(
+                    beg,
+                    (buffer_end_0.offset_from(beg) as libc::c_long as size_t).try_into().unwrap(),
+                );
+
+                tmp = (*tmp).next;
+                while !tmp.is_null() {
+                    xwrite_stdout(((*tmp).buffer).as_mut_ptr(), (*tmp).nbytes.try_into().unwrap());
+                    tmp = (*tmp).next;
+                }
+            }
+        }
+
+        let mut current = first;
+        while !current.is_null() {
+            let next = (*current).next;
+            free(current as *mut libc::c_void);
+            current = next;
+        }
+
+        ok
+    }
+}
+</FUNC 3>

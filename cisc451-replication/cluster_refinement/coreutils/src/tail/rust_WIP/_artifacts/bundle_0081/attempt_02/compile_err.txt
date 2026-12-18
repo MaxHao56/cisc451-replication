@@ -1,0 +1,17 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0599]: no function or associated item named `default` found for struct `mbszero::__mbstate_t` in the current scope
+  --> src/mbszero.rs:26:22
+   |
+11 | pub struct __mbstate_t {
+   | ---------------------- function or associated item `default` not found for this struct
+...
+26 |     *ps = mbstate_t::default();
+   |                      ^^^^^^^ function or associated item not found in `mbszero::__mbstate_t`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `default`, perhaps you need to implement it:
+           candidate #1: `Default`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rust` due to previous error
+

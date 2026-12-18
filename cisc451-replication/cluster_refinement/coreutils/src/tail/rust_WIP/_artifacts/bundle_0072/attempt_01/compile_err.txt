@@ -1,0 +1,17 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:2513:37
+     |
+2513 |     if reopen_inaccessible_files != 0
+     |                                     ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2524:87
+     |
+2524 |             } else if !(*f.offset(i as isize)).ignore && reopen_inaccessible_files != 0 {
+     |                                                                                       ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

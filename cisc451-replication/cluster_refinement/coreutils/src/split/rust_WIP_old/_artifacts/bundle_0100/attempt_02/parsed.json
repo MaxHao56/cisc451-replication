@@ -1,0 +1,17 @@
+{
+  "bundle": 100,
+  "attempt": 2,
+  "timestamp": "2026-01-15T05:25:46.891494",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:151:1: 159:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_toupper(c: libc::c_int) -> libc::c_int {\n    match c {\n        b'a'..=b'z' => c - b'a' as i32 + b'A' as i32,\n        _ => c,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

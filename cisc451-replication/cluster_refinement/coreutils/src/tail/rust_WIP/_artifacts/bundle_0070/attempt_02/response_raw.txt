@@ -1,0 +1,35 @@
+<FUNC 1>
+fn pretty_name(f: &File_spec) -> *const libc::c_char {
+    if strcmp(f.name, b"-\0" as *const u8 as *const libc::c_char) == 0 {
+        gettext(b"standard input\0" as *const u8 as *const libc::c_char)
+    } else {
+        f.name
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn get_stat_mtime(st: &stat) -> timespec {
+    st.st_mtim
+}
+</FUNC 2>
+
+<FUNC 3>
+fn record_open_fd(
+    f: &mut File_spec,
+    fd: libc::c_int,
+    size: off_t,
+    st: &stat,
+    blocking: libc::c_int,
+) {
+    f.fd = fd;
+    f.size = size;
+    f.mtime = get_stat_mtime(st);
+    f.dev = st.st_dev;
+    f.ino = st.st_ino;
+    f.mode = st.st_mode;
+    f.blocking = blocking;
+    f.n_unchanged_stats = 0;
+    f.ignore = false;
+}
+</FUNC 3>

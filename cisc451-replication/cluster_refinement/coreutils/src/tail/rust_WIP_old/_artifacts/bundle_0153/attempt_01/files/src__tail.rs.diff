@@ -1,0 +1,14 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -1078,9 +1078,8 @@
+         die_pipe();
+     }
+ }
+-unsafe extern "C" fn valid_file_spec(mut f: *const File_spec) -> bool {
+-    return ((*f).fd == -(1 as libc::c_int)) as libc::c_int
+-        ^ ((*f).errnum == 0 as libc::c_int) as libc::c_int != 0;
++unsafe extern "C" fn valid_file_spec(f: *const File_spec) -> bool {
++    (*f).fd == -1 ^ (*f).errnum == 0
+ }
+ unsafe extern "C" fn pretty_name(mut f: *const File_spec) -> *const libc::c_char {
+     return if strcmp((*f).name, b"-\0" as *const u8 as *const libc::c_char)

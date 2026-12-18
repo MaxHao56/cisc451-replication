@@ -1,0 +1,20 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -3561,13 +3561,10 @@
+     let spec: *const File_spec = entry as *const File_spec;
+     ((*spec).wd as libc::c_ulong).wrapping_rem(tabsize)
+ }
+-unsafe extern "C" fn wd_comparator(
+-    mut e1: *const libc::c_void,
+-    mut e2: *const libc::c_void,
+-) -> bool {
+-    let mut spec1: *const File_spec = e1 as *const File_spec;
+-    let mut spec2: *const File_spec = e2 as *const File_spec;
+-    return (*spec1).wd == (*spec2).wd;
++unsafe extern "C" fn wd_comparator(e1: *const libc::c_void, e2: *const libc::c_void) -> bool {
++    let spec1: *const File_spec = e1 as *const File_spec;
++    let spec2: *const File_spec = e2 as *const File_spec;
++    (*spec1).wd == (*spec2).wd
+ }
+ unsafe extern "C" fn check_fspec(
+     mut fspec: *mut File_spec,

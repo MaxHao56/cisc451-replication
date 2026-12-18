@@ -1,0 +1,158 @@
+<FUNC 1>
+fn ee_bitor(ee: &mut expreval_t) {
+    ee_bitand(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+              unsafe { *ee.code.add(ee.head as usize) as i32 == '|' as i32 } &&
+              unsafe { ee_invalidpunct(*ee.code.add(ee.head.wrapping_add(1) as usize) as i32) == 0 } {
+        let odval: f64 = ee.dval;
+        let oival: lilint_t = ee.ival;
+        ee.head = ee.head.wrapping_add(1);
+        match ee.type_0 {
+            1 => {
+                ee_bitand(ee);
+                if ee.error != 0 { return }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival =
+                            odval as lilint_t | ee.dval as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => { ee.ival = odval as lilint_t | ee.ival }
+                    _ => { ee.error = 2 }
+                }
+            }
+            0 => {
+                ee_bitand(ee);
+                if ee.error != 0 { return }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival = oival | ee.dval as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => { ee.ival = oival | ee.ival }
+                    _ => { ee.error = 2 }
+                }
+            }
+            _ => { ee.error = 2 }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ee_logand(ee: &mut expreval_t) {
+    ee_bitor(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+              unsafe { *ee.code.add(ee.head as usize) as i32 == '&' as i32 } &&
+              unsafe { *ee.code.add(ee.head.wrapping_add(1) as usize) as i32 == '&' as i32 } {
+        let odval: f64 = ee.dval;
+        let oival: lilint_t = ee.ival;
+        ee.head = ee.head.wrapping_add(2);
+        match ee.type_0 {
+            1 => {
+                ee_bitor(ee);
+                if ee.error != 0 { return }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival =
+                            if odval != 0. && ee.dval != 0. {
+                                1
+                            } else { 0 } as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => {
+                        ee.ival =
+                            if odval != 0. && ee.ival != 0 {
+                                1
+                            } else { 0 } as lilint_t
+                    }
+                    _ => { ee.error = 2 }
+                }
+            }
+            0 => {
+                ee_bitor(ee);
+                if ee.error != 0 { return }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival =
+                            if oival != 0 && ee.dval != 0. {
+                                1
+                            } else { 0 } as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => {
+                        ee.ival =
+                            if oival != 0 && ee.ival != 0 {
+                                1
+                            } else { 0 } as lilint_t
+                    }
+                    _ => { ee.error = 2 }
+                }
+            }
+            _ => { ee.error = 2 }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ee_logor(ee: &mut expreval_t) {
+    ee_logand(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+              unsafe { *ee.code.add(ee.head as usize) as i32 == '|' as i32 } &&
+              unsafe { *ee.code.add(ee.head.wrapping_add(1) as usize) as i32 == '|' as i32 } {
+        let odval: f64 = ee.dval;
+        let oival: lilint_t = ee.ival;
+        ee.head = ee.head.wrapping_add(2);
+        match ee.type_0 {
+            1 => {
+                ee_logand(ee);
+                if ee.error != 0 { return }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival =
+                            if odval != 0. || ee.dval != 0. {
+                                1
+                            } else { 0 } as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => {
+                        ee.ival =
+                            if odval != 0. || ee.ival != 0 {
+                                1
+                            } else { 0 } as lilint_t
+                    }
+                    _ => { ee.error = 2 }
+                }
+            }
+            0 => {
+                ee_logand(ee);
+                if ee.error != 0 { return }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival =
+                            if oival != 0 || ee.dval != 0. {
+                                1
+                            } else { 0 } as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => {
+                        ee.ival =
+                            if oival != 0 || ee.ival != 0 {
+                                1
+                            } else { 0 } as lilint_t
+                    }
+                    _ => { ee.error = 2 }
+                }
+            }
+            _ => { ee.error = 2 }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 3>

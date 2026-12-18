@@ -1,0 +1,42 @@
+<FUNC 1>
+fn lil_unused_name(lil: lil_t, part: &str) -> lil_value_t {
+    let name_len = part.len().wrapping_add(64);
+    let mut name = vec![0u8; name_len];
+    let mut val: lil_value_t = 0 as lil_value_t;
+    let mut i: usize = 0;
+    while i < usize::MAX {
+        let formatted_name = format!("!!un!{}!{:09}!nu!!", part, i);
+        if find_cmd(lil, formatted_name.as_ptr() as *const i8).is_null() {
+            if lil_find_var(lil, lil.env, formatted_name.as_ptr() as *const i8).is_null() {
+                val = lil_alloc_string(formatted_name.as_ptr() as *mut i8);
+                return val;
+            }
+        }
+        i = i.wrapping_add(1);
+    }
+    0 as lil_value_t
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_unusedname(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    let part = if argc > 0 {
+        let arg = unsafe { *argv };
+        lil_to_string(arg)
+    } else {
+        "unusedname".as_ptr() as *const i8
+    };
+    let part_str = unsafe { CStr::from_ptr(part).to_str().unwrap() };
+    lil_unused_name(lil, part_str)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn lil_arg(argv: *mut lil_value_t, index: usize) -> lil_value_t {
+    if !argv.is_null() {
+        unsafe { *argv.add(index) }
+    } else {
+        0 as lil_value_t
+    }
+}
+</FUNC 3>

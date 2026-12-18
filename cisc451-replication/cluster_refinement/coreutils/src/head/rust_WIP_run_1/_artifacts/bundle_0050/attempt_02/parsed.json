@@ -1,0 +1,21 @@
+{
+  "bundle": 50,
+  "attempt": 2,
+  "timestamp": "2026-02-13T20:11:07.607801",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:116:1: 125:2 (#0)",
+    "src/xmalloc.rs:194:1: 899:2 (#0)",
+    "src/fseeko.rs:50:1: 67:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {\n    let r = unsafe { realloc(p, s.try_into().unwrap()) };\n    if r.is_null() && (!p.is_null() || s != 0) {\n        xalloc_die();\n    }\n    r\n}",
+    "pub fn xpalloc(\n    pa: *mut libc::c_void,\n    pn: *mut idx_t,\n    n_incr_min: idx_t,\n    n_max: ptrdiff_t,\n    s: idx_t,\n) -> *mut libc::c_void {\n    let n0 = unsafe { *pn };\n    let mut n: idx_t;\n    let (new_n, overflow) = n0.overflowing_add(n0 >> 1);\n    n = new_n;\n    if overflow {\n        n = i64::MAX;\n    }\n\n    if 0 <= n_max && n_max < n {\n        n = n_max as idx_t;\n    }\n\n    let mut nbytes: idx_t;\n    let adjusted_nbytes: idx_t = if let Some(product) = n.checked_mul(s) {\n        if product < DEFAULT_MXFAST_0 as idx_t {\n            DEFAULT_MXFAST_0 as idx_t\n        } else {\n            0\n        }\n    } else {\n        if idx_t::MAX < usize::MAX as idx_t {\n            idx_t::MAX\n        } else {\n            usize::MAX as idx_t\n        }\n    };\n\n    if adjusted_nbytes != 0 {\n        n = adjusted_nbytes / s;\n        nbytes = adjusted_nbytes - adjusted_nbytes % s;\n    } else {\n        let (new_nbytes, overflow) = n.overflowing_mul(s);\n        nbytes = new_nbytes;\n        if overflow {\n            xalloc_die();\n        }\n    }\n\n    if pa.is_null() {\n        unsafe { *pn = 0 };\n    }\n\n    if let Some(sum) = n0.checked_add(n_incr_min) {\n        if n - n0 < n_incr_min && (sum > n || 0 <= n_max && n_max < sum as ptrdiff_t) {\n            xalloc_die();\n        }\n    } else {\n        xalloc_die();\n    }\n\n    let pa = xrealloc(pa, nbytes as usize);\n    unsafe { *pn = n };\n    pa\n}",
+    "pub fn rpl_fseeko(fp: *mut FILE, offset: off_t, whence: libc::c_int) -> libc::c_int {\n    unsafe {\n        if (*fp)._IO_read_end == (*fp)._IO_read_ptr\n            && (*fp)._IO_write_ptr == (*fp)._IO_write_base\n            && ((*fp)._IO_save_base).is_null()\n        {\n            let pos = lseek(fileno(fp), offset, whence);\n            if pos == -1 {\n                return -1;\n            }\n            (*fp)._flags &= !0x10;\n            (*fp)._offset = pos;\n            return 0;\n        }\n        fseeko(fp, offset, whence)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

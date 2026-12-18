@@ -1,0 +1,21 @@
+{
+  "bundle": 47,
+  "attempt": 4,
+  "timestamp": "2026-02-13T21:34:16.654281",
+  "imports_block": "",
+  "spans": [
+    "src/mbszero.rs:25:1: 31:2 (#0)",
+    "src/c_strcasecmp.rs:3:1: 11:2 (#0)",
+    "src/c_strcasecmp.rs:13:1: 46:2 (#0)"
+  ],
+  "func_blocks": [
+    "use core::mem::MaybeUninit;\n\npub fn mbszero(ps: &mut mbstate_t) {\n    unsafe { *ps = MaybeUninit::zeroed().assume_init() };\n}",
+    "fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {\n    let mut p1 = s1 as *const libc::c_uchar;\n    let mut p2 = s2 as *const libc::c_uchar;\n\n    if p1 == p2 {\n        return 0;\n    }\n\n    loop {\n        let c1 = c_tolower(unsafe { *p1 as i32 }) as libc::c_uchar;\n        let c2 = c_tolower(unsafe { *p2 as i32 }) as libc::c_uchar;\n\n        if c1 == 0 {\n            break;\n        }\n\n        p1 = unsafe { p1.offset(1) };\n        p2 = unsafe { p2.offset(1) };\n\n        if c1 != c2 {\n            break;\n        }\n    }\n\n    let c1 = unsafe { *p1 };\n    let c2 = unsafe { *p2 };\n\n    if 127 * 2 + 1 <= i32::MAX {\n        c1 as i32 - c2 as i32\n    } else {\n        (c1 > c2) as i32 - (c1 < c2) as i32\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

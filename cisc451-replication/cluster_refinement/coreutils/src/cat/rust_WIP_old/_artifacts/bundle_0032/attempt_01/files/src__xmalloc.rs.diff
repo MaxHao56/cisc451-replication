@@ -1,0 +1,13 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -896,8 +896,8 @@
+     return pa;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xzalloc(mut s: size_t) -> *mut libc::c_void {
+-    return xcalloc(s, 1 as libc::c_int as size_t);
++pub fn xzalloc(s: usize) -> *mut libc::c_void {
++    xcalloc(s, 1)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xizalloc(mut s: idx_t) -> *mut libc::c_void {

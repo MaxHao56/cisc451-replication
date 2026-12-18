@@ -1,0 +1,17 @@
+{
+  "bundle": 29,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:42:40.566566",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:1680:1: 1734:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[allow(clippy::missing_safety_doc)]\npub unsafe fn BZ2_bzWriteOpen(\n    bzerror: *mut i32,\n    f: *mut FILE,\n    block_size_100k: i32,\n    verbosity: i32,\n    work_factor: i32,\n) -> *mut std::ffi::c_void {\n    if !bzerror.is_null() {\n        *bzerror = 0;\n    }\n\n    if f.is_null()\n        || (block_size_100k < 1 || block_size_100k > 9)\n        || (work_factor < 0 || work_factor > 250)\n        || (verbosity < 0 || verbosity > 4)\n    {\n        if !bzerror.is_null() {\n            *bzerror = -2;\n        }\n        return std::ptr::null_mut();\n    }\n\n    if ferror(f) != 0 {\n        if !bzerror.is_null() {\n            *bzerror = -6;\n        }\n        return std::ptr::null_mut();\n    }\n\n    let bzf = malloc(std::mem::size_of::<bzFile>() as u64) as *mut bzFile;\n    if bzf.is_null() {\n        if !bzerror.is_null() {\n            *bzerror = -3;\n        }\n        return std::ptr::null_mut();\n    }\n\n    if !bzerror.is_null() {\n        *bzerror = 0;\n    }\n\n    (*bzf).initialisedOk = false;\n    (*bzf).bufN = 0;\n    (*bzf).handle = f;\n    (*bzf).writing = true;\n    (*bzf).strm.bzalloc = None;\n    (*bzf).strm.bzfree = None;\n    (*bzf).strm.opaque = std::ptr::null_mut();\n\n    let mut work_factor = work_factor;\n    if work_factor == 0 {\n        work_factor = 30;\n    }\n\n    let ret = BZ2_bzCompressInit(&mut (*bzf).strm, block_size_100k, verbosity, work_factor);\n    if ret != 0 {\n        if !bzerror.is_null() {\n            *bzerror = ret;\n        }\n        free(bzf as *mut std::ffi::c_void);\n        return std::ptr::null_mut();\n    }\n\n    (*bzf).strm.avail_in = 0;\n    (*bzf).initialisedOk = true;\n\n    bzf as *mut std::ffi::c_void\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

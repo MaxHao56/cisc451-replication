@@ -1,0 +1,87 @@
+The error message "use of undeclared crate or module `uintmax_t`" and "cannot find type `uintmax_t` in this scope" indicates that the type `uintmax_t` is not recognized by the compiler. This is because it's a C type and needs to be explicitly imported or referred to using the `libc` crate.
+
+<FUNC 1>
+fn xnumtoumax(
+    n_str: *const libc::c_char,
+    base: libc::c_int,
+    min: libc::uintmax_t,
+    max: libc::uintmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> libc::uintmax_t {
+    let mut s_err: strtol_error = LONGINT_OK;
+    let mut tnum: libc::uintmax_t = 0;
+
+    unsafe {
+        s_err = xstrtoumax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);
+
+        if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {
+            if tnum < min || max < tnum {
+                s_err = LONGINT_OVERFLOW;
+                if tnum > (2147483647 / 2) as libc::uintmax_t {
+                    *__errno_location() = 75;
+                } else {
+                    *__errno_location() = 34;
+                }
+            }
+        } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {
+            *__errno_location() = 75;
+        } else if s_err as libc::c_uint
+            == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint
+        {
+            *__errno_location() = 0;
+        }
+
+        if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {
+            let err_status = if err_exit != 0 { err_exit } else { 1 };
+            error(
+                err_status,
+                if *__errno_location() == 22 {
+                    0
+                } else {
+                    *__errno_location()
+                },
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                err,
+                quote(n_str),
+            );
+            if err_status != 0 {
+                std::process::exit(err_status);
+            }
+        }
+    }
+    tnum
+}
+</FUNC 1>
+
+<FUNC 2>
+fn xdectoumax(
+    n_str: *const libc::c_char,
+    min: libc::uintmax_t,
+    max: libc::uintmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> libc::uintmax_t {
+    xnumtoumax(n_str, 10, min, max, suffixes, err, err_exit)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if libc::uintmax_t::MAX < n as libc::uintmax_t {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        return unsafe { calloc(0, 0) };
+    }
+    if libc::uintmax_t::MAX < s as libc::uintmax_t {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        return unsafe { calloc(0, 0) };
+    }
+    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }
+}
+</FUNC 3>

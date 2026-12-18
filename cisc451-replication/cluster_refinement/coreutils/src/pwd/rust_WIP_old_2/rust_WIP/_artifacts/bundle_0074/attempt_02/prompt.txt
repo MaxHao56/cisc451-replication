@@ -1,0 +1,23 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn dot_or_dotdot(mut file_name: *const libc::c_char) -> bool {
+    if *file_name.offset(0 as libc::c_int as isize) as libc::c_int == '.' as i32 {
+        let mut sep: libc::c_char = *file_name
+            .offset(
+                ((*file_name.offset(1 as libc::c_int as isize) as libc::c_int
+                    == '.' as i32) as libc::c_int + 1 as libc::c_int) as isize,
+            );
+        return sep == 0 || sep as libc::c_int == '/' as i32;
+    } else {
+        return 0 as libc::c_int != 0
+    };
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

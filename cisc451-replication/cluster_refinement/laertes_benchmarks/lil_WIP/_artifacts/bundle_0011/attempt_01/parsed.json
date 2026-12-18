@@ -1,0 +1,17 @@
+{
+  "bundle": 11,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:42:56.589670",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:4422:1: 4476:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_repstr(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 1 {\n        return std::ptr::null_mut();\n    }\n    if argc < 3 {\n        return lil_clone_value(unsafe { *argv.offset(0) });\n    }\n\n    let from_val = unsafe { *argv.offset(1) };\n    let to_val = unsafe { *argv.offset(2) };\n    let src_val = unsafe { *argv.offset(0) };\n\n    let from = lil_to_string(from_val);\n    let to = lil_to_string(to_val);\n\n    if unsafe { *from } == 0 {\n        return std::ptr::null_mut();\n    }\n\n    let mut src = strclone(lil_to_string(src_val));\n    let mut srclen = strlen(src);\n    let fromlen = strlen(from);\n    let tolen = strlen(to);\n\n    loop {\n        let sub = strstr(src, from);\n        if sub.is_null() {\n            break;\n        }\n\n        let newsrc_len = srclen.wrapping_sub(fromlen).wrapping_add(tolen).wrapping_add(1);\n        let mut newsrc = unsafe { malloc(newsrc_len) as *mut std::os::raw::c_char };\n\n        let idx = unsafe { sub.offset_from(src) as isize as usize };\n\n        if idx != 0 {\n            unsafe {\n                memcpy(\n                    newsrc as *mut std::os::raw::c_void,\n                    src as *const std::os::raw::c_void,\n                    idx,\n                );\n            }\n        }\n\n        unsafe {\n            memcpy(\n                newsrc.offset(idx as isize) as *mut std::os::raw::c_void,\n                to as *const std::os::raw::c_void,\n                tolen,\n            );\n            memcpy(\n                newsrc.offset(idx as isize).offset(tolen as isize) as *mut std::os::raw::c_void,\n                src.offset(idx as isize).offset(fromlen as isize) as *const std::os::raw::c_void,\n                srclen.wrapping_sub(idx).wrapping_sub(fromlen),\n            );\n        }\n\n        srclen = srclen.wrapping_sub(fromlen).wrapping_add(tolen);\n        unsafe { free(src as *mut std::os::raw::c_void) };\n        src = newsrc;\n        unsafe { *src.offset(srclen as isize) = 0 };\n    }\n\n    let r = lil_alloc_string(src);\n    unsafe { free(src as *mut std::os::raw::c_void) };\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,54 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/head.rs:1321:37
+     |
+1321 |         if n_read == 0 || n_read == usize::MAX {
+     |                                     ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1321 |         if n_read == 0 || n_read == usize::MAX.try_into().unwrap() {
+     |                                               ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1382:18
+     |
+1382 |     if n_read == usize::MAX {
+     |                  ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1382 |     if n_read == usize::MAX.try_into().unwrap() {
+     |                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1486:22
+     |
+1486 |     if bytes_read == usize::MAX {
+     |                      ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1486 |     if bytes_read == usize::MAX.try_into().unwrap() {
+     |                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1573:26
+     |
+1573 |         if bytes_read == usize::MAX {
+     |                          ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1573 |         if bytes_read == usize::MAX.try_into().unwrap() {
+     |                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1610:30
+     |
+1610 |     if presume_input_pipe != 0
+     |                              ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 5 previous errors
+

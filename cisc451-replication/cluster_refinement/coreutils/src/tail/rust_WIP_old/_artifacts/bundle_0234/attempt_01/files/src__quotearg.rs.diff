@@ -1,0 +1,21 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1333,7 +1333,7 @@
+         let mut preallocated: bool = sv == &mut slotvec0 as *mut slotvec;
+         let mut new_nslots: idx_t = nslots as idx_t;
+         sv = xpalloc(
+-            (if preallocated as libc::c_int != 0 { 0 as *mut slotvec } else { sv })
++            (if preallocated { 0 as *mut slotvec } else { sv })
+                 as *mut libc::c_void,
+             &mut new_nslots,
+             (n - nslots + 1 as libc::c_int) as idx_t,
+@@ -1373,8 +1373,7 @@
+             free(val as *mut libc::c_void);
+         }
+         val = xcharalloc(size);
+-        let ref mut fresh0 = (*sv.offset(n as isize)).val;
+-        *fresh0 = val;
++        (*sv.offset(n as isize)).val = val;
+         quotearg_buffer_restyled(
+             val,
+             size,

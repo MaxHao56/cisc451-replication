@@ -1,0 +1,44 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0277]: `*mut i8` doesn't implement `std::fmt::Display`
+    --> bzip2.rs:1229:67
+     |
+1229 |     eprintln!("\n{}: Data integrity error when decompressing.\n", progName);
+     |                                                                   ^^^^^^^^ `*mut i8` cannot be formatted with the default formatter
+     |
+     = help: the trait `std::fmt::Display` is not implemented for `*mut i8`
+     = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+     = help: the following other types implement trait `std::fmt::Display`:
+               f32
+               f64
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+             and 6 others
+     = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `*mut i8` doesn't implement `std::fmt::Display`
+    --> bzip2.rs:1237:121
+     |
+1237 |         eprintln!("\n{}: Compressed file ends unexpectedly;\n\tperhaps it is corrupted?  *Possible* reason follows.\n", progName);
+     |                                                                                                                         ^^^^^^^^ `*mut i8` cannot be formatted with the default formatter
+     |
+     = help: the trait `std::fmt::Display` is not implemented for `*mut i8`
+     = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+     = help: the following other types implement trait `std::fmt::Display`:
+               f32
+               f64
+               i128
+               i16
+               i32
+               i64
+               i8
+               isize
+             and 6 others
+     = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

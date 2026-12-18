@@ -1,0 +1,45 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0382]: use of moved value
+  --> src/mbrtoc32.rs:92:21
+   |
+75 |         Some(p) => p as *mut char32_t,
+   |              - value moved here
+...
+92 |         if let Some(pwc_mut) = pwc {
+   |                     ^^^^^^^ value used here after move
+   |
+   = note: move occurs because value has type `&mut u32`, which does not implement the `Copy` trait
+help: borrow this field in the pattern to avoid moving `pwc.0`
+   |
+75 |         Some(ref p) => p as *mut char32_t,
+   |              +++
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:83:41
+   |
+83 |     if ret < (-(3 as i32) as size_t) && mbsinit(ps_mut) == 0 {
+   |                                         ^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:88:9
+   |
+88 |         abort();
+   |         ^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:91:53
+   |
+91 |     if (-(2 as i32) as size_t) <= ret && n != 0 && !hard_locale(0) {
+   |                                                     ^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0382.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 4 previous errors
+

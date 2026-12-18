@@ -1,0 +1,98 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error: expected `;`, found `{`
+   --> src/xmalloc.rs:296:35
+    |
+296 |                         && (s < 0)
+    |                                   ^ help: add `;` here
+297 |                     {
+    |                     - unexpected token
+
+error: expected expression, found keyword `else`
+   --> src/xmalloc.rs:315:23
+    |
+315 |                     } else {
+    |                       ^^^^ expected expression
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:291:17
+    |
+291 | /                 fresh13
+292 | |                     || 0 <= n_max && n_max < n as ptrdiff_t
+293 | |                     || (0 as idx_t) < idx_t::MIN
+294 | |                         && ((n) - 1) < 0
+295 | |                         && ((s) - 1) < 0
+296 | |                         && (s < 0)
+    | |                                  ^- help: consider using a semicolon here
+    | |__________________________________|
+    |                                    expected `()`, found `bool`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:300:33
+    |
+299 | / ...                   if ((s) - 1) < 0 {
+300 | | ...                       n < idx_t::MIN / s
+    | |                           ^^^^^^^^^^^^^^^^^^ expected `()`, found `bool`
+301 | | ...                   } else {
+302 | | ...                       s < -(s - 1) as idx_t
+303 | | ...                   }
+    | |                       -- help: consider using a semicolon here
+    | |_______________________|
+    |                         expected this to be `()`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:302:33
+    |
+299 | / ...                   if ((s) - 1) < 0 {
+300 | | ...                       n < idx_t::MIN / s
+301 | | ...                   } else {
+302 | | ...                       s < -(s - 1) as idx_t
+    | |                           ^^^^^^^^^^^^^^^^^^^^^ expected `()`, found `bool`
+303 | | ...                   }
+    | |                       -- help: consider using a semicolon here
+    | |_______________________|
+    |                         expected this to be `()`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:307:37
+    |
+306 | / ...                   if (n - 1) < 0 {
+307 | | ...                       0 < n
+    | |                           ^^^^^ expected `()`, found `bool`
+308 | | ...                   } else {
+309 | | ...                       0 < n && (idx_t::MIN - 0) < n - 1
+310 | | ...                   }
+    | |                       -- help: consider using a semicolon here
+    | |_______________________|
+    |                         expected this to be `()`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:309:37
+    |
+306 | / ...                   if (n - 1) < 0 {
+307 | | ...                       0 < n
+308 | | ...                   } else {
+309 | | ...                       0 < n && (idx_t::MIN - 0) < n - 1
+    | |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `()`, found `bool`
+310 | | ...                   }
+    | |                       -- help: consider using a semicolon here
+    | |_______________________|
+    |                         expected this to be `()`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:312:33
+    |
+305 | / ...                   if (s - 1) < 0 && s == idx_t::MIN {
+306 | | ...                       if (n - 1) < 0 {
+307 | | ...                           0 < n
+308 | | ...                       } else {
+...   |
+312 | | ...                       0 / s < n
+    | |                           ^^^^^^^^^ expected `()`, found `bool`
+313 | | ...                   }
+    | |                       -- help: consider using a semicolon here
+    | |_______________________|
+    |                         expected this to be `()`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 8 previous errors
+

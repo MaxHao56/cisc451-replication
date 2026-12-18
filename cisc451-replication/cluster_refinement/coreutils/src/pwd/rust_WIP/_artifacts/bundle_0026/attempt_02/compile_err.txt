@@ -1,0 +1,427 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:881:42
+    |
+881 |     let mut root_dev_ino: *mut dev_ino = get_root_dev_ino(&mut dev_ino_buf);
+    |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:905:17
+    |
+905 | /                 gettext(
+906 | |                     b"failed to get attributes of %s\0" as *const u8
+907 | |                         as *const libc::c_char,
+908 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:909:17
+    |
+909 | /                 quotearg_style(
+910 | |                     shell_escape_always_quoting_style,
+911 | |                     b"/\0" as *const u8 as *const libc::c_char,
+912 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:902:13
+    |
+902 | /             error(
+903 | |                 1,
+904 | |                 unsafe { *__errno_location() },
+905 | |                 gettext(
+...   |
+912 | |                 ),
+913 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:922:17
+    |
+922 | /                 gettext(
+923 | |                     b"failed to get attributes of %s\0" as *const u8
+924 | |                         as *const libc::c_char,
+925 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:926:17
+    |
+926 | /                 quotearg_style(
+927 | |                     shell_escape_always_quoting_style,
+928 | |                     b"/\0" as *const u8 as *const libc::c_char,
+929 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:919:13
+    |
+919 | /             error(
+920 | |                 __errstatus,
+921 | |                 unsafe { *__errno_location() },
+922 | |                 gettext(
+...   |
+929 | |                 ),
+930 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:939:17
+    |
+939 | /                 gettext(
+940 | |                     b"failed to get attributes of %s\0" as *const u8
+941 | |                         as *const libc::c_char,
+942 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:943:17
+    |
+943 | /                 quotearg_style(
+944 | |                     shell_escape_always_quoting_style,
+945 | |                     b"/\0" as *const u8 as *const libc::c_char,
+946 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:936:13
+    |
+936 | /             error(
+937 | |                 __errstatus,
+938 | |                 unsafe { *__errno_location() },
+939 | |                 gettext(
+...   |
+946 | |                 ),
+947 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:958:17
+    |
+958 |                 gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:959:17
+    |
+959 | /                 quotearg_style(
+960 | |                     shell_escape_always_quoting_style,
+961 | |                     b".\0" as *const u8 as *const libc::c_char,
+962 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:955:13
+    |
+955 | /             error(
+956 | |                 1,
+957 | |                 unsafe { *__errno_location() },
+958 | |                 gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+...   |
+962 | |                 ),
+963 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:972:17
+    |
+972 |                 gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:973:17
+    |
+973 | /                 quotearg_style(
+974 | |                     shell_escape_always_quoting_style,
+975 | |                     b".\0" as *const u8 as *const libc::c_char,
+976 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:969:13
+    |
+969 | /             error(
+970 | |                 __errstatus,
+971 | |                 unsafe { *__errno_location() },
+972 | |                 gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+...   |
+976 | |                 ),
+977 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:986:17
+    |
+986 |                 gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:987:17
+    |
+987 | /                 quotearg_style(
+988 | |                     shell_escape_always_quoting_style,
+989 | |                     b".\0" as *const u8 as *const libc::c_char,
+990 | |                 ),
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/pwd.rs:983:13
+    |
+983 | /             error(
+984 | |                 __errstatus,
+985 | |                 unsafe { *__errno_location() },
+986 | |                 gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+...   |
+990 | |                 ),
+991 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1002:9
+     |
+1002 |         find_dir_entry(&mut dot_sb, file_name, fresh0.try_into().unwrap());
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1005:9
+     |
+1005 | /         file_name_prepend(
+1006 | |             file_name,
+1007 | |             b"\0" as *const u8 as *const libc::c_char,
+1008 | |             0,
+1009 | |         );
+     | |_________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1072:12
+     |
+1072 |         && psame_inode(&mut st1, &mut st2) as i32 != 0
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1087:5
+     |
+1087 |     set_program_name(unsafe { *argv.offset(0) });
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1131:17
+     |
+1131 |                 usage(1);
+     |                 ^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1114:17
+     |
+1114 |                 usage(0);
+     |                 ^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1118:21
+     |
+1118 |                     stdout,
+     |                     ^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1121:21
+     |
+1121 |                     Version,
+     |                     ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1122:21
+     |
+1122 | /                     proper_name_lite(
+1123 | |                         b"Jim Meyering\0" as *const u8 as *const libc::c_char,
+1124 | |                         b"Jim Meyering\0" as *const u8 as *const libc::c_char,
+1125 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1117:17
+     |
+1117 | /                 version_etc(
+1118 | |                     stdout,
+1119 | |                     b"pwd\0" as *const u8 as *const libc::c_char,
+1120 | |                     b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+...    |
+1126 | |                     0 as *mut libc::c_void as *mut libc::c_char,
+1127 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1128:17
+     |
+1128 |                 exit(0);
+     |                 ^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1135:8
+     |
+1135 |     if optind < argc {
+     |        ^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1140:17
+     |
+1140 | /                 gettext(
+1141 | |                     b"ignoring non-option arguments\0" as *const u8
+1142 | |                         as *const libc::c_char,
+1143 | |                 ),
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1137:13
+     |
+1137 | /             error(
+1138 | |                 0,
+1139 | |                 0,
+1140 | |                 gettext(
+...    |
+1143 | |                 ),
+1144 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1153:17
+     |
+1153 | /                 gettext(
+1154 | |                     b"ignoring non-option arguments\0" as *const u8
+1155 | |                         as *const libc::c_char,
+1156 | |                 ),
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1150:13
+     |
+1150 | /             error(
+1151 | |                 __errstatus,
+1152 | |                 0,
+1153 | |                 gettext(
+...    |
+1156 | |                 ),
+1157 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1166:17
+     |
+1166 | /                 gettext(
+1167 | |                     b"ignoring non-option arguments\0" as *const u8
+1168 | |                         as *const libc::c_char,
+1169 | |                 ),
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1163:13
+     |
+1163 | /             error(
+1164 | |                 __errstatus,
+1165 | |                 0,
+1166 | |                 gettext(
+...    |
+1169 | |                 ),
+1170 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1183:10
+     |
+1183 |     wd = xgetcwd();
+     |          ^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1188:45
+     |
+1188 |         let mut file_name: *mut file_name = file_name_init();
+     |                                             ^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/pwd.rs:1191:9
+     |
+1191 |         file_name_free(file_name);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 40 previous errors
+

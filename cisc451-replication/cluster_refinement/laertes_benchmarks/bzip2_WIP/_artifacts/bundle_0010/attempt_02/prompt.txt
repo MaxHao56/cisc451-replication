@@ -1,0 +1,32 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn __istype(mut _c: __darwin_ct_rune_t,
+                              mut _f: std::os::raw::c_ulong) -> std::os::raw::c_int {
+    return if isascii(_c) != 0 {
+               (_DefaultRuneLocale.__runetype[_c as usize] as std::os::raw::c_ulong &
+                    _f != 0) as std::os::raw::c_int
+           } else { (__maskrune(_c, _f) != 0) as std::os::raw::c_int };
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn isspace(mut _c: std::os::raw::c_int) -> std::os::raw::c_int {
+    return __istype(_c, 0x4000 as std::os::raw::c_long as std::os::raw::c_ulong);
+}
+</FUNC 2>
+
+<FUNC 3>
+extern "C" fn isascii(mut _c: std::os::raw::c_int) -> std::os::raw::c_int {
+    return (_c & !(0x7f as std::os::raw::c_int) == 0 as std::os::raw::c_int) as std::os::raw::c_int;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

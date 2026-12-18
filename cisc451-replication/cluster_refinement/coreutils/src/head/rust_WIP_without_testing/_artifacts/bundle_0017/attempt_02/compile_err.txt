@@ -1,0 +1,55 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error: expected `;`, found `{`
+   --> src/xmalloc.rs:239:11
+    |
+239 |     } != 0
+    |           ^ help: add `;` here
+240 |     {
+    |     - unexpected token
+
+error: expected expression, found keyword `else`
+   --> src/xmalloc.rs:246:7
+    |
+246 |     } else {
+    |       ^^^^ expected expression
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:207:34
+    |
+207 |       let adjusted_nbytes: idx_t = if (idx_t::MIN < idx_t::MIN + 1)
+    |  __________________________-----___^
+    | |                          |
+    | |                          expected due to this
+208 | |         && ((n as i64) - 1 < 0)
+209 | |         && ((s as i64) - 1 < 0)
+210 | |         && (if s < 0 {
+...   |
+238 | |         fresh11 as i32
+239 | |     } != 0
+    | |__________^ expected `i64`, found `bool`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:242:13
+    |
+241 | /         if (i64::MAX as u64) < u64::MAX {
+242 | |             i64::MAX as idx_t
+    | |             ^^^^^^^^^^^^^^^^^ expected `()`, found `i64`
+243 | |         } else {
+244 | |             u64::MAX as idx_t
+245 | |         }
+    | |_________- expected this to be `()`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:244:13
+    |
+241 | /         if (i64::MAX as u64) < u64::MAX {
+242 | |             i64::MAX as idx_t
+243 | |         } else {
+244 | |             u64::MAX as idx_t
+    | |             ^^^^^^^^^^^^^^^^^ expected `()`, found `i64`
+245 | |         }
+    | |_________- expected this to be `()`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 5 previous errors
+

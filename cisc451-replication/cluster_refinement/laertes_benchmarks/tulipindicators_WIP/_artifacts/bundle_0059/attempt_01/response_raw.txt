@@ -1,0 +1,127 @@
+<FUNC 1>
+pub fn ti_dpo(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let input = unsafe { *inputs.get_unchecked(0) };
+    let period = options[0] as i32;
+    let back = period / 2 + 1;
+    let mut output = unsafe { *outputs.get_unchecked(0) };
+    let scale = 1.0 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_dpo_start(options) {
+        return 0;
+    }
+
+    let mut sum = 0.0;
+    let mut i = 0;
+    while i < period {
+        sum += unsafe { *input.offset(i as isize) };
+        i += 1;
+    }
+
+    unsafe {
+        *output = *input.offset((period - 1 - back) as isize) - sum * scale;
+        output = output.offset(1);
+    }
+
+    i = period;
+    while i < size {
+        unsafe {
+            sum += *input.offset(i as isize);
+            sum -= *input.offset((i - period) as isize);
+            *output = *input.offset((i - back) as isize) - sum * scale;
+            output = output.offset(1);
+        }
+        i += 1;
+    }
+
+    if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_dpo_start(options)) as isize {
+        unsafe {
+            __assert_rtn(
+                (*::std::mem::transmute::<&[u8; 7], &[std::os::raw::c_char; 7]>(b"ti_dpo\x00"))
+                    .as_ptr(),
+                b"indicators/dpo.c\x00" as *const u8 as *const std::os::raw::c_char,
+                60,
+                b"output - outputs[0] == size - ti_dpo_start(options)\x00" as *const u8
+                    as *const std::os::raw::c_char,
+            );
+        }
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_dema_start(options: &[f64]) -> i32 {
+    let period = options[0] as i32;
+    (period - 1) * 2
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_dema(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let input = unsafe { *inputs.get_unchecked(0) };
+    let period = options[0] as i32;
+    let mut output = unsafe { *outputs.get_unchecked(0) };
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_dema_start(options) {
+        return 0;
+    }
+
+    let per = 2.0 / (period as f64 + 1.0);
+    let per1 = 1.0 - per;
+
+    /*Calculate EMA(input)*/
+    let mut ema = unsafe { *input.offset(0) };
+    /*Calculate EMA(EMA(input))*/
+    let mut ema2 = ema;
+    let mut i = 0;
+
+    while i < size {
+        ema = ema * per1 + unsafe { *input.offset(i as isize) } * per;
+        if i == period - 1 {
+            ema2 = ema;
+        }
+        if i >= period - 1 {
+            ema2 = ema2 * per1 + ema * per;
+            if i >= (period - 1) * 2 {
+                unsafe {
+                    *output = ema * 2.0 - ema2;
+                    output = output.offset(1);
+                }
+            }
+        }
+        i += 1;
+    }
+
+    if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_dema_start(options)) as isize {
+        unsafe {
+            __assert_rtn(
+                (*::std::mem::transmute::<&[u8; 8], &[std::os::raw::c_char; 8]>(b"ti_dema\x00"))
+                    .as_ptr(),
+                b"indicators/dema.c\x00" as *const u8 as *const std::os::raw::c_char,
+                66,
+                b"output - outputs[0] == size - ti_dema_start(options)\x00" as *const u8
+                    as *const std::os::raw::c_char,
+            );
+        }
+    }
+
+    0
+}
+</FUNC 3>

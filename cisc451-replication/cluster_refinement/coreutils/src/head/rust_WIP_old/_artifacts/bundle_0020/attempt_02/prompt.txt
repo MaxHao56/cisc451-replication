@@ -1,0 +1,34 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn full_read(
+    mut fd: libc::c_int,
+    mut buf: *mut libc::c_void,
+    mut count: size_t,
+) -> size_t {
+    let mut total: size_t = 0 as libc::c_int as size_t;
+    let mut ptr: *mut libc::c_char = buf as *mut libc::c_char;
+    while count > 0 as libc::c_int as libc::c_ulong {
+        let mut n_rw: size_t = safe_read(fd, ptr as *mut libc::c_void, count);
+        if n_rw == -(1 as libc::c_int) as size_t {
+            break;
+        }
+        if n_rw == 0 as libc::c_int as libc::c_ulong {
+            *__errno_location() = 0 as libc::c_int;
+            break;
+        } else {
+            total = (total as libc::c_ulong).wrapping_add(n_rw) as size_t as size_t;
+            ptr = ptr.offset(n_rw as isize);
+            count = (count as libc::c_ulong).wrapping_sub(n_rw) as size_t as size_t;
+        }
+    }
+    return total;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

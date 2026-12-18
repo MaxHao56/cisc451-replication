@@ -1,0 +1,17 @@
+<FUNC 1>
+pub unsafe extern "C" fn c_isalnum(c: libc::c_int) -> bool {
+    match c {
+        48..=57 | 65..=90 | 97..=122 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quotearg_style(
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_style(0, s, arg)
+}
+</FUNC 2>

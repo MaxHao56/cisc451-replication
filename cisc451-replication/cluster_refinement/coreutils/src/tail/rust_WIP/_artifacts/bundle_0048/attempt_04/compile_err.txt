@@ -1,0 +1,24 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0061]: this function takes 1 argument but 2 arguments were supplied
+    --> src/tail.rs:6070:39
+     |
+6070 |     if forever as libc::c_int != 0 && ignore_fifo_and_pipe(F, n_files) != 0 {
+     |                                       ^^^^^^^^^^^^^^^^^^^^ -  ------- argument of type `u64` unexpected
+     |                                                            |
+     |                                                            expected `&mut [File_spec]`, found *-ptr
+     |
+     = note: expected mutable reference `&mut [File_spec]`
+                      found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:5836:4
+     |
+5836 | fn ignore_fifo_and_pipe(f: &mut [File_spec]) -> usize {
+     |    ^^^^^^^^^^^^^^^^^^^^ -------------------
+help: remove the extra argument
+     |
+6070 |     if forever as libc::c_int != 0 && ignore_fifo_and_pipe(/* &mut [File_spec] */) != 0 {
+     |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `rust` due to previous error
+

@@ -1,0 +1,26 @@
+<FUNC 1>
+pub fn c_isxdigit(c: i32) -> bool {
+    match c {
+        48..=57 | 97..=102 | 65..=70 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_isspace(c: i32) -> bool {
+    match c {
+        32 | 9..=13 => true,
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isupper(c: i32) -> bool {
+    match c {
+        65..=90 => true,
+        _ => false,
+    }
+}
+</FUNC 3>

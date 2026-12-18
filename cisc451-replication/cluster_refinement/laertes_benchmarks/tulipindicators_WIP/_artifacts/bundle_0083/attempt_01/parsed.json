@@ -1,0 +1,21 @@
+{
+  "bundle": 83,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:51:43.568360",
+  "imports_block": "",
+  "spans": [
+    "indicators/crossover.rs:25:1: 29:2 (#0)",
+    "indicators/todeg.rs:25:1: 43:2 (#0)",
+    "indicators/crossover.rs:31:1: 56:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_crossover_start(options: *const f64) -> i32 {\n    1\n}",
+    "pub fn ti_todeg(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    unsafe {\n        let in1: *const f64 = *inputs.offset(0);\n        let output: *mut f64 = *outputs.offset(0);\n        for i in 0..size {\n            *output.offset(i as isize) = *in1.offset(i as isize) * (180.0 / std::f64::consts::PI);\n        }\n    }\n    0\n}",
+    "pub fn ti_crossover(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    unsafe {\n        let a: *const f64 = *inputs.offset(0);\n        let b: *const f64 = *inputs.offset(1);\n        let mut output: *mut f64 = *outputs.offset(0);\n\n        for i in 1..size {\n            *output = if *a.offset(i as isize) > *b.offset(i as isize) && *a.offset((i - 1) as isize) <= *b.offset((i - 1) as isize) {\n                1.0\n            } else {\n                0.0\n            };\n            output = output.offset(1);\n        }\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

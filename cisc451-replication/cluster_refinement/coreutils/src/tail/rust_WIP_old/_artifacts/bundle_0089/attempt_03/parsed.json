@@ -1,0 +1,17 @@
+{
+  "bundle": 89,
+  "attempt": 3,
+  "timestamp": "2026-01-17T04:52:09.274281",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:374:1: 391:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn is_prime(candidate: usize) -> bool {\n    let mut divisor: usize = 3;\n    let mut square: usize = divisor.wrapping_mul(divisor);\n    while square <= candidate {\n        if candidate.wrapping_rem(divisor) == 0 {\n            return false;\n        }\n        divisor = divisor.wrapping_add(2);\n        square = divisor.wrapping_mul(divisor);\n    }\n    true\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,10 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0433]: failed to resolve: could not find `VaListBuilder` in `ffi`
+   --> src/version_etc.rs:306:40
+    |
+306 |         let mut builder = ::core::ffi::VaListBuilder::new();
+    |                                        ^^^^^^^^^^^^^ could not find `VaListBuilder` in `ffi`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `rust` due to previous error
+

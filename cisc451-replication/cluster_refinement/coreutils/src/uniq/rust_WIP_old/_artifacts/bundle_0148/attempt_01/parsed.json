@@ -1,0 +1,17 @@
+{
+  "bundle": 148,
+  "attempt": 1,
+  "timestamp": "2026-01-17T07:00:34.871024",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:787:1: 848:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn size_opt(\n    opt: *const libc::c_char,\n    msgid: *const libc::c_char,\n) -> idx_t {\n    let mut size: intmax_t = 0;\n    if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)\n        < xstrtoimax(\n            opt,\n            0 as *mut *mut libc::c_char,\n            10 as libc::c_int,\n            &mut size,\n            b\"\\0\" as *const u8 as *const libc::c_char,\n        ) as libc::c_uint || size < 0\n    {\n        if 0 != 0 {\n            error(\n                1 as libc::c_int,\n                0 as libc::c_int,\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                opt,\n                gettext(msgid),\n            );\n            if 1 as libc::c_int != 0 as libc::c_int {\n                unreachable!();\n            }\n        } else {\n            ({\n                let __errstatus: libc::c_int = 1 as libc::c_int;\n                error(\n                    __errstatus,\n                    0 as libc::c_int,\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    opt,\n                    gettext(msgid),\n                );\n                if __errstatus != 0 as libc::c_int {\n                    unreachable!();\n                }\n            });\n            ({\n                let __errstatus: libc::c_int = 1 as libc::c_int;\n                error(\n                    __errstatus,\n                    0 as libc::c_int,\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    opt,\n                    gettext(msgid),\n                );\n                if __errstatus != 0 as libc::c_int {\n                    unreachable!();\n                }\n            });\n        };\n    }\n    if size < i64::MAX {\n        size\n    } else {\n        i64::MAX\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

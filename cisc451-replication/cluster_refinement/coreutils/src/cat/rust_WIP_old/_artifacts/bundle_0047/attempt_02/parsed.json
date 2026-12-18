@@ -1,0 +1,17 @@
+{
+  "bundle": 47,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:02:13.670590",
+  "imports_block": "",
+  "spans": [
+    "src/xbinary_io.rs:5:1: 9:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xset_binary_mode(fd: libc::c_int, mode: libc::c_int) {\n    unsafe {\n        if set_binary_mode(fd, mode) < 0 {\n            xset_binary_mode_error();\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,113 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:446:55
+    |
+446 |         calloc(1, std::mem::size_of::<_lil_value_t>().try_into().unwrap()) as *mut _lil_value_t;
+    |                                                       ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:453:28
+    |
+453 |             (*val).l = len.try_into().unwrap();
+    |                            ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:454:51
+    |
+454 |             (*val).d = malloc(len.wrapping_add(1).try_into().unwrap()) as *mut i8;
+    |                                                   ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:461:24
+    |
+461 |                    len.try_into().unwrap());
+    |                        ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0308]: mismatched types
+   --> lil.rs:475:34
+    |
+475 |             alloc_value_len(str, strlen(str))
+    |             ---------------      ^^^^^^^^^^^ expected `usize`, found `u64`
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> lil.rs:444:4
+    |
+444 | fn alloc_value_len(str: *const i8, len: usize) -> *mut _lil_value_t {
+    |    ^^^^^^^^^^^^^^^ --------------  ----------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+475 |             alloc_value_len(str, strlen(str).try_into().unwrap())
+    |                                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:1202:71
+     |
+1202 |             val = alloc_value_len((*lil).code.offset(start as isize), (*lil).head.wrapping_sub(start));
+     |                   ---------------                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:444:4
+     |
+444  | fn alloc_value_len(str: *const i8, len: usize) -> *mut _lil_value_t {
+     |    ^^^^^^^^^^^^^^^ --------------  ----------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1202 |             val = alloc_value_len((*lil).code.offset(start as isize), (*lil).head.wrapping_sub(start).try_into().unwrap());
+     |                                                                                                      ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

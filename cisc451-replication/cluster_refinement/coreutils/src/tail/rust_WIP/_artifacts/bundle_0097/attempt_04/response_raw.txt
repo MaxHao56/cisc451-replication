@@ -1,0 +1,73 @@
+<FUNC 1>
+pub fn hash_get_entries(
+    table: &Hash_table,
+    buffer: &mut [*mut libc::c_void],
+) -> usize {
+    let mut counter: usize = 0;
+    let mut bucket = table.bucket as *mut hash_entry;
+    let bucket_limit = table.bucket_limit as *mut hash_entry;
+    while bucket < bucket_limit {
+        if !unsafe { (*bucket).data }.is_null() {
+            let mut cursor = bucket;
+            while !cursor.is_null() {
+                if counter >= buffer.len() {
+                    return counter;
+                }
+                buffer[counter] = unsafe { (*cursor).data };
+                counter += 1;
+                cursor = unsafe { (*cursor).next };
+            }
+        }
+        bucket = unsafe { bucket.offset(1) };
+    }
+    return counter;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn hash_string(
+    string: *const libc::c_char,
+    n_buckets: usize,
+) -> usize {
+    let mut value: usize = 0;
+    let mut string_ptr = string;
+    loop {
+        let ch = unsafe { *string_ptr as libc::c_uchar };
+        if ch == 0 {
+            break;
+        }
+        value = value
+            .wrapping_mul(31)
+            .wrapping_add(ch as usize)
+            .wrapping_rem(n_buckets);
+        string_ptr = unsafe { string_ptr.offset(1) };
+    }
+    return value;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn hash_do_for_each(
+    table: &Hash_table,
+    processor: Hash_processor,
+    processor_data: *mut libc::c_void,
+) -> usize {
+    let mut counter: usize = 0;
+    let mut bucket = table.bucket as *mut hash_entry;
+    let bucket_limit = table.bucket_limit as *mut hash_entry;
+    while bucket < bucket_limit {
+        if !unsafe { (*bucket).data }.is_null() {
+            let mut cursor = bucket;
+            while !cursor.is_null() {
+                if !processor.expect("non-null function pointer")(unsafe { (*cursor).data }, processor_data) {
+                    return counter;
+                }
+                counter += 1;
+                cursor = unsafe { (*cursor).next };
+            }
+        }
+        bucket = unsafe { bucket.offset(1) };
+    }
+    return counter;
+}
+</FUNC 3>

@@ -1,0 +1,55 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:35:9
+   |
+35 |         c1 as i32 - c2 as i32
+   |         ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:35:21
+   |
+35 |         c1 as i32 - c2 as i32
+   |                     ^^ help: a local variable with a similar name exists: `p2`
+
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:37:10
+   |
+37 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |          ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:37:15
+   |
+37 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |               ^^ help: a local variable with a similar name exists: `p2`
+
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:37:29
+   |
+37 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |                             ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:37:34
+   |
+37 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |                                  ^^ help: a local variable with a similar name exists: `p2`
+
+error[E0599]: no function or associated item named `default` found for struct `mbszero::__mbstate_t` in the current scope
+  --> src/mbszero.rs:26:22
+   |
+11 | pub struct __mbstate_t {
+   | ---------------------- function or associated item `default` not found for this struct
+...
+26 |     *ps = mbstate_t::default();
+   |                      ^^^^^^^ function or associated item not found in `mbszero::__mbstate_t`
+   |
+   = help: items from traits can only be used if the trait is implemented and in scope
+   = note: the following trait defines an item `default`, perhaps you need to implement it:
+           candidate #1: `Default`
+
+Some errors have detailed explanations: E0425, E0599.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `rust` due to 7 previous errors
+

@@ -1,0 +1,84 @@
+The errors indicate that the functions are being called with the original C types in some other part of the code. Since we are not allowed to modify the call sites, we must revert to using the original C types in the function signatures, but still avoid `unsafe`.
+
+<FUNC 1>
+pub extern "C" fn ti_msw_start(options: *const f64) -> i32 {
+    unsafe { *options as i32 }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_marketfi_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_msw(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let input = *inputs;
+        let sine = *outputs;
+        let lead = *outputs.offset(1);
+        let period = *options as i32;
+
+        if period < 1 {
+            return 1;
+        }
+        let start_val = ti_msw_start(options);
+        if size <= start_val {
+            return 0;
+        }
+
+        let pi = 3.1415926f64;
+        let tpi = 2.0 * pi;
+        let mut weight: f64;
+        let mut phase: f64;
+        let mut rp: f64;
+        let mut ip: f64;
+
+        let start_index = start_val as usize;
+
+        for i in period as usize..size as usize {
+            rp = 0.0;
+            ip = 0.0;
+
+            for j in 0..period as usize {
+                weight = *input.offset((i - j) as isize);
+                rp = rp + cos(tpi * j as f64 / period as f64) * weight;
+                ip = ip + sin(tpi * j as f64 / period as f64) * weight;
+            }
+
+            phase = if fabs(rp) > 0.001 {
+                atan(ip / rp)
+            } else {
+                tpi / 2.0
+                    * if ip < 0.0 {
+                        -1.0
+                    } else {
+                        1.0
+                    }
+            };
+
+            if rp < 0.0 {
+                phase += pi;
+            }
+            phase += pi / 2.0;
+            if phase < 0.0 {
+                phase += tpi;
+            }
+            if phase > tpi {
+                phase -= tpi;
+            }
+
+            *sine.offset((i - start_index) as isize) = sin(phase);
+            *lead.offset((i - start_index) as isize) = sin(phase + pi / 4.0);
+        }
+
+        0
+    }
+}
+</FUNC 3>

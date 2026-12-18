@@ -1,0 +1,17 @@
+{
+  "bundle": 134,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:41:17.035685",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:2033:1: 2049:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn string_to_integer(\n    mut count_lines: bool,\n    mut n_string: *const libc::c_char,\n) -> uintmax_t {\n    xdectoumax(\n        n_string,\n        0 as libc::c_int as uintmax_t,\n        18446744073709551615 as libc::c_ulong,\n        b\"bkKmMGTPEZYRQ0\\0\" as *const u8 as *const libc::c_char,\n        if count_lines {\n            gettext(b\"invalid number of lines\\0\" as *const u8 as *const libc::c_char)\n        } else {\n            gettext(b\"invalid number of bytes\\0\" as *const u8 as *const libc::c_char)\n        },\n        0 as libc::c_int,\n    )\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

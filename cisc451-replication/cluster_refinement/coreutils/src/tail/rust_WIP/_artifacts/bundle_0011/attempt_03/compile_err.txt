@@ -1,0 +1,36 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:2395:24
+     |
+2395 |     if valid_file_spec(f) {} else {
+     |        --------------- ^ expected `&File_spec`, found *-ptr
+     |        |
+     |        arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1087:4
+     |
+1087 | fn valid_file_spec(f: &File_spec) -> bool {
+     |    ^^^^^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2408:28
+     |
+2408 |         if valid_file_spec(f) {} else {
+     |            --------------- ^ expected `&File_spec`, found *-ptr
+     |            |
+     |            arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1087:4
+     |
+1087 | fn valid_file_spec(f: &File_spec) -> bool {
+     |    ^^^^^^^^^^^^^^^ -------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

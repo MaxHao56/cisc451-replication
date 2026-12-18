@@ -1,0 +1,29 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0425]: cannot find value `SIZE_MAX` in crate `libc`
+  --> src/full_read.rs:16:26
+   |
+16 |         if n_rw == libc::SIZE_MAX {
+   |                          ^^^^^^^^ not found in `libc`
+
+error[E0308]: mismatched types
+  --> src/full_read.rs:14:60
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count);
+   |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                    |
+   |                    arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/full_read.rs:3:8
+   |
+3  |     fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, count: size_t) -> size_t;
+   |        ^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count.try_into().unwrap());
+   |                                                                           ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

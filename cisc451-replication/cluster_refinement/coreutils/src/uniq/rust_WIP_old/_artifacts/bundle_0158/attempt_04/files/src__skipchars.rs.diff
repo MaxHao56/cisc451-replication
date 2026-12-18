@@ -1,0 +1,35 @@
+--- src/skipchars.rs.old
++++ src/skipchars.rs
+@@ -139,22 +139,14 @@
+     }
+ }
+ #[inline]
+-unsafe extern "C" fn mcel_ch(mut ch: char32_t, mut len: size_t) -> mcel_t {
+-    if (0 as libc::c_int as libc::c_ulong) < len {} else {
+-        unreachable!();
+-    };
+-    if len <= MCEL_LEN_MAX as libc::c_int as libc::c_ulong {} else {
+-        unreachable!();
+-    };
+-    if ch <= MCEL_CHAR_MAX as libc::c_int as libc::c_uint {} else {
+-        unreachable!();
+-    };
+-    return {
+-        let mut init = mcel_t {
+-            ch: ch,
+-            err: 0,
+-            len: len as libc::c_uchar,
+-        };
+-        init
+-    };
++unsafe extern "C" fn mcel_ch(ch: char32_t, len: size_t) -> mcel_t {
++    assert!(len > 0);
++    assert!(len <= MCEL_LEN_MAX as usize);
++    assert!(ch <= MCEL_CHAR_MAX as char32_t);
++
++    mcel_t {
++        ch,
++        err: 0,
++        len: len as u8,
++    }
+ }

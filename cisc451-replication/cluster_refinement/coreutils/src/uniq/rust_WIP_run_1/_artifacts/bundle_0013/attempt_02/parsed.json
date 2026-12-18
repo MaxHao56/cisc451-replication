@@ -1,0 +1,19 @@
+{
+  "bundle": 13,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:14:29.449422",
+  "imports_block": "",
+  "spans": [
+    "src/mcel.rs:141:1: 153:2 (#0)",
+    "src/mcel.rs:46:1: 48:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn mcel_err(err: u8) -> mcel_t {\n    assert!(MCEL_ERR_MIN as i32 <= err as i32);\n    mcel_t {\n        ch: 0,\n        err,\n        len: 1,\n    }\n}",
+    "pub fn mcel_scanz(p: *const libc::c_char) -> mcel_t {\n    mcel_scant(p, 0)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

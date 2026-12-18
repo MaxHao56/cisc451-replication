@@ -1,0 +1,19 @@
+{
+  "bundle": 98,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:37:51.441861",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:625:1: 625:49 (#0)",
+    "src/split.rs:4001:1: 4019:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn xset_binary_mode_error() {}",
+    "unsafe extern \"C\" fn parse_n_units(\n    arg: *const libc::c_char,\n    multipliers: *const libc::c_char,\n    msgid: *const libc::c_char,\n) -> intmax_t {\n    let mut n: intmax_t = 0;\n    if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)\n        < xstrtoimax(\n            arg,\n            std::ptr::null_mut(),\n            10,\n            &mut n,\n            multipliers,\n        ) as libc::c_uint || n < 1\n    {\n        strtoint_die(msgid, arg);\n    }\n    return n;\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

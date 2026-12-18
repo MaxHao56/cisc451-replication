@@ -1,0 +1,241 @@
+<FUNC 1>
+fn emit_mandatory_arg_note() {
+    let message = unsafe {
+        gettext(
+            b"\nMandatory arguments to long options are mandatory for short options too.\n\0"
+                .as_ptr() as *const libc::c_char,
+        )
+    };
+    let _ = unsafe {
+        fputs_unlocked(message, stdout)
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn emit_ancillary_info(program: *const libc::c_char) {
+    #[derive(Clone, Copy)]
+    struct infomap {
+        program: *const libc::c_char,
+        node: *const libc::c_char,
+    }
+
+    let infomap_0: [infomap; 7] = [
+        infomap {
+            program: b"[\0".as_ptr() as *const libc::c_char,
+            node: b"test invocation\0".as_ptr() as *const libc::c_char,
+        },
+        infomap {
+            program: b"coreutils\0".as_ptr() as *const libc::c_char,
+            node: b"Multi-call invocation\0".as_ptr() as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha224sum\0".as_ptr() as *const libc::c_char,
+            node: b"sha2 utilities\0".as_ptr() as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha256sum\0".as_ptr() as *const libc::c_char,
+            node: b"sha2 utilities\0".as_ptr() as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha384sum\0".as_ptr() as *const libc::c_char,
+            node: b"sha2 utilities\0".as_ptr() as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha512sum\0".as_ptr() as *const libc::c_char,
+            node: b"sha2 utilities\0".as_ptr() as *const libc::c_char,
+        },
+        infomap {
+            program: std::ptr::null(),
+            node: std::ptr::null(),
+        },
+    ];
+
+    let mut node: *const libc::c_char = program;
+    let mut map_prog: *const infomap = infomap_0.as_ptr();
+
+    while !unsafe { (*map_prog).program }.is_null()
+        && unsafe { strcmp(program, (*map_prog).program) != 0 }
+    {
+        map_prog = unsafe { map_prog.offset(1) };
+    }
+
+    if !unsafe { (*map_prog).node }.is_null() {
+        node = unsafe { (*map_prog).node };
+    }
+
+    unsafe {
+        printf(
+            gettext(b"\n%s online help: <%s>\n\0".as_ptr() as *const libc::c_char),
+            b"GNU coreutils\0".as_ptr() as *const libc::c_char,
+            b"https://www.gnu.org/software/coreutils/\0".as_ptr() as *const libc::c_char,
+        );
+    }
+
+    let lc_messages = unsafe { setlocale(5, std::ptr::null()) };
+    if !lc_messages.is_null()
+        && unsafe {
+            strncmp(
+                lc_messages,
+                b"en_\0".as_ptr() as *const libc::c_char,
+                (4 - 1) as libc::c_ulong,
+            ) != 0
+        }
+    {
+        let message = unsafe {
+            gettext(
+                b"Report any translation bugs to <https://translationproject.org/team/>\n\0"
+                    .as_ptr() as *const libc::c_char,
+            )
+        };
+        unsafe {
+            fputs_unlocked(message, stdout);
+        }
+    }
+
+    let url_program: *const libc::c_char = if unsafe {
+        strcmp(program, b"[\0".as_ptr() as *const libc::c_char) == 0
+    } {
+        b"test\0".as_ptr() as *const libc::c_char
+    } else {
+        program
+    };
+
+    unsafe {
+        printf(
+            gettext(b"Full documentation <%s%s>\n\0".as_ptr() as *const libc::c_char),
+            b"https://www.gnu.org/software/coreutils/\0".as_ptr() as *const libc::c_char,
+            url_program,
+        );
+    }
+
+    unsafe {
+        printf(
+            gettext(
+                b"or available locally via: info '(coreutils) %s%s'\n\0".as_ptr()
+                    as *const libc::c_char,
+            ),
+            node,
+            if node == program {
+                b" invocation\0".as_ptr() as *const libc::c_char
+            } else {
+                b"\0".as_ptr() as *const libc::c_char
+            },
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn usage(status: libc::c_int) {
+    if status != 0 {
+        unsafe {
+            fprintf(
+                stderr,
+                gettext(
+                    b"Try '%s --help' for more information.\n\0".as_ptr() as *const libc::c_char,
+                ),
+                program_name,
+            );
+        }
+    } else {
+        unsafe {
+            printf(
+                gettext(
+                    b"Usage: %s [OPTION]... [FILE]...\n\0".as_ptr() as *const libc::c_char,
+                ),
+                program_name,
+            );
+            printf(
+                gettext(
+                    b"Print the last %d lines of each FILE to standard output.\nWith more than one FILE, precede each with a header giving the file name.\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                10,
+            );
+            emit_stdin_note();
+            emit_mandatory_arg_note();
+            fputs_unlocked(
+                gettext(
+                    b"  -c, --bytes=[+]NUM       output the last NUM bytes; or use -c +NUM to\n                             output starting with byte NUM of each file\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"  -f, --follow[={name|descriptor}]\n                           output appended data as the file grows;\n                             an absent option argument means 'descriptor'\n  -F                       same as --follow=name --retry\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            printf(
+                gettext(
+                    b"  -n, --lines=[+]NUM       output the last NUM lines, instead of the last %d;\n                             or use -n +NUM to skip NUM-1 lines at the start\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                10,
+            );
+            printf(
+                gettext(
+                    b"      --max-unchanged-stats=N\n                           with --follow=name, reopen a FILE which has not\n                             changed size after N (default %d) iterations\n                             to see if it has been unlinked or renamed\n                             (this is the usual case of rotated log files);\n                             with inotify, this option is rarely useful\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                5,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"  -q, --quiet, --silent    never output headers giving file names\n      --retry              keep trying to open a file if it is inaccessible\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"  -s, --sleep-interval=N   with -f, sleep for approximately N seconds\n                             (default 1.0) between iterations;\n                             with inotify and --pid=P, check process P at\n                             least once every N seconds\n  -v, --verbose            always output headers giving file names\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"  -z, --zero-terminated    line delimiter is NUL, not newline\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"      --help        display this help and exit\n\0".as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"      --version     output version information and exit\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"\nNUM may have a multiplier suffix:\nb 512, kB 1000, K 1024, MB 1000*1000, M 1024*1024,\nGB 1000*1000*1000, G 1024*1024*1024, and so on for T, P, E, Z, Y, R, Q.\nBinary prefixes can be used, too: KiB=K, MiB=M, and so on.\n\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"With --follow (-f), tail defaults to following the file descriptor, which\nmeans that even if a tail'ed file is renamed, tail will continue to track\nits end.  This default behavior is not desirable when you really want to\ntrack the actual name of the file, not the file descriptor (e.g., log\nrotation).  Use --follow=name in that case.  That causes tail to track the\nnamed file in a way that accommodates renaming, removal and creation.\n\0"
+                        .as_ptr() as *const libc::c_char,
+                ),
+                stdout,
+            );
+            emit_ancillary_info(b"tail\0".as_ptr() as *const libc::c_char);
+        }
+    }
+    unsafe {
+        exit(status);
+    }
+}
+</FUNC 3>

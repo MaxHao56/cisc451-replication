@@ -1,0 +1,230 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `c` on type `*mut _lil_list_t`
+   --> lil.rs:625:29
+    |
+625 |         if index >= (*list).c as usize {
+    |                     --------^
+    |                     |
+    |                     help: `(*list)` is a raw pointer; try dereferencing it: `(*(*list)).c`
+
+error[E0609]: no field `v` on type `*mut _lil_list_t`
+   --> lil.rs:628:22
+    |
+628 |             *(*list).v.offset(index as isize)
+    |              --------^
+    |              |
+    |              help: `(*list)` is a raw pointer; try dereferencing it: `(*(*list)).v`
+
+error[E0609]: no field `error` on type `*mut _lil_t`
+    --> lil.rs:1565:19
+     |
+1565 |         if (*lil).error == 0 { return 0; }
+     |            -------^^^^^
+     |            |
+     |            help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).error`
+
+error[E0609]: no field `err_msg` on type `*mut _lil_t`
+    --> lil.rs:1566:23
+     |
+1566 |         *msg = (*lil).err_msg;
+     |                -------^^^^^^^
+     |                |
+     |                help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_msg`
+
+error[E0609]: no field `err_head` on type `*mut _lil_t`
+    --> lil.rs:1567:23
+     |
+1567 |         *pos = (*lil).err_head as usize;
+     |                -------^^^^^^^^
+     |                |
+     |                help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_head`
+
+error[E0609]: no field `error` on type `*mut _lil_t`
+    --> lil.rs:1568:16
+     |
+1568 |         (*lil).error = 0;
+     |         -------^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).error`
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3628:59
+     |
+3628 | ...                   lil_to_string(lil_list_get(invars,
+     |                                     ^^^^^^^^^^^^ ------ expected *-ptr, found struct `_lil_list_t`
+3629 | ...                                              i))));
+     |                                                  - expected `usize`, found `u64`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+note: function defined here
+    --> lil.rs:623:8
+     |
+623  | pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+     |        ^^^^^^^^^^^^ ---------------------  ------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3629 |                                                                        i.try_into().unwrap()))));
+     |                                                                         ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3643:44
+     |
+3643 |             lil_set_var(lil, lil_to_string(lil_list_get(invars, i)),
+     |                                            ^^^^^^^^^^^^ ------  - expected `usize`, found `u64`
+     |                                                         |
+     |                                                         expected *-ptr, found struct `_lil_list_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+note: function defined here
+    --> lil.rs:623:8
+     |
+623  | pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+     |        ^^^^^^^^^^^^ ---------------------  ------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3643 |             lil_set_var(lil, lil_to_string(lil_list_get(invars, i.try_into().unwrap())),
+     |                                                                  ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3664:63
+     |
+3664 | ...                   lil_to_string(lil_list_get(outvars,
+     |                                     ^^^^^^^^^^^^ ------- expected *-ptr, found struct `_lil_list_t`
+3665 | ...                                              i))));
+     |                                                  - expected `usize`, found `u64`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+note: function defined here
+    --> lil.rs:623:8
+     |
+623  | pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+     |        ^^^^^^^^^^^^ ---------------------  ------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3665 |                                                                            i.try_into().unwrap()))));
+     |                                                                             ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3674:63
+     |
+3674 | ...                   lil_to_string(lil_list_get(invars,
+     |                                     ^^^^^^^^^^^^ ------ expected *-ptr, found struct `_lil_list_t`
+3675 | ...                                              i))));
+     |                                                  - expected `usize`, found `u64`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+note: function defined here
+    --> lil.rs:623:8
+     |
+623  | pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+     |        ^^^^^^^^^^^^ ---------------------  ------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3675 |                                                                            i.try_into().unwrap()))));
+     |                                                                             ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3685:48
+     |
+3685 |                 lil_set_var(lil, lil_to_string(lil_list_get(outvars, i)),
+     |                                                ^^^^^^^^^^^^ -------  - expected `usize`, found `u64`
+     |                                                             |
+     |                                                             expected *-ptr, found struct `_lil_list_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+note: function defined here
+    --> lil.rs:623:8
+     |
+623  | pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+     |        ^^^^^^^^^^^^ ---------------------  ------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3685 |                 lil_set_var(lil, lil_to_string(lil_list_get(outvars, i.try_into().unwrap())),
+     |                                                                       ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3693:48
+     |
+3693 |                 lil_set_var(lil, lil_to_string(lil_list_get(invars, i)),
+     |                                                ^^^^^^^^^^^^ ------  - expected `usize`, found `u64`
+     |                                                             |
+     |                                                             expected *-ptr, found struct `_lil_list_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+note: function defined here
+    --> lil.rs:623:8
+     |
+623  | pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+     |        ^^^^^^^^^^^^ ---------------------  ------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3693 |                 lil_set_var(lil, lil_to_string(lil_list_get(invars, i.try_into().unwrap())),
+     |                                                                      ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4657:21
+     |
+4657 |                       lil_list_get(list,
+     |                       ^^^^^^^^^^^^ ---- expected *-ptr, found struct `_lil_list_t`
+4658 | /                                  i.wrapping_sub(1 as std::os::raw::c_int as
+4659 | |                                                     std::os::raw::c_ulong)),
+     | |__________________________________________________________________________- expected `usize`, found `u64`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+note: function defined here
+    --> lil.rs:623:8
+     |
+623  | pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+     |        ^^^^^^^^^^^^ ---------------------  ------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+4659 |                                                     std::os::raw::c_ulong).try_into().unwrap()),
+     |                                                                           ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> main.rs:335:16
+     |
+335  |             if lil_error(lil, &mut err_msg, &mut pos as *mut usize as *mut u64) != 0 {
+     |                ^^^^^^^^^ ---                ---------------------------------- expected `&mut usize`, found *-ptr
+     |                          |
+     |                          expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected mutable reference `&mut usize`
+                      found raw pointer `*mut u64`
+note: function defined here
+    --> lil.rs:1563:8
+     |
+1563 | pub fn lil_error(lil: *mut lil_t, msg: &mut *const std::os::raw::c_char, pos: &mut usize) -> i32 {
+     |        ^^^^^^^^^ ---------------  -------------------------------------  ---------------
+
+error[E0308]: arguments to this function are incorrect
+    --> main.rs:390:12
+     |
+390  |         if lil_error(lil, &mut err_msg, &mut pos as *mut usize as *mut u64) != 0 {
+     |            ^^^^^^^^^ ---                ---------------------------------- expected `&mut usize`, found *-ptr
+     |                      |
+     |                      expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected mutable reference `&mut usize`
+                      found raw pointer `*mut u64`
+note: function defined here
+    --> lil.rs:1563:8
+     |
+1563 | pub fn lil_error(lil: *mut lil_t, msg: &mut *const std::os::raw::c_char, pos: &mut usize) -> i32 {
+     |        ^^^^^^^^^ ---------------  -------------------------------------  ---------------
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 15 previous errors
+

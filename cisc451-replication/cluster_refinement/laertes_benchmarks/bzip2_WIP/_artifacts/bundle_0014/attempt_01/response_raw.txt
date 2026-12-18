@@ -1,0 +1,32 @@
+<FUNC 1>
+fn bsPutUInt32(bs: *mut BitStream, c: u32) {
+    for i in (0..32).rev() {
+        bsPutBit(bs, ((c >> i) & 1) as i32);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn bsPutUChar(bs: *mut BitStream, c: u8) {
+    for i in (0..8).rev() {
+        bsPutBit(bs, ((c as u32 >> i) & 1) as i32);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn endsInBz2(name: *mut i8) -> bool {
+    let n = strlen(name) as i32;
+    if n <= 4 {
+        return false;
+    }
+
+    unsafe {
+        let name_bytes = name as *mut u8;
+        *name_bytes.offset((n - 4) as isize) == b'.' &&
+            *name_bytes.offset((n - 3) as isize) == b'b' &&
+            *name_bytes.offset((n - 2) as isize) == b'z' &&
+            *name_bytes.offset((n - 1) as isize) == b'2'
+    }
+}
+</FUNC 3>

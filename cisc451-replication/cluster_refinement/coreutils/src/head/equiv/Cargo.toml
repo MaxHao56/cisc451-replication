@@ -1,0 +1,17 @@
+[package]
+name = "head_equiv"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libc = "0.2"
+proptest = { version = "=1.0.0", default-features = false, features = ["std"] }
+getrandom = { version = "=0.2.10", features = ["custom"] }
+zerocopy = "=0.7.35"
+rand = "=0.8.5"
+kani = "0.0.1"
+bolero = "0.13.4"
+syn = { version = "2", features = ["full", "visit", "parsing"] }
+walkdir = "2"
+quote = "1"
+regex = "1"

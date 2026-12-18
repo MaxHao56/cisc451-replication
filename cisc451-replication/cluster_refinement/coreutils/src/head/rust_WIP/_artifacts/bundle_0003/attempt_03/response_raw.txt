@@ -1,0 +1,40 @@
+```
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:126:5
+    |
+126 |     check_nonnull(irealloc(p, s))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+```
+
+The error `E0133` indicates that we are calling an `unsafe` function (`check_nonnull`) without an `unsafe` block. We need to wrap the call to `check_nonnull` in an `unsafe` block.
+
+<FUNC 1>
+pub fn xinmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    use std::ptr;
+    xireallocarray(ptr::null_mut(), n as i64, s as i64)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn irealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    if s <= usize::MAX {
+        let size = if s == 0 { 1 } else { s };
+        unsafe {
+            let p = realloc(p, size as libc::c_ulong);
+            p
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xirealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    unsafe {
+        check_nonnull(irealloc(p, s))
+    }
+}
+</FUNC 3>

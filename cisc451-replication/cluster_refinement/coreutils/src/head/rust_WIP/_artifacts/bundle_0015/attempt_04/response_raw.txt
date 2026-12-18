@@ -1,0 +1,54 @@
+I apologize for the repeated errors. It seems I'm having trouble reconciling the types. The problem is that `n` is `size_t` (usize), but the macro `uint_impl` used by `wrapping_add` on `u64` is being invoked because `DEFAULT_MXFAST` is `u64`. We need to ensure all operations are done with `usize`.
+
+<FUNC 1>
+fn quotearg_custom_mem(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        0,
+        left_quote,
+        right_quote,
+        arg,
+        argsize,
+    )
+}
+</FUNC 1>
+
+<FUNC 2>
+fn x2nrealloc(
+    p: *mut libc::c_void,
+    pn: &mut size_t,
+    s: size_t,
+) -> *mut libc::c_void {
+    let mut n: size_t = *pn;
+    let mut p = p;
+    if p.is_null() {
+        if n == 0 {
+            let default_mxfast_usize = DEFAULT_MXFAST as usize;
+            n = default_mxfast_usize.wrapping_div(s);
+            n = n.wrapping_add((n == 0) as usize);
+        }
+    } else {
+        let (new_n, overflow) = n.overflowing_add(n.wrapping_shr(1).wrapping_add(1));
+        n = new_n;
+        if overflow {
+            xalloc_die();
+        }
+    }
+    p = xreallocarray(p, n, s);
+    *pn = n;
+    p
+}
+</FUNC 2>
+
+<FUNC 3>
+fn x2realloc(
+    p: *mut libc::c_void,
+    ps: &mut size_t,
+) -> *mut libc::c_void {
+    x2nrealloc(p, ps, 1)
+}
+</FUNC 3>

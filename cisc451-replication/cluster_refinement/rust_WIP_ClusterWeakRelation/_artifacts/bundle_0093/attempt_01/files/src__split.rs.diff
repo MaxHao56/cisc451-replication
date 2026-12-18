@@ -1,0 +1,54 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -4056,38 +4056,19 @@
+                     unreachable!();
+                 } else {};
+             } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        b"%s: %s\0" as *const u8 as *const libc::c_char,
+-                        gettext(
+-                            b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                        quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        b"%s: %s\0" as *const u8 as *const libc::c_char,
+-                        gettext(
+-                            b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+-                        ),
+-                        quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
++                let __errstatus: libc::c_int = 1 as libc::c_int;
++                error(
++                    __errstatus,
++                    0 as libc::c_int,
++                    b"%s: %s\0" as *const u8 as *const libc::c_char,
++                    gettext(
++                        b"invalid chunk number\0" as *const u8 as *const libc::c_char,
++                    ),
++                    quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t),
++                );
++                if __errstatus != 0 as libc::c_int {
++                    unreachable!();
++                }
+             };
+         }
+     } else if !(e as libc::c_uint <= LONGINT_OVERFLOW as libc::c_int as libc::c_uint

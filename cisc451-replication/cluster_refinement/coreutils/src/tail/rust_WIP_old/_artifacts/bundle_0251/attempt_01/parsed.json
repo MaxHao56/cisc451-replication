@@ -1,0 +1,17 @@
+{
+  "bundle": 251,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:44:28.971795",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1062:1: 1065:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn die_pipe() {\n    libc::raise(13);\n    std::process::exit(1);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

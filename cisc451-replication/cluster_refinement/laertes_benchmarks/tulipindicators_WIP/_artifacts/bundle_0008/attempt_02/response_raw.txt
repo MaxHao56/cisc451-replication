@@ -1,0 +1,95 @@
+<FUNC 1>
+pub fn ti_rsi(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let input = inputs[0];
+    let period = options[0] as i32;
+    let output = &mut outputs[0];
+    let per = 1.0f64 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_rsi_start(options) as i32 {
+        return 0;
+    }
+
+    let mut smooth_up = 0.0f64;
+    let mut smooth_down = 0.0f64;
+
+    for i in 1..=period {
+        let upward = if input[i as usize] > input[(i - 1) as usize] {
+            input[i as usize] - input[(i - 1) as usize]
+        } else {
+            0.0f64
+        };
+        let downward = if input[i as usize] < input[(i - 1) as usize] {
+            input[(i - 1) as usize] - input[i as usize]
+        } else {
+            0.0f64
+        };
+        smooth_up += upward;
+        smooth_down += downward;
+    }
+
+    smooth_up /= period as f64;
+    smooth_down /= period as f64;
+
+    output[0] = 100.0f64 * (smooth_up / (smooth_up + smooth_down));
+
+    for i in period + 1..size {
+        let upward = if input[i as usize] > input[(i - 1) as usize] {
+            input[i as usize] - input[(i - 1) as usize]
+        } else {
+            0.0f64
+        };
+        let downward = if input[i as usize] < input[(i - 1) as usize] {
+            input[(i - 1) as usize] - input[i as usize]
+        } else {
+            0.0f64
+        };
+        smooth_up = (upward - smooth_up) * per + smooth_up;
+        smooth_down = (downward - smooth_down) * per + smooth_down;
+        output[(i - ti_rsi_start(options) as i32) as usize] = 100.0f64 * (smooth_up / (smooth_up + smooth_down));
+    }
+
+    if output.len() != (size - ti_rsi_start(options) as i32) as usize {
+        __assert_rtn(
+            b"ti_rsi\x00".as_ptr() as *const i8,
+            b"indicators/rsi.c\x00".as_ptr() as *const i8,
+            66,
+            b"output - outputs[0] == size - ti_rsi_start(options)\x00".as_ptr() as *const i8,
+        );
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_div_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_div(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let in1 = inputs[0];
+    let in2 = inputs[1];
+    let output = &mut outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = in1[i as usize] / in2[i as usize];
+    }
+
+    0
+}
+</FUNC 3>

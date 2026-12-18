@@ -1,0 +1,11 @@
+<FUNC 1>
+unsafe fn mbszero(ps: *mut mbstate_t) {
+    ps.write_bytes(0, 1);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    xireallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 2>

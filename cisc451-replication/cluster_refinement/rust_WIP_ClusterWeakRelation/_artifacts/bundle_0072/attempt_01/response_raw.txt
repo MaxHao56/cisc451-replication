@@ -1,0 +1,14 @@
+<FUNC 1>
+pub fn stdc_leading_zeros_ui(n: u32) -> u32 {
+    unsafe { __gl_stdbit_clz(n) as u32 }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 2>

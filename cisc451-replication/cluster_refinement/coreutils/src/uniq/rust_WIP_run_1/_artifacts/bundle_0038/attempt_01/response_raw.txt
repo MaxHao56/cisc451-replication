@@ -1,0 +1,29 @@
+<FUNC 1>
+pub fn hard_locale(category: libc::c_int) -> bool {
+    let mut locale = [0i8; 257];
+    if setlocale_null_r(
+        category,
+        locale.as_mut_ptr(),
+        locale.len() as libc::c_ulong,
+    ) != 0
+    {
+        return false;
+    }
+    let locale_str = locale.as_ptr() as *const libc::c_char;
+    if strcmp(locale_str, b"C\0".as_ptr() as *const libc::c_char) == 0
+        || strcmp(locale_str, b"POSIX\0".as_ptr() as *const libc::c_char) == 0
+    {
+        return false;
+    }
+    true
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_isdigit(c: libc::c_int) -> bool {
+    match c {
+        48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => true,
+        _ => false,
+    }
+}
+</FUNC 2>

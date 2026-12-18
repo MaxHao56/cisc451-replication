@@ -1,0 +1,17 @@
+{
+  "bundle": 32,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:21:04.995257",
+  "imports_block": "",
+  "spans": [
+    "src/progname.rs:59:1: 96:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn set_program_name(mut argv0: *const libc::c_char) {\n    let mut slash: *const libc::c_char = std::ptr::null();\n    let mut base: *const libc::c_char = std::ptr::null();\n    if argv0.is_null() {\n        fputs(\n            b\"A NULL argv[0] was passed through an exec system call.\\n\\0\" as *const u8\n                as *const libc::c_char,\n            stderr,\n        );\n        abort();\n    }\n    slash = strrchr(argv0, '/' as i32);\n    base = if !slash.is_null() {\n        slash.offset(1)\n    } else {\n        argv0\n    };\n    if base.offset_from(argv0) >= 7\n        && strncmp(\n            base.offset(-7),\n            b\"/.libs/\\0\" as *const u8 as *const libc::c_char,\n            7,\n        ) == 0\n    {\n        argv0 = base;\n        if strncmp(\n            base,\n            b\"lt-\\0\" as *const u8 as *const libc::c_char,\n            3,\n        ) == 0\n        {\n            argv0 = base.offset(3);\n            program_invocation_short_name = argv0 as *mut libc::c_char;\n        }\n    }\n    program_name = argv0;\n    program_invocation_name = argv0 as *mut libc::c_char;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

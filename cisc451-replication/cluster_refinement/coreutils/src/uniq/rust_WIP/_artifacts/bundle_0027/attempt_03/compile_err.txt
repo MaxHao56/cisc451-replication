@@ -1,0 +1,35 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/version_etc.rs:292:9
+    |
+286 |     version_etc_arn(
+    |     --------------- arguments to this function are incorrect
+...
+292 |         n_authors,
+    |         ^^^^^^^^^ expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/version_etc.rs:65:8
+    |
+65  | pub fn version_etc_arn(
+    |        ^^^^^^^^^^^^^^^
+66  |     stream: *mut FILE,
+    |     -----------------
+67  |     command_name: *const libc::c_char,
+    |     ---------------------------------
+68  |     package: *const libc::c_char,
+    |     ----------------------------
+69  |     version: *const libc::c_char,
+    |     ----------------------------
+70  |     authors: *const *const libc::c_char,
+    |     -----------------------------------
+71  |     n_authors: usize,
+    |     ----------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+292 |         n_authors.try_into().unwrap(),
+    |                  ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

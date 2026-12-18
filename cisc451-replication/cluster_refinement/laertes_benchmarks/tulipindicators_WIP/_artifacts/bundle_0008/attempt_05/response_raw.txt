@@ -1,0 +1,95 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_rsi(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let input = *inputs.offset(0);
+    let period = *options.offset(0) as i32;
+    let output = *outputs.offset(0);
+    let per = 1.0f64 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_rsi_start(options) as i32 {
+        return 0;
+    }
+
+    let mut smooth_up = 0.0f64;
+    let mut smooth_down = 0.0f64;
+
+    for i in 1..=period {
+        let upward = if *input.offset(i as isize) > *input.offset((i - 1) as isize) {
+            *input.offset(i as isize) - *input.offset((i - 1) as isize)
+        } else {
+            0.0f64
+        };
+        let downward = if *input.offset(i as isize) < *input.offset((i - 1) as isize) {
+            *input.offset((i - 1) as isize) - *input.offset(i as isize)
+        } else {
+            0.0f64
+        };
+        smooth_up += upward;
+        smooth_down += downward;
+    }
+
+    smooth_up /= period as f64;
+    smooth_down /= period as f64;
+
+    *output.offset(0) = 100.0f64 * (smooth_up / (smooth_up + smooth_down));
+
+    for i in period + 1..size {
+        let upward = if *input.offset(i as isize) > *input.offset((i - 1) as isize) {
+            *input.offset(i as isize) - *input.offset((i - 1) as isize)
+        } else {
+            0.0f64
+        };
+        let downward = if *input.offset(i as isize) < *input.offset((i - 1) as isize) {
+            *input.offset((i - 1) as isize) - *input.offset(i as isize)
+        } else {
+            0.0f64
+        };
+        smooth_up = (upward - smooth_up) * per + smooth_up;
+        smooth_down = (downward - smooth_down) * per + smooth_down;
+        *output.offset((i - ti_rsi_start(options) as i32) as isize) = 100.0f64 * (smooth_up / (smooth_up + smooth_down));
+    }
+
+    if (output.offset_from(*outputs.offset(0)) as i64) != (size - ti_rsi_start(options) as i32) as i64 {
+        __assert_rtn(
+            b"ti_rsi\x00".as_ptr() as *const i8,
+            b"indicators/rsi.c\x00".as_ptr() as *const i8,
+            66,
+            b"output - outputs[0] == size - ti_rsi_start(options)\x00".as_ptr() as *const i8,
+        );
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn ti_div_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn ti_div(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let in1 = *inputs.offset(0);
+    let in2 = *inputs.offset(1);
+    let output = *outputs.offset(0);
+
+    for i in 0..size {
+        *output.offset(i as isize) = *in1.offset(i as isize) / *in2.offset(i as isize);
+    }
+
+    0
+}
+</FUNC 3>

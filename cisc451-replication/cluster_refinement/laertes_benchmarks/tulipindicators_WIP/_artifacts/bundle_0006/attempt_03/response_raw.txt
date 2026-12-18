@@ -1,0 +1,287 @@
+<FUNC 1>
+fn check_output(
+    info: &ti_indicator_info,
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) {
+    let s = unsafe { (info.start.expect("non-null function pointer"))(options.as_ptr()) };
+    let mut o = 0;
+    while o < info.outputs {
+        let mut max = 0.0;
+        let mut min = 0.0;
+        let mut i = 0;
+        while i < size - s {
+            let op = unsafe { *(*outputs.get_unchecked(o as usize)).offset(i as isize) };
+            let in_0 = unsafe { *(*inputs.get_unchecked(0)).offset((i + s) as isize) };
+            max = if in_0 > max { in_0 } else { max };
+            min = if in_0 < min { in_0 } else { min };
+            match info.type_0 {
+                1 => {
+                    if op > max * 1.5 + 2.0
+                        || op < min * 0.5 - 2.0
+                    {
+                        let mut k = 0;
+                        let mut j = 0;
+                        unsafe {
+                            printf(b"\nInputs:\x00" as *const u8 as *const i8);
+                            k = 0;
+                            while k < size {
+                                printf(
+                                    b" %f\x00" as *const u8 as *const i8,
+                                    *(*inputs.get_unchecked(0)).offset(k as isize),
+                                );
+                                k += 1;
+                            }
+                            printf(b"\nOptions:\x00" as *const u8 as *const i8);
+                            k = 0;
+                            while k < info.options {
+                                printf(b" %f\x00" as *const u8 as *const i8, *options.get_unchecked(k as usize));
+                                k += 1;
+                            }
+                            j = 0;
+                            while j < info.outputs {
+                                printf(b"\nOutput[%d]:\x00" as *const u8 as *const i8, j);
+                                k = 0;
+                                while k < size {
+                                    printf(
+                                        b" %f\x00" as *const u8 as *const i8,
+                                        *(*outputs.get_unchecked(j as usize)).offset(k as isize),
+                                    );
+                                    k += 1;
+                                }
+                                j += 1;
+                            }
+                            printf(b"\nERROR Output is out of range for input: input: %f output: %f\n\x00"
+                                       as *const u8 as *const i8, in_0, op);
+                            if 0 == 0 {
+                                __assert_rtn(
+                                    (b"check_output\x00").as_ptr() as *const i8,
+                                    (b"fuzzer.c\x00").as_ptr() as *const i8,
+                                    94,
+                                    (b"0\x00").as_ptr() as *const i8,
+                                );
+                            }
+                        }
+                    }
+                }
+                _ => {}
+            }
+            i += 1;
+        }
+        o += 1;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn stress(info: &ti_indicator_info) {
+    let opt_count = info.options;
+    unsafe {
+        printf(
+            b"%s (%s) (%d options)\n\x00" as *const u8 as *const i8,
+            info.name,
+            info.full_name,
+            opt_count,
+        );
+    }
+    let mut inputs: [*const f64; 10] = [0 as *const f64; 10];
+    let mut inputs0: [*const f64; 10] = [0 as *const f64; 10];
+    let mut outputs: [*mut f64; 10] = [0 as *mut f64; 10];
+    let mut i = 0;
+    while i < 10 {
+        inputs[i as usize] = if i < info.inputs {
+            unsafe { dummy_in.as_mut_ptr() }
+        } else {
+            0 as *mut f64
+        };
+        inputs0[i as usize] = if i < info.inputs {
+            unsafe { dummy_in0.as_mut_ptr() }
+        } else {
+            0 as *mut f64
+        };
+        outputs[i as usize] = if i < info.outputs {
+            unsafe { dummy_ot.as_mut_ptr() }
+        } else {
+            0 as *mut f64
+        };
+        i += 1;
+    }
+    let mut options_index: [i32; 11] = [0; 11];
+    let mut options: [f64; 10] = [0.0; 10];
+    let choices = (std::mem::size_of::<[f64; 29]>() / std::mem::size_of::<f64>()) as i32;
+    let size = (std::mem::size_of::<[f64; 20]>() / std::mem::size_of::<f64>()) as i32;
+    let mut j = 0;
+    let mut count = 0;
+    loop {
+        count += 1;
+        j = 0;
+        while j < opt_count {
+            options[j as usize] = unsafe { optionsd[options_index[j as usize] as usize] };
+            unsafe {
+                printf(
+                    b" %f\x00" as *const u8 as *const i8,
+                    options[j as usize],
+                );
+            }
+            j += 1;
+        }
+        let mut r;
+        unsafe {
+            printf(b" 0\x00" as *const u8 as *const i8);
+            r = (info.indicator.expect("non-null function pointer"))(
+                0,
+                inputs.as_mut_ptr(),
+                options.as_mut_ptr(),
+                outputs.as_mut_ptr(),
+            );
+            if r == 0 {
+                check_output(
+                    info,
+                    0,
+                    inputs.as_slice(),
+                    &options,
+                    outputs.as_slice(),
+                );
+            }
+            printf(b" 1\x00" as *const u8 as *const i8);
+            r = (info.indicator.expect("non-null function pointer"))(
+                1,
+                inputs.as_mut_ptr(),
+                options.as_mut_ptr(),
+                outputs.as_mut_ptr(),
+            );
+            if r == 0 {
+                check_output(
+                    info,
+                    1,
+                    inputs.as_slice(),
+                    &options,
+                    outputs.as_slice(),
+                );
+            }
+            printf(b" 2\x00" as *const u8 as *const i8);
+            r = (info.indicator.expect("non-null function pointer"))(
+                2,
+                inputs.as_mut_ptr(),
+                options.as_mut_ptr(),
+                outputs.as_mut_ptr(),
+            );
+            if r == 0 {
+                check_output(
+                    info,
+                    2,
+                    inputs.as_slice(),
+                    &options,
+                    outputs.as_slice(),
+                );
+            }
+            printf(b" 3\x00" as *const u8 as *const i8);
+            r = (info.indicator.expect("non-null function pointer"))(
+                3,
+                inputs.as_mut_ptr(),
+                options.as_mut_ptr(),
+                outputs.as_mut_ptr(),
+            );
+            if r == 0 {
+                check_output(
+                    info,
+                    3,
+                    inputs.as_slice(),
+                    &options,
+                    outputs.as_slice(),
+                );
+            }
+            printf(b" %d\x00" as *const u8 as *const i8, size);
+            r = (info.indicator.expect("non-null function pointer"))(
+                size,
+                inputs.as_mut_ptr(),
+                options.as_mut_ptr(),
+                outputs.as_mut_ptr(),
+            );
+            if r == 0 {
+                check_output(
+                    info,
+                    size,
+                    inputs.as_slice(),
+                    &options,
+                    outputs.as_slice(),
+                );
+            }
+            printf(b" 0s\x00" as *const u8 as *const i8);
+            r = (info.indicator.expect("non-null function pointer"))(
+                size,
+                inputs0.as_mut_ptr(),
+                options.as_mut_ptr(),
+                outputs.as_mut_ptr(),
+            );
+            if r == 0 {
+                check_output(
+                    info,
+                    size,
+                    inputs0.as_slice(),
+                    &options,
+                    outputs.as_slice(),
+                );
+            }
+            printf(
+                b"\r                                                  \r\x00"
+                    as *const u8 as *const i8,
+            );
+        }
+        j = 0;
+        loop {
+            options_index[j as usize] = (options_index[j as usize] + 1) % choices;
+            let fresh0 = j;
+            j = j + 1;
+            if options_index[fresh0 as usize] == 0 {
+                break;
+            }
+        }
+        if !(j <= opt_count) {
+            break;
+        }
+    }
+    unsafe {
+        if !(0.1 > (count as f64 - pow(choices as f64, opt_count as f64)).abs()) {
+            __assert_rtn(
+                (b"stress\x00").as_ptr() as *const i8,
+                (b"fuzzer.c\x00").as_ptr() as *const i8,
+                154,
+                (b".1 > fabs(count - (pow(choices, opt_count)))\x00").as_ptr() as *const i8,
+            );
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn main_0(argc: i32, argv: *mut *mut i8) -> i32 {
+    unsafe { banner() };
+    if argc > 1 {
+        let indicator_name = unsafe { *argv.offset(1) };
+        let info = unsafe { ti_find_indicator(indicator_name) };
+        if let Some(info) = unsafe { info.as_ref() } {
+            stress(info);
+        }
+    } else {
+        let mut info_0 = unsafe { ti_indicators.as_ptr() };
+        loop {
+            let info = unsafe { &*info_0 };
+            if info.name.is_null() {
+                break;
+            }
+            stress(info);
+            info_0 = unsafe { info_0.offset(1) };
+        }
+    }
+    unsafe {
+        printf(
+            b"\r                                                  \rDone\n\x00"
+                as *const u8 as *const i8,
+        );
+    }
+    0
+}
+</FUNC 3>

@@ -1,0 +1,22 @@
+<FUNC 1>
+pub unsafe extern "C" fn __gl_stdbit_clzl(n: libc::c_ulong) -> libc::c_int {
+    if n != 0 {
+        n.leading_zeros() as i32
+    } else {
+        (8 * core::mem::size_of::<libc::c_ulong>()) as libc::c_int
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xdectoimax(
+    n_str: *const libc::c_char,
+    min: intmax_t,
+    max: intmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> intmax_t {
+    xnumtoimax(n_str, 10, min, max, suffixes, err, err_exit)
+}
+</FUNC 2>

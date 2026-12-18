@@ -1,0 +1,78 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:488:39
+    |
+488 |                     (*table).hasher = hasher.unwrap();
+    |                     ---------------   ^^^^^^^^^^^^^^^ expected enum `Option`, found fn pointer
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note:    expected enum `Option<unsafe extern "C" fn(*const c_void, u64) -> u64>`
+            found fn pointer `unsafe extern "C" fn(*const c_void, u64) -> u64`
+help: try wrapping the expression in `Some`
+    |
+488 |                     (*table).hasher = Some(hasher.unwrap());
+    |                                       +++++               +
+
+error[E0308]: mismatched types
+   --> src/hash.rs:489:43
+    |
+489 |                     (*table).comparator = comparator.unwrap();
+    |                     -------------------   ^^^^^^^^^^^^^^^^^^^ expected enum `Option`, found fn pointer
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note:    expected enum `Option<unsafe extern "C" fn(*const c_void, *const c_void) -> bool>`
+            found fn pointer `unsafe extern "C" fn(*const c_void, *const c_void) -> bool`
+help: try wrapping the expression in `Some`
+    |
+489 |                     (*table).comparator = Some(comparator.unwrap());
+    |                                           +++++                   +
+
+error[E0308]: mismatched types
+   --> src/hash.rs:490:43
+    |
+490 |                     (*table).data_freer = data_freer;
+    |                     -------------------   ^^^^^^^^^^ expected fn pointer, found enum `Option`
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note: expected enum `Option<unsafe extern "C" fn(*mut c_void)>`
+               found enum `Option<Option<unsafe extern "C" fn(*mut c_void)>>`
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hash.rs:713:32
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate, (*table).tuning);
+    |                                ^^^^^^^^^^^^^^^^^^^ ---------  --------------- expected `&hash_tuning`, found *-ptr
+    |                                                    |
+    |                                                    expected `usize`, found `u64`
+    |
+    = note: expected reference `&hash_tuning`
+             found raw pointer `*const hash_tuning`
+note: function defined here
+   --> src/hash.rs:432:4
+    |
+432 | fn compute_bucket_size(mut candidate: usize, tuning: &Hash_tuning) -> usize {
+    |    ^^^^^^^^^^^^^^^^^^^ --------------------  --------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate.try_into().unwrap(), (*table).tuning);
+    |                                                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:713:32
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate, (*table).tuning);
+    |                       ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |                       |
+    |                       expected due to this
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate, (*table).tuning).try_into().unwrap();
+    |                                                                               ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 5 previous errors
+

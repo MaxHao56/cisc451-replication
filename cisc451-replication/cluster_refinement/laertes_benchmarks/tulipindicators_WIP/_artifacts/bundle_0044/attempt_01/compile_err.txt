@@ -1,0 +1,54 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_exp_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:4163:45
+     |
+4163 |   ...                   Some(ti_exp_start as
+     |  ____________________________^
+4164 | | ...                            unsafe extern "C" fn(_:
+4165 | | ...                                                     *const std::os::raw::c_double)
+4166 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_willr_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+     --> indicators_index.rs:10681:45
+      |
+10681 |   ...                   Some(ti_willr_start as
+      |  ____________________________^
+10682 | | ...                            unsafe extern "C" fn(_:
+10683 | | ...                                                     *const std::os::raw::c_double)
+10684 | | ...                                -> std::os::raw::c_int),
+      | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_willr}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+     --> indicators_index.rs:10686:45
+      |
+10686 |   ...                   Some(ti_willr as
+      |  ____________________________^
+10687 | | ...                            unsafe extern "C" fn(_:
+10688 | | ...                                                     std::os::raw::c_int,
+10689 | | ...                                                 _:
+...     |
+10694 | | ...                                                     *const *mut std::os::raw::c_double)
+10695 | | ...                                -> std::os::raw::c_int),
+      | |_________________________________________________________^ invalid cast
+
+error[E0608]: cannot index into a value of type `&mut f64`
+   --> indicators/willr.rs:101:9
+    |
+101 |         output[i as usize - ti_willr_start(options) as usize] = r;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: the method `len` exists for mutable reference `&mut f64`, but its trait bounds were not satisfied
+   --> indicators/willr.rs:107:16
+    |
+107 |         output.len() as i32,
+    |                ^^^
+    |
+    = note: the following trait bounds were not satisfied:
+            `f64: ExactSizeIterator`
+            which is required by `&mut f64: ExactSizeIterator`
+
+Some errors have detailed explanations: E0599, E0605, E0608.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

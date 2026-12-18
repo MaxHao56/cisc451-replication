@@ -1,0 +1,315 @@
+<FUNC 1>
+fn elide_tail_lines_seekable(
+    pretty_filename: *const libc::c_char,
+    fd: libc::c_int,
+    n_lines: u64,
+    start_pos: i64,
+    size: i64,
+) -> bool {
+    let mut buffer: [libc::c_char; 8192] = [0; 8192];
+    let mut bytes_read: usize;
+    let mut pos: i64 = size;
+
+    bytes_read = ((pos - start_pos) % 8192) as usize;
+    if bytes_read == 0 {
+        bytes_read = 8192;
+    }
+
+    pos = (pos as u64).wrapping_sub(bytes_read as u64) as i64;
+
+    if elseek(fd, pos, 0, pretty_filename) < 0 {
+        return false;
+    }
+
+    bytes_read = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_read);
+
+    if bytes_read == usize::MAX {
+        error(
+            0,
+            unsafe { *__errno_location() },
+            gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+            quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+        );
+        return false;
+    }
+
+    let all_lines: bool = n_lines == 0;
+
+    let mut n_lines_mut = n_lines;
+    if n_lines != 0 && bytes_read != 0
+        && buffer[bytes_read.wrapping_sub(1)] as i32 != line_end as i32
+    {
+        n_lines_mut = n_lines_mut.wrapping_sub(1);
+    }
+
+    loop {
+        let mut n: usize = bytes_read;
+        while n != 0 {
+            if all_lines {
+                n = n.wrapping_sub(1);
+            } else {
+                let nl = memrchr(
+                    buffer.as_mut_ptr() as *const libc::c_void,
+                    line_end as i32,
+                    n,
+                ) as *const libc::c_char;
+                if nl.is_null() {
+                    break;
+                }
+                n = unsafe { nl.offset_from(buffer.as_mut_ptr()) as i64 } as usize;
+            }
+
+            n_lines_mut = n_lines_mut.wrapping_sub(1);
+            if n_lines_mut == 0 {
+                if start_pos < pos {
+                    let mut err: Copy_fd_status = COPY_FD_OK;
+                    if elseek(fd, start_pos, 0, pretty_filename) < 0 {
+                        return false;
+                    }
+                    err = copy_fd(fd, (pos - start_pos) as u64);
+                    if err as u32 != COPY_FD_OK as i32 as u32 {
+                        diagnose_copy_fd_failure(err, pretty_filename);
+                        return false;
+                    }
+                }
+                xwrite_stdout(buffer.as_mut_ptr(), n.wrapping_add(1));
+                return 0 <= elseek(
+                    fd,
+                    (pos as u64).wrapping_add(n as u64).wrapping_add(1) as i64,
+                    0,
+                    pretty_filename,
+                );
+            }
+        }
+
+        if pos == start_pos {
+            return true;
+        }
+
+        pos -= 8192;
+        if elseek(fd, pos, 0, pretty_filename) < 0 {
+            return false;
+        }
+
+        bytes_read = safe_read(
+            fd,
+            buffer.as_mut_ptr() as *mut libc::c_void,
+            8192,
+        );
+
+        if bytes_read == usize::MAX {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+            );
+            return false;
+        }
+
+        if bytes_read == 0 {
+            return true;
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn elide_tail_lines_pipe(
+    filename: *const libc::c_char,
+    fd: libc::c_int,
+    n_elide: u64,
+    current_pos: i64,
+) -> bool {
+    let mut desired_pos: u64 = current_pos as u64;
+    let mut first: *mut LBUFFER = std::ptr::null_mut();
+    let mut last: *mut LBUFFER = std::ptr::null_mut();
+    let mut tmp: *mut LBUFFER = std::ptr::null_mut();
+    let mut total_lines: usize = 0;
+    let mut ok: bool = true;
+    let mut n_read: usize = 0;
+
+    last = xmalloc(std::mem::size_of::<LBUFFER>() as u64) as *mut LBUFFER;
+    first = last;
+    unsafe {
+        (*first).nlines = 0;
+        (*first).nbytes = 0;
+        (*first).next = std::ptr::null_mut();
+    }
+
+    tmp = xmalloc(std::mem::size_of::<LBUFFER>() as u64) as *mut LBUFFER;
+
+    loop {
+        n_read = safe_read(
+            fd,
+            unsafe { ((*tmp).buffer).as_mut_ptr() as *mut libc::c_void },
+            8192,
+        );
+
+        if n_read == 0 || n_read == usize::MAX {
+            break;
+        }
+
+        if n_elide == 0 {
+            desired_pos = desired_pos.wrapping_add(n_read as u64);
+            xwrite_stdout(unsafe { ((*tmp).buffer).as_mut_ptr() }, n_read);
+        } else {
+            unsafe {
+                (*tmp).nbytes = n_read;
+                (*tmp).nlines = 0;
+                (*tmp).next = std::ptr::null_mut();
+
+                let mut buffer_end: *mut libc::c_char =
+                    ((*tmp).buffer).as_mut_ptr().offset(n_read as isize);
+                *buffer_end = line_end;
+
+                let mut p: *const libc::c_char = ((*tmp).buffer).as_mut_ptr();
+                loop {
+                    p = rawmemchr(p as *const libc::c_void, line_end as i32)
+                        as *const libc::c_char;
+                    if !(p < buffer_end as *const libc::c_char) {
+                        break;
+                    }
+                    p = p.offset(1);
+                    (*tmp).nlines = ((*tmp).nlines).wrapping_add(1);
+                }
+
+                total_lines = total_lines.wrapping_add((*tmp).nlines);
+
+                if ((*tmp).nbytes).wrapping_add((*last).nbytes) < 8192 {
+                    memcpy(
+                        &mut *((*last).buffer).as_mut_ptr().offset((*last).nbytes as isize)
+                            as *mut libc::c_char as *mut libc::c_void,
+                        ((*tmp).buffer).as_mut_ptr() as *const libc::c_void,
+                        (*tmp).nbytes,
+                    );
+                    (*last).nbytes = ((*last).nbytes).wrapping_add((*tmp).nbytes);
+                    (*last).nlines = ((*last).nlines).wrapping_add((*tmp).nlines);
+                } else {
+                    (*last).next = tmp;
+                    last = (*last).next;
+
+                    if n_elide < total_lines.wrapping_sub((*first).nlines as usize) as u64 {
+                        desired_pos = desired_pos.wrapping_add((*first).nbytes as u64);
+                        xwrite_stdout(((*first).buffer).as_mut_ptr(), (*first).nbytes);
+                        tmp = first;
+                        total_lines = total_lines.wrapping_sub((*first).nlines);
+                        first = (*first).next;
+                    } else {
+                        tmp = xmalloc(std::mem::size_of::<LBUFFER>() as u64) as *mut LBUFFER;
+                    }
+                }
+            }
+        }
+    }
+
+    free(tmp as *mut libc::c_void);
+
+    if n_read == usize::MAX {
+        error(
+            0,
+            unsafe { *__errno_location() },
+            gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+            quotearg_style(shell_escape_always_quoting_style, filename),
+        );
+        ok = false;
+    } else {
+        unsafe {
+            if (*last).nbytes != 0
+                && (*last).buffer[((*last).nbytes).wrapping_sub(1)] as i32 != line_end as i32
+            {
+                (*last).nlines = ((*last).nlines).wrapping_add(1);
+                total_lines = total_lines.wrapping_add(1);
+            }
+
+            tmp = first;
+            while n_elide < total_lines.wrapping_sub((*tmp).nlines) as u64 {
+                desired_pos = desired_pos.wrapping_add((*tmp).nbytes as u64);
+                xwrite_stdout(((*tmp).buffer).as_mut_ptr(), (*tmp).nbytes);
+                total_lines = total_lines.wrapping_sub((*tmp).nlines);
+                first = (*tmp).next;
+                tmp = first;
+            }
+
+            if n_elide < total_lines as u64 {
+                let mut n: usize = total_lines.wrapping_sub(n_elide as usize);
+                let mut buffer_end_0: *const libc::c_char =
+                    ((*tmp).buffer).as_mut_ptr().offset((*tmp).nbytes as isize);
+                let mut p_0: *const libc::c_char = ((*tmp).buffer).as_mut_ptr();
+
+                while n != 0
+                    && {
+                        p_0 = memchr(
+                            p_0 as *const libc::c_void,
+                            line_end as i32,
+                            buffer_end_0.offset_from(p_0) as i64 as usize,
+                        ) as *const libc::c_char;
+                        !p_0.is_null()
+                    }
+                {
+                    p_0 = p_0.offset(1);
+                    (*tmp).nlines = ((*tmp).nlines).wrapping_add(1);
+                    n = n.wrapping_sub(1);
+                }
+
+                desired_pos = desired_pos.wrapping_add(
+                    p_0.offset_from(((*tmp).buffer).as_mut_ptr()) as i64 as u64,
+                );
+                xwrite_stdout(
+                    ((*tmp).buffer).as_mut_ptr(),
+                    p_0.offset_from(((*tmp).buffer).as_mut_ptr()) as i64 as usize,
+                );
+            }
+        }
+    }
+
+    while !first.is_null() {
+        unsafe {
+            tmp = (*first).next;
+            free(first as *mut libc::c_void);
+            first = tmp;
+        }
+    }
+
+    if 0 <= current_pos && elseek(fd, desired_pos as i64, 0, filename) < 0 {
+        ok = false;
+    }
+
+    ok
+}
+</FUNC 2>
+
+<FUNC 3>
+fn elide_tail_lines_file(
+    filename: *const libc::c_char,
+    fd: libc::c_int,
+    n_elide: u64,
+    st: *const stat,
+    current_pos: i64,
+) -> bool {
+    let size: i64;
+    unsafe {
+        size = (*st).st_size;
+    }
+
+    if presume_input_pipe != 0
+        || current_pos < 0
+        || size
+            <= unsafe {
+                if (0) < (*st).st_blksize
+                    && (*st).st_blksize as u64
+                        <= (usize::MAX).wrapping_div(8).wrapping_add(1)
+                {
+                    (*st).st_blksize
+                } else {
+                    512
+                }
+            } as i64
+    {
+        elide_tail_lines_pipe(filename, fd, n_elide, current_pos)
+    } else {
+        size <= current_pos
+            || elide_tail_lines_seekable(filename, fd, n_elide, current_pos, size)
+    }
+}
+</FUNC 3>

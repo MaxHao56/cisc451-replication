@@ -1,0 +1,21 @@
+{
+  "bundle": 56,
+  "attempt": 1,
+  "timestamp": "2026-02-13T22:10:53.664850",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:65:1: 70:2 (#0)",
+    "src/c_ctype.rs:53:1: 61:2 (#0)",
+    "src/c_ctype.rs:47:1: 49:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isdigit(c: i32) -> bool {\n    match c {\n        48..=57 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_iscntrl(c: i32) -> bool {\n    match c {\n        0..=31 | 127 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isblank(c: i32) -> bool {\n    c == ' ' as i32 || c == '\\t' as i32\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

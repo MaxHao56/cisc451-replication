@@ -1,0 +1,87 @@
+The error message "cannot find value `c1` in this scope" indicates that the variables `c1` and `c2` are not accessible in the final `return` statement of the `c_strcasecmp` function. This is because they are declared within the `loop` block. To fix this, we need to declare `c1` and `c2` outside the loop so they are accessible in the outer scope.
+
+<FUNC 1>
+fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_strcasecmp(s1: *const i8, s2: *const i8) -> i32 {
+    unsafe {
+        let mut p1 = s1 as *const u8;
+        let mut p2 = s2 as *const u8;
+        let mut c1: u8;
+        let mut c2: u8;
+
+        if p1 == p2 {
+            return 0;
+        }
+
+        loop {
+            c1 = c_tolower(*p1 as i32) as u8;
+            c2 = c_tolower(*p2 as i32) as u8;
+
+            if c1 == 0 {
+                break;
+            }
+
+            p1 = p1.offset(1);
+            p2 = p2.offset(1);
+
+            if c1 != c2 {
+                break;
+            }
+        }
+
+        c1 as i32 - c2 as i32
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn offtostr(i: off_t, buf: *mut i8) -> *mut i8 {
+    unsafe {
+        let mut p = buf.offset({
+            let size_of_off_t = core::mem::size_of::<off_t>() as u64;
+            let term1 = size_of_off_t.wrapping_mul(8);
+            let term2 = if (0 as off_t) < -(1 as i32) as off_t { 1 } else { 0 } as u64;
+            let term3 = term1.wrapping_sub(term2);
+            let term4 = term3.wrapping_mul(146);
+            let term5 = term4.wrapping_add(484);
+            let term6 = term5.wrapping_div(485);
+            let term7 = term6.wrapping_add(if (0 as off_t) < -(1 as i32) as off_t { 1 } else { 0 } as u64);
+            term7 as isize
+        });
+
+        *p = 0;
+
+        let mut mut_i = i;
+        if mut_i < 0 {
+            loop {
+                p = p.offset(-1);
+                *p = ('0' as i32 as i64 - mut_i % 10) as i8;
+                mut_i /= 10;
+                if mut_i == 0 {
+                    break;
+                }
+            }
+            p = p.offset(-1);
+            *p = '-' as i8;
+        } else {
+            loop {
+                p = p.offset(-1);
+                *p = ('0' as i32 as i64 + mut_i % 10) as i8;
+                mut_i /= 10;
+                if mut_i == 0 {
+                    break;
+                }
+            }
+        }
+        p
+    }
+}
+</FUNC 3>

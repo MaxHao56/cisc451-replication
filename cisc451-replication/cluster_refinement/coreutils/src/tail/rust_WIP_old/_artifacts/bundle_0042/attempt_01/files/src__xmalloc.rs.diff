@@ -1,0 +1,22 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -927,14 +927,12 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn ximemdup0(
+-    mut p: *const libc::c_void,
+-    mut s: idx_t,
++    p: *const libc::c_void,
++    s: idx_t,
+ ) -> *mut libc::c_char {
+-    let mut result: *mut libc::c_char = ximalloc(s + 1 as libc::c_int as libc::c_long)
+-        as *mut libc::c_char;
+-    *result.offset(s as isize) = 0 as libc::c_int as libc::c_char;
+-    return memcpy(result as *mut libc::c_void, p, s as libc::c_ulong)
+-        as *mut libc::c_char;
++    let result: *mut libc::c_char = ximalloc((s + 1) as libc::c_long) as *mut libc::c_char;
++    *result.offset(s as isize) = 0;
++    memcpy(result as *mut libc::c_void, p, s as libc::c_ulong) as *mut libc::c_char
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xstrdup(mut string: *const libc::c_char) -> *mut libc::c_char {

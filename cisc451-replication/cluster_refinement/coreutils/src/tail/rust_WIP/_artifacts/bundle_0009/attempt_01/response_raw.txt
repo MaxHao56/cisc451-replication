@@ -1,0 +1,35 @@
+<FUNC 1>
+pub fn open_safer(file: *const libc::c_char, flags: libc::c_int, args: ...) -> libc::c_int {
+    unsafe {
+        let mut mode: mode_t = 0 as libc::c_int as mode_t;
+        if flags & 0o100 as libc::c_int != 0 {
+            let mut ap: ::core::ffi::VaListImpl;
+            ap = args.clone();
+            mode = ap.arg::<mode_t>();
+        }
+        fd_safer(open(file, flags, mode))
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    unsafe {
+        check_nonnull(irealloc(p, s))
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xcharalloc(n: size_t) -> *mut libc::c_char {
+    unsafe {
+        (if ::core::mem::size_of::<libc::c_char>() as libc::c_ulong
+            == 1 as libc::c_int as libc::c_ulong
+        {
+            xmalloc(n)
+        } else {
+            xnmalloc(n, ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)
+        }) as *mut libc::c_char
+    }
+}
+</FUNC 3>

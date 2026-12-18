@@ -1,0 +1,132 @@
+<FUNC 1>
+pub(crate) fn lil_list_to_value(list: lil_list_t, do_escape: i32) -> lil_value_t {
+    let mut val: lil_value_t = alloc_value(std::ptr::null());
+    let mut i: usize = 0;
+    let mut j: usize = 0;
+
+    while i < unsafe { (*list).c.try_into().unwrap() } {
+        let escape: i32 = if do_escape != 0 {
+            needs_escape(lil_to_string(unsafe { *(*list).v.offset(i as isize) }))
+        } else {
+            0
+        };
+
+        if i != 0 {
+            lil_append_char(val, ' ' as i32 as std::os::raw::c_char);
+        }
+
+        if escape != 0 {
+            lil_append_char(val, '{' as i32 as std::os::raw::c_char);
+            j = 0;
+            while j < unsafe { ((*(*list).v.offset(i as isize))).l.try_into().unwrap() } {
+                let char_code = unsafe { *(*(*(*list).v.offset(i as isize))).d.offset(j as isize) as i32 };
+                if char_code == '{' as i32 {
+                    lil_append_string(val, b"}\"\\o\"{\x00" as *const u8 as *const std::os::raw::c_char);
+                } else if char_code == '}' as i32 {
+                    lil_append_string(val, b"}\"\\c\"{\x00" as *const u8 as *const std::os::raw::c_char);
+                } else {
+                    lil_append_char(val, unsafe { *(*(*(*list).v.offset(i as isize))).d.offset(j as isize) });
+                }
+                j = j.wrapping_add(1);
+            }
+            lil_append_char(val, '}' as i32 as std::os::raw::c_char);
+        } else {
+            lil_append_val(val, unsafe { *(*list).v.offset(i as isize) });
+        }
+        i = i.wrapping_add(1);
+    }
+    val
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_append(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    let mut list: lil_list_t = std::ptr::null_mut();
+    let mut r: lil_value_t = std::ptr::null_mut();
+    let mut i: usize = 0;
+    let mut base: usize = 1;
+    let mut access: i32 = 1;
+    let mut varname: *const std::os::raw::c_char = std::ptr::null();
+
+    if argc < 2 {
+        return std::ptr::null_mut();
+    }
+
+    varname = lil_to_string(unsafe { *argv.offset(0) });
+
+    if unsafe { strcmp(varname, b"global\x00" as *const u8 as *const std::os::raw::c_char) == 0 } {
+        if argc < 3 {
+            return std::ptr::null_mut();
+        }
+        varname = lil_to_string(unsafe { *argv.offset(1) });
+        base = 2;
+        access = 0;
+    }
+
+    list = lil_subst_to_list(lil, lil_get_var(lil, varname));
+
+    i = base;
+    while i < argc {
+        lil_list_append(list, lil_clone_value(unsafe { *argv.offset(i as isize) }));
+        i = i.wrapping_add(1);
+    }
+
+    r = lil_list_to_value(list, 1);
+    lil_free_list(list);
+    lil_set_var(lil, varname, r, access);
+
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_slice(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    let mut list: lil_list_t = std::ptr::null_mut();
+    let mut slice: lil_list_t = std::ptr::null_mut();
+    let mut i: usize = 0;
+    let mut from: lilint_t = 0;
+    let mut to: lilint_t = 0;
+    let mut r: lil_value_t = std::ptr::null_mut();
+
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+
+    if argc < 2 {
+        return lil_clone_value(unsafe { *argv.offset(0) });
+    }
+
+    from = lil_to_integer(unsafe { *argv.offset(1) });
+    if from < 0 {
+        from = 0;
+    }
+
+    list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });
+
+    to = if argc > 2 {
+        lil_to_integer(unsafe { *argv.offset(2) })
+    } else {
+        (unsafe { (*list).c }) as lilint_t
+    };
+
+    if to > (unsafe { (*list).c }) as lilint_t {
+        to = (unsafe { (*list).c }) as lilint_t;
+    }
+    if to < from {
+        to = from;
+    }
+
+    slice = lil_alloc_list();
+    i = from as usize;
+    while i < to as usize {
+        lil_list_append(slice, lil_clone_value(unsafe { *(*list).v.offset(i as isize) }));
+        i = i.wrapping_add(1);
+    }
+
+    lil_free_list(list);
+    r = lil_list_to_value(slice, 1);
+    lil_free_list(slice);
+
+    r
+}
+</FUNC 3>

@@ -1,0 +1,20 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xnanosleep.rs:32:13
+   |
+32 |             pause();
+   |             ^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xnanosleep.rs:41:34
+   |
+41 |     let mut ts_sleep: timespec = dtotimespec(seconds);
+   |                                  ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 2 previous errors
+

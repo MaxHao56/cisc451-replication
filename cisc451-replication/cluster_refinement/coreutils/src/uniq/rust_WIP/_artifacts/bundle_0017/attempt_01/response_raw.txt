@@ -1,0 +1,31 @@
+<FUNC 1>
+fn mcel_err(err: u8) -> mcel_t {
+    assert!(MCEL_ERR_MIN as i32 <= err as i32);
+    mcel_t {
+        ch: 0,
+        err,
+        len: 1,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn fdadvise(fd: i32, offset: off_t, len: off_t, advice: fadvice_t) {
+    unsafe { posix_fadvise(fd, offset, len, advice as i32) };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+    if !fp.is_null() {
+        unsafe {
+            fdadvise(
+                fileno(fp),
+                0 as off_t,
+                0 as off_t,
+                advice,
+            );
+        }
+    }
+}
+</FUNC 3>

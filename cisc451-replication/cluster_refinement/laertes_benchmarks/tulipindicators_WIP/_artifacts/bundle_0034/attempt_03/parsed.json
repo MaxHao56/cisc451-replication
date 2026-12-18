@@ -1,0 +1,21 @@
+{
+  "bundle": 34,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:29:44.646660",
+  "imports_block": "",
+  "spans": [
+    "indicators/ppo.rs:35:1: 90:2 (#0)",
+    "indicators/roc.rs:35:1: 70:2 (#0)",
+    "indicators/ppo.rs:30:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_ppo(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let input = *inputs.offset(0);\n    let mut ppo = *outputs.offset(0);\n    let short_period = *options.offset(0) as i32;\n    let long_period = *options.offset(1) as i32;\n\n    if short_period < 1 {\n        return 1;\n    }\n    if long_period < 2 {\n        return 1;\n    }\n    if long_period < short_period {\n        return 1;\n    }\n    if size <= ti_ppo_start(options) {\n        return 0;\n    }\n\n    let short_per = 2.0 / (short_period as f64 + 1.0);\n    let long_per = 2.0 / (long_period as f64 + 1.0);\n\n    let mut short_ema = *input.offset(0);\n    let mut long_ema = *input.offset(0);\n\n    let mut i = 1;\n    while i < size {\n        short_ema = (*input.offset(i as isize) - short_ema) * short_per + short_ema;\n        long_ema = (*input.offset(i as isize) - long_ema) * long_per + long_ema;\n        let out = 100.0 * (short_ema - long_ema) / long_ema;\n\n        *ppo = out;\n        ppo = ppo.offset(1);\n        i += 1;\n    }\n\n    if ppo.offset_from(*outputs.offset(0)) != (size - ti_ppo_start(options)) as isize {\n        __assert_rtn(\n            b\"ti_ppo\\x00\".as_ptr() as *const i8,\n            b\"indicators/ppo.c\\x00\".as_ptr() as *const i8,\n            63,\n            b\"ppo - outputs[0] == size - ti_ppo_start(options)\\x00\".as_ptr() as *const i8,\n        );\n    }\n\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_roc(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let input = *inputs.offset(0);\n    let period = *options.offset(0) as i32;\n    let mut output = *outputs.offset(0);\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_roc_start(options) {\n        return 0;\n    }\n\n    let mut i = period;\n    while i < size {\n        *output = (*input.offset(i as isize) - *input.offset((i - period) as isize))\n            / *input.offset((i - period) as isize);\n        output = output.offset(1);\n        i += 1;\n    }\n\n    if output.offset_from(*outputs.offset(0)) != (size - ti_roc_start(options)) as isize {\n        __assert_rtn(\n            b\"ti_roc\\x00\".as_ptr() as *const i8,\n            b\"indicators/roc.c\\x00\".as_ptr() as *const i8,\n            46,\n            b\"output - outputs[0] == size - ti_roc_start(options)\\x00\".as_ptr() as *const i8,\n        );\n    }\n\n    0\n}",
+    "pub extern \"C\" fn ti_ppo_start(options: *const f64) -> i32 {\n    1\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

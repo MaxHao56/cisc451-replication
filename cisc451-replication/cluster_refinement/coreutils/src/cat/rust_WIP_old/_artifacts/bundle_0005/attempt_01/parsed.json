@@ -1,0 +1,17 @@
+{
+  "bundle": 5,
+  "attempt": 1,
+  "timestamp": "2026-01-28T04:54:07.451615",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:156:1: 164:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": 101,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:35:13.849974",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:335:1: 344:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn readdir_ignoring_dot_and_dotdot(\n    mut dirp: *mut DIR,\n) -> *const dirent {\n    loop {\n        let dp = readdir(dirp);\n        if dp.is_null() || !dot_or_dotdot(((*dp).d_name).as_ptr()) {\n            return dp;\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

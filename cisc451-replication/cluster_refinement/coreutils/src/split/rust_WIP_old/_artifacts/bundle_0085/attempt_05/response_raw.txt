@@ -1,0 +1,72 @@
+<FUNC 1>
+pub unsafe extern "C" fn xpalloc(
+    mut pa: *mut libc::c_void,
+    mut pn: *mut idx_t,
+    mut n_incr_min: idx_t,
+    mut n_max: ptrdiff_t,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    let mut n0: idx_t = *pn;
+    let mut n: idx_t = 0;
+
+    let (new_n, overflow) = n0.overflowing_add(n0 >> 1);
+    n = new_n;
+    if overflow {
+        n = idx_t::MAX;
+    }
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes: idx_t = match n.checked_mul(s) {
+        Some(bytes) => {
+            if bytes < DEFAULT_MXFAST_0 as idx_t {
+                DEFAULT_MXFAST_0 as idx_t
+            } else {
+                0
+            }
+        }
+        None => {
+            if (i64::MAX as libc::c_ulong) < u64::MAX {
+                i64::MAX as idx_t
+            } else {
+                idx_t::MAX
+            }
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        *pn = 0;
+    }
+
+    if n - n0 < n_incr_min {
+        let (increased_n, overflow) = n0.overflowing_add(n_incr_min);
+        if overflow || (0 <= n_max && n_max < increased_n as ptrdiff_t) {
+            xalloc_die();
+            return pa; // Added return to satisfy the compiler after xalloc_die
+        }
+        n = increased_n;
+    }
+
+    match n.checked_mul(s) {
+        Some(bytes) => {
+            nbytes = bytes;
+        }
+        None => {
+            xalloc_die();
+            return pa; // Added return to satisfy the compiler after xalloc_die
+        }
+    }
+
+    pa = xrealloc(pa, nbytes as size_t);
+    *pn = n;
+    return pa;
+}
+</FUNC 1>

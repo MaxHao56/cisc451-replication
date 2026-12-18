@@ -1,0 +1,21 @@
+{
+  "bundle": 58,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:49:29.342804",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:935:1: 940:2 (#0)",
+    "src/basename_lgpl.rs:7:1: 29:2 (#0)",
+    "src/basename_lgpl.rs:31:1: 55:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn xstrdup(string: *const libc::c_char) -> *mut libc::c_char {\n    unsafe {\n        xmemdup(\n            string as *const libc::c_void,\n            (strlen(string)).wrapping_add(1) as libc::c_ulong,\n        ) as *mut libc::c_char\n    }\n}",
+    "fn last_component(name: *const libc::c_char) -> *mut libc::c_char {\n    unsafe {\n        let mut base: *const libc::c_char = name.offset(0);\n        let mut p: *const libc::c_char = std::ptr::null();\n        let mut last_was_slash: bool = false;\n\n        while *base as i32 == '/' as i32 {\n            base = base.offset(1);\n        }\n\n        p = base;\n\n        while *p != 0 {\n            if *p as i32 == '/' as i32 {\n                last_was_slash = true;\n            } else if last_was_slash {\n                base = p;\n                last_was_slash = false;\n            }\n            p = p.offset(1);\n        }\n\n        base as *mut libc::c_char\n    }\n}",
+    "fn base_len(name: *const libc::c_char) -> size_t {\n    unsafe {\n        let mut len: size_t = 0;\n        let mut prefix_len: size_t = 0;\n        len = strlen(name);\n\n        while (1 as libc::c_int as libc::c_ulong) < len\n            && *name.offset(len.wrapping_sub(1) as isize) as i32 == '/' as i32\n        {\n            len = len.wrapping_sub(1);\n        }\n\n        if false && len == 1 && *name.offset(0) as i32 == '/' as i32\n            && *name.offset(1) as i32 == '/' as i32\n            && *name.offset(2) == 0\n        {\n            return 2;\n        }\n\n        if false && prefix_len != 0 && len == prefix_len\n            && *name.offset(prefix_len as isize) as i32 == '/' as i32\n        {\n            return prefix_len.wrapping_add(1);\n        }\n\n        len\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,22 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/head.rs:1135:30
+     |
+1135 |     if presume_input_pipe != 0
+     |                              ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/head.rs:1140:24
+     |
+1140 |                     <= (usize::MAX / 8 + 1)
+     |                        ^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1140 |                     <= ((usize::MAX / 8 + 1)).try_into().unwrap()
+     |                        +                    +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

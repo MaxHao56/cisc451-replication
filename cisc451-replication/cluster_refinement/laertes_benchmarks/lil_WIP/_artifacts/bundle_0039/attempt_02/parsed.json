@@ -1,0 +1,21 @@
+{
+  "bundle": 39,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:57:13.335702",
+  "imports_block": "",
+  "spans": [
+    "main.rs:210:1: 218:2 (#0)",
+    "main.rs:142:1: 209:2 (#0)",
+    "main.rs:219:1: 247:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn fnc_writechar(mut lil: lil_t, mut argc: size_t,\n                                   mut argv: *mut lil_value_t)\n -> lil_value_t {\n    if argc == 0 { return 0 as lil_value_t }\n    let char_code = lil_to_integer(*argv.offset(0 as std::os::raw::c_int as isize)) as i8 as u8;\n    print!(\"{}\", char::from(char_code));\n    0 as lil_value_t\n}",
+    "unsafe extern \"C\" fn do_system(argc: size_t, argv: *mut *mut std::os::raw::c_char) -> *mut std::os::raw::c_char {\n    use std::ffi::CStr;\n\n    if argc == 0 {\n        return std::ptr::null_mut();\n    }\n\n    let mut cmd = Vec::new();\n    for i in 0..argc {\n        let arg = CStr::from_ptr(*argv.offset(i as isize)).to_bytes();\n        if i > 0 {\n            cmd.push(b' ');\n        }\n        cmd.extend_from_slice(arg);\n    }\n    cmd.push(0);\n\n    let cmd_ptr = cmd.as_ptr() as *const i8;\n\n    let p = popen(cmd_ptr as *mut i8, b\"r\\x00\" as *const u8 as *const i8);\n\n    if p.is_null() {\n        return std::ptr::null_mut();\n    }\n\n    let mut retval = Vec::new();\n    let mut buff: [i8; 1024] = [0; 1024];\n\n    loop {\n        let bytes = fread(\n            buff.as_mut_ptr() as *mut std::ffi::c_void,\n            1,\n            1024,\n            p,\n        );\n\n        if bytes == 0 {\n            break;\n        }\n\n        retval.extend_from_slice(&buff[..bytes as usize]);\n    }\n\n    pclose(p);\n\n    retval.push(0);\n    let mut result = retval.into_boxed_slice();\n    let result_ptr = result.as_mut_ptr();\n    std::mem::forget(result);\n    result_ptr as *mut i8\n}",
+    "unsafe extern \"C\" fn fnc_system(mut lil: lil_t, mut argc: size_t,\n                                mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 0 { return 0 as lil_value_t }\n\n    let mut sargv: Vec<*mut i8> = Vec::with_capacity(argc + 1);\n    for i in 0..argc {\n        let arg = lil_to_string(*argv.offset(i as isize));\n        sargv.push(arg as *mut i8);\n    }\n    sargv.push(std::ptr::null_mut());\n\n    let rv = do_system(argc, sargv.as_mut_ptr() as *mut *mut std::os::raw::c_char);\n\n    let r = if !rv.is_null() {\n        let result = lil_alloc_string(rv);\n        free(rv as *mut std::ffi::c_void);\n        result\n    } else {\n        0 as lil_value_t\n    };\n\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

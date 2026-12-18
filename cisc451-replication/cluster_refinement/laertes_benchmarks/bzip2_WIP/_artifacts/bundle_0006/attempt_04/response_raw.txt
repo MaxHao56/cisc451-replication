@@ -1,0 +1,150 @@
+```
+<FUNC 1>
+use std::ffi::{CStr, c_void};
+use std::os::raw::{c_char, c_int};
+use std::ptr::null_mut;
+
+extern "C" {
+    fn strcat(_: *mut c_char, _: *const c_char) -> *mut c_char;
+    fn strcmp(_: *const c_char, _: *const c_char) -> c_int;
+    fn fopen(_: *const c_char, _: *const c_char) -> *mut FILE;
+    fn fdopen(_: c_int, _: *const c_char) -> *mut FILE;
+    fn fclose(_: *mut FILE) -> c_int;
+    static __stdinp: *mut FILE;
+    static __stdoutp: *mut FILE;
+    fn isdigit(_: c_int) -> c_int;
+    fn BZ2_bzWriteOpen(
+        errcode: *mut c_int,
+        f: *mut FILE,
+        blockSize100k: c_int,
+        verbosity: c_int,
+        workFactor: c_int,
+    ) -> *mut c_void;
+    fn BZ2_bzReadOpen(
+        errcode: *mut c_int,
+        f: *mut FILE,
+        verbosity: c_int,
+        small: c_int,
+        unused: *mut c_void,
+        nUnused: c_int,
+    ) -> *mut c_void;
+}
+
+fn bzopen_or_bzdopen(
+    path: Option<&CStr>,
+    fd: i32,
+    mode: Option<&CStr>,
+    open_mode: i32,
+) -> *mut c_void {
+    let mut bzerr: i32 = 0;
+    let mut unused: [c_char; 5000] = [0; 5000];
+    let mut block_size_100k: i32 = 9;
+    let mut writing: i32 = 0;
+    let mut mode2: [c_char; 10] = [0; 10];
+    let mut fp: *mut FILE = null_mut();
+    let mut bzfp: *mut c_void = null_mut();
+    let mut verbosity: i32 = 0;
+    let mut work_factor: i32 = 30;
+    let mut small_mode: i32 = 0;
+    let mut n_unused: i32 = 0;
+
+    let mode = match mode {
+        Some(mode) => mode.to_bytes(),
+        None => return null_mut(),
+    };
+
+    let mut mode_ptr = mode.as_ptr();
+
+    for &m in mode {
+        match m as i32 {
+            114 => writing = 0,
+            119 => writing = 1,
+            115 => small_mode = 1,
+            _ => {
+                if unsafe { isdigit(m as i32) } != 0 {
+                    block_size_100k = m as i32 - 0x30;
+                }
+            }
+        }
+    }
+
+    let mode_str = if writing != 0 {
+        "wb\x00"
+    } else {
+        "rb\x00"
+    };
+
+    let mode2_cstr = CStr::from_bytes_with_nul(mode_str.as_bytes()).unwrap();
+    unsafe { strcat(mode2.as_mut_ptr(), mode2_cstr.as_ptr()) };
+
+    if open_mode == 0 {
+        fp = match path {
+            Some(path) => {
+                if unsafe { strcmp(path.as_ptr(), b"\x00" as *const u8 as *const c_char) } == 0 {
+                    if writing != 0 {
+                        unsafe { __stdoutp }
+                    } else {
+                        unsafe { __stdinp }
+                    }
+                } else {
+                    unsafe { fopen(path.as_ptr(), mode2.as_mut_ptr()) }
+                }
+            }
+            None => {
+                if writing != 0 {
+                    unsafe { __stdoutp }
+                } else {
+                    unsafe { __stdinp }
+                }
+            }
+        };
+    } else {
+        fp = unsafe { fdopen(fd, mode2.as_mut_ptr()) };
+    }
+
+    if fp.is_null() {
+        return null_mut();
+    }
+
+    if writing != 0 {
+        block_size_100k = block_size_100k.max(1).min(9);
+
+        bzfp = unsafe { BZ2_bzWriteOpen(&mut bzerr, fp, block_size_100k, verbosity, work_factor) };
+    } else {
+        bzfp = unsafe { BZ2_bzReadOpen(
+            &mut bzerr,
+            fp,
+            verbosity,
+            small_mode,
+            unused.as_mut_ptr() as *mut c_void,
+            n_unused,
+        ) };
+    }
+
+    if bzfp.is_null() {
+        if fp != unsafe { __stdinp } && fp != unsafe { __stdoutp } {
+            unsafe { fclose(fp) };
+        }
+        return null_mut();
+    }
+
+    bzfp
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::ffi::{CStr, c_void};
+
+pub fn BZ2_bzopen(path: Option<&CStr>, mode: Option<&CStr>) -> *mut c_void {
+    bzopen_or_bzdopen(path, -1, mode, 0)
+}
+</FUNC 2>
+
+<FUNC 3>
+use std::ffi::{CStr, c_void};
+
+pub fn BZ2_bzdopen(fd: i32, mode: Option<&CStr>) -> *mut c_void {
+    bzopen_or_bzdopen(None, fd, mode, 1)
+}
+</FUNC 3>
+```

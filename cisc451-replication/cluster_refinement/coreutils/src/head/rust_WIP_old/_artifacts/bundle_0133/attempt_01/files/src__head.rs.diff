@@ -1,0 +1,29 @@
+--- src/head.rs.old
++++ src/head.rs
+@@ -507,7 +507,7 @@
+ ];
+ #[no_mangle]
+ pub unsafe extern "C" fn usage(mut status: libc::c_int) {
+-    if status != 0 as libc::c_int {
++    if status != 0 {
+         fprintf(
+             stderr,
+             gettext(
+@@ -529,7 +529,7 @@
+                 b"Print the first %d lines of each FILE to standard output.\nWith more than one FILE, precede each with a header giving the file name.\n\0"
+                     as *const u8 as *const libc::c_char,
+             ),
+-            10 as libc::c_int,
++            10,
+         );
+         emit_stdin_note();
+         emit_mandatory_arg_note();
+@@ -538,7 +538,7 @@
+                 b"  -c, --bytes=[-]NUM       print the first NUM bytes of each file;\n                             with the leading '-', print all but the last\n                             NUM bytes of each file\n  -n, --lines=[-]NUM       print the first NUM lines instead of the first %d;\n                             with the leading '-', print all but the last\n                             NUM lines of each file\n\0"
+                     as *const u8 as *const libc::c_char,
+             ),
+-            10 as libc::c_int,
++            10,
+         );
+         fputs_unlocked(
+             gettext(

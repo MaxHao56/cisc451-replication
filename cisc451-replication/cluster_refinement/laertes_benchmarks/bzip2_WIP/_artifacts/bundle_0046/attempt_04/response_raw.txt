@@ -1,0 +1,315 @@
+<FUNC 1>
+pub fn BZ2_bzCompressEnd(strm: *mut bz_stream) -> std::os::raw::c_int {
+    if strm.is_null() {
+        return -2;
+    }
+    let s = unsafe { (*strm).state as *mut EState };
+    if s.is_null() {
+        return -2;
+    }
+    if unsafe { (*s).strm } != strm {
+        return -2;
+    }
+    if !unsafe { (*s).arr1 }.is_null() {
+        unsafe { (*strm).bzfree.expect("non-null function pointer")((*strm).opaque,
+                                                           (*s).arr1 as
+                                                               *mut std::os::raw::c_void) };
+    }
+    if !unsafe { (*s).arr2 }.is_null() {
+        unsafe { (*strm).bzfree.expect("non-null function pointer")((*strm).opaque,
+                                                           (*s).arr2 as
+                                                               *mut std::os::raw::c_void) };
+    }
+    if !unsafe { (*s).ftab }.is_null() {
+        unsafe { (*strm).bzfree.expect("non-null function pointer")((*strm).opaque,
+                                                           (*s).ftab as
+                                                               *mut std::os::raw::c_void) };
+    }
+    unsafe { (*strm).bzfree.expect("non-null function pointer")((*strm).opaque,
+                                                       (*strm).state) };
+    unsafe { (*strm).state = 0 as *mut std::os::raw::c_void };
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn BZ2_bzWriteClose64(
+    bzerror: Option<&mut std::os::raw::c_int>,
+    b: *mut std::os::raw::c_void,
+    abandon: std::os::raw::c_int,
+    nbytes_in_lo32: Option<&mut std::os::raw::c_uint>,
+    nbytes_in_hi32: Option<&mut std::os::raw::c_uint>,
+    nbytes_out_lo32: Option<&mut std::os::raw::c_uint>,
+    nbytes_out_hi32: Option<&mut std::os::raw::c_uint>,
+) {
+    let mut n: Int32 = 0;
+    let mut n2: Int32 = 0;
+    let mut ret: Int32 = 0;
+    let bzf: *mut bzFile = b as *mut bzFile;
+    if bzf.is_null() {
+        if let Some(bzerror) = bzerror {
+            *bzerror = 0 as std::os::raw::c_int;
+        }
+        return;
+    }
+    let bzf_ref = unsafe { &mut *bzf };
+    if bzf_ref.writing == 0 {
+        if let Some(bzerror) = bzerror {
+            *bzerror = -(1 as std::os::raw::c_int);
+        }
+        bzf_ref.lastErr = -(1 as std::os::raw::c_int);
+        return;
+    }
+    if unsafe { ferror(bzf_ref.handle) } != 0 {
+        if let Some(bzerror) = bzerror {
+            *bzerror = -(6 as std::os::raw::c_int);
+        }
+        bzf_ref.lastErr = -(6 as std::os::raw::c_int);
+        return;
+    }
+    if let Some(nbytes_in_lo32) = nbytes_in_lo32 {
+        *nbytes_in_lo32 = 0 as std::os::raw::c_int as std::os::raw::c_uint;
+    }
+    if let Some(nbytes_in_hi32) = nbytes_in_hi32 {
+        *nbytes_in_hi32 = 0 as std::os::raw::c_int as std::os::raw::c_uint;
+    }
+    if let Some(nbytes_out_lo32) = nbytes_out_lo32 {
+        *nbytes_out_lo32 = 0 as std::os::raw::c_int as std::os::raw::c_uint;
+    }
+    if let Some(nbytes_out_hi32) = nbytes_out_hi32 {
+        *nbytes_out_hi32 = 0 as std::os::raw::c_int as std::os::raw::c_uint;
+    }
+    if abandon == 0 && bzf_ref.lastErr == 0 as std::os::raw::c_int {
+        loop {
+            bzf_ref.strm.avail_out = 5000 as std::os::raw::c_int as std::os::raw::c_uint;
+            bzf_ref.strm.next_out = bzf_ref.buf.as_mut_ptr();
+            ret = BZ2_bzCompress(&mut bzf_ref.strm, 2 as std::os::raw::c_int);
+            if ret != 3 as std::os::raw::c_int && ret != 4 as std::os::raw::c_int {
+                if let Some(bzerror) = bzerror {
+                    *bzerror = ret;
+                }
+                bzf_ref.lastErr = ret;
+                return;
+            }
+            if bzf_ref.strm.avail_out < 5000 as std::os::raw::c_int as std::os::raw::c_uint {
+                n =
+                    (5000 as std::os::raw::c_int as
+                         std::os::raw::c_uint).wrapping_sub(bzf_ref.strm.avail_out) as
+                        Int32;
+                n2 = unsafe {
+                    fwrite(
+                        bzf_ref.buf.as_mut_ptr() as *mut std::os::raw::c_void,
+                        ::std::mem::size_of::<UChar>() as std::os::raw::c_ulong,
+                        n as std::os::raw::c_ulong,
+                        bzf_ref.handle,
+                    ) as Int32
+                };
+                if n != n2 || unsafe { ferror(bzf_ref.handle) } != 0 {
+                    if let Some(bzerror) = bzerror {
+                        *bzerror = -(6 as std::os::raw::c_int);
+                    }
+                    bzf_ref.lastErr = -(6 as std::os::raw::c_int);
+                    return;
+                }
+            }
+            if ret == 4 as std::os::raw::c_int {
+                break;
+            }
+        }
+    }
+    if abandon == 0 && unsafe { ferror(bzf_ref.handle) } == 0 {
+        unsafe { fflush(bzf_ref.handle) };
+        if unsafe { ferror(bzf_ref.handle) } != 0 {
+            if let Some(bzerror) = bzerror {
+                *bzerror = -(6 as std::os::raw::c_int);
+            }
+            bzf_ref.lastErr = -(6 as std::os::raw::c_int);
+            return;
+        }
+    }
+    if let Some(nbytes_in_lo32) = nbytes_in_lo32 {
+        *nbytes_in_lo32 = bzf_ref.strm.total_in_lo32;
+    }
+    if let Some(nbytes_in_hi32) = nbytes_in_hi32 {
+        *nbytes_in_hi32 = bzf_ref.strm.total_in_hi32;
+    }
+    if let Some(nbytes_out_lo32) = nbytes_out_lo32 {
+        *nbytes_out_lo32 = bzf_ref.strm.total_out_lo32;
+    }
+    if let Some(nbytes_out_hi32) = nbytes_out_hi32 {
+        *nbytes_out_hi32 = bzf_ref.strm.total_out_hi32;
+    }
+    if let Some(bzerror) = bzerror {
+        *bzerror = 0 as std::os::raw::c_int;
+    }
+    bzf_ref.lastErr = 0 as std::os::raw::c_int;
+    BZ2_bzCompressEnd(&mut bzf_ref.strm);
+    unsafe { free(b) };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn BZ2_bzWriteClose(
+    bzerror: Option<&mut std::os::raw::c_int>,
+    b: *mut std::os::raw::c_void,
+    abandon: std::os::raw::c_int,
+    nbytes_in: Option<&mut std::os::raw::c_uint>,
+    nbytes_out: Option<&mut std::os::raw::c_uint>,
+) {
+    BZ2_bzWriteClose64(
+        bzerror,
+        b,
+        abandon,
+        nbytes_in,
+        None,
+        nbytes_out,
+        None,
+    );
+}
+</FUNC 3>
+The translation generated the following compile error:
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: arguments to this function are incorrect
+    --> bzip2.rs:520:9
+     |
+520  |         BZ2_bzWriteClose64(
+     |         ^^^^^^^^^^^^^^^^^^
+521  |             &mut bzerr,
+     |             ---------- expected enum `Option`, found `&mut i32`
+...
+524  |             &mut nbytes_in_lo32,
+     |             ------------------- expected enum `Option`, found `&mut u32`
+525  |             &mut nbytes_in_hi32,
+     |             ------------------- expected enum `Option`, found `&mut u32`
+526  |             &mut nbytes_out_lo32,
+     |             -------------------- expected enum `Option`, found `&mut u32`
+527  |             &mut nbytes_out_hi32,
+     |             -------------------- expected enum `Option`, found `&mut u32`
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+     = note:           expected enum `Option<&mut u32>`
+             found mutable reference `&mut u32`
+     = note:           expected enum `Option<&mut u32>`
+             found mutable reference `&mut u32`
+     = note:           expected enum `Option<&mut u32>`
+             found mutable reference `&mut u32`
+     = note:           expected enum `Option<&mut u32>`
+             found mutable reference `&mut u32`
+note: function defined here
+    --> bzlib.rs:1831:8
+     |
+1831 | pub fn BZ2_bzWriteClose64(
+     |        ^^^^^^^^^^^^^^^^^^
+1832 |     bzerror: Option<&mut std::os::raw::c_int>,
+     |     -----------------------------------------
+1833 |     b: *mut std::os::raw::c_void,
+     |     ----------------------------
+1834 |     abandon: std::os::raw::c_int,
+     |     ----------------------------
+1835 |     nbytes_in_lo32: Option<&mut std::os::raw::c_uint>,
+     |     -------------------------------------------------
+1836 |     nbytes_in_hi32: Option<&mut std::os::raw::c_uint>,
+     |     -------------------------------------------------
+1837 |     nbytes_out_lo32: Option<&mut std::os::raw::c_uint>,
+     |     --------------------------------------------------
+1838 |     nbytes_out_hi32: Option<&mut std::os::raw::c_uint>,
+     |     --------------------------------------------------
+help: try wrapping the expression in `Some`
+     |
+521  |             Some(&mut bzerr),
+     |             +++++          +
+help: try wrapping the expression in `Some`
+     |
+524  |             Some(&mut nbytes_in_lo32),
+     |             +++++                   +
+help: try wrapping the expression in `Some`
+     |
+525  |             Some(&mut nbytes_in_hi32),
+     |             +++++                   +
+help: try wrapping the expression in `Some`
+     |
+526  |             Some(&mut nbytes_out_lo32),
+     |             +++++                    +
+help: try wrapping the expression in `Some`
+     |
+527  |             Some(&mut nbytes_out_hi32),
+     |             +++++                    +
+
+error[E0308]: arguments to this function are incorrect
+    --> bzlib.rs:2404:9
+     |
+2404 |         BZ2_bzWriteClose(&mut bzerr, b, 0 as std::os::raw::c_int,
+     |         ^^^^^^^^^^^^^^^^ ---------- expected enum `Option`, found `&mut i32`
+2405 |                          0 as *mut std::os::raw::c_uint, 0 as *mut std::os::raw::c_uint);
+     |                          ------------------------------  ------------------------------ expected enum `Option`, found *-ptr
+     |                          |
+     |                          expected enum `Option`, found *-ptr
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+     = note:     expected enum `Option<&mut u32>`
+             found raw pointer `*mut u32`
+     = note:     expected enum `Option<&mut u32>`
+             found raw pointer `*mut u32`
+note: function defined here
+    --> bzlib.rs:1813:8
+     |
+1813 | pub fn BZ2_bzWriteClose(
+     |        ^^^^^^^^^^^^^^^^
+1814 |     bzerror: Option<&mut std::os::raw::c_int>,
+     |     -----------------------------------------
+1815 |     b: *mut std::os::raw::c_void,
+     |     ----------------------------
+1816 |     abandon: std::os::raw::c_int,
+     |     ----------------------------
+1817 |     nbytes_in: Option<&mut std::os::raw::c_uint>,
+     |     --------------------------------------------
+1818 |     nbytes_out: Option<&mut std::os::raw::c_uint>,
+     |     ---------------------------------------------
+help: try wrapping the expression in `Some`
+     |
+2404 |         BZ2_bzWriteClose(Some(&mut bzerr), b, 0 as std::os::raw::c_int,
+     |                          +++++          +
+
+error[E0308]: arguments to this function are incorrect
+    --> bzlib.rs:2407:13
+     |
+2407 |             BZ2_bzWriteClose(0 as *mut std::os::raw::c_int, b, 1 as std::os::raw::c_int,
+     |             ^^^^^^^^^^^^^^^^ ----------------------------- expected enum `Option`, found *-ptr
+2408 |                              0 as *mut std::os::raw::c_uint, 0 as *mut std::os::raw::c_uint);
+     |                              ------------------------------  ------------------------------ expected enum `Option`, found *-ptr
+     |                              |
+     |                              expected enum `Option`, found *-ptr
+     |
+     = note:     expected enum `Option<&mut i32>`
+             found raw pointer `*mut i32`
+     = note:     expected enum `Option<&mut u32>`
+             found raw pointer `*mut u32`
+     = note:     expected enum `Option<&mut u32>`
+             found raw pointer `*mut u32`
+note: function defined here
+    --> bzlib.rs:1813:8
+     |
+1813 | pub fn BZ2_bzWriteClose(
+     |        ^^^^^^^^^^^^^^^^
+1814 |     bzerror: Option<&mut std::os::raw::c_int>,
+     |     -----------------------------------------
+1815 |     b: *mut std::os::raw::c_void,
+     |     ----------------------------
+1816 |     abandon: std::os::raw::c_int,
+     |     ----------------------------
+1817 |     nbytes_in: Option<&mut std::os::raw::c_uint>,
+     |     --------------------------------------------
+1818 |     nbytes_out: Option<&mut std::os::raw::c_uint>,
+     |     ---------------------------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+
+
+Please regenerate ALL functions in the same format:
+<FUNC i>...</FUNC i>
+DO NOT include markdown code fences like ```.
+Also, please fix the compilation errors.
+</FUNC i>

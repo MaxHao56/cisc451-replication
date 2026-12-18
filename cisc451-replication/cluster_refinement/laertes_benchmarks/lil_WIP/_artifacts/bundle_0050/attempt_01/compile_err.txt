@@ -1,0 +1,134 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_alloc_string` is private
+    --> main.rs:74:21
+     |
+74   | pub use crate::lil::lil_alloc_string;
+     |                     ^^^^^^^^^^^^^^^^ private function
+     |
+note: the function `lil_alloc_string` is defined here
+    --> lil.rs:2854:1
+     |
+2854 | fn lil_alloc_string(str: *const std::os::raw::c_char) -> lil_value_t {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> lil.rs:4067:29
+     |
+4067 |             buffer = malloc(size.wrapping_add(1)) as *mut std::os::raw::c_char;
+     |                      ------ ^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+     |                      |
+     |                      arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:11:8
+     |
+11   |     fn malloc(_: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+     |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+4067 |             buffer = malloc(size.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;
+     |                                                 ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:4071:17
+     |
+4068 |             fread(
+     |             ----- arguments to this function are incorrect
+...
+4071 |                 size,
+     |                 ^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> lil.rs:23:8
+     |
+23   |     fn fread(_: *mut std::os::raw::c_void, _: std::os::raw::c_ulong, _: std::os::raw::c_ulong,
+     |        ^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+4071 |                 size.try_into().unwrap(),
+     |                     ++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_read}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4873:23
+     |
+4873 |                    Some(fnc_read as
+     |  _______________________^
+4874 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4875 | |                                                _: *mut lil_value_t)
+4876 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+   --> main.rs:231:25
+    |
+231 |         buffer = malloc(size) as *mut std::os::raw::c_char;
+    |                  ------ ^^^^ expected `u64`, found `usize`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> main.rs:32:8
+    |
+32  |     fn malloc(_: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+231 |         buffer = malloc(size.try_into().unwrap()) as *mut std::os::raw::c_char;
+    |                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> main.rs:249:71
+    |
+249 |                 buffer = realloc(buffer as *mut std::os::raw::c_void, size) as *mut std::os::raw::c_char;
+    |                          -------                                      ^^^^ expected `u64`, found `usize`
+    |                          |
+    |                          arguments to this function are incorrect
+    |
+note: function defined here
+   --> main.rs:36:8
+    |
+36  |     fn realloc(_: *mut std::os::raw::c_void, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+249 |                 buffer = realloc(buffer as *mut std::os::raw::c_void, size.try_into().unwrap()) as *mut std::os::raw::c_char;
+    |                                                                           ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> main.rs:256:63
+    |
+256 |         buffer = realloc(buffer as *mut std::os::raw::c_void, len.wrapping_add(1)) as *mut std::os::raw::c_char;
+    |                  -------                                      ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> main.rs:36:8
+    |
+36  |     fn realloc(_: *mut std::os::raw::c_void, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+256 |         buffer = realloc(buffer as *mut std::os::raw::c_void, len.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;
+    |                                                                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> main.rs:281:18
+    |
+281 |             Some(fnc_readline),
+    |             ---- ^^^^^^^^^^^^ expected "C" fn, found "Rust" fn
+    |             |
+    |             arguments to this enum variant are incorrect
+    |
+    = note: expected fn pointer `unsafe extern "C" fn(_, u64, _) -> _`
+                  found fn item `fn(_, usize, _) -> _ {fnc_readline}`
+note: tuple variant defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:526:5
+    |
+526 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+Some errors have detailed explanations: E0308, E0603, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 8 previous errors
+

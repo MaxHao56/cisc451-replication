@@ -1,0 +1,17 @@
+{
+  "bundle": 98,
+  "attempt": 2,
+  "timestamp": "2026-02-09T06:25:33.185297",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:245:1: 262:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn hash_get_first(table: &Hash_table) -> Option<*mut libc::c_void> {\n    if table.n_entries == 0 {\n        return None;\n    }\n\n    let mut bucket = table.bucket;\n    let bucket_limit = table.bucket_limit;\n\n    while bucket < bucket_limit {\n        if !unsafe { (*bucket).data }.is_null() {\n            return Some(unsafe { (*bucket).data });\n        }\n        bucket = unsafe { bucket.offset(1) };\n    }\n\n    unsafe { abort() };\n    None // unreachable, but required for compilation\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

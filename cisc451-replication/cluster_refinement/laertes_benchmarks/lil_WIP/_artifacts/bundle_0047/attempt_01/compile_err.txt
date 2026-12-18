@@ -1,0 +1,43 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+   --> lil.rs:482:42
+    |
+482 |         let val: lil_value_t = calloc(1, std::mem::size_of::<_lil_value_t>()) as lil_value_t;
+    |                                ------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |                                |
+    |                                arguments to this function are incorrect
+    |
+note: function defined here
+   --> lil.rs:13:8
+    |
+13  |     fn calloc(_: std::os::raw::c_ulong, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+482 |         let val: lil_value_t = calloc(1, std::mem::size_of::<_lil_value_t>().try_into().unwrap()) as lil_value_t;
+    |                                                                             ++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_return}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4852:23
+     |
+4852 |                    Some(fnc_return as
+     |  _______________________^
+4853 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4854 | |                                                _: *mut lil_value_t)
+4855 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_result}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4857:23
+     |
+4857 |                    Some(fnc_result as
+     |  _______________________^
+4858 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4859 | |                                                _: *mut lil_value_t)
+4860 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

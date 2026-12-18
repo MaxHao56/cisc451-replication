@@ -1,0 +1,13 @@
+--- src/c_ctype.rs.old
++++ src/c_ctype.rs
+@@ -37,8 +37,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn c_isblank(mut c: libc::c_int) -> bool {
+-    return c == ' ' as i32 || c == '\t' as i32;
++pub fn c_isblank(c: i32) -> bool {
++    c == ' ' as i32 || c == '\t' as i32
+ }
+ #[no_mangle]
+ #[inline]

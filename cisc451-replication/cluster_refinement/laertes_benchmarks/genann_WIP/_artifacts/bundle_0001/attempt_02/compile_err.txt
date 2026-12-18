@@ -1,0 +1,40 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> genann.rs:202:55
+    |
+202 |         let ret: *mut genann = malloc((size as usize).try_into().unwrap()) as *mut genann;
+    |                                                       ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> genann.rs:207:102
+    |
+207 |         memcpy(ret as *mut std::os::raw::c_void, ann as *const std::os::raw::c_void, (size as usize).try_into().unwrap());
+    |                                                                                                      ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

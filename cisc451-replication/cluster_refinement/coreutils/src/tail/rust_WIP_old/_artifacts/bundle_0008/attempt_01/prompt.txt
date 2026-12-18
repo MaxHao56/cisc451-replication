@@ -1,0 +1,18 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn iopoll(
+    mut fdin: libc::c_int,
+    mut fdout: libc::c_int,
+    mut block: bool,
+) -> libc::c_int {
+    return iopoll_internal(fdin, fdout, block, 1 as libc::c_int != 0);
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

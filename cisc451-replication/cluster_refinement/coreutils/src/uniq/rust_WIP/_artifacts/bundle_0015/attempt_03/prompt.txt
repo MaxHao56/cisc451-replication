@@ -1,0 +1,50 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn skip_buf_matching(
+    mut buf: *const libc::c_char,
+    mut lim: *const libc::c_char,
+    mut predicate: Option::<unsafe extern "C" fn(mcel_t) -> bool>,
+    mut ok: bool,
+) -> *mut libc::c_char {
+    let mut s: *const libc::c_char = buf;
+    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };
+    while s < lim
+        && {
+            g = mcel_scan(s, lim);
+            predicate.expect("non-null function pointer")(g) as libc::c_int
+                == ok as libc::c_int
+        }
+    {
+        s = s.offset(g.len as libc::c_int as isize);
+    }
+    return s as *mut libc::c_char;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn strict_posix2() -> bool {
+    let mut posix_ver: libc::c_int = posix2_version();
+    return 200112 as libc::c_int <= posix_ver && posix_ver < 200809 as libc::c_int;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn swap_lines(
+    mut a: *mut *mut linebuffer,
+    mut b: *mut *mut linebuffer,
+) {
+    let mut tmp: *mut linebuffer = *a;
+    *a = *b;
+    *b = tmp;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

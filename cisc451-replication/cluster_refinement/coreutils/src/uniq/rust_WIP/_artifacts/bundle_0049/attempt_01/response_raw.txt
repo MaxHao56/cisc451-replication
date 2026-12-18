@@ -1,0 +1,85 @@
+<FUNC 1>
+pub fn initbuffer(linebuffer: &mut linebuffer) {
+    unsafe {
+        std::ptr::write_bytes(
+            linebuffer,
+            0,
+            std::mem::size_of::<linebuffer>(),
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn readlinebuffer_delim(
+    linebuffer: &mut linebuffer,
+    stream: *mut FILE,
+    delimiter: libc::c_char,
+) -> Option<&mut linebuffer> {
+    let mut c: libc::c_int = 0;
+    let mut buffer: *mut libc::c_char = linebuffer.buffer;
+    let mut p: *mut libc::c_char = linebuffer.buffer;
+    let mut end: *mut libc::c_char = unsafe { buffer.offset(linebuffer.size as isize) };
+
+    if unsafe { feof_unlocked(stream) != 0 } {
+        return None;
+    }
+
+    loop {
+        c = unsafe { getc_unlocked(stream) };
+        if c == -1 {
+            if p == buffer || unsafe { ferror_unlocked(stream) != 0 } {
+                return None;
+            }
+            unsafe {
+                if *p.offset(-1) as libc::c_int == delimiter as libc::c_int {
+                    break;
+                }
+            }
+            c = delimiter as libc::c_int;
+        }
+
+        if p == end {
+            let mut oldsize: idx_t = linebuffer.size;
+            let mut size = linebuffer.size;
+            let buffer_ptr = linebuffer.buffer as *mut libc::c_void;
+            let new_buffer = unsafe {
+                xpalloc(
+                    buffer_ptr,
+                    &mut size,
+                    1 as libc::c_int as idx_t,
+                    -(1 as libc::c_int) as ptrdiff_t,
+                    1 as libc::c_int as idx_t,
+                ) as *mut libc::c_char
+            };
+            linebuffer.size = size;
+            buffer = new_buffer;
+            linebuffer.buffer = buffer;
+            p = unsafe { buffer.offset(oldsize as isize) };
+            end = unsafe { buffer.offset(linebuffer.size as isize) };
+        }
+
+        unsafe {
+            *p = c as libc::c_char;
+            p = p.offset(1);
+        }
+
+        if c != delimiter as libc::c_int {
+            continue;
+        }
+        break;
+    }
+
+    linebuffer.length = unsafe { p.offset_from(buffer) } as libc::c_long;
+    Some(linebuffer)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn readlinebuffer(
+    linebuffer: &mut linebuffer,
+    stream: *mut FILE,
+) -> Option<&mut linebuffer> {
+    readlinebuffer_delim(linebuffer, stream, '\n' as i32 as libc::c_char)
+}
+</FUNC 3>

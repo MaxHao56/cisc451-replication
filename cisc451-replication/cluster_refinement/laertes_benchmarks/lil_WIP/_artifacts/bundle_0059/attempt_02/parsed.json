@@ -1,0 +1,17 @@
+{
+  "bundle": 59,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:05:03.157511",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3585:1: 3597:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_downeval(mut lil: *mut lil_t, mut argc: usize,\n                                  mut argv: *mut lil_value_t) -> lil_value_t {\n    let mut r: lil_value_t = std::ptr::null_mut();\n    let mut upenv: lil_env_t = unsafe { (*lil).env };\n    let mut downenv: lil_env_t = unsafe { (*lil).downenv };\n    if downenv.is_null() { return fnc_eval(lil, argc.try_into().unwrap(), argv) }\n    unsafe { (*lil).downenv = std::ptr::null_mut() };\n    unsafe { (*lil).env = downenv };\n    r = fnc_eval(lil, argc.try_into().unwrap(), argv);\n    unsafe { (*lil).downenv = downenv };\n    unsafe { (*lil).env = upenv };\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

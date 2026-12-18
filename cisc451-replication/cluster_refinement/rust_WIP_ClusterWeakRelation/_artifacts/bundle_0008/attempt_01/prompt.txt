@@ -1,0 +1,35 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_style_mem(
+    mut s: quoting_style,
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *mut libc::c_char {
+    return quotearg_n_style_mem(0 as libc::c_int, s, arg, argsize);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quotearg_custom_mem(
+    mut left_quote: *const libc::c_char,
+    mut right_quote: *const libc::c_char,
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *mut libc::c_char {
+    return quotearg_n_custom_mem(
+        0 as libc::c_int,
+        left_quote,
+        right_quote,
+        arg,
+        argsize,
+    );
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

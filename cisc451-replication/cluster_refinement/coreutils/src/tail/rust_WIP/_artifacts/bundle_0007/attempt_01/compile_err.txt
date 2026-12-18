@@ -1,0 +1,27 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:913:28
+    |
+913 |     check_nonnull(unsafe { calloc(n, s) })
+    |                            ^^^^^^ -  - expected `u64`, found `usize`
+    |                                   |
+    |                                   expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/xmalloc.rs:4:8
+    |
+4   |     fn calloc(_: libc::c_ulong, _: libc::c_ulong) -> *mut libc::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+913 |     check_nonnull(unsafe { calloc(n.try_into().unwrap(), s) })
+    |                                    ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+913 |     check_nonnull(unsafe { calloc(n, s.try_into().unwrap()) })
+    |                                       ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

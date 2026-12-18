@@ -1,0 +1,779 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -2936,7 +2936,7 @@
+         __assert_fail(
+             b"n && k <= n\0" as *const u8 as *const libc::c_char,
+             b"split.c\0" as *const u8 as *const libc::c_char,
+-            880 as libc::c_int as libc::c_uint,
++            880,
+             (*::core::mem::transmute::<
+                 &[u8; 74],
+                 &[libc::c_char; 74],
+@@ -2951,7 +2951,7 @@
+             __assert_fail(
+                 b"n && k <= n\0" as *const u8 as *const libc::c_char,
+                 b"split.c\0" as *const u8 as *const libc::c_char,
+-                880 as libc::c_int as libc::c_uint,
++                880,
+                 (*::core::mem::transmute::<
+                     &[u8; 74],
+                     &[libc::c_char; 74],
+@@ -2964,22 +2964,21 @@
+     };
+     let mut rem_bytes: intmax_t = file_size % n;
+     let mut chunk_size: off_t = file_size / n;
+-    let mut chunk_no: intmax_t = 1 as libc::c_int as intmax_t;
++    let mut chunk_no: intmax_t = 1;
+     let mut chunk_end: off_t = chunk_size
+-        + ((0 as libc::c_int as libc::c_long) < rem_bytes) as libc::c_int
+-            as libc::c_long;
+-    let mut n_written: off_t = 0 as libc::c_int as off_t;
+-    let mut new_file_flag: bool = 1 as libc::c_int != 0;
+-    let mut chunk_truncated: bool = 0 as libc::c_int != 0;
+-    if k > 1 as libc::c_int as libc::c_long
+-        && (0 as libc::c_int as libc::c_long) < file_size
++        + ((0 as libc::c_long) < rem_bytes) as libc::c_int as libc::c_long;
++    let mut n_written: off_t = 0;
++    let mut new_file_flag: bool = true;
++    let mut chunk_truncated: bool = false;
++    if k > 1
++        && (0 as libc::c_long) < file_size
+     {
+-        let mut start: off_t = (k - 1 as libc::c_int as libc::c_long) * chunk_size
+-            + (if (k - 1 as libc::c_int as libc::c_long) < rem_bytes {
+-                k - 1 as libc::c_int as libc::c_long
++        let mut start: off_t = (k - 1) * chunk_size
++            + (if (k - 1) < rem_bytes {
++                k - 1
+             } else {
+                 rem_bytes
+-            }) - 1 as libc::c_int as libc::c_long;
++            }) - 1;
+         if start < initial_read {
+             memmove(
+                 buf as *mut libc::c_void,
+@@ -2989,76 +2988,74 @@
+             initial_read -= start;
+         } else {
+             if initial_read < start
+-                && lseek(0 as libc::c_int, start - initial_read, 1 as libc::c_int)
+-                    < 0 as libc::c_int as libc::c_long
++                && lseek(0, start - initial_read, 1)
++                    < 0
+             {
+                 if 0 != 0 {
+                     error(
+-                        1 as libc::c_int,
++                        1,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             infile,
+                         ),
+                     );
+-                    if 1 as libc::c_int != 0 as libc::c_int {
++                    if 1 != 0 {
+                         unreachable!();
+-                    } else {};
++                    }
+                 } else {
+                     ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
++                        let __errstatus: libc::c_int = 1;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+                             b"%s\0" as *const u8 as *const libc::c_char,
+                             quotearg_n_style_colon(
+-                                0 as libc::c_int,
++                                0,
+                                 shell_escape_quoting_style,
+                                 infile,
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                     ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
++                        let __errstatus: libc::c_int = 1;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+                             b"%s\0" as *const u8 as *const libc::c_char,
+                             quotearg_n_style_colon(
+-                                0 as libc::c_int,
++                                0,
+                                 shell_escape_quoting_style,
+                                 infile,
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                 };
+             }
+-            initial_read = -(1 as libc::c_int) as ssize_t;
++            initial_read = -1;
+         }
+         n_written = start;
+-        chunk_no = k - 1 as libc::c_int as libc::c_long;
+-        chunk_end = start + 1 as libc::c_int as libc::c_long;
++        chunk_no = k - 1;
++        chunk_end = start + 1;
+     }
+     while n_written < file_size {
+         let mut bp: *mut libc::c_char = buf;
+-        let mut eob: *mut libc::c_char = 0 as *mut libc::c_char;
++        let mut eob: *mut libc::c_char = std::ptr::null_mut();
+         let mut n_read: ssize_t = 0;
+-        if 0 as libc::c_int as libc::c_long <= initial_read {
++        if 0 <= initial_read {
+             n_read = initial_read;
+-            initial_read = -(1 as libc::c_int) as ssize_t;
++            initial_read = -1;
+         } else {
+             n_read = read(
+-                0 as libc::c_int,
++                0,
+                 buf as *mut libc::c_void,
+                 (if bufsize < file_size - n_written {
+                     bufsize
+@@ -3066,83 +3063,80 @@
+                     file_size - n_written
+                 }) as size_t,
+             );
+-            if n_read < 0 as libc::c_int as libc::c_long {
++            if n_read < 0 {
+                 if 0 != 0 {
+                     error(
+-                        1 as libc::c_int,
++                        1,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             infile,
+                         ),
+                     );
+-                    if 1 as libc::c_int != 0 as libc::c_int {
++                    if 1 != 0 {
+                         unreachable!();
+-                    } else {};
++                    }
+                 } else {
+                     ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
++                        let __errstatus: libc::c_int = 1;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+                             b"%s\0" as *const u8 as *const libc::c_char,
+                             quotearg_n_style_colon(
+-                                0 as libc::c_int,
++                                0,
+                                 shell_escape_quoting_style,
+                                 infile,
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                     ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
++                        let __errstatus: libc::c_int = 1;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+                             b"%s\0" as *const u8 as *const libc::c_char,
+                             quotearg_n_style_colon(
+-                                0 as libc::c_int,
++                                0,
+                                 shell_escape_quoting_style,
+                                 infile,
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                 };
+             }
+         }
+-        if n_read == 0 as libc::c_int as libc::c_long {
++        if n_read == 0 {
+             break;
+         }
+-        chunk_truncated = 0 as libc::c_int != 0;
++        chunk_truncated = false;
+         eob = buf.offset(n_read as isize);
+         while bp != eob {
+             let mut to_write: idx_t = 0;
+-            let mut next: bool = 0 as libc::c_int != 0;
++            let mut next: bool = false;
+             let mut skip: off_t = if n_read
+-                < (if 0 as libc::c_int as libc::c_long
+-                    > chunk_end - 1 as libc::c_int as libc::c_long - n_written
++                < (if 0 > chunk_end - 1 - n_written
+                 {
+-                    0 as libc::c_int as libc::c_long
++                    0
+                 } else {
+-                    chunk_end - 1 as libc::c_int as libc::c_long - n_written
++                    chunk_end - 1 - n_written
+                 })
+             {
+                 n_read
+-            } else if 0 as libc::c_int as libc::c_long
+-                > chunk_end - 1 as libc::c_int as libc::c_long - n_written
++            } else if 0
++                > chunk_end - 1 - n_written
+             {
+-                0 as libc::c_int as libc::c_long
++                0
+             } else {
+-                chunk_end - 1 as libc::c_int as libc::c_long - n_written
++                chunk_end - 1 - n_written
+             };
+             let mut bp_out: *mut libc::c_char = memchr(
+                 bp.offset(skip as isize) as *const libc::c_void,
+@@ -3151,15 +3145,14 @@
+             ) as *mut libc::c_char;
+             if !bp_out.is_null() {
+                 bp_out = bp_out.offset(1);
+-                bp_out;
+-                next = 1 as libc::c_int != 0;
++                next = true;
+             } else {
+                 bp_out = eob;
+             }
+-            to_write = bp_out.offset_from(bp) as libc::c_long;
++            to_write = bp_out.offset_from(bp) as libc::c_long as idx_t;
+             if k == chunk_no {
+                 if full_write(
+-                    1 as libc::c_int,
++                    1,
+                     bp as *const libc::c_void,
+                     to_write as size_t,
+                 ) != to_write as libc::c_ulong
+@@ -3169,13 +3162,13 @@
+             } else if k == 0 {
+                 cwrite(new_file_flag, bp, to_write);
+             }
+-            n_written += to_write;
++            n_written += to_write as off_t;
+             bp = bp.offset(to_write as isize);
+-            n_read -= to_write;
++            n_read -= to_write as ssize_t;
+             new_file_flag = next;
+-            while next as libc::c_int != 0 || chunk_end <= n_written {
++            while next || chunk_end <= n_written {
+                 if !next && bp == eob {
+-                    chunk_truncated = 1 as libc::c_int != 0;
++                    chunk_truncated = true;
+                     break;
+                 } else {
+                     if k == chunk_no {
+@@ -3185,17 +3178,16 @@
+                         += chunk_size
+                             + (chunk_no < rem_bytes) as libc::c_int as libc::c_long;
+                     chunk_no += 1;
+-                    chunk_no;
+                     if chunk_end <= n_written {
+                         if k == 0 {
+                             cwrite(
+-                                1 as libc::c_int != 0,
+-                                0 as *const libc::c_char,
+-                                0 as libc::c_int as idx_t,
++                                true,
++                                std::ptr::null(),
++                                0,
+                             );
+                         }
+                     } else {
+-                        next = 0 as libc::c_int != 0;
++                        next = false;
+                     }
+                 }
+             }
+@@ -3203,7 +3195,6 @@
+     }
+     if chunk_truncated {
+         chunk_no += 1;
+-        chunk_no;
+     }
+     if k == 0 {
+         loop {
+@@ -3213,9 +3204,9 @@
+                 break;
+             }
+             cwrite(
+-                1 as libc::c_int != 0,
+-                0 as *const libc::c_char,
+-                0 as libc::c_int as idx_t,
++                true,
++                std::ptr::null(),
++                0,
+             );
+         }
+     }
+@@ -3724,14 +3715,14 @@
+     mut bufsize: idx_t,
+     mut filesp: *mut *mut of_t,
+ ) {
+-    let mut wrapped: bool = 0 as libc::c_int != 0;
+-    let mut wrote: bool = 0 as libc::c_int != 0;
++    let mut wrapped: bool = false;
++    let mut wrote: bool = false;
+     let mut file_limit: bool = false;
+     let mut i_file: idx_t = 0;
+-    let mut files: *mut of_t = 0 as *mut of_t;
++    let mut files: *mut of_t = std::ptr::null_mut();
+     let mut line_no: intmax_t = 0;
+     if k != 0 {
+-        line_no = 1 as libc::c_int as intmax_t;
++        line_no = 1;
+     } else {
+         if (9223372036854775807 as libc::c_long) < n {
+             xalloc_die();
+@@ -3739,87 +3730,82 @@
+         *filesp = xinmalloc(n, ::core::mem::size_of::<of_t>() as libc::c_ulong as idx_t)
+             as *mut of_t;
+         files = *filesp;
+-        i_file = 0 as libc::c_int as idx_t;
++        i_file = 0;
+         while i_file < n {
+             next_file_name();
+-            let ref mut fresh20 = (*files.offset(i_file as isize)).of_name;
+-            *fresh20 = xstrdup(outfile);
++            (*files.offset(i_file as isize)).of_name = xstrdup(outfile);
+             (*files.offset(i_file as isize)).ofd = OFD_NEW as libc::c_int;
+-            let ref mut fresh21 = (*files.offset(i_file as isize)).ofile;
+-            *fresh21 = 0 as *mut FILE;
+-            (*files.offset(i_file as isize)).opid = 0 as libc::c_int;
++            (*files.offset(i_file as isize)).ofile = std::ptr::null_mut();
++            (*files.offset(i_file as isize)).opid = 0;
+             i_file += 1;
+-            i_file;
+-        }
+-        i_file = 0 as libc::c_int as idx_t;
+-        file_limit = 0 as libc::c_int != 0;
++        }
++        i_file = 0;
++        file_limit = false;
+     }
+     's_76: loop {
+         let mut bp: *mut libc::c_char = buf;
+-        let mut eob: *mut libc::c_char = 0 as *mut libc::c_char;
++        let mut eob: *mut libc::c_char = std::ptr::null_mut();
+         let mut n_read: ssize_t = read(
+-            0 as libc::c_int,
++            0,
+             buf as *mut libc::c_void,
+             bufsize as size_t,
+         );
+-        if n_read < 0 as libc::c_int as libc::c_long {
++        if n_read < 0 {
+             if 0 != 0 {
+                 error(
+-                    1 as libc::c_int,
++                    1,
+                     *__errno_location(),
+                     b"%s\0" as *const u8 as *const libc::c_char,
+                     quotearg_n_style_colon(
+-                        0 as libc::c_int,
++                        0,
+                         shell_escape_quoting_style,
+                         infile,
+                     ),
+                 );
+-                if 1 as libc::c_int != 0 as libc::c_int {
++                if 1 != 0 {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+                 ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
++                    let __errstatus: libc::c_int = 1;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             infile,
+                         ),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+                 ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
++                    let __errstatus: libc::c_int = 1;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+                         b"%s\0" as *const u8 as *const libc::c_char,
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             infile,
+                         ),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+             };
+-        } else if n_read == 0 as libc::c_int as libc::c_long {
++        } else if n_read == 0 {
+             break;
+         }
+         eob = buf.offset(n_read as isize);
+         while bp != eob {
+             let mut to_write: idx_t = 0;
+-            let mut next: bool = 0 as libc::c_int != 0;
++            let mut next: bool = false;
+             let mut bp_out: *mut libc::c_char = memchr(
+                 bp as *const libc::c_void,
+                 eolchar,
+@@ -3827,16 +3813,15 @@
+             ) as *mut libc::c_char;
+             if !bp_out.is_null() {
+                 bp_out = bp_out.offset(1);
+-                bp_out;
+-                next = 1 as libc::c_int != 0;
++                next = true;
+             } else {
+                 bp_out = eob;
+             }
+-            to_write = bp_out.offset_from(bp) as libc::c_long;
++            to_write = bp_out.offset_from(bp) as libc::c_long as idx_t;
+             if k != 0 {
+-                if line_no == k && unbuffered as libc::c_int != 0 {
++                if line_no == k && unbuffered != 0 {
+                     if full_write(
+-                        1 as libc::c_int,
++                        1,
+                         bp as *const libc::c_void,
+                         to_write as size_t,
+                     ) != to_write as libc::c_ulong
+@@ -3847,22 +3832,21 @@
+                     && fwrite_unlocked(
+                         bp as *const libc::c_void,
+                         to_write as size_t,
+-                        1 as libc::c_int as size_t,
++                        1,
+                         stdout,
+-                    ) != 1 as libc::c_int as libc::c_ulong
++                    ) != 1
+                 {
+                     write_error();
+                 }
+                 if next {
+                     line_no = if line_no == n {
+-                        1 as libc::c_int as libc::c_long
++                        1
+                     } else {
+-                        line_no + 1 as libc::c_int as libc::c_long
++                        line_no + 1
+                     };
+                 }
+             } else {
+-                file_limit = (file_limit as libc::c_int
+-                    | ofile_open(files, i_file, n) as libc::c_int) != 0;
++                file_limit = (file_limit as libc::c_int | ofile_open(files, i_file, n) as libc::c_int) != 0;
+                 if unbuffered {
+                     if full_write(
+                         (*files.offset(i_file as isize)).ofd,
+@@ -3872,201 +3856,193 @@
+                     {
+                         if 0 != 0 {
+                             error(
+-                                1 as libc::c_int,
++                                1,
+                                 *__errno_location(),
+                                 b"%s\0" as *const u8 as *const libc::c_char,
+                                 quotearg_n_style_colon(
+-                                    0 as libc::c_int,
++                                    0,
+                                     shell_escape_quoting_style,
+                                     (*files.offset(i_file as isize)).of_name,
+                                 ),
+                             );
+-                            if 1 as libc::c_int != 0 as libc::c_int {
++                            if 1 != 0 {
+                                 unreachable!();
+-                            } else {};
++                            }
+                         } else {
+                             ({
+-                                let __errstatus: libc::c_int = 1 as libc::c_int;
++                                let __errstatus: libc::c_int = 1;
+                                 error(
+                                     __errstatus,
+                                     *__errno_location(),
+                                     b"%s\0" as *const u8 as *const libc::c_char,
+                                     quotearg_n_style_colon(
+-                                        0 as libc::c_int,
++                                        0,
+                                         shell_escape_quoting_style,
+                                         (*files.offset(i_file as isize)).of_name,
+                                     ),
+                                 );
+-                                if __errstatus != 0 as libc::c_int {
++                                if __errstatus != 0 {
+                                     unreachable!();
+-                                } else {};
+-                                
++                                }
+                             });
+                             ({
+-                                let __errstatus: libc::c_int = 1 as libc::c_int;
++                                let __errstatus: libc::c_int = 1;
+                                 error(
+                                     __errstatus,
+                                     *__errno_location(),
+                                     b"%s\0" as *const u8 as *const libc::c_char,
+                                     quotearg_n_style_colon(
+-                                        0 as libc::c_int,
++                                        0,
+                                         shell_escape_quoting_style,
+                                         (*files.offset(i_file as isize)).of_name,
+                                     ),
+                                 );
+-                                if __errstatus != 0 as libc::c_int {
++                                if __errstatus != 0 {
+                                     unreachable!();
+-                                } else {};
+-                                
++                                }
+                             });
+                         };
+                     }
+                 } else if fwrite_unlocked(
+                     bp as *const libc::c_void,
+                     to_write as size_t,
+-                    1 as libc::c_int as size_t,
++                    1,
+                     (*files.offset(i_file as isize)).ofile,
+-                ) != 1 as libc::c_int as libc::c_ulong && !ignorable(*__errno_location())
++                ) != 1 && !ignorable(*__errno_location())
+                 {
+                     if 0 != 0 {
+                         error(
+-                            1 as libc::c_int,
++                            1,
+                             *__errno_location(),
+                             b"%s\0" as *const u8 as *const libc::c_char,
+                             quotearg_n_style_colon(
+-                                0 as libc::c_int,
++                                0,
+                                 shell_escape_quoting_style,
+                                 (*files.offset(i_file as isize)).of_name,
+                             ),
+                         );
+-                        if 1 as libc::c_int != 0 as libc::c_int {
++                        if 1 != 0 {
+                             unreachable!();
+-                        } else {};
++                        }
+                     } else {
+                         ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
++                            let __errstatus: libc::c_int = 1;
+                             error(
+                                 __errstatus,
+                                 *__errno_location(),
+                                 b"%s\0" as *const u8 as *const libc::c_char,
+                                 quotearg_n_style_colon(
+-                                    0 as libc::c_int,
++                                    0,
+                                     shell_escape_quoting_style,
+                                     (*files.offset(i_file as isize)).of_name,
+                                 ),
+                             );
+-                            if __errstatus != 0 as libc::c_int {
++                            if __errstatus != 0 {
+                                 unreachable!();
+-                            } else {};
+-                            
++                            }
+                         });
+                         ({
+-                            let __errstatus: libc::c_int = 1 as libc::c_int;
++                            let __errstatus: libc::c_int = 1;
+                             error(
+                                 __errstatus,
+                                 *__errno_location(),
+                                 b"%s\0" as *const u8 as *const libc::c_char,
+                                 quotearg_n_style_colon(
+-                                    0 as libc::c_int,
++                                    0,
+                                     shell_escape_quoting_style,
+                                     (*files.offset(i_file as isize)).of_name,
+                                 ),
+                             );
+-                            if __errstatus != 0 as libc::c_int {
++                            if __errstatus != 0 {
+                                 unreachable!();
+-                            } else {};
+-                            
++                            }
+                         });
+                     };
+                 }
+                 if !ignorable(*__errno_location()) {
+-                    wrote = 1 as libc::c_int != 0;
++                    wrote = true;
+                 }
+                 if file_limit {
+                     if rpl_fclose((*files.offset(i_file as isize)).ofile)
+-                        != 0 as libc::c_int
++                        != 0
+                     {
+                         if 0 != 0 {
+                             error(
+-                                1 as libc::c_int,
++                                1,
+                                 *__errno_location(),
+                                 b"%s\0" as *const u8 as *const libc::c_char,
+                                 quotearg_n_style_colon(
+-                                    0 as libc::c_int,
++                                    0,
+                                     shell_escape_quoting_style,
+                                     (*files.offset(i_file as isize)).of_name,
+                                 ),
+                             );
+-                            if 1 as libc::c_int != 0 as libc::c_int {
++                            if 1 != 0 {
+                                 unreachable!();
+-                            } else {};
++                            }
+                         } else {
+                             ({
+-                                let __errstatus: libc::c_int = 1 as libc::c_int;
++                                let __errstatus: libc::c_int = 1;
+                                 error(
+                                     __errstatus,
+                                     *__errno_location(),
+                                     b"%s\0" as *const u8 as *const libc::c_char,
+                                     quotearg_n_style_colon(
+-                                        0 as libc::c_int,
++                                        0,
+                                         shell_escape_quoting_style,
+                                         (*files.offset(i_file as isize)).of_name,
+                                     ),
+                                 );
+-                                if __errstatus != 0 as libc::c_int {
++                                if __errstatus != 0 {
+                                     unreachable!();
+-                                } else {};
+-                                
++                                }
+                             });
+                             ({
+-                                let __errstatus: libc::c_int = 1 as libc::c_int;
++                                let __errstatus: libc::c_int = 1;
+                                 error(
+                                     __errstatus,
+                                     *__errno_location(),
+                                     b"%s\0" as *const u8 as *const libc::c_char,
+                                     quotearg_n_style_colon(
+-                                        0 as libc::c_int,
++                                        0,
+                                         shell_escape_quoting_style,
+                                         (*files.offset(i_file as isize)).of_name,
+                                     ),
+                                 );
+-                                if __errstatus != 0 as libc::c_int {
++                                if __errstatus != 0 {
+                                     unreachable!();
+-                                } else {};
+-                                
++                                }
+                             });
+                         };
+                     }
+-                    let ref mut fresh22 = (*files.offset(i_file as isize)).ofile;
+-                    *fresh22 = 0 as *mut FILE;
++                    (*files.offset(i_file as isize)).ofile = std::ptr::null_mut();
+                     (*files.offset(i_file as isize)).ofd = OFD_APPEND as libc::c_int;
+                 }
+-                if next as libc::c_int != 0
++                if next
+                     && {
+                         i_file += 1;
+                         i_file == n
+                     }
+                 {
+-                    wrapped = 1 as libc::c_int != 0;
++                    wrapped = true;
+                     if !wrote {
+                         break 's_76;
+                     }
+-                    wrote = 0 as libc::c_int != 0;
+-                    i_file = 0 as libc::c_int as idx_t;
++                    wrote = false;
++                    i_file = 0;
+                 }
+             }
+             bp = bp_out;
+         }
+     }
+     if k == 0 {
+-        let mut ceiling: idx_t = if wrapped as libc::c_int != 0 { n } else { i_file };
+-        i_file = 0 as libc::c_int as idx_t;
++        let ceiling: idx_t = if wrapped { n } else { i_file };
++        i_file = 0;
+         while i_file < n {
+             if i_file >= ceiling && !elide_empty_files {
+-                file_limit = (file_limit as libc::c_int
+-                    | ofile_open(files, i_file, n) as libc::c_int) != 0;
+-            }
+-            if (*files.offset(i_file as isize)).ofd >= 0 as libc::c_int {
++                file_limit = (file_limit as libc::c_int | ofile_open(files, i_file, n) as libc::c_int) != 0;
++            }
++            if (*files.offset(i_file as isize)).ofd >= 0 {
+                 closeout(
+                     (*files.offset(i_file as isize)).ofile,
+                     (*files.offset(i_file as isize)).ofd,
+@@ -4076,7 +4052,6 @@
+             }
+             (*files.offset(i_file as isize)).ofd = OFD_APPEND as libc::c_int;
+             i_file += 1;
+-            i_file;
+         }
+     }
+ }

@@ -1,0 +1,17 @@
+{
+  "bundle": 28,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:20:21.695542",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1221:1: 1227:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_alloc(\n    arg: *const libc::c_char,\n    argsize: size_t,\n    o: *const quoting_options,\n) -> *mut libc::c_char {\n    quotearg_alloc_mem(arg, argsize, 0 as *mut size_t, o)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

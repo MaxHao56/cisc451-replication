@@ -1,0 +1,1155 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:615:17
+    |
+615 |     let first = genann_init(1000, 5, 50, 10);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:618:5
+    |
+618 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:620:9
+    |
+620 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:621:9
+    |
+621 | /         printf(
+622 | |             b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+623 | |             b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+624 | |             229,
+625 | |             unsafe { (*first).inputs },
+626 | |             unsafe { (*second).inputs },
+627 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:630:5
+    |
+630 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:632:9
+    |
+632 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:633:9
+    |
+633 | /         printf(
+634 | |             b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+635 | |             b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+636 | |             230,
+637 | |             unsafe { (*first).hidden_layers },
+638 | |             unsafe { (*second).hidden_layers },
+639 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:642:5
+    |
+642 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:644:9
+    |
+644 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:645:9
+    |
+645 | /         printf(
+646 | |             b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+647 | |             b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+648 | |             231,
+649 | |             unsafe { (*first).hidden },
+650 | |             unsafe { (*second).hidden },
+651 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:654:5
+    |
+654 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:656:9
+    |
+656 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:657:9
+    |
+657 | /         printf(
+658 | |             b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+659 | |             b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+660 | |             232,
+661 | |             unsafe { (*first).outputs },
+662 | |             unsafe { (*second).outputs },
+663 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:666:5
+    |
+666 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:668:9
+    |
+668 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:669:9
+    |
+669 | /         printf(
+670 | |             b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+671 | |             b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+672 | |             233,
+673 | |             unsafe { (*first).total_weights },
+674 | |             unsafe { (*second).total_weights },
+675 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:680:9
+    |
+680 |         ltests += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:682:13
+    |
+682 |             lfails += 1;
+    |             ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:683:13
+    |
+683 | /             printf(
+684 | |                 b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+685 | |                 b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+686 | |                 237,
+687 | |                 unsafe { *(*first).weight.offset(i as isize) },
+688 | |                 unsafe { *(*second).weight.offset(i as isize) },
+689 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:694:5
+    |
+694 |     genann_free(first);
+    |     ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:695:5
+    |
+695 |     genann_free(second);
+    |     ^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:703:9
+    |
+703 |         ltests += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:704:13
+    |
+704 |         if (genann_act_sigmoid(i) - genann_act_sigmoid_cached(i)).abs() > 0.001 {
+    |             ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:704:37
+    |
+704 |         if (genann_act_sigmoid(i) - genann_act_sigmoid_cached(i)).abs() > 0.001 {
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:705:13
+    |
+705 |             lfails += 1;
+    |             ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:710:17
+    |
+710 |                 genann_act_sigmoid(i),
+    |                 ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:711:17
+    |
+711 |                 genann_act_sigmoid_cached(i),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:706:13
+    |
+706 | /             printf(
+707 | |                 b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+708 | |                 b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+709 | |                 251,
+710 | |                 genann_act_sigmoid(i),
+711 | |                 genann_act_sigmoid_cached(i),
+712 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:718:5
+    |
+718 | /     printf(
+719 | |         b"GENANN TEST SUITE\n\x00" as *const u8 as *const std::os::raw::c_char,
+720 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:721:5
+    |
+721 |     srand(100 as u32);
+    |     ^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:722:14
+    |
+722 |     let ts = ltests;
+    |              ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:723:14
+    |
+723 |     let fs = lfails;
+    |              ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:724:17
+    |
+724 |     let start = clock();
+    |                 ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:725:5
+    |
+725 | /     printf(
+726 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+727 | |         b"basic\x00" as *const u8 as *const std::os::raw::c_char,
+728 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:729:5
+    |
+729 |     basic();
+    |     ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:733:9
+    |
+733 |         ltests - ts - (lfails - fs),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:733:24
+    |
+733 |         ltests - ts - (lfails - fs),
+    |                        ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:734:9
+    |
+734 |         lfails - fs,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:735:9
+    |
+735 |         clock().wrapping_sub(start).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:730:5
+    |
+730 | /     printf(
+731 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+732 | |             *const std::os::raw::c_char,
+733 | |         ltests - ts - (lfails - fs),
+734 | |         lfails - fs,
+735 | |         clock().wrapping_sub(start).wrapping_mul(1000).wrapping_div(1000000) as i32,
+736 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:737:16
+    |
+737 |     let ts_0 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:738:16
+    |
+738 |     let fs_0 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:739:19
+    |
+739 |     let start_0 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:740:5
+    |
+740 | /     printf(
+741 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+742 | |         b"xor\x00" as *const u8 as *const std::os::raw::c_char,
+743 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:744:5
+    |
+744 |     xor();
+    |     ^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:748:9
+    |
+748 |         ltests - ts_0 - (lfails - fs_0),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:748:26
+    |
+748 |         ltests - ts_0 - (lfails - fs_0),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:749:9
+    |
+749 |         lfails - fs_0,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:750:9
+    |
+750 |         clock().wrapping_sub(start_0).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:745:5
+    |
+745 | /     printf(
+746 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+747 | |             *const std::os::raw::c_char,
+748 | |         ltests - ts_0 - (lfails - fs_0),
+749 | |         lfails - fs_0,
+750 | |         clock().wrapping_sub(start_0).wrapping_mul(1000).wrapping_div(1000000) as i32,
+751 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:752:16
+    |
+752 |     let ts_1 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:753:16
+    |
+753 |     let fs_1 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:754:19
+    |
+754 |     let start_1 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:755:5
+    |
+755 | /     printf(
+756 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+757 | |         b"backprop\x00" as *const u8 as *const std::os::raw::c_char,
+758 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:759:5
+    |
+759 |     backprop();
+    |     ^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:763:9
+    |
+763 |         ltests - ts_1 - (lfails - fs_1),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:763:26
+    |
+763 |         ltests - ts_1 - (lfails - fs_1),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:764:9
+    |
+764 |         lfails - fs_1,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:765:9
+    |
+765 |         clock().wrapping_sub(start_1).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:760:5
+    |
+760 | /     printf(
+761 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+762 | |             *const std::os::raw::c_char,
+763 | |         ltests - ts_1 - (lfails - fs_1),
+764 | |         lfails - fs_1,
+765 | |         clock().wrapping_sub(start_1).wrapping_mul(1000).wrapping_div(1000000) as i32,
+766 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:767:16
+    |
+767 |     let ts_2 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:768:16
+    |
+768 |     let fs_2 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:769:19
+    |
+769 |     let start_2 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:770:5
+    |
+770 | /     printf(
+771 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+772 | |         b"train and\x00" as *const u8 as *const std::os::raw::c_char,
+773 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:774:5
+    |
+774 |     train_and();
+    |     ^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:778:9
+    |
+778 |         ltests - ts_2 - (lfails - fs_2),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:778:26
+    |
+778 |         ltests - ts_2 - (lfails - fs_2),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:779:9
+    |
+779 |         lfails - fs_2,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:780:9
+    |
+780 |         clock().wrapping_sub(start_2).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:775:5
+    |
+775 | /     printf(
+776 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+777 | |             *const std::os::raw::c_char,
+778 | |         ltests - ts_2 - (lfails - fs_2),
+779 | |         lfails - fs_2,
+780 | |         clock().wrapping_sub(start_2).wrapping_mul(1000).wrapping_div(1000000) as i32,
+781 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:782:16
+    |
+782 |     let ts_3 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:783:16
+    |
+783 |     let fs_3 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:784:19
+    |
+784 |     let start_3 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:785:5
+    |
+785 | /     printf(
+786 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+787 | |         b"train or\x00" as *const u8 as *const std::os::raw::c_char,
+788 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:789:5
+    |
+789 |     train_or();
+    |     ^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:793:9
+    |
+793 |         ltests - ts_3 - (lfails - fs_3),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:793:26
+    |
+793 |         ltests - ts_3 - (lfails - fs_3),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:794:9
+    |
+794 |         lfails - fs_3,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:795:9
+    |
+795 |         clock().wrapping_sub(start_3).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:790:5
+    |
+790 | /     printf(
+791 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+792 | |             *const std::os::raw::c_char,
+793 | |         ltests - ts_3 - (lfails - fs_3),
+794 | |         lfails - fs_3,
+795 | |         clock().wrapping_sub(start_3).wrapping_mul(1000).wrapping_div(1000000) as i32,
+796 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:797:16
+    |
+797 |     let ts_4 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:798:16
+    |
+798 |     let fs_4 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:799:19
+    |
+799 |     let start_4 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:800:5
+    |
+800 | /     printf(
+801 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+802 | |         b"train xor\x00" as *const u8 as *const std::os::raw::c_char,
+803 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:804:5
+    |
+804 |     train_xor();
+    |     ^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:808:9
+    |
+808 |         ltests - ts_4 - (lfails - fs_4),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:808:26
+    |
+808 |         ltests - ts_4 - (lfails - fs_4),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:809:9
+    |
+809 |         lfails - fs_4,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:810:9
+    |
+810 |         clock().wrapping_sub(start_4).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:805:5
+    |
+805 | /     printf(
+806 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+807 | |             *const std::os::raw::c_char,
+808 | |         ltests - ts_4 - (lfails - fs_4),
+809 | |         lfails - fs_4,
+810 | |         clock().wrapping_sub(start_4).wrapping_mul(1000).wrapping_div(1000000) as i32,
+811 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:812:16
+    |
+812 |     let ts_5 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:813:16
+    |
+813 |     let fs_5 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:814:19
+    |
+814 |     let start_5 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:815:5
+    |
+815 | /     printf(
+816 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+817 | |         b"persist\x00" as *const u8 as *const std::os::raw::c_char,
+818 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:819:5
+    |
+819 |     persist();
+    |     ^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:823:9
+    |
+823 |         ltests - ts_5 - (lfails - fs_5),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:823:26
+    |
+823 |         ltests - ts_5 - (lfails - fs_5),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:824:9
+    |
+824 |         lfails - fs_5,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:825:9
+    |
+825 |         clock().wrapping_sub(start_5).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:820:5
+    |
+820 | /     printf(
+821 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+822 | |             *const std::os::raw::c_char,
+823 | |         ltests - ts_5 - (lfails - fs_5),
+824 | |         lfails - fs_5,
+825 | |         clock().wrapping_sub(start_5).wrapping_mul(1000).wrapping_div(1000000) as i32,
+826 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:827:16
+    |
+827 |     let ts_6 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:828:16
+    |
+828 |     let fs_6 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:829:19
+    |
+829 |     let start_6 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:830:5
+    |
+830 | /     printf(
+831 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+832 | |         b"copy\x00" as *const u8 as *const std::os::raw::c_char,
+833 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:838:9
+    |
+838 |         ltests - ts_6 - (lfails - fs_6),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:838:26
+    |
+838 |         ltests - ts_6 - (lfails - fs_6),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:839:9
+    |
+839 |         lfails - fs_6,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:840:9
+    |
+840 |         clock().wrapping_sub(start_6).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:835:5
+    |
+835 | /     printf(
+836 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+837 | |             *const std::os::raw::c_char,
+838 | |         ltests - ts_6 - (lfails - fs_6),
+839 | |         lfails - fs_6,
+840 | |         clock().wrapping_sub(start_6).wrapping_mul(1000).wrapping_div(1000000) as i32,
+841 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:842:16
+    |
+842 |     let ts_7 = ltests;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:843:16
+    |
+843 |     let fs_7 = lfails;
+    |                ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:844:19
+    |
+844 |     let start_7 = clock();
+    |                   ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:845:5
+    |
+845 | /     printf(
+846 | |         b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+847 | |         b"sigmoid\x00" as *const u8 as *const std::os::raw::c_char,
+848 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:853:9
+    |
+853 |         ltests - ts_7 - (lfails - fs_7),
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:853:26
+    |
+853 |         ltests - ts_7 - (lfails - fs_7),
+    |                          ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:854:9
+    |
+854 |         lfails - fs_7,
+    |         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:855:9
+    |
+855 |         clock().wrapping_sub(start_7).wrapping_mul(1000).wrapping_div(1000000) as i32,
+    |         ^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:850:5
+    |
+850 | /     printf(
+851 | |         b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+852 | |             *const std::os::raw::c_char,
+853 | |         ltests - ts_7 - (lfails - fs_7),
+854 | |         lfails - fs_7,
+855 | |         clock().wrapping_sub(start_7).wrapping_mul(1000).wrapping_div(1000000) as i32,
+856 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:857:8
+    |
+857 |     if lfails == 0 {
+    |        ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:861:13
+    |
+861 |             ltests,
+    |             ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:862:13
+    |
+862 |             ltests,
+    |             ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:858:9
+    |
+858 | /         printf(
+859 | |             b"ALL TESTS PASSED (%d/%d)\n\x00" as *const u8 as
+860 | |                 *const std::os::raw::c_char,
+861 | |             ltests,
+862 | |             ltests,
+863 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:868:13
+    |
+868 |             ltests - lfails,
+    |             ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:868:22
+    |
+868 |             ltests - lfails,
+    |                      ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:869:13
+    |
+869 |             ltests,
+    |             ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> test.rs:865:9
+    |
+865 | /         printf(
+866 | |             b"SOME TESTS FAILED (%d/%d)\n\x00" as *const u8 as
+867 | |                 *const std::os::raw::c_char,
+868 | |             ltests - lfails,
+869 | |             ltests,
+870 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:872:6
+    |
+872 |     (lfails != 0) as i32
+    |      ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 127 previous errors
+

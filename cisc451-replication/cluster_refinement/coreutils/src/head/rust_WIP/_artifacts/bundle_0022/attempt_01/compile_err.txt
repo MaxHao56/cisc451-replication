@@ -1,0 +1,101 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+  --> src/full_read.rs:14:60
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count);
+   |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                    |
+   |                    arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/full_read.rs:3:8
+   |
+3  |     fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, count: size_t) -> size_t;
+   |        ^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count.try_into().unwrap());
+   |                                                                           ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/full_read.rs:16:20
+   |
+16 |         if n_rw == usize::MAX {
+   |                    ^^^^^^^^^^ expected `u64`, found `usize`
+   |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+16 |         if n_rw == usize::MAX.try_into().unwrap() {
+   |                              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/full_read.rs:24:22
+   |
+24 |             total += n_rw;
+   |                      ^^^^ expected `usize`, found `u64`
+
+error[E0277]: cannot add-assign `u64` to `usize`
+  --> src/full_read.rs:24:19
+   |
+24 |             total += n_rw;
+   |                   ^^ no implementation for `usize += u64`
+   |
+   = help: the trait `AddAssign<u64>` is not implemented for `usize`
+   = help: the following other types implement trait `AddAssign<Rhs>`:
+             <f32 as AddAssign<&f32>>
+             <f32 as AddAssign>
+             <f64 as AddAssign<&f64>>
+             <f64 as AddAssign>
+             <i128 as AddAssign<&i128>>
+             <i128 as AddAssign>
+             <i16 as AddAssign<&i16>>
+             <i16 as AddAssign>
+           and 20 others
+
+error[E0308]: mismatched types
+   --> src/full_read.rs:25:36
+    |
+25  |             ptr = unsafe { ptr.add(n_rw) };
+    |                                --- ^^^^ expected `usize`, found `u64`
+    |                                |
+    |                                arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+25  |             ptr = unsafe { ptr.add(n_rw.try_into().unwrap()) };
+    |                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/full_read.rs:26:32
+   |
+26 |             remaining_count -= n_rw;
+   |                                ^^^^ expected `usize`, found `u64`
+
+error[E0277]: cannot subtract-assign `u64` from `usize`
+  --> src/full_read.rs:26:29
+   |
+26 |             remaining_count -= n_rw;
+   |                             ^^ no implementation for `usize -= u64`
+   |
+   = help: the trait `SubAssign<u64>` is not implemented for `usize`
+   = help: the following other types implement trait `SubAssign<Rhs>`:
+             <f32 as SubAssign<&f32>>
+             <f32 as SubAssign>
+             <f64 as SubAssign<&f64>>
+             <f64 as SubAssign>
+             <i128 as SubAssign<&i128>>
+             <i128 as SubAssign>
+             <i16 as SubAssign<&i16>>
+             <i16 as SubAssign>
+           and 20 others
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rust` due to 7 previous errors
+

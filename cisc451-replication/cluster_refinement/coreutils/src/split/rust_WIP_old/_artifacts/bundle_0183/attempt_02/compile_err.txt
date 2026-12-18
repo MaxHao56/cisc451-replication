@@ -1,0 +1,55 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+   --> src/split.rs:578:20
+    |
+578 |                 <= (usize::MAX / 8).wrapping_add(1)
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+578 |                 <= (usize::MAX / 8).wrapping_add(1).try_into().unwrap()
+    |                                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/split.rs:588:20
+    |
+588 |                 <= (usize::MAX / 8).wrapping_add(1)
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+588 |                 <= (usize::MAX / 8).wrapping_add(1).try_into().unwrap()
+    |                                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/split.rs:616:37
+    |
+616 |     return (if usize::MAX / 2 + 1 < blocksize as libc::c_ulong {
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+616 |     return (if usize::MAX / 2 + 1 < (blocksize as libc::c_ulong).try_into().unwrap() {
+    |                                     +                          +++++++++++++++++++++
+
+error[E0308]: `if` and `else` have incompatible types
+   --> src/split.rs:619:9
+    |
+616 |       return (if usize::MAX / 2 + 1 < blocksize as libc::c_ulong {
+    |  ____________-
+617 | |         usize::MAX / 2 + 1
+    | |         ------------------ expected because of this
+618 | |     } else {
+619 | |         blocksize as libc::c_ulong
+    | |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+620 | |     }) as idx_t;
+    | |______- `if` and `else` have incompatible types
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+619 |         (blocksize as libc::c_ulong).try_into().unwrap()
+    |         +                          +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

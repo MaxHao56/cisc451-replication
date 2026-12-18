@@ -1,0 +1,22 @@
+<FUNC 1>
+fn tailable_stdin(f: &[File_spec], n_files: usize) -> bool {
+    for i in 0..n_files {
+        if !f[i].ignore && f[i].name == "-" {
+            return true;
+        }
+    }
+    false
+}
+</FUNC 1>
+
+<FUNC 2>
+fn wd_comparator(e1: &File_spec, e2: &File_spec) -> bool {
+    e1.wd == e2.wd
+}
+</FUNC 2>
+
+<FUNC 3>
+fn wd_hasher(entry: &File_spec, tabsize: usize) -> usize {
+    (entry.wd as usize) % tabsize
+}
+</FUNC 3>

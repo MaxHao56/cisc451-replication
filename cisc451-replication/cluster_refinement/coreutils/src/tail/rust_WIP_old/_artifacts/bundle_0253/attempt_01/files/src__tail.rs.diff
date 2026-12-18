@@ -1,0 +1,11 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -1098,7 +1098,7 @@
+     (*f).mode = (*st).st_mode;
+     (*f).blocking = blocking;
+     (*f).n_unchanged_stats = 0 as libc::c_int as uintmax_t;
+-    (*f).ignore = 0 as libc::c_int != 0;
++    (*f).ignore = false;
+ }
+ unsafe extern "C" fn close_fd(mut fd: libc::c_int, mut filename: *const libc::c_char) {
+     if fd != -(1 as libc::c_int) && fd != 0 as libc::c_int && close(fd) != 0 {

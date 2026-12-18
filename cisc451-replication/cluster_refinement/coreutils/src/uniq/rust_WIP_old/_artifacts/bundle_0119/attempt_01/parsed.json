@@ -1,0 +1,17 @@
+{
+  "bundle": 119,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:47:07.719011",
+  "imports_block": "",
+  "spans": [
+    "src/linebuffer.rs:84:1: 131:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn readlinebuffer_delim(\n    mut linebuffer: *mut linebuffer,\n    mut stream: *mut FILE,\n    mut delimiter: libc::c_char,\n) -> *mut linebuffer {\n    let mut c: libc::c_int = 0;\n    let mut buffer: *mut libc::c_char = (*linebuffer).buffer;\n    let mut p: *mut libc::c_char = (*linebuffer).buffer;\n    let mut end: *mut libc::c_char = buffer.offset((*linebuffer).size as isize);\n    if feof_unlocked(stream) != 0 {\n        return 0 as *mut linebuffer;\n    }\n    loop {\n        c = getc_unlocked(stream);\n        if c == -(1 as libc::c_int) {\n            if p == buffer || ferror_unlocked(stream) != 0 {\n                return 0 as *mut linebuffer;\n            }\n            if *p.offset(-(1 as libc::c_int) as isize) as libc::c_int\n                == delimiter as libc::c_int\n            {\n                break;\n            }\n            c = delimiter as libc::c_int;\n        }\n        if p == end {\n            let mut oldsize: idx_t = (*linebuffer).size;\n            buffer = xpalloc(\n                buffer as *mut libc::c_void,\n                &mut (*linebuffer).size,\n                1 as libc::c_int as idx_t,\n                -(1 as libc::c_int) as ptrdiff_t,\n                1 as libc::c_int as idx_t,\n            ) as *mut libc::c_char;\n            p = buffer.offset(oldsize as isize);\n            (*linebuffer).buffer = buffer;\n            end = buffer.offset((*linebuffer).size as isize);\n        }\n        let fresh0 = p;\n        p = p.offset(1);\n        *fresh0 = c as libc::c_char;\n        if !(c != delimiter as libc::c_int) {\n            break;\n        }\n    }\n    (*linebuffer).length = p.offset_from(buffer) as libc::c_long;\n    return linebuffer;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

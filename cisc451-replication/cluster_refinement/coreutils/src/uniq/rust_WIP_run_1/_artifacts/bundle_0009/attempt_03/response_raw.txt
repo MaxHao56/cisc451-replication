@@ -1,0 +1,27 @@
+I apologize for the repeated errors. It seems I'm having trouble keeping track of the types and conversions needed across the functions. I will attempt to correct the issue by ensuring that the types passed to `xrealloc` are consistent with its definition.
+
+<FUNC 1>
+pub fn xcharalloc(n: usize) -> *mut i8 {
+    if core::mem::size_of::<i8>() as u64 == 1 {
+        unsafe { xmalloc(n.try_into().unwrap()) as *mut i8 }
+    } else {
+        unsafe { xnmalloc(n.try_into().unwrap(), core::mem::size_of::<i8>() as u64) as *mut i8 }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    let r = unsafe { realloc(p, s.try_into().unwrap()) };
+    if r.is_null() && (!p.is_null() || s != 0) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    check_nonnull(irealloc(p, s))
+}
+</FUNC 3>

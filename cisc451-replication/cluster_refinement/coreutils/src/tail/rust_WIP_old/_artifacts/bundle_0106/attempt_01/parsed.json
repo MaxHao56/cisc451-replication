@@ -1,0 +1,17 @@
+{
+  "bundle": 106,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:56:10.269976",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:154:1: 182:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_table_ok(table: *const Hash_table) -> bool {\n    let mut bucket: *const hash_entry = std::ptr::null();\n    let mut n_buckets_used: size_t = 0;\n    let mut n_entries: size_t = 0;\n    bucket = (*table).bucket;\n    while bucket < (*table).bucket_limit {\n        if !((*bucket).data).is_null() {\n            let mut cursor: *const hash_entry = bucket;\n            n_buckets_used = n_buckets_used.wrapping_add(1);\n            n_entries = n_entries.wrapping_add(1);\n            loop {\n                cursor = (*cursor).next;\n                if cursor.is_null() {\n                    break;\n                }\n                n_entries = n_entries.wrapping_add(1);\n            }\n        }\n        bucket = bucket.offset(1);\n    }\n    if n_buckets_used == (*table).n_buckets_used && n_entries == (*table).n_entries {\n        return true;\n    }\n    return false;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,25 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: this file contains an unclosed delimiter
+    --> src/split.rs:5866:3
+     |
+2934 | ) {
+     |   - unclosed delimiter
+...
+2950 |         if n != 0 && k <= n {} else {
+     |                                     - this delimiter might not be properly closed...
+...
+2963 |     }
+     |     - ...as it matches this but it has different indentation
+...
+5866 | }
+     |   ^
+
+error[E0308]: mismatched types
+    --> src/split.rs:3821:50
+     |
+3821 |                 if line_no == k && unbuffered != 0 {
+     |                                                  ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

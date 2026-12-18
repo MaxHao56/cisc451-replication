@@ -1,0 +1,89 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/argmatch.rs:264:17
+    |
+260 |             if memcmp(
+    |                ------ arguments to this function are incorrect
+...
+264 |                 valsize,
+    |                 ^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/argmatch.rs:12:8
+    |
+12  |     fn memcmp(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+264 |                 valsize.try_into().unwrap(),
+    |                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:70:41
+   |
+70 |     let ret = unsafe { mbrtoc32(pwc, s, n, ps) };
+   |                        --------         ^ expected `u64`, found `usize`
+   |                        |
+   |                        arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/mbrtoc32.rs:8:8
+   |
+8  |     fn mbrtoc32(
+   |        ^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+70 |     let ret = unsafe { mbrtoc32(pwc, s, n.try_into().unwrap(), ps) };
+   |                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:72:14
+   |
+72 |     if ret < (-(3 as i32) as usize) && mbsinit(ps) == 0 {
+   |              ^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+72 |     if ret < ((-(3 as i32) as usize)).try_into().unwrap() && mbsinit(ps) == 0 {
+   |              +                      +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:76:15
+   |
+76 |     if ret == (-(3 as i32) as usize) {
+   |               ^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+76 |     if ret == ((-(3 as i32) as usize)).try_into().unwrap() {
+   |               +                      +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:80:34
+   |
+80 |     if (-(2 as i32) as usize) <= ret && n != 0 && !hard_locale(0) {
+   |                                  ^^^ expected `usize`, found `u64`
+   |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |
+80 |     if (-(2 as i32) as usize) <= ret.try_into().unwrap() && n != 0 && !hard_locale(0) {
+   |                                     ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:89:5
+   |
+55 | ) -> usize {
+   |      ----- expected `usize` because of return type
+...
+89 |     ret
+   |     ^^^ expected `usize`, found `u64`
+   |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |
+89 |     ret.try_into().unwrap()
+   |        ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

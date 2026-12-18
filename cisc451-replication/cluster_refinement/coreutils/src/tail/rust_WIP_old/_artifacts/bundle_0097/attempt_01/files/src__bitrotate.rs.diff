@@ -1,0 +1,13 @@
+--- src/bitrotate.rs.old
++++ src/bitrotate.rs
+@@ -66,8 +66,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn rotr64(mut x: uint64_t, mut n: libc::c_int) -> uint64_t {
+-    return (x >> n | x << 64 as libc::c_int - n) & 18446744073709551615 as libc::c_ulong;
++pub fn rotr64(x: u64, n: i32) -> u64 {
++    (x >> n | x << (64 - n)) & u64::MAX
+ }
+ #[no_mangle]
+ #[inline]

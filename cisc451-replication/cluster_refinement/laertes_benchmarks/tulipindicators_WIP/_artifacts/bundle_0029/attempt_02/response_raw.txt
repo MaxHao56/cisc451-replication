@@ -1,0 +1,100 @@
+<FUNC 1>
+pub fn ti_lag_start(options: &[f64]) -> i32 {
+    options[0] as i32
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_apo(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let inputs_slice: &[*const f64] = unsafe { std::slice::from_raw_parts(inputs, 1) };
+    let input: &[f64] = unsafe { std::slice::from_raw_parts(*inputs_slice[0], size as usize) };
+    let options_slice: &[f64] = unsafe { std::slice::from_raw_parts(options, 2) };
+    let outputs_slice: &[*mut f64] = unsafe { std::slice::from_raw_parts(outputs, 1) };
+    let apo: &mut [f64] =
+        unsafe { std::slice::from_raw_parts_mut(*outputs_slice[0], size as usize) };
+
+    let short_period = options_slice[0] as i32;
+    let long_period = options_slice[1] as i32;
+
+    if short_period < 1 {
+        return 1;
+    }
+    if long_period < 2 {
+        return 1;
+    }
+    if long_period < short_period {
+        return 1;
+    }
+    let options_ptr = options as *const f64;
+    if size <= unsafe { ti_apo_start(options_ptr) } {
+        return 0;
+    }
+
+    let short_per = 2.0 / (short_period as f64 + 1.0);
+    let long_per = 2.0 / (long_period as f64 + 1.0);
+
+    let mut short_ema = input[0];
+    let mut long_ema = input[0];
+
+    let mut i = 1;
+    while i < size {
+        short_ema = (input[i as usize] - short_ema) * short_per + short_ema;
+        long_ema = (input[i as usize] - long_ema) * long_per + long_ema;
+        apo[i as usize - unsafe { ti_apo_start(options_ptr) } as usize] = short_ema - long_ema;
+        i += 1;
+    }
+
+    assert_eq!(
+        apo.len() as i32,
+        size - unsafe { ti_apo_start(options_ptr) },
+        "apo - outputs[0] == size - ti_apo_start(options)"
+    );
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_lag(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let inputs_slice: &[*const f64] = unsafe { std::slice::from_raw_parts(inputs, 1) };
+    let input: &[f64] = unsafe { std::slice::from_raw_parts(*inputs_slice[0], size as usize) };
+    let options_slice: &[f64] = unsafe { std::slice::from_raw_parts(options, 1) };
+    let outputs_slice: &[*mut f64] = unsafe { std::slice::from_raw_parts(outputs, 1) };
+    let output: &mut [f64] =
+        unsafe { std::slice::from_raw_parts_mut(*outputs_slice[0], size as usize) };
+
+    let period = options_slice[0] as i32;
+
+    if period < 0 {
+        return 1;
+    }
+    let options_ptr = options as *const f64;
+    if size <= unsafe { ti_lag_start(options_ptr) } {
+        return 0;
+    }
+
+    let mut i = period;
+    while i < size {
+        output[(i - period) as usize] = input[i as usize];
+        i += 1;
+    }
+
+    assert_eq!(
+        output.len() as i32,
+        size - unsafe { ti_lag_start(options_ptr) },
+        "output - outputs[0] == size - ti_lag_start(options)"
+    );
+
+    0
+}
+</FUNC 3>

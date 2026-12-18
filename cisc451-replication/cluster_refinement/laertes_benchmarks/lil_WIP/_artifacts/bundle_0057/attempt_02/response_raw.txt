@@ -1,0 +1,5 @@
+<FUNC 1>
+pub fn lil_get_var(lil: *mut lil_t, name: &CStr) -> lil_value_t {
+    unsafe { lil_get_var_or(lil, name.as_ptr(), (*lil).empty) }
+}
+</FUNC 1>

@@ -1,0 +1,13 @@
+<FUNC 1>
+unsafe extern "C" fn mcel_ch(ch: char32_t, len: size_t) -> mcel_t {
+    assert!(len > 0);
+    assert!(len <= MCEL_LEN_MAX as usize);
+    assert!(ch <= MCEL_CHAR_MAX as char32_t);
+
+    mcel_t {
+        ch,
+        err: 0,
+        len: len as u8,
+    }
+}
+</FUNC 1>

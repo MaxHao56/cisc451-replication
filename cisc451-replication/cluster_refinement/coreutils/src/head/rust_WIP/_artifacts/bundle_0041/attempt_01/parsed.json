@@ -1,0 +1,21 @@
+{
+  "bundle": 41,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:44:01.209627",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:388:1: 396:2 (#0)",
+    "src/head.rs:378:1: 386:2 (#0)",
+    "src/head.rs:516:1: 588:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn emit_mandatory_arg_note() {\n    let message = gettext(\n        b\"\\nMandatory arguments to long options are mandatory for short options too.\\n\\0\"\n            .as_ptr() as *const libc::c_char,\n    );\n    let _ = unsafe { fputs_unlocked(message, stdout) };\n}",
+    "fn emit_stdin_note() {\n    let message = gettext(\n        b\"\\nWith no FILE, or when FILE is -, read standard input.\\n\\0\".as_ptr() as *const libc::c_char,\n    );\n    let _ = unsafe { fputs_unlocked(message, stdout) };\n}",
+    "pub fn usage(status: libc::c_int) {\n    if status != 0 {\n        let message = gettext(\n            b\"Try '%s --help' for more information.\\n\\0\".as_ptr() as *const libc::c_char,\n        );\n        unsafe {\n            fprintf(stderr, message, program_name);\n        }\n    } else {\n        let usage_message = gettext(\n            b\"Usage: %s [OPTION]... [FILE]...\\n\\0\".as_ptr() as *const libc::c_char,\n        );\n        unsafe {\n            printf(usage_message, program_name);\n        }\n\n        let description_message = gettext(\n            b\"Print the first %d lines of each FILE to standard output.\\nWith more than one FILE, precede each with a header giving the file name.\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        );\n        unsafe {\n            printf(description_message, 10);\n        }\n\n        emit_stdin_note();\n        emit_mandatory_arg_note();\n\n        let options_message = gettext(\n            b\"  -c, --bytes=[-]NUM       print the first NUM bytes of each file;\\n                             with the leading '-', print all but the last\\n                             NUM bytes of each file\\n  -n, --lines=[-]NUM       print the first NUM lines instead of the first %d;\\n                             with the leading '-', print all but the last\\n                             NUM lines of each file\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        );\n        unsafe {\n            printf(options_message, 10);\n        }\n\n        let quiet_verbose_message = gettext(\n            b\"  -q, --quiet, --silent    never print headers giving file names\\n  -v, --verbose            always print headers giving file names\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        );\n        let _ = unsafe { fputs_unlocked(quiet_verbose_message, stdout) };\n\n        let zero_terminated_message = gettext(\n            b\"  -z, --zero-terminated    line delimiter is NUL, not newline\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        );\n        let _ = unsafe { fputs_unlocked(zero_terminated_message, stdout) };\n\n        let help_message = gettext(\n            b\"      --help        display this help and exit\\n\\0\".as_ptr() as *const libc::c_char,\n        );\n        let _ = unsafe { fputs_unlocked(help_message, stdout) };\n\n        let version_message = gettext(\n            b\"      --version     output version information and exit\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        );\n        let _ = unsafe { fputs_unlocked(version_message, stdout) };\n\n        let num_suffix_message = gettext(\n            b\"\\nNUM may have a multiplier suffix:\\nb 512, kB 1000, K 1024, MB 1000*1000, M 1024*1024,\\nGB 1000*1000*1000, G 1024*1024*1024, and so on for T, P, E, Z, Y, R, Q.\\nBinary prefixes can be used, too: KiB=K, MiB=M, and so on.\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        );\n        let _ = unsafe { fputs_unlocked(num_suffix_message, stdout) };\n\n        unsafe {\n            emit_ancillary_info(b\"head\\0\".as_ptr() as *const libc::c_char);\n        }\n    }\n    exit(status);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

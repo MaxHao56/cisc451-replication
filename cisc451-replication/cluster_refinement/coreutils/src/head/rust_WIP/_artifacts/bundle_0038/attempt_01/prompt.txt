@@ -1,0 +1,46 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn safe_read(
+    mut fd: libc::c_int,
+    mut buf: *mut libc::c_void,
+    mut count: size_t,
+) -> size_t {
+    loop {
+        let mut result: ssize_t = read(fd, buf, count);
+        if 0 as libc::c_int as libc::c_long <= result {
+            return result as size_t
+        } else {
+            if *__errno_location() == 4 as libc::c_int {
+                continue;
+            }
+            if *__errno_location() == 22 as libc::c_int
+                && (SYS_BUFSIZE_MAX as libc::c_int as libc::c_ulong) < count
+            {
+                count = SYS_BUFSIZE_MAX as libc::c_int as size_t;
+            } else {
+                return result as size_t
+            }
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quotearg_colon_mem(
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *mut libc::c_char {
+    return quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char);
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Make sure bits of input and output are optimlized
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

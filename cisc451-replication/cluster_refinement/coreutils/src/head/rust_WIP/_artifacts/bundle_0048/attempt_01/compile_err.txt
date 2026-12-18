@@ -1,0 +1,47 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0599]: no associated item named `COPY_FD_READ_ERROR` found for type `u32` in the current scope
+   --> src/head.rs:611:25
+    |
+611 |         Copy_fd_status::COPY_FD_READ_ERROR => {
+    |                         ^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0599]: no associated item named `COPY_FD_UNEXPECTED_EOF` found for type `u32` in the current scope
+   --> src/head.rs:619:25
+    |
+619 |         Copy_fd_status::COPY_FD_UNEXPECTED_EOF => {
+    |                         ^^^^^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0308]: mismatched types
+   --> src/head.rs:744:22
+    |
+744 |         if n_read == usize::MAX {
+    |                      ^^^^^^^^^^ expected `u64`, found `usize`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+744 |         if n_read == usize::MAX.try_into().unwrap() {
+    |                                ++++++++++++++++++++
+
+error[E0599]: no associated item named `COPY_FD_READ_ERROR` found for type `u32` in the current scope
+   --> src/head.rs:745:36
+    |
+745 |             return Copy_fd_status::COPY_FD_READ_ERROR;
+    |                                    ^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0599]: no associated item named `COPY_FD_UNEXPECTED_EOF` found for type `u32` in the current scope
+   --> src/head.rs:751:36
+    |
+751 |             return Copy_fd_status::COPY_FD_UNEXPECTED_EOF;
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0599]: no associated item named `COPY_FD_OK` found for type `u32` in the current scope
+   --> src/head.rs:757:21
+    |
+757 |     Copy_fd_status::COPY_FD_OK
+    |                     ^^^^^^^^^^ associated item not found in `u32`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

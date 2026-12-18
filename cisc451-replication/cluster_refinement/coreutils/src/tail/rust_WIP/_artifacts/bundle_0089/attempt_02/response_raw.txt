@@ -1,0 +1,28 @@
+<FUNC 1>
+pub fn get_stat_mtime(st: &stat) -> timespec {
+    st.st_mtim
+}
+</FUNC 1>
+
+<FUNC 2>
+fn clear_ungetc_buffer_preserving_position(fp: &mut FILE) {
+    if fp._flags & 0x100 != 0 {
+        rpl_fseeko(fp, 0, 1);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_fflush(stream: Option<&mut FILE>) -> libc::c_int {
+    match stream {
+        None => fflush(std::ptr::null_mut()),
+        Some(stream_ref) => {
+            if !(__freading(stream_ref) != 0) {
+                return fflush(stream.map_or(std::ptr::null_mut(), |s| s));
+            }
+            clear_ungetc_buffer_preserving_position(stream_ref);
+            fflush(stream.map_or(std::ptr::null_mut(), |s| s))
+        }
+    }
+}
+</FUNC 3>

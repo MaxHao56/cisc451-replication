@@ -1,0 +1,17 @@
+{
+  "bundle": 169,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:47:57.235992",
+  "imports_block": "",
+  "spans": [
+    "src/fcntl.rs:155:1: 162:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn rpl_fcntl_DUPFD(\n    fd: libc::c_int,\n    target: libc::c_int,\n) -> libc::c_int {\n    fcntl(fd, 0, target)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

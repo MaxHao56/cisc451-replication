@@ -1,0 +1,21 @@
+{
+  "bundle": 14,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:50:25.270613",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null.rs:20:1: 24:2 (#0)",
+    "src/posixver.rs:11:1: 30:2 (#0)",
+    "src/setlocale_null.rs:12:1: 18:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {\n    unsafe { setlocale_null_unlocked(category) }\n}",
+    "pub fn posix2_version() -> libc::c_int {\n    let mut v: libc::c_long = 200809;\n    let s: *const libc::c_char = unsafe {\n        getenv(\n            b\"_POSIX2_VERSION\\0\" as *const u8 as *const libc::c_char,\n        )\n    };\n    if !s.is_null() && unsafe { *s as libc::c_int != 0 } {\n        let mut e: *mut libc::c_char = 0 as *mut libc::c_char;\n        let mut i: libc::c_long = unsafe { strtol(s, &mut e, 10) };\n        if unsafe { *e == 0 } {\n            v = i;\n        }\n    }\n    (if v < (libc::c_int::MIN as libc::c_long) {\n        libc::c_int::MIN as libc::c_long\n    } else if v < libc::c_int::MAX as libc::c_long {\n        v\n    } else {\n        libc::c_int::MAX as libc::c_long\n    }) as libc::c_int\n}",
+    "pub fn setlocale_null_r(\n    category: libc::c_int,\n    buf: *mut libc::c_char,\n    bufsize: size_t,\n) -> libc::c_int {\n    unsafe { setlocale_null_r_unlocked(category, buf, bufsize) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

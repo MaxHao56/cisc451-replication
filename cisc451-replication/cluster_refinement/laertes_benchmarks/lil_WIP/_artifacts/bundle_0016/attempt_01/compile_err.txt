@@ -1,0 +1,525 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1577:32
+     |
+1577 |               isspace(*ee.code.as_ptr().add(ee.head) as i32) != 0 {
+     |                                ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0308]: mismatched types
+    --> lil.rs:1585:20
+     |
+1585 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1633:17
+     |
+1633 |     if *ee.code.as_ptr().add(ee.head) as i32 == '(' as i32 {
+     |                 ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1637:21
+     |
+1637 |         if *ee.code.as_ptr().add(ee.head) as i32 == ')' as i32 {
+     |                     ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1649:22
+     |
+1649 |            (*ee.code.as_ptr().add(ee.head) as i32 == '-' as i32 ||
+     |                      ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1650:26
+     |
+1650 |                 *ee.code.as_ptr().add(ee.head) as i32 == '+' as i32 ||
+     |                          ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1651:26
+     |
+1651 |                 *ee.code.as_ptr().add(ee.head) as i32 == '~' as i32 ||
+     |                          ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1652:26
+     |
+1652 |                 *ee.code.as_ptr().add(ee.head) as i32 == '!' as i32) {
+     |                          ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `as_ptr` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:1653:27
+     |
+1653 |         let op = *ee.code.as_ptr().add(ee.head);
+     |                           ^^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0308]: mismatched types
+    --> lil.rs:1693:14
+     |
+1693 |     ee_unary(ee);
+     |     -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1695:20
+     |
+1695 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1718:34
+     |
+1718 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1732:34
+     |
+1732 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1751:34
+     |
+1751 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1777:34
+     |
+1777 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1805:34
+     |
+1805 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1828:34
+     |
+1828 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1860:34
+     |
+1860 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1887:34
+     |
+1887 |                         ee_unary(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1646:4
+     |
+1646 | fn ee_unary(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1914:24
+     |
+1914 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1919:20
+     |
+1919 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2002:24
+     |
+2002 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2007:20
+     |
+2007 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2100:24
+     |
+2100 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2105:20
+     |
+2105 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2364:24
+     |
+2364 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2369:20
+     |
+2369 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2491:24
+     |
+2491 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2496:20
+     |
+2496 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2538:24
+     |
+2538 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2543:20
+     |
+2543 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2585:24
+     |
+2585 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2590:20
+     |
+2590 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2649:24
+     |
+2649 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2654:20
+     |
+2654 |     ee_skip_spaces(ee);
+     |     -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2713:24
+     |
+2713 |         ee_skip_spaces(ee);
+     |         -------------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1575:4
+     |
+1575 | fn ee_skip_spaces(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^^^^^ -------------------
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 36 previous errors
+

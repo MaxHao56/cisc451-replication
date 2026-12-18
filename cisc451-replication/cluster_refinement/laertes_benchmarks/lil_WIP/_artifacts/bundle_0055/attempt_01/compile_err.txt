@@ -1,0 +1,144 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `varmap` on type `&mut *mut _lil_env_t`
+   --> lil.rs:720:21
+    |
+720 |     hm_get(&mut env.varmap, name) as lil_var_t
+    |                 ----^^^^^^
+    |                 |
+    |                 help: `env` is a raw pointer; try dereferencing it: `(*env).varmap`
+
+error[E0609]: no field `rootenv` on type `*mut _lil_t`
+   --> lil.rs:726:26
+    |
+726 |     } else if env == lil.rootenv {
+    |                      ----^^^^^^^
+    |                      |
+    |                      help: `lil` is a raw pointer; try dereferencing it: `(*lil).rootenv`
+
+error[E0609]: no field `rootenv` on type `*mut _lil_t`
+   --> lil.rs:729:31
+    |
+729 |         lil_find_var(lil, lil.rootenv, name)
+    |                           ----^^^^^^^
+    |                           |
+    |                           help: `lil` is a raw pointer; try dereferencing it: `(*lil).rootenv`
+
+error[E0308]: mismatched types
+   --> lil.rs:821:52
+    |
+821 |         let mut var: lil_var_t = lil_find_var(lil, env, name);
+    |                                  ------------      ^^^
+    |                                  |                 |
+    |                                  |                 expected mutable reference, found *-ptr
+    |                                  |                 help: consider mutably borrowing here: `&mut env`
+    |                                  arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_env_t`
+                     found raw pointer `*mut _lil_env_t`
+note: function defined here
+   --> lil.rs:722:4
+    |
+722 | fn lil_find_var(lil: lil_t, env: &mut lil_env_t, name: *const std::os::raw::c_char) -> lil_var_t {
+    |    ^^^^^^^^^^^^ ----------  -------------------  ---------------------------------
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+   --> lil.rs:898:48
+    |
+898 |     let var: lil_var_t = lil_find_var(lil, lil.env, name);
+    |                                            ----^^^
+    |                                            |
+    |                                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `callback` on type `*mut _lil_t`
+   --> lil.rs:905:12
+    |
+905 |     if lil.callback[7].is_some() && (var.is_null() || unsafe { (*var).env == lil.rootenv }) {
+    |        ----^^^^^^^^
+    |        |
+    |        help: `lil` is a raw pointer; try dereferencing it: `(*lil).callback`
+
+error[E0609]: no field `rootenv` on type `*mut _lil_t`
+   --> lil.rs:905:82
+    |
+905 |     if lil.callback[7].is_some() && (var.is_null() || unsafe { (*var).env == lil.rootenv }) {
+    |                                                                              ----^^^^^^^
+    |                                                                              |
+    |                                                                              help: `lil` is a raw pointer; try dereferencing it: `(*lil).rootenv`
+
+error[E0609]: no field `callback` on type `*mut _lil_t`
+   --> lil.rs:907:97
+    |
+907 |             unsafe { std::mem::transmute::<lil_callback_proc_t, lil_getvar_callback_proc_t>(lil.callback[7].unwrap()) };
+    |                                                                                             ----^^^^^^^^
+    |                                                                                             |
+    |                                                                                             help: `lil` is a raw pointer; try dereferencing it: `(*lil).callback`
+
+error[E0618]: expected function, found `Option<unsafe extern "C" fn(*mut _lil_t, *const i8, *mut *mut _lil_value_t) -> i32>`
+   --> lil.rs:909:12
+    |
+906 |         let proc_0: lil_getvar_callback_proc_t =
+    |             ------ `proc_0` has type `Option<unsafe extern "C" fn(*mut _lil_t, *const i8, *mut *mut _lil_value_t) -> i32>`
+...
+909 |         if proc_0(lil, name, &mut newretval) != 0 {
+    |            ^^^^^^---------------------------
+    |            |
+    |            call expression requires function
+
+error[E0308]: mismatched types
+    --> lil.rs:2790:34
+     |
+2790 |             if lil_find_var(lil, (*lil).env, name).is_null() {
+     |                ------------      ^^^^^^^^^^
+     |                |                 |
+     |                |                 expected mutable reference, found *-ptr
+     |                |                 help: consider mutably borrowing here: `&mut (*lil).env`
+     |                arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_env_t`
+                      found raw pointer `*mut _lil_env_t`
+note: function defined here
+    --> lil.rs:722:4
+     |
+722  | fn lil_find_var(lil: lil_t, env: &mut lil_env_t, name: *const std::os::raw::c_char) -> lil_var_t {
+     |    ^^^^^^^^^^^^ ----------  -------------------  ---------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3504:36
+     |
+3504 |         if lil_find_local_var(lil, (*lil).env, varname).is_null() {
+     |            ------------------      ^^^^^^^^^^
+     |            |                       |
+     |            |                       expected mutable reference, found *-ptr
+     |            |                       help: consider mutably borrowing here: `&mut (*lil).env`
+     |            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_env_t`
+                      found raw pointer `*mut _lil_env_t`
+note: function defined here
+    --> lil.rs:719:4
+     |
+719  | fn lil_find_local_var(lil: lil_t, env: &mut lil_env_t, name: *const std::os::raw::c_char) -> lil_var_t {
+     |    ^^^^^^^^^^^^^^^^^^ ----------  -------------------  ---------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4709:35
+     |
+4709 |                 lil_find_var(lil, (*lil).env,
+     |                 ------------      ^^^^^^^^^^
+     |                 |                 |
+     |                 |                 expected mutable reference, found *-ptr
+     |                 |                 help: consider mutably borrowing here: `&mut (*lil).env`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_env_t`
+                      found raw pointer `*mut _lil_env_t`
+note: function defined here
+    --> lil.rs:722:4
+     |
+722  | fn lil_find_var(lil: lil_t, env: &mut lil_env_t, name: *const std::os::raw::c_char) -> lil_var_t {
+     |    ^^^^^^^^^^^^ ----------  -------------------  ---------------------------------
+
+Some errors have detailed explanations: E0308, E0609, E0618.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 12 previous errors
+

@@ -1,0 +1,394 @@
+<FUNC 1>
+fn ee_muldiv(ee: &mut expreval_t) {
+    ee_unary(ee);
+    if ee.error != 0 { return; }
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+              ee_invalidpunct(unsafe { *ee.code.offset(ee.head.wrapping_add(1) as isize) } as i32) == 0 &&
+              (unsafe { *ee.code.offset(ee.head as isize) } as i32 == '*' as i32 ||
+                   unsafe { *ee.code.offset(ee.head as isize) } as i32 == '/' as i32 ||
+                   unsafe { *ee.code.offset(ee.head as isize) } as i32 == '\\' as i32 ||
+                   unsafe { *ee.code.offset(ee.head as isize) } as i32 == '%' as i32) {
+        let odval: f64 = ee.dval;
+        let oival: lilint_t = ee.ival;
+        match unsafe { *ee.code.offset(ee.head as isize) } as i32 {
+            42 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => { ee.dval = ee.dval * odval }
+                            0 => {
+                                ee.dval =
+                                    ee.ival as f64 * odval;
+                                ee.type_0 = 1 as i32
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.dval =
+                                    ee.dval * oival as f64;
+                                ee.type_0 = 1 as i32
+                            }
+                            0 => { ee.ival = ee.ival * oival }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { ee.error = 2 as i32 }
+                }
+            }
+            37 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                if ee.dval == 0.0f64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.dval = fmod(odval, ee.dval)
+                                }
+                            }
+                            0 => {
+                                if ee.ival ==
+                                       0 as i32 as i64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.dval =
+                                        fmod(odval,
+                                             ee.ival as f64)
+                                }
+                                ee.type_0 = 1 as i32
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                if ee.dval == 0.0f64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.dval =
+                                        fmod(oival as f64,
+                                             ee.dval)
+                                }
+                            }
+                            0 => {
+                                if ee.ival ==
+                                       0 as i32 as i64 {
+                                    ee.error = 3 as i32
+                                } else { ee.ival = oival % ee.ival }
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { }
+                }
+            }
+            47 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                if ee.dval == 0.0f64 {
+                                    ee.error = 3 as i32
+                                } else { ee.dval = odval / ee.dval }
+                            }
+                            0 => {
+                                if ee.ival ==
+                                       0 as i32 as i64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.dval =
+                                        odval / ee.ival as f64
+                                }
+                                ee.type_0 = 1 as i32
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                if ee.dval == 0.0f64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.dval =
+                                        oival as f64 / ee.dval
+                                }
+                            }
+                            0 => {
+                                if ee.ival ==
+                                       0 as i32 as i64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.dval =
+                                        oival as f64 /
+                                            ee.ival as f64
+                                }
+                                ee.type_0 = 1 as i32
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { }
+                }
+            }
+            92 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                if ee.dval == 0.0f64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.ival =
+                                        (odval / ee.dval) as lilint_t
+                                }
+                                ee.type_0 = 0 as i32
+                            }
+                            0 => {
+                                if ee.ival ==
+                                       0 as i32 as i64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.ival =
+                                        (odval / ee.ival as f64)
+                                            as lilint_t
+                                }
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_unary(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                if ee.dval == 0.0f64 {
+                                    ee.error = 3 as i32
+                                } else {
+                                    ee.ival =
+                                        (oival as f64 / ee.dval)
+                                            as lilint_t
+                                }
+                                ee.type_0 = 0 as i32
+                            }
+                            0 => {
+                                if ee.ival ==
+                                       0 as i32 as i64 {
+                                    ee.error = 3 as i32
+                                } else { ee.ival = oival / ee.ival }
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { ee.error = 2 as i32 }
+                }
+            }
+            _ => { }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ee_addsub(ee: &mut expreval_t) {
+    ee_muldiv(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+              ee_invalidpunct(unsafe { *ee.code.offset(ee.head.wrapping_add(1) as isize) } as i32) == 0 &&
+              (unsafe { *ee.code.offset(ee.head as isize) } as i32 == '+' as i32 ||
+                   unsafe { *ee.code.offset(ee.head as isize) } as i32 == '-' as i32) {
+        let odval: f64 = ee.dval;
+        let oival: lilint_t = ee.ival;
+        match unsafe { *ee.code.offset(ee.head as isize) } as i32 {
+            43 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_muldiv(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => { ee.dval = ee.dval + odval }
+                            0 => {
+                                ee.dval =
+                                    ee.ival as f64 + odval;
+                                ee.type_0 = 1 as i32
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_muldiv(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.dval =
+                                    ee.dval + oival as f64;
+                                ee.type_0 = 1 as i32
+                            }
+                            0 => { ee.ival = ee.ival + oival }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { ee.error = 2 as i32 }
+                }
+            }
+            45 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_muldiv(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => { ee.dval = odval - ee.dval }
+                            0 => {
+                                ee.dval =
+                                    odval - ee.ival as f64;
+                                ee.type_0 = 1 as i32
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_muldiv(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.dval =
+                                    oival as f64 - ee.dval;
+                                ee.type_0 = 1 as i32
+                            }
+                            0 => { ee.ival = oival - ee.ival }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { ee.error = 2 as i32 }
+                }
+            }
+            _ => { }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ee_shift(ee: &mut expreval_t) {
+    ee_addsub(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+              (unsafe { *ee.code.offset(ee.head as isize) } as i32 == '<' as i32 &&
+                   unsafe { *ee.code.offset(ee.head.wrapping_add(1) as isize) } as i32 ==
+                       '<' as i32 ||
+                   unsafe { *ee.code.offset(ee.head as isize) } as i32 == '>' as i32 &&
+                       unsafe { *ee.code.offset(ee.head.wrapping_add(1) as isize) } as i32 ==
+                           '>' as i32) {
+        let odval: f64 = ee.dval;
+        let oival: lilint_t = ee.ival;
+        ee.head = ee.head.wrapping_add(1);
+        match unsafe { *ee.code.offset(ee.head as isize) } as i32 {
+            60 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_addsub(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival =
+                                    (odval as lilint_t) <<
+                                        ee.dval as lilint_t;
+                                ee.type_0 = 0 as i32
+                            }
+                            0 => {
+                                ee.ival = (odval as lilint_t) << ee.ival
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_addsub(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = oival << ee.dval as lilint_t;
+                                ee.type_0 = 0 as i32
+                            }
+                            0 => { ee.ival = oival << ee.ival }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { ee.error = 2 as i32 }
+                }
+            }
+            62 => {
+                match ee.type_0 {
+                    1 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_addsub(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival =
+                                    odval as lilint_t >>
+                                        ee.dval as lilint_t;
+                                ee.type_0 = 0 as i32
+                            }
+                            0 => {
+                                ee.ival = odval as lilint_t >> ee.ival
+                            }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    0 => {
+                        ee.head = ee.head.wrapping_add(1);
+                        ee_addsub(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = oival >> ee.dval as lilint_t;
+                                ee.type_0 = 0 as i32
+                            }
+                            0 => { ee.ival = oival >> ee.ival }
+                            _ => { ee.error = 2 as i32 }
+                        }
+                    }
+                    _ => { ee.error = 2 as i32 }
+                }
+            }
+            _ => { }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 3>

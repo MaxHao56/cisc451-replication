@@ -1,0 +1,21 @@
+{
+  "bundle": 8,
+  "attempt": 1,
+  "timestamp": "2026-02-13T19:51:58.273021",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:5:1: 14:2 (#0)",
+    "src/umaxtostr.rs:5:1: 54:2 (#0)",
+    "src/progname.rs:59:1: 96:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isalnum(c: i32) -> bool {\n    match c {\n        48..=57 | 65..=90 | 97..=122 => true,\n        _ => false,\n    }\n}",
+    "pub fn umaxtostr(i: u64, buf: &mut [libc::c_char]) -> *mut libc::c_char {\n    let mut p = &mut buf[(::core::mem::size_of::<u64>() as u64)\n        .wrapping_mul(8)\n        .wrapping_sub((i64::MIN == 0) as u64)\n        .wrapping_mul(146)\n        .wrapping_add(484)\n        .wrapping_div(485)\n        .wrapping_add((i64::MIN == 0) as u64) as usize] as *mut libc::c_char;\n    *p = 0;\n    let mut i = i;\n    if (i as i64) < 0 {\n        loop {\n            unsafe {\n                p = p.offset(-1);\n                *p = ('0' as i32 - (i % 10) as i32) as libc::c_char;\n                i /= 10;\n                if i == 0 {\n                    break;\n                }\n            }\n        }\n        unsafe {\n            p = p.offset(-1);\n            *p = '-' as i32 as libc::c_char;\n        }\n    } else {\n        loop {\n            unsafe {\n                p = p.offset(-1);\n                *p = ('0' as i32 + (i % 10) as i32) as libc::c_char;\n                i /= 10;\n                if i == 0 {\n                    break;\n                }\n            }\n        }\n    }\n    p\n}",
+    "pub fn set_program_name(argv0: *const libc::c_char) {\n    if argv0.is_null() {\n        unsafe {\n            fputs(\n                b\"A NULL argv[0] was passed through an exec system call.\\n\\0\" as *const u8\n                    as *const libc::c_char,\n                stderr,\n            );\n            abort();\n        }\n    }\n    let slash = unsafe { strrchr(argv0, '/' as i32) };\n    let base = if !slash.is_null() {\n        unsafe { slash.offset(1) }\n    } else {\n        argv0\n    };\n\n    unsafe {\n        if base.offset_from(argv0) >= 7\n            && strncmp(\n                base.offset(-7),\n                b\"/.libs/\\0\" as *const u8 as *const libc::c_char,\n                7,\n            ) == 0\n        {\n            let mut argv0_mut = base;\n            if strncmp(\n                base,\n                b\"lt-\\0\" as *const u8 as *const libc::c_char,\n                3,\n            ) == 0\n            {\n                argv0_mut = base.offset(3);\n                program_invocation_short_name = argv0_mut as *mut libc::c_char;\n            }\n            program_name = argv0_mut;\n            program_invocation_name = argv0_mut as *mut libc::c_char;\n        } else {\n            program_name = argv0;\n            program_invocation_name = argv0 as *mut libc::c_char;\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

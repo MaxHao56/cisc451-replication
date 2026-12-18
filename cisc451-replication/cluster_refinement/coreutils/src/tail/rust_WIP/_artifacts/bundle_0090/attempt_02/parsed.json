@@ -1,0 +1,21 @@
+{
+  "bundle": 90,
+  "attempt": 2,
+  "timestamp": "2026-02-09T06:22:13.796596",
+  "imports_block": "",
+  "spans": [
+    "src/propername_lite.rs:8:1: 24:2 (#0)",
+    "src/stat_time.rs:68:1: 70:2 (#0)",
+    "src/stat_time.rs:48:1: 58:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn proper_name_lite(name_ascii: *const libc::c_char, name_utf8: *const libc::c_char) -> *const libc::c_char {\n    let translation = unsafe { gettext(name_ascii) };\n    if translation != name_ascii as *mut libc::c_char {\n        translation\n    } else {\n        let charset = unsafe { locale_charset() };\n        if unsafe { c_strcasecmp(charset, b\"UTF-8\\0\" as *const u8 as *const libc::c_char) == 0 } {\n            name_utf8\n        } else {\n            name_ascii\n        }\n    }\n}",
+    "pub fn get_stat_ctime(st: &stat) -> timespec {\n    st.st_ctim\n}",
+    "pub fn get_stat_birthtime(_st: &stat) -> timespec {\n    timespec {\n        tv_sec: -1,\n        tv_nsec: -1,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

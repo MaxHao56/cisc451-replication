@@ -1,0 +1,50 @@
+<FUNC 1>
+pub fn posix2_version() -> i32 {
+    let mut v: i64 = 200809;
+    let s = unsafe {
+        let s = getenv(b"_POSIX2_VERSION\0".as_ptr() as *const i8);
+        if !s.is_null() && *s != 0 {
+            let mut e: *mut i8 = std::ptr::null_mut();
+            let i = strtol(s, &mut e, 10);
+            if unsafe { *e == 0 } {
+                v = i;
+            }
+        }
+        v
+    };
+
+    if s < i32::MIN as i64 {
+        i32::MIN
+    } else if s < i32::MAX as i64 {
+        s as i32
+    } else {
+        i32::MAX
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ximemdup0(p: *const std::ffi::c_void, s: idx_t) -> *mut i8 {
+    let result = ximalloc(s + 1) as *mut i8;
+    unsafe {
+        *result.offset(s as isize) = 0;
+    }
+    unsafe {
+        memcpy(result as *mut std::ffi::c_void, p, s as libc::size_t);
+    }
+    result
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn proper_name_lite(name_ascii: *const i8, name_utf8: *const i8) -> *const i8 {
+    let translation = unsafe { gettext(name_ascii) };
+    if translation != name_ascii {
+        translation
+    } else if unsafe { c_strcasecmp(locale_charset(), b"UTF-8\0".as_ptr() as *const i8) } == 0 {
+        name_utf8
+    } else {
+        name_ascii
+    }
+}
+</FUNC 3>

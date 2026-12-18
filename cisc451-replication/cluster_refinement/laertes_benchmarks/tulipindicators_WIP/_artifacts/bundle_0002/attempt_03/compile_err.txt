@@ -1,0 +1,130 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/di.rs:66:26
+   |
+66 |             let l = *low.offset(i as isize);
+   |                          ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/di.rs:67:27
+   |
+67 |             let h = *high.offset(i as isize);
+   |                           ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/di.rs:68:28
+   |
+68 |             let c = *close.offset((i - 1) as isize);
+   |                            ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/di.rs:83:24
+   |
+83 |             dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);
+   |                        ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/di.rs:83:51
+   |
+83 |             dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);
+   |                                                   ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/di.rs:84:23
+   |
+84 |             dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);
+   |                       ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/di.rs:84:55
+   |
+84 |             dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);
+   |                                                       ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for mutable reference `&mut f64` in the current scope
+   --> indicators/di.rs:101:18
+    |
+101 |         *plus_di.offset(0) = 100.0 * dmup / atr;
+    |                  ^^^^^^ method not found in `&mut f64`
+
+error[E0599]: no method named `offset` found for mutable reference `&mut f64` in the current scope
+   --> indicators/di.rs:102:19
+    |
+102 |         *minus_di.offset(0) = 100.0 * dmdown / atr;
+    |                   ^^^^^^ method not found in `&mut f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+   --> indicators/di.rs:106:26
+    |
+106 |             let l = *low.offset(i as isize);
+    |                          ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+   --> indicators/di.rs:107:27
+    |
+107 |             let h = *high.offset(i as isize);
+    |                           ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+   --> indicators/di.rs:108:28
+    |
+108 |             let c = *close.offset((i - 1) as isize);
+    |                            ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+   --> indicators/di.rs:123:24
+    |
+123 |             dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);
+    |                        ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+   --> indicators/di.rs:123:51
+    |
+123 |             dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);
+    |                                                   ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+   --> indicators/di.rs:124:23
+    |
+124 |             dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);
+    |                       ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+   --> indicators/di.rs:124:55
+    |
+124 |             dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);
+    |                                                       ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for mutable reference `&mut f64` in the current scope
+   --> indicators/di.rs:140:22
+    |
+140 |             *plus_di.offset((i - ti_di_start(options)) as isize) = 100.0 * dmup / atr;
+    |                      ^^^^^^ method not found in `&mut f64`
+
+error[E0599]: no method named `offset` found for mutable reference `&mut f64` in the current scope
+   --> indicators/di.rs:141:23
+    |
+141 |             *minus_di.offset((i - ti_di_start(options)) as isize) = 100.0 * dmdown / atr;
+    |                       ^^^^^^ method not found in `&mut f64`
+
+error[E0599]: no method named `offset` found for mutable reference `&mut f64` in the current scope
+  --> indicators/medprice.rs:42:21
+   |
+42 |             *output.offset(i as isize) = (*high.offset(i as isize) + *low.offset(i as isize)) * 0.5;
+   |                     ^^^^^^ method not found in `&mut f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/medprice.rs:42:49
+   |
+42 |             *output.offset(i as isize) = (*high.offset(i as isize) + *low.offset(i as isize)) * 0.5;
+   |                                                 ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/medprice.rs:42:75
+   |
+42 |             *output.offset(i as isize) = (*high.offset(i as isize) + *low.offset(i as isize)) * 0.5;
+   |                                                                           ^^^^^^ method not found in `&f64`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 21 previous errors
+

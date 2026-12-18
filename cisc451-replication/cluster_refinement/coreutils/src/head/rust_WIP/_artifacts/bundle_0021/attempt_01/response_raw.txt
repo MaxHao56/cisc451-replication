@@ -1,0 +1,21 @@
+<FUNC 1>
+pub fn c_tolower(c: i32) -> i32 {
+    if (65..=90).contains(&c) {
+        c - 'A' as i32 + 'a' as i32
+    } else {
+        c
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_isupper(c: i32) -> bool {
+    (65..=90).contains(&c)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isxdigit(c: i32) -> bool {
+    (48..=57).contains(&c) || (97..=102).contains(&c) || (65..=70).contains(&c)
+}
+</FUNC 3>

@@ -1,0 +1,11 @@
+--- src/argmatch.rs.old
++++ src/argmatch.rs
+@@ -88,7 +88,7 @@
+ pub const shell_quoting_style: quoting_style = 1;
+ pub const literal_quoting_style: quoting_style = 0;
+ unsafe extern "C" fn __argmatch_die() {
+-    usage(1 as libc::c_int);
++    usage(1);
+ }
+ #[no_mangle]
+ pub static mut argmatch_die: argmatch_exit_fn = unsafe {

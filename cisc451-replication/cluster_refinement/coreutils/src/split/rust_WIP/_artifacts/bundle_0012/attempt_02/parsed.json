@@ -1,0 +1,17 @@
+{
+  "bundle": 12,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:18:07.648999",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:104:1: 112:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xcharalloc(n: usize) -> *mut i8 {\n    if core::mem::size_of::<i8>() as u64 == 1 {\n        unsafe { xmalloc(n.try_into().unwrap()) as *mut i8 }\n    } else {\n        unsafe { xnmalloc(n.try_into().unwrap(), core::mem::size_of::<i8>() as u64) as *mut i8 }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "bundle": 56,
+  "attempt": 3,
+  "timestamp": "2026-02-13T21:40:41.711608",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:1710:1: 1780:2 (#0)",
+    "src/head.rs:727:1: 739:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn head_bytes(filename: *const libc::c_char, fd: libc::c_int, mut bytes_to_write: u64) -> bool {\n    let mut buffer: [libc::c_char; 8192] = [0; 8192];\n    let mut bytes_to_read: usize = 8192;\n\n    while bytes_to_write != 0 {\n        let mut bytes_read: usize;\n        if bytes_to_write < bytes_to_read as u64 {\n            bytes_to_read = bytes_to_write as usize;\n        }\n\n        let read_result = unsafe { safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_to_read.try_into().unwrap()) };\n        bytes_read = read_result as usize;\n\n        if bytes_read == usize::MAX {\n            let errstatus = 0;\n            unsafe {\n                error(\n                    errstatus,\n                    *__errno_location(),\n                    gettext(b\"error reading %s\\0\" as *const u8 as *const libc::c_char),\n                    quotearg_style(shell_escape_always_quoting_style, filename),\n                );\n            }\n            return false;\n        }\n\n        if bytes_read == 0 {\n            break;\n        }\n\n        unsafe { xwrite_stdout(buffer.as_mut_ptr(), bytes_read.try_into().unwrap()); }\n        bytes_to_write = bytes_to_write.wrapping_sub(bytes_read as u64);\n    }\n\n    true\n}",
+    "fn write_header(filename: *const libc::c_char) {\n    static mut FIRST_FILE: bool = true;\n\n    unsafe {\n        printf(\n            b\"%s==> %s <==\\n\\0\" as *const u8 as *const libc::c_char,\n            if FIRST_FILE {\n                b\"\\0\" as *const u8 as *const libc::c_char\n            } else {\n                b\"\\n\\0\" as *const u8 as *const libc::c_char\n            },\n            filename,\n        );\n        FIRST_FILE = false;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

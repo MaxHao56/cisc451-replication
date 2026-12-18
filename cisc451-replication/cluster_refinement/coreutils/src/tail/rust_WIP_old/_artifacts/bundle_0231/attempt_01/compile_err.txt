@@ -1,0 +1,35 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:3678:62
+     |
+3678 |                         delay += (delay as libc::c_double) < ddelay as libc::c_int;
+     |                                                              ^^^^^^^^^^^^^^^^^^^^^ expected `f64`, found `i32`
+     |
+help: you can convert an `i32` to an `f64`, producing the floating point representation of the integer
+     |
+3678 |                         delay += (delay as libc::c_double) < (ddelay as libc::c_int).into();
+     |                                                              +                     ++++++++
+
+error[E0277]: cannot add-assign `bool` to `i32`
+    --> src/tail.rs:3678:31
+     |
+3678 |                         delay += (delay as libc::c_double) < ddelay as libc::c_int;
+     |                               ^^ no implementation for `i32 += bool`
+     |
+     = help: the trait `AddAssign<bool>` is not implemented for `i32`
+     = help: the following other types implement trait `AddAssign<Rhs>`:
+               <f32 as AddAssign<&f32>>
+               <f32 as AddAssign>
+               <f64 as AddAssign<&f64>>
+               <f64 as AddAssign>
+               <i128 as AddAssign<&i128>>
+               <i128 as AddAssign>
+               <i16 as AddAssign<&i16>>
+               <i16 as AddAssign>
+             and 20 others
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rust` due to 2 previous errors
+

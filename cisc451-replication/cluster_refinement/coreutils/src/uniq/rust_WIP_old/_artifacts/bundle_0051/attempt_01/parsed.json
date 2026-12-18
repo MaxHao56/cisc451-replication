@@ -1,0 +1,17 @@
+{
+  "bundle": 51,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:05:34.210571",
+  "imports_block": "",
+  "spans": [
+    "src/fseeko.rs:50:1: 67:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn rpl_fseeko(\n    mut fp: *mut FILE,\n    mut offset: off_t,\n    mut whence: libc::c_int,\n) -> libc::c_int {\n    if (*fp)._IO_read_end == (*fp)._IO_read_ptr\n        && (*fp)._IO_write_ptr == (*fp)._IO_write_base\n        && ((*fp)._IO_save_base).is_null()\n    {\n        let mut pos: off_t = lseek(fileno(fp), offset, whence);\n        if pos == -1 {\n            return -1;\n        }\n        (*fp)._flags &= !(0x10 as libc::c_int);\n        (*fp)._offset = pos;\n        return 0;\n    }\n    return fseeko(fp, offset, whence);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

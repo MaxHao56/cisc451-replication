@@ -1,0 +1,25 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -205,15 +205,16 @@
+     );
+ }
+ unsafe extern "C" fn safe_hasher(
+-    mut table: *const Hash_table,
+-    mut key: *const libc::c_void,
++    table: *const Hash_table,
++    key: *const libc::c_void,
+ ) -> *mut hash_entry {
+-    let mut n: size_t = ((*table).hasher)
+-        .expect("non-null function pointer")(key, (*table).n_buckets);
+-    if !(n < (*table).n_buckets) {
++    let table_ref = &*table;
++    let n: size_t = (table_ref.hasher)
++        .expect("non-null function pointer")(key, table_ref.n_buckets);
++    if !(n < table_ref.n_buckets) {
+         abort();
+     }
+-    return ((*table).bucket).offset(n as isize);
++    return table_ref.bucket.offset(n as isize);
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn hash_lookup(

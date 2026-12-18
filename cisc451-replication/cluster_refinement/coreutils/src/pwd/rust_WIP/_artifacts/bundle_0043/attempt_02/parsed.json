@@ -1,0 +1,21 @@
+{
+  "bundle": 43,
+  "attempt": 2,
+  "timestamp": "2026-02-13T04:55:43.013899",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1450:1: 1455:2 (#0)",
+    "src/quotearg.rs:1457:1: 1461:2 (#0)",
+    "src/quotearg.rs:187:1: 198:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_char(arg: *const i8, ch: i8) -> *mut i8 {\n    quotearg_char_mem(arg, u64::MAX, ch)\n}",
+    "pub fn quotearg_colon(arg: *const i8) -> *mut i8 {\n    quotearg_char(arg, ':' as i8)\n}",
+    "pub fn set_quoting_flags(o: *mut quoting_options, i: i32) -> i32 {\n    let mut o = if o.is_null() {\n        unsafe { &mut default_quoting_options }\n    } else {\n        unsafe { &mut *o }\n    };\n    let r = o.flags;\n    o.flags = i;\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

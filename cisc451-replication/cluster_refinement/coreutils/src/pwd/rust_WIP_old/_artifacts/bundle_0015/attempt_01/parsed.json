@@ -1,0 +1,17 @@
+{
+  "bundle": 15,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:20:18.440793",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:18:1: 26:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isalpha(c: libc::c_int) -> bool {\n    match c {\n        97..=122 | 65..=90 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

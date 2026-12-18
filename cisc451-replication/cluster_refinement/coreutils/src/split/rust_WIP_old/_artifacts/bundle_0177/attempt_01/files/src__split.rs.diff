@@ -1,0 +1,12 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -2947,8 +2947,7 @@
+                     b"void lines_chunk_split(intmax_t, intmax_t, char *, idx_t, ssize_t, off_t)\0",
+                 ))
+                     .as_ptr(),
+-            );
+-        }
++        );
+     };
+     let mut rem_bytes: intmax_t = file_size % n;
+     let mut chunk_size: off_t = file_size / n;

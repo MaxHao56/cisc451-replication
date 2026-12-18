@@ -1,0 +1,154 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0412]: cannot find type `CStr` in this scope
+   --> lil.rs:893:44
+    |
+893 | pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {
+    |                                            ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+405 | use core::ffi::CStr;
+    |
+405 | use std::ffi::CStr;
+    |
+
+error[E0609]: no field `empty` on type `&mut *mut _lil_t`
+   --> lil.rs:894:53
+    |
+894 |     unsafe { lil_get_var_or(lil, name.as_ptr(), lil.empty) }
+    |                                                 ----^^^^^
+    |                                                 |
+    |                                                 help: `lil` is a raw pointer; try dereferencing it: `(*lil).empty`
+
+error[E0308]: mismatched types
+   --> lil.rs:894:29
+    |
+894 |     unsafe { lil_get_var_or(lil, name.as_ptr(), lil.empty) }
+    |              -------------- ^^^ expected struct `_lil_t`, found *-ptr
+    |              |
+    |              arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*mut _lil_t`
+            found mutable reference `&mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:897:26
+    |
+897 | pub unsafe extern "C" fn lil_get_var_or(mut lil: lil_t,
+    |                          ^^^^^^^^^^^^^^ --------------
+898 |                                         mut name: *const std::os::raw::c_char,
+    |                                         -------------------------------------
+899 |                                         mut defvalue: lil_value_t)
+    |                                         -------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3484:48
+     |
+3484 |             return lil_clone_value(lil_get_var(lil,
+     |                                    ----------- ^^^
+     |                                    |           |
+     |                                    |           expected `&mut *mut _lil_t`, found *-ptr
+     |                                    |           help: consider mutably borrowing here: `&mut lil`
+     |                                    arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  -----------
+
+error[E0308]: mismatched types
+    --> lil.rs:3619:45
+     |
+3619 |                 lil_clone_value(lil_get_var(lil,
+     |                                 ----------- ^^^
+     |                                 |           |
+     |                                 |           expected `&mut *mut _lil_t`, found *-ptr
+     |                                 |           help: consider mutably borrowing here: `&mut lil`
+     |                                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  -----------
+
+error[E0308]: mismatched types
+    --> lil.rs:3655:49
+     |
+3655 |                     lil_clone_value(lil_get_var(lil,
+     |                                     ----------- ^^^
+     |                                     |           |
+     |                                     |           expected `&mut *mut _lil_t`, found *-ptr
+     |                                     |           help: consider mutably borrowing here: `&mut lil`
+     |                                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  -----------
+
+error[E0308]: mismatched types
+    --> lil.rs:3665:49
+     |
+3665 |                     lil_clone_value(lil_get_var(lil,
+     |                                     ----------- ^^^
+     |                                     |           |
+     |                                     |           expected `&mut *mut _lil_t`, found *-ptr
+     |                                     |           help: consider mutably borrowing here: `&mut lil`
+     |                                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  -----------
+
+error[E0308]: mismatched types
+    --> lil.rs:3795:47
+     |
+3795 |     list = lil_subst_to_list(lil, lil_get_var(lil, varname));
+     |                                   ----------- ^^^
+     |                                   |           |
+     |                                   |           expected `&mut *mut _lil_t`, found *-ptr
+     |                                   |           help: consider mutably borrowing here: `&mut lil`
+     |                                   arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  -----------
+
+error[E0308]: mismatched types
+    --> lil.rs:4004:43
+     |
+4004 |     let mut pv: lil_value_t = lil_get_var(lil, varname);
+     |                               ----------- ^^^
+     |                               |           |
+     |                               |           expected `&mut *mut _lil_t`, found *-ptr
+     |                               |           help: consider mutably borrowing here: `&mut lil`
+     |                               arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:893:8
+     |
+893  | pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {
+     |        ^^^^^^^^^^^ ---------------  -----------
+
+Some errors have detailed explanations: E0308, E0412, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

@@ -1,0 +1,17 @@
+{
+  "bundle": 28,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:36:22.138937",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:184:1: 213:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_print_statistics(\n    table: *const Hash_table,\n    stream: *mut FILE,\n) {\n    let n_entries: size_t = hash_get_n_entries(table);\n    let n_buckets: size_t = hash_get_n_buckets(table);\n    let n_buckets_used: size_t = hash_get_n_buckets_used(table);\n    let max_bucket_length: size_t = hash_get_max_bucket_length(table);\n    fprintf(\n        stream,\n        b\"# entries:         %lu\\n\\0\" as *const u8 as *const libc::c_char,\n        n_entries,\n    );\n    fprintf(\n        stream,\n        b\"# buckets:         %lu\\n\\0\" as *const u8 as *const libc::c_char,\n        n_buckets,\n    );\n    fprintf(\n        stream,\n        b\"# buckets used:    %lu (%.2f%%)\\n\\0\" as *const u8 as *const libc::c_char,\n        n_buckets_used,\n        100.0f64 * n_buckets_used as libc::c_double / n_buckets as libc::c_double,\n    );\n    fprintf(\n        stream,\n        b\"max bucket length: %lu\\n\\0\" as *const u8 as *const libc::c_char,\n        max_bucket_length,\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": 7,
+  "attempt": 2,
+  "timestamp": "2026-01-28T04:54:33.196748",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:106:1: 114:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xcharalloc(n: usize) -> *mut libc::c_char {\n    if std::mem::size_of::<libc::c_char>() == 1 {\n        unsafe { xmalloc(n.try_into().unwrap()) as *mut libc::c_char }\n    } else {\n        unsafe { xnmalloc(n.try_into().unwrap(), std::mem::size_of::<libc::c_char>().try_into().unwrap()) as *mut libc::c_char }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

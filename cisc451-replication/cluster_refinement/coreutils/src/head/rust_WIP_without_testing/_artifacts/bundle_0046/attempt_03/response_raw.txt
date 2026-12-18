@@ -1,0 +1,263 @@
+<FUNC 1>
+fn version_etc_arn(
+    stream: &mut FILE,
+    command_name: Option<&str>,
+    package: &str,
+    version: &str,
+    authors: &[&str],
+) {
+    if let Some(name) = command_name {
+        fprintf(
+            stream,
+            b"%s (%s) %s\n\0" as *const u8 as *const libc::c_char,
+            name.as_ptr() as *const libc::c_char,
+            package.as_ptr() as *const libc::c_char,
+            version.as_ptr() as *const libc::c_char,
+        );
+    } else {
+        fprintf(
+            stream,
+            b"%s %s\n\0" as *const u8 as *const libc::c_char,
+            package.as_ptr() as *const libc::c_char,
+            version.as_ptr() as *const libc::c_char,
+        );
+    }
+    fprintf(
+        stream,
+        version_etc_copyright.as_ptr(),
+        gettext(b"(C)\0" as *const u8 as *const libc::c_char),
+        COPYRIGHT_YEAR as libc::c_int,
+    );
+    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+    fprintf(
+        stream,
+        gettext(
+            b"License GPLv3+: GNU GPL version 3 or later <%s>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\0"
+                as *const u8 as *const libc::c_char,
+        ),
+        b"https://gnu.org/licenses/gpl.html\0" as *const u8 as *const libc::c_char,
+    );
+    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+    match authors.len() {
+        0 => {}
+        1 => {
+            fprintf(
+                stream,
+                gettext(b"Written by %s.\n\0" as *const u8 as *const libc::c_char),
+                authors[0].as_ptr() as *const libc::c_char,
+            );
+        }
+        2 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s and %s.\n\0" as *const u8 as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+            );
+        }
+        3 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, and %s.\n\0" as *const u8 as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+            );
+        }
+        4 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\nand %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+                authors[3].as_ptr() as *const libc::c_char,
+            );
+        }
+        5 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, and %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+                authors[3].as_ptr() as *const libc::c_char,
+                authors[4].as_ptr() as *const libc::c_char,
+            );
+        }
+        6 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, and %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+                authors[3].as_ptr() as *const libc::c_char,
+                authors[4].as_ptr() as *const libc::c_char,
+                authors[5].as_ptr() as *const libc::c_char,
+            );
+        }
+        7 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, and %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+                authors[3].as_ptr() as *const libc::c_char,
+                authors[4].as_ptr() as *const libc::c_char,
+                authors[5].as_ptr() as *const libc::c_char,
+                authors[6].as_ptr() as *const libc::c_char,
+            );
+        }
+        8 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, %s,\nand %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+                authors[3].as_ptr() as *const libc::c_char,
+                authors[4].as_ptr() as *const libc::c_char,
+                authors[5].as_ptr() as *const libc::c_char,
+                authors[6].as_ptr() as *const libc::c_char,
+                authors[7].as_ptr() as *const libc::c_char,
+            );
+        }
+        9 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, and %s.\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+                authors[3].as_ptr() as *const libc::c_char,
+                authors[4].as_ptr() as *const libc::c_char,
+                authors[5].as_ptr() as *const libc::c_char,
+                authors[6].as_ptr() as *const libc::c_char,
+                authors[7].as_ptr() as *const libc::c_char,
+                authors[8].as_ptr() as *const libc::c_char,
+            );
+        }
+        _ => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, %s, and others.\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                authors[0].as_ptr() as *const libc::c_char,
+                authors[1].as_ptr() as *const libc::c_char,
+                authors[2].as_ptr() as *const libc::c_char,
+                authors[3].as_ptr() as *const libc::c_char,
+                authors[4].as_ptr() as *const libc::c_char,
+                authors[5].as_ptr() as *const libc::c_char,
+                authors[6].as_ptr() as *const libc::c_char,
+                authors[7].as_ptr() as *const libc::c_char,
+                authors[8].as_ptr() as *const libc::c_char,
+            );
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::ffi::CStr;
+use ::core::ffi::VaList;
+
+fn version_etc_va(
+    stream: &mut FILE,
+    command_name: Option<&str>,
+    package: &str,
+    version: &str,
+    authors: VaList,
+) {
+    let mut n_authors: usize = 0;
+    let mut authtab: [*const libc::c_char; 10] = [0 as *const libc::c_char; 10];
+    while n_authors < 10 {
+        unsafe {
+            authtab[n_authors] = authors.arg::<*const libc::c_char>();
+            if (authtab[n_authors]).is_null() {
+                break;
+            }
+        }
+        n_authors += 1;
+    }
+
+    let authors_slice: Vec<&str> = authtab[..n_authors]
+        .iter()
+        .map(|&ptr| {
+            if ptr.is_null() {
+                ""
+            } else {
+                unsafe {
+                    CStr::from_ptr(*ptr)
+                        .to_str()
+                        .unwrap_or("")
+                }
+            }
+        })
+        .collect();
+
+    version_etc_arn(
+        stream,
+        command_name,
+        package,
+        version,
+        &authors_slice,
+    );
+}
+</FUNC 2>
+
+<FUNC 3>
+use std::ffi::CStr;
+
+fn version_etc_ar(
+    stream: &mut FILE,
+    command_name: Option<&str>,
+    package: &str,
+    version: &str,
+    authors: &[*const libc::c_char],
+) {
+    let n_authors = authors.iter().take_while(|&&author| !author.is_null()).count();
+
+    let authors_slice: Vec<&str> = authors[..n_authors]
+        .iter()
+        .map(|&ptr| {
+            if ptr.is_null() {
+                ""
+            } else {
+                unsafe {
+                    CStr::from_ptr(*ptr)
+                        .to_str()
+                        .unwrap_or("")
+                }
+            }
+        })
+        .collect();
+
+    version_etc_arn(stream, command_name, package, version, &authors_slice);
+}
+</FUNC 3>

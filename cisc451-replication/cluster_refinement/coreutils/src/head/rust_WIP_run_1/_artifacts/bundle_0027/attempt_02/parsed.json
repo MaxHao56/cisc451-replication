@@ -1,0 +1,17 @@
+{
+  "bundle": 27,
+  "attempt": 2,
+  "timestamp": "2026-02-13T20:00:39.107103",
+  "imports_block": "",
+  "spans": [
+    "src/offtostr.rs:5:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn offtostr(mut i: off_t, buf: *mut libc::c_char) -> *mut libc::c_char {\n    unsafe {\n        let mut p: *mut libc::c_char = buf.offset(\n            (::core::mem::size_of::<off_t>() as libc::c_ulong)\n                .wrapping_mul(8 as libc::c_int as libc::c_ulong)\n                .wrapping_sub(\n                    !((0 as libc::c_int as off_t) < -(1 as libc::c_int) as off_t)\n                        as libc::c_int as libc::c_ulong,\n                )\n                .wrapping_mul(146 as libc::c_int as libc::c_ulong)\n                .wrapping_add(484 as libc::c_int as libc::c_ulong)\n                .wrapping_div(485 as libc::c_int as libc::c_ulong)\n                .wrapping_add(\n                    !((0 as libc::c_int as off_t) < -(1 as libc::c_int) as off_t)\n                        as libc::c_int as libc::c_ulong,\n                ) as isize,\n        );\n        *p = 0 as libc::c_int as libc::c_char;\n        if i < 0 {\n            loop {\n                p = p.offset(-1);\n                *p = ('0' as i32 as off_t - i % 10) as libc::c_char;\n                i /= 10;\n                if !(i != 0) {\n                    break;\n                }\n            }\n            p = p.offset(-1);\n            *p = '-' as i32 as libc::c_char;\n        } else {\n            loop {\n                p = p.offset(-1);\n                *p = ('0' as i32 as off_t + i % 10) as libc::c_char;\n                i /= 10;\n                if !(i != 0) {\n                    break;\n                }\n            }\n        }\n        return p;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

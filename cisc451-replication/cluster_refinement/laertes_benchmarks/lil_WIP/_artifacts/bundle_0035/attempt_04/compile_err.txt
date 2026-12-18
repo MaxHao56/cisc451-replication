@@ -1,0 +1,1457 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `env` on type `*mut _lil_t`
+   --> lil.rs:941:16
+    |
+941 |         (*lil).env = lil_alloc_env(0 as *mut _lil_env_t);
+    |         -------^^^
+    |         |
+    |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0609]: no field `rootenv` on type `*mut _lil_t`
+   --> lil.rs:942:16
+    |
+942 |         (*lil).rootenv = (*lil).env;
+    |         -------^^^^^^^
+    |         |
+    |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).rootenv`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+   --> lil.rs:942:33
+    |
+942 |         (*lil).rootenv = (*lil).env;
+    |                          -------^^^
+    |                          |
+    |                          help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0609]: no field `empty` on type `*mut _lil_t`
+   --> lil.rs:943:16
+    |
+943 |         (*lil).empty = alloc_value(0 as *const std::os::raw::c_char);
+    |         -------^^^^^
+    |         |
+    |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).empty`
+
+error[E0609]: no field `dollarprefix` on type `*mut _lil_t`
+   --> lil.rs:944:16
+    |
+944 |         (*lil).dollarprefix =
+    |         -------^^^^^^^^^^^^
+    |         |
+    |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).dollarprefix`
+
+error[E0609]: no field `cmdmap` on type `*mut _lil_t`
+   --> lil.rs:946:29
+    |
+946 |         hm_init(&mut (*lil).cmdmap);
+    |                      -------^^^^^^
+    |                      |
+    |                      help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmdmap`
+
+error[E0308]: mismatched types
+    --> lil.rs:3712:14
+     |
+3701 |     let mut sublil: lil_t = 0 as *mut _lil_t;
+     |                     ----- expected due to this type
+...
+3712 |     sublil = lil_new();
+     |              ^^^^^^^^^ expected struct `_lil_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+
+error[E0308]: mismatched types
+    --> lil.rs:4716:22
+     |
+4716 |         lil_register(lil, b"reflect\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4718:22
+     |
+4718 |         lil_register(lil, b"func\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4720:22
+     |
+4720 |         lil_register(lil, b"rename\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4722:22
+     |
+4722 |         lil_register(lil, b"unusedname\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4724:22
+     |
+4724 |         lil_register(lil, b"quote\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4726:22
+     |
+4726 |         lil_register(lil, b"set\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4728:22
+     |
+4728 |         lil_register(lil, b"local\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4730:22
+     |
+4730 |         lil_register(lil, b"write\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4732:22
+     |
+4732 |         lil_register(lil, b"print\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4734:22
+     |
+4734 |         lil_register(lil, b"eval\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4736:22
+     |
+4736 |         lil_register(lil, b"topeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4738:22
+     |
+4738 |         lil_register(lil, b"upeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4740:22
+     |
+4740 |         lil_register(lil, b"downeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4742:22
+     |
+4742 |         lil_register(lil, b"enveval\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4744:22
+     |
+4744 |         lil_register(lil, b"jaileval\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4746:22
+     |
+4746 |         lil_register(lil, b"count\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4748:22
+     |
+4748 |         lil_register(lil, b"index\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4750:22
+     |
+4750 |         lil_register(lil, b"indexof\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4752:22
+     |
+4752 |         lil_register(lil, b"filter\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4754:22
+     |
+4754 |         lil_register(lil, b"list\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4756:22
+     |
+4756 |         lil_register(lil, b"append\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4758:22
+     |
+4758 |         lil_register(lil, b"slice\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4760:22
+     |
+4760 |         lil_register(lil, b"subst\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4762:22
+     |
+4762 |         lil_register(lil, b"concat\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4764:22
+     |
+4764 |         lil_register(lil, b"foreach\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4766:22
+     |
+4766 |         lil_register(lil, b"return\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4768:22
+     |
+4768 |         lil_register(lil, b"result\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4770:22
+     |
+4770 |         lil_register(lil, b"expr\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4772:22
+     |
+4772 |         lil_register(lil, b"inc\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4774:22
+     |
+4774 |         lil_register(lil, b"dec\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4776:22
+     |
+4776 |         lil_register(lil, b"read\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4778:22
+     |
+4778 |         lil_register(lil, b"store\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4780:22
+     |
+4780 |         lil_register(lil, b"if\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4782:22
+     |
+4782 |         lil_register(lil, b"while\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4784:22
+     |
+4784 |         lil_register(lil, b"for\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4786:22
+     |
+4786 |         lil_register(lil, b"char\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4788:22
+     |
+4788 |         lil_register(lil, b"charat\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4790:22
+     |
+4790 |         lil_register(lil, b"codeat\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4792:22
+     |
+4792 |         lil_register(lil, b"substr\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4794:22
+     |
+4794 |         lil_register(lil, b"strpos\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4796:22
+     |
+4796 |         lil_register(lil, b"length\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4798:22
+     |
+4798 |         lil_register(lil, b"trim\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4800:22
+     |
+4800 |         lil_register(lil, b"ltrim\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4802:22
+     |
+4802 |         lil_register(lil, b"rtrim\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4804:22
+     |
+4804 |         lil_register(lil, b"strcmp\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4806:22
+     |
+4806 |         lil_register(lil, b"streq\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4808:22
+     |
+4808 |         lil_register(lil, b"repstr\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4810:22
+     |
+4810 |         lil_register(lil, b"split\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4812:22
+     |
+4812 |         lil_register(lil, b"try\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4814:22
+     |
+4814 |         lil_register(lil, b"error\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4816:22
+     |
+4816 |         lil_register(lil, b"exit\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4818:22
+     |
+4818 |         lil_register(lil, b"source\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4820:22
+     |
+4820 |         lil_register(lil, b"lmap\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4822:22
+     |
+4822 |         lil_register(lil, b"rand\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4824:22
+     |
+4824 |         lil_register(lil, b"catcher\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4826:22
+     |
+4826 |         lil_register(lil, b"watch\x00" as *const u8 as *const std::os::raw::c_char,
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:801:26
+     |
+801  | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^ --------------
+802  |                                       mut name: *const std::os::raw::c_char,
+     |                                       -------------------------------------
+803  |                                       mut proc_0: lil_func_proc_t)
+     |                                       ---------------------------
+
+error[E0609]: no field `syscmds` on type `*mut _lil_t`
+    --> lil.rs:4828:16
+     |
+4828 |         (*lil).syscmds = (*lil).cmds;
+     |         -------^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).syscmds`
+
+error[E0609]: no field `cmds` on type `*mut _lil_t`
+    --> lil.rs:4828:33
+     |
+4828 |         (*lil).syscmds = (*lil).cmds;
+     |                          -------^^^^
+     |                          |
+     |                          help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).cmds`
+
+error[E0308]: mismatched types
+   --> main.rs:289:13
+    |
+288 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+289 |             lil,
+    |             ^^^ expected struct `_lil_t`, found *-ptr
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:801:26
+    |
+801 | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+    |                          ^^^^^^^^^^^^ --------------
+802 |                                       mut name: *const std::os::raw::c_char,
+    |                                       -------------------------------------
+803 |                                       mut proc_0: lil_func_proc_t)
+    |                                       ---------------------------
+
+error[E0308]: mismatched types
+   --> main.rs:294:13
+    |
+293 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+294 |             lil,
+    |             ^^^ expected struct `_lil_t`, found *-ptr
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:801:26
+    |
+801 | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+    |                          ^^^^^^^^^^^^ --------------
+802 |                                       mut name: *const std::os::raw::c_char,
+    |                                       -------------------------------------
+803 |                                       mut proc_0: lil_func_proc_t)
+    |                                       ---------------------------
+
+error[E0308]: mismatched types
+   --> main.rs:299:13
+    |
+298 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+299 |             lil,
+    |             ^^^ expected struct `_lil_t`, found *-ptr
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:801:26
+    |
+801 | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+    |                          ^^^^^^^^^^^^ --------------
+802 |                                       mut name: *const std::os::raw::c_char,
+    |                                       -------------------------------------
+803 |                                       mut proc_0: lil_func_proc_t)
+    |                                       ---------------------------
+
+error[E0308]: mismatched types
+    --> main.rs:309:13
+     |
+308  |         lil_callback(
+     |         ------------ arguments to this function are incorrect
+309  |             lil,
+     |             ^^^ expected struct `_lil_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1532:26
+     |
+1532 | pub unsafe extern "C" fn lil_callback(mut lil: lil_t, mut cb: std::os::raw::c_int,
+     |                          ^^^^^^^^^^^^ --------------  ---------------------------
+1533 |                                       mut proc_0: lil_callback_proc_t) {
+     |                                       -------------------------------
+
+error[E0308]: mismatched types
+    --> main.rs:326:32
+     |
+326  |             result = lil_parse(lil, buffer.as_mut_ptr(), 0, 0);
+     |                      --------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                      |
+     |                      arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1270:26
+     |
+1270 | pub unsafe extern "C" fn lil_parse(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1271 |                                    mut code: *const std::os::raw::c_char,
+     |                                    -------------------------------------
+1272 |                                    mut codelen: size_t,
+     |                                    -------------------
+1273 |                                    mut funclevel: std::os::raw::c_int)
+     |                                    ----------------------------------
+
+error[E0308]: mismatched types
+    --> main.rs:335:26
+     |
+335  |             if lil_error(lil, &mut err_msg, &mut pos as *mut usize as *mut u64) != 0 {
+     |                --------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                |
+     |                arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1562:26
+     |
+1562 | pub unsafe extern "C" fn lil_error(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1563 |                                    mut msg: *mut *const std::os::raw::c_char,
+     |                                    -----------------------------------------
+1564 |                                    mut pos: *mut size_t) -> std::os::raw::c_int {
+     |                                    --------------------
+
+error[E0308]: mismatched types
+    --> main.rs:340:18
+     |
+340  |         lil_free(lil);
+     |         -------- ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:2890:8
+     |
+2890 | pub fn lil_free(lil: lil_t) {
+     |        ^^^^^^^^ ----------
+
+error[E0308]: mismatched types
+   --> main.rs:357:13
+    |
+356 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+357 |             lil,
+    |             ^^^ expected struct `_lil_t`, found *-ptr
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:801:26
+    |
+801 | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+    |                          ^^^^^^^^^^^^ --------------
+802 |                                       mut name: *const std::os::raw::c_char,
+    |                                       -------------------------------------
+803 |                                       mut proc_0: lil_func_proc_t)
+    |                                       ---------------------------
+
+error[E0308]: mismatched types
+   --> main.rs:362:13
+    |
+361 |         lil_register(
+    |         ------------ arguments to this function are incorrect
+362 |             lil,
+    |             ^^^ expected struct `_lil_t`, found *-ptr
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:801:26
+    |
+801 | pub unsafe extern "C" fn lil_register(mut lil: lil_t,
+    |                          ^^^^^^^^^^^^ --------------
+802 |                                       mut name: *const std::os::raw::c_char,
+    |                                       -------------------------------------
+803 |                                       mut proc_0: lil_func_proc_t)
+    |                                       ---------------------------
+
+error[E0308]: mismatched types
+   --> main.rs:375:21
+    |
+375 |         lil_set_var(lil, b"argv\x00".as_ptr() as *const i8, args, 0);
+    |         ----------- ^^^ expected struct `_lil_t`, found *-ptr
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:811:26
+    |
+811 | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+    |                          ^^^^^^^^^^^ --------------
+812 |                                      mut name: *const std::os::raw::c_char,
+    |                                      -------------------------------------
+813 |                                      mut val: lil_value_t,
+    |                                      --------------------
+814 |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+    |                                      ------------------------------
+
+error[E0308]: mismatched types
+    --> main.rs:386:28
+     |
+386  |         result = lil_parse(lil, tmpcode, 0, 1);
+     |                  --------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                  |
+     |                  arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1270:26
+     |
+1270 | pub unsafe extern "C" fn lil_parse(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1271 |                                    mut code: *const std::os::raw::c_char,
+     |                                    -------------------------------------
+1272 |                                    mut codelen: size_t,
+     |                                    -------------------
+1273 |                                    mut funclevel: std::os::raw::c_int)
+     |                                    ----------------------------------
+
+error[E0308]: mismatched types
+    --> main.rs:390:22
+     |
+390  |         if lil_error(lil, &mut err_msg, &mut pos as *mut usize as *mut u64) != 0 {
+     |            --------- ^^^ expected struct `_lil_t`, found *-ptr
+     |            |
+     |            arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1562:26
+     |
+1562 | pub unsafe extern "C" fn lil_error(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1563 |                                    mut msg: *mut *const std::os::raw::c_char,
+     |                                    -----------------------------------------
+1564 |                                    mut pos: *mut size_t) -> std::os::raw::c_int {
+     |                                    --------------------
+
+error[E0308]: mismatched types
+    --> main.rs:399:18
+     |
+399  |         lil_free(lil);
+     |         -------- ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:2890:8
+     |
+2890 | pub fn lil_free(lil: lil_t) {
+     |        ^^^^^^^^ ----------
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 78 previous errors
+

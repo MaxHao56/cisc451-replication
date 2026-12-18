@@ -1,0 +1,17 @@
+{
+  "bundle": 95,
+  "attempt": 4,
+  "timestamp": "2026-01-15T05:24:27.737261",
+  "imports_block": "",
+  "spans": [
+    "src/sig2str.rs:461:1: 501:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn sig2str(\n    signum: libc::c_int,\n    signame: *mut libc::c_char,\n) -> libc::c_int {\n    for i in 0..numname_table.len() {\n        if numname_table[i].num == signum {\n            strcpy(signame, numname_table[i].name.as_ptr());\n            return 0;\n        }\n    }\n\n    let rtmin: libc::c_int = __libc_current_sigrtmin();\n    let rtmax: libc::c_int = __libc_current_sigrtmax();\n\n    if !(rtmin <= signum && signum <= rtmax) {\n        return -1;\n    }\n\n    let (base, name) = if signum <= rtmin + (rtmax - rtmin) / 2 {\n        (rtmin, b\"RTMIN\\0\" as *const u8 as *const libc::c_char)\n    } else {\n        (rtmax, b\"RTMAX\\0\" as *const u8 as *const libc::c_char)\n    };\n\n    strcpy(signame, name);\n\n    let delta = signum - base;\n    if delta != 0 {\n        sprintf(\n            signame.offset(5),\n            b\"%+d\\0\" as *const u8 as *const libc::c_char,\n            delta,\n        );\n    }\n\n    return 0;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

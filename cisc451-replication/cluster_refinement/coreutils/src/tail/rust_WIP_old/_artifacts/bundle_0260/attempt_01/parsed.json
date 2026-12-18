@@ -1,0 +1,17 @@
+{
+  "bundle": 260,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:47:12.647494",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:450:1: 458:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn emit_mandatory_arg_note() {\n    fputs_unlocked(\n        gettext(\n            b\"\\nMandatory arguments to long options are mandatory for short options too.\\n\\0\"\n                .as_ptr() as *const libc::c_char,\n        ),\n        stdout,\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

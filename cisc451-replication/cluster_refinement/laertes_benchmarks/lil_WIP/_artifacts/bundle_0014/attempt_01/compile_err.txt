@@ -1,0 +1,603 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+   --> lil.rs:563:74
+    |
+563 |     let new_ptr_slice = unsafe { std::slice::from_raw_parts_mut(new_ptr, new_size) };
+    |                                  ------------------------------          ^^^^^^^^ expected `usize`, found `u64`
+    |                                  |
+    |                                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/raw.rs:134:21
+    |
+134 | pub const unsafe fn from_raw_parts_mut<'a, T>(data: *mut T, len: usize) -> &'a mut [T] {
+    |                     ^^^^^^^^^^^^^^^^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+563 |     let new_ptr_slice = unsafe { std::slice::from_raw_parts_mut(new_ptr, new_size.try_into().unwrap()) };
+    |                                                                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:564:83
+    |
+564 |     let val_d_slice = unsafe { std::slice::from_raw_parts(val_ref.d as *const u8, val_ref.l) };
+    |                                --------------------------                         ^^^^^^^^^ expected `usize`, found `u64`
+    |                                |
+    |                                arguments to this function are incorrect
+    |
+note: function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/raw.rs:90:21
+    |
+90  | pub const unsafe fn from_raw_parts<'a, T>(data: *const T, len: usize) -> &'a [T] {
+    |                     ^^^^^^^^^^^^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+564 |     let val_d_slice = unsafe { std::slice::from_raw_parts(val_ref.d as *const u8, val_ref.l.try_into().unwrap()) };
+    |                                                                                            ++++++++++++++++++++
+
+error[E0277]: the type `[i8]` cannot be indexed by `RangeTo<u64>`
+   --> lil.rs:565:19
+    |
+565 |     new_ptr_slice[..val_ref.l].copy_from_slice(val_d_slice);
+    |                   ^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[i8]>` is not implemented for `RangeTo<u64>`
+    = help: the following other types implement trait `SliceIndex<T>`:
+              <RangeTo<usize> as SliceIndex<[T]>>
+              <RangeTo<usize> as SliceIndex<str>>
+    = note: required because of the requirements on the impl of `Index<RangeTo<u64>>` for `[i8]`
+
+error[E0308]: mismatched types
+   --> lil.rs:567:79
+    |
+567 |     let v_d_slice = unsafe { std::slice::from_raw_parts(v_ref.d as *const u8, v_ref.l + 1) };
+    |                              --------------------------                       ^^^^^^^^^^^ expected `usize`, found `u64`
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+note: function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/raw.rs:90:21
+    |
+90  | pub const unsafe fn from_raw_parts<'a, T>(data: *const T, len: usize) -> &'a [T] {
+    |                     ^^^^^^^^^^^^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+567 |     let v_d_slice = unsafe { std::slice::from_raw_parts(v_ref.d as *const u8, (v_ref.l + 1).try_into().unwrap()) };
+    |                                                                               +           +++++++++++++++++++++
+
+error[E0277]: the type `[i8]` cannot be indexed by `RangeFrom<u64>`
+   --> lil.rs:568:19
+    |
+568 |     new_ptr_slice[val_ref.l..].copy_from_slice(v_d_slice);
+    |                   ^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[i8]>` is not implemented for `RangeFrom<u64>`
+    = help: the following other types implement trait `SliceIndex<T>`:
+              <RangeFrom<usize> as SliceIndex<[T]>>
+              <RangeFrom<usize> as SliceIndex<str>>
+    = note: required because of the requirements on the impl of `Index<RangeFrom<u64>>` for `[i8]`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:978:15
+    |
+978 |     while lil.head < lil.clen {
+    |           ----^^^^
+    |           |
+    |           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `*mut _lil_t`
+   --> lil.rs:978:26
+    |
+978 |     while lil.head < lil.clen {
+    |                      ----^^^^
+    |                      |
+    |                      help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+   --> lil.rs:979:16
+    |
+979 |         if lil.code[lil.head] as i32 == '#' as i32 {
+    |            ----^^^^
+    |            |
+    |            help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:979:25
+    |
+979 |         if lil.code[lil.head] as i32 == '#' as i32 {
+    |                     ----^^^^
+    |                     |
+    |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+   --> lil.rs:980:20
+    |
+980 |             if lil.code[lil.head.wrapping_add(1)] as i32 == '#' as i32
+    |                ----^^^^
+    |                |
+    |                help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:980:29
+    |
+980 |             if lil.code[lil.head.wrapping_add(1)] as i32 == '#' as i32
+    |                         ----^^^^
+    |                         |
+    |                         help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+   --> lil.rs:981:24
+    |
+981 |                 && lil.code[lil.head.wrapping_add(2)] as i32 != '#' as i32
+    |                    ----^^^^
+    |                    |
+    |                    help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:981:33
+    |
+981 |                 && lil.code[lil.head.wrapping_add(2)] as i32 != '#' as i32
+    |                             ----^^^^
+    |                             |
+    |                             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:983:21
+    |
+983 |                 lil.head = lil.head.wrapping_add(2);
+    |                 ----^^^^
+    |                 |
+    |                 help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:983:32
+    |
+983 |                 lil.head = lil.head.wrapping_add(2);
+    |                            ----^^^^
+    |                            |
+    |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:984:27
+    |
+984 |                 while lil.head < lil.clen {
+    |                       ----^^^^
+    |                       |
+    |                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `*mut _lil_t`
+   --> lil.rs:984:38
+    |
+984 |                 while lil.head < lil.clen {
+    |                                  ----^^^^
+    |                                  |
+    |                                  help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+   --> lil.rs:985:28
+    |
+985 |                     if lil.code[lil.head] as i32 == '#' as i32
+    |                        ----^^^^
+    |                        |
+    |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:985:37
+    |
+985 |                     if lil.code[lil.head] as i32 == '#' as i32
+    |                                 ----^^^^
+    |                                 |
+    |                                 help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+   --> lil.rs:986:32
+    |
+986 |                         && lil.code[lil.head.wrapping_add(1)] as i32 == '#' as i32
+    |                            ----^^^^
+    |                            |
+    |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:986:41
+    |
+986 |                         && lil.code[lil.head.wrapping_add(1)] as i32 == '#' as i32
+    |                                     ----^^^^
+    |                                     |
+    |                                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+   --> lil.rs:987:32
+    |
+987 |                         && lil.code[lil.head.wrapping_add(2)] as i32 != '#' as i32
+    |                            ----^^^^
+    |                            |
+    |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:987:41
+    |
+987 |                         && lil.code[lil.head.wrapping_add(2)] as i32 != '#' as i32
+    |                                     ----^^^^
+    |                                     |
+    |                                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:989:29
+    |
+989 |                         lil.head = lil.head.wrapping_add(2);
+    |                         ----^^^^
+    |                         |
+    |                         help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:989:40
+    |
+989 |                         lil.head = lil.head.wrapping_add(2);
+    |                                    ----^^^^
+    |                                    |
+    |                                    help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:992:29
+    |
+992 |                         lil.head = lil.head.wrapping_add(1);
+    |                         ----^^^^
+    |                         |
+    |                         help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:992:40
+    |
+992 |                         lil.head = lil.head.wrapping_add(1);
+    |                                    ----^^^^
+    |                                    |
+    |                                    help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:996:27
+    |
+996 |                 while lil.head < lil.clen && ateol(lil) == 0 {
+    |                       ----^^^^
+    |                       |
+    |                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `*mut _lil_t`
+   --> lil.rs:996:38
+    |
+996 |                 while lil.head < lil.clen && ateol(lil) == 0 {
+    |                                  ----^^^^
+    |                                  |
+    |                                  help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:997:25
+    |
+997 |                     lil.head = lil.head.wrapping_add(1);
+    |                     ----^^^^
+    |                     |
+    |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+   --> lil.rs:997:36
+    |
+997 |                     lil.head = lil.head.wrapping_add(1);
+    |                                ----^^^^
+    |                                |
+    |                                help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1000:23
+     |
+1000 |         } else if lil.code[lil.head] as i32 == '\\' as i32
+     |                   ----^^^^
+     |                   |
+     |                   help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1000:32
+     |
+1000 |         } else if lil.code[lil.head] as i32 == '\\' as i32
+     |                            ----^^^^
+     |                            |
+     |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1001:21
+     |
+1001 |             && (lil.code[lil.head.wrapping_add(1)] as i32 == '\r' as i32
+     |                 ----^^^^
+     |                 |
+     |                 help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1001:30
+     |
+1001 |             && (lil.code[lil.head.wrapping_add(1)] as i32 == '\r' as i32
+     |                          ----^^^^
+     |                          |
+     |                          help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1002:24
+     |
+1002 |                 || lil.code[lil.head.wrapping_add(1)] as i32 == '\n' as i32)
+     |                    ----^^^^
+     |                    |
+     |                    help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1002:33
+     |
+1002 |                 || lil.code[lil.head.wrapping_add(1)] as i32 == '\n' as i32)
+     |                             ----^^^^
+     |                             |
+     |                             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1004:17
+     |
+1004 |             lil.head = lil.head.wrapping_add(1);
+     |             ----^^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1004:28
+     |
+1004 |             lil.head = lil.head.wrapping_add(1);
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1005:23
+     |
+1005 |             while lil.head < lil.clen && ateol(lil) != 0 {
+     |                   ----^^^^
+     |                   |
+     |                   help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `*mut _lil_t`
+    --> lil.rs:1005:34
+     |
+1005 |             while lil.head < lil.clen && ateol(lil) != 0 {
+     |                              ----^^^^
+     |                              |
+     |                              help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1006:21
+     |
+1006 |                 lil.head = lil.head.wrapping_add(1);
+     |                 ----^^^^
+     |                 |
+     |                 help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1006:32
+     |
+1006 |                 lil.head = lil.head.wrapping_add(1);
+     |                            ----^^^^
+     |                            |
+     |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1008:23
+     |
+1008 |         } else if lil.code[lil.head] as i32 == '\r' as i32 || lil.code[lil.head] as i32 == '\n' as i32 {
+     |                   ----^^^^
+     |                   |
+     |                   help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1008:32
+     |
+1008 |         } else if lil.code[lil.head] as i32 == '\r' as i32 || lil.code[lil.head] as i32 == '\n' as i32 {
+     |                            ----^^^^
+     |                            |
+     |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1008:67
+     |
+1008 |         } else if lil.code[lil.head] as i32 == '\r' as i32 || lil.code[lil.head] as i32 == '\n' as i32 {
+     |                                                               ----^^^^
+     |                                                               |
+     |                                                               help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1008:76
+     |
+1008 |         } else if lil.code[lil.head] as i32 == '\r' as i32 || lil.code[lil.head] as i32 == '\n' as i32 {
+     |                                                                        ----^^^^
+     |                                                                        |
+     |                                                                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `ignoreeol` on type `*mut _lil_t`
+    --> lil.rs:1009:20
+     |
+1009 |             if lil.ignoreeol == 0 {
+     |                ----^^^^^^^^^
+     |                |
+     |                help: `lil` is a raw pointer; try dereferencing it: `(*lil).ignoreeol`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1012:17
+     |
+1012 |             lil.head = lil.head.wrapping_add(1);
+     |             ----^^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1012:28
+     |
+1012 |             lil.head = lil.head.wrapping_add(1);
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1014:28
+     |
+1014 |             if isspace(lil.code[lil.head] as i32) == 0 {
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1014:37
+     |
+1014 |             if isspace(lil.code[lil.head] as i32) == 0 {
+     |                                 ----^^^^
+     |                                 |
+     |                                 help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1017:17
+     |
+1017 |             lil.head = lil.head.wrapping_add(1);
+     |             ----^^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1017:28
+     |
+1017 |             lil.head = lil.head.wrapping_add(1);
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1025:9
+     |
+1025 |     lil.head = lil.head.wrapping_add(1);
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1025:20
+     |
+1025 |     lil.head = lil.head.wrapping_add(1);
+     |                ----^^^^
+     |                |
+     |                help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1026:15
+     |
+1026 |     while lil.head < lil.clen {
+     |           ----^^^^
+     |           |
+     |           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `*mut _lil_t`
+    --> lil.rs:1026:26
+     |
+1026 |     while lil.head < lil.clen {
+     |                      ----^^^^
+     |                      |
+     |                      help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1027:16
+     |
+1027 |         if lil.code[lil.head] as i32 == '[' as i32 {
+     |            ----^^^^
+     |            |
+     |            help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1027:25
+     |
+1027 |         if lil.code[lil.head] as i32 == '[' as i32 {
+     |                     ----^^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1028:17
+     |
+1028 |             lil.head = lil.head.wrapping_add(1);
+     |             ----^^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1028:28
+     |
+1028 |             lil.head = lil.head.wrapping_add(1);
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1031:23
+     |
+1031 |         } else if lil.code[lil.head] as i32 == ']' as i32 {
+     |                   ----^^^^
+     |                   |
+     |                   help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1031:32
+     |
+1031 |         } else if lil.code[lil.head] as i32 == ']' as i32 {
+     |                            ----^^^^
+     |                            |
+     |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1032:17
+     |
+1032 |             lil.head = lil.head.wrapping_add(1);
+     |             ----^^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1032:28
+     |
+1032 |             lil.head = lil.head.wrapping_add(1);
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1039:31
+     |
+1039 |             let fresh16 = lil.head;
+     |                           ----^^^^
+     |                           |
+     |                           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1040:17
+     |
+1040 |             lil.head = lil.head.wrapping_add(1);
+     |             ----^^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `head` on type `*mut _lil_t`
+    --> lil.rs:1040:28
+     |
+1040 |             lil.head = lil.head.wrapping_add(1);
+     |                        ----^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `*mut _lil_t`
+    --> lil.rs:1041:38
+     |
+1041 |             lil_append_char(cmd, lil.code[fresh16]);
+     |                                  ----^^^^
+     |                                  |
+     |                                  help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+Some errors have detailed explanations: E0277, E0308, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 70 previous errors
+

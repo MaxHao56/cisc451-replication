@@ -1,0 +1,17 @@
+{
+  "bundle": 25,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:35:39.240123",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:675:1: 730:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn transfer_entries(\n    mut dst: *mut Hash_table,\n    mut src: *mut Hash_table,\n    mut safe: bool,\n) -> bool {\n    let mut bucket: *mut hash_entry = std::ptr::null_mut();\n    let mut cursor: *mut hash_entry = std::ptr::null_mut();\n    let mut next: *mut hash_entry = std::ptr::null_mut();\n    bucket = (*src).bucket;\n    while bucket < (*src).bucket_limit as *mut hash_entry {\n        if !((*bucket).data).is_null() {\n            let mut data: *mut libc::c_void = std::ptr::null_mut();\n            let mut new_bucket: *mut hash_entry = std::ptr::null_mut();\n            cursor = (*bucket).next;\n            while !cursor.is_null() {\n                data = (*cursor).data;\n                new_bucket = safe_hasher(dst, data);\n                next = (*cursor).next;\n                if !((*new_bucket).data).is_null() {\n                    (*cursor).next = (*new_bucket).next;\n                    (*new_bucket).next = cursor;\n                } else {\n                    (*new_bucket).data = data;\n                    (*dst).n_buckets_used = ((*dst).n_buckets_used).wrapping_add(1);\n                    (*dst).n_buckets_used;\n                    free_entry(dst, cursor);\n                }\n                cursor = next;\n            }\n            data = (*bucket).data;\n            (*bucket).next = std::ptr::null_mut();\n            if !safe {\n                new_bucket = safe_hasher(dst, data);\n                if !((*new_bucket).data).is_null() {\n                    let mut new_entry: *mut hash_entry = allocate_entry(dst);\n                    if new_entry.is_null() {\n                        return false;\n                    }\n                    (*new_entry).data = data;\n                    (*new_entry).next = (*new_bucket).next;\n                    (*new_bucket).next = new_entry;\n                } else {\n                    (*new_bucket).data = data;\n                    (*dst).n_buckets_used = ((*dst).n_buckets_used).wrapping_add(1);\n                    (*dst).n_buckets_used;\n                }\n                (*bucket).data = std::ptr::null_mut();\n                (*src).n_buckets_used = ((*src).n_buckets_used).wrapping_sub(1);\n                (*src).n_buckets_used;\n            }\n        }\n        bucket = bucket.offset(1);\n    }\n    return true;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

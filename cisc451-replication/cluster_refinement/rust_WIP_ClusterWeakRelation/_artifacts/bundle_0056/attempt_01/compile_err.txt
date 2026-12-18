@@ -1,0 +1,21 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fd_safer.rs:10:17
+   |
+10 |         let f = dup_safer(fd);
+   |                 ^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/quotearg.rs:168:31
+    |
+168 |     let options = o.unwrap_or(&default_quoting_options);
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 2 previous errors
+

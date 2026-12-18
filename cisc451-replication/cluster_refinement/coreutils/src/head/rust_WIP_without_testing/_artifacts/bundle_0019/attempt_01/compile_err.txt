@@ -1,0 +1,230 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0428]: the name `file_name` is defined multiple times
+  --> src/closeout.rs:63:1
+   |
+61 | static mut file_name: *const libc::c_char = 0 as *const libc::c_char;
+   | --------------------------------------------------------------------- previous definition of the value `file_name` here
+62 | #[no_mangle]
+63 | static mut file_name: *const libc::c_char = std::ptr::null();
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `file_name` redefined here
+   |
+   = note: `file_name` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `close_stream` is defined multiple times
+  --> src/closeout.rs:79:5
+   |
+11 |     fn close_stream(stream: *mut FILE) -> libc::c_int;
+   |     -------------------------------------------------- previous definition of the value `close_stream` here
+...
+79 |     fn close_stream(stream: *mut FILE) -> libc::c_int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `close_stream` redefined here
+   |
+   = note: `close_stream` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `gettext` is defined multiple times
+  --> src/closeout.rs:80:5
+   |
+10 |     fn gettext(__msgid: *const libc::c_char) -> *mut libc::c_char;
+   |     -------------------------------------------------------------- previous definition of the value `gettext` here
+...
+80 |     fn gettext(msgid: *const libc::c_char) -> *const libc::c_char;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `gettext` redefined here
+   |
+   = note: `gettext` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `error` is defined multiple times
+  --> src/closeout.rs:81:5
+   |
+12 | /     fn error(
+13 | |         __status: libc::c_int,
+14 | |         __errnum: libc::c_int,
+15 | |         __format: *const libc::c_char,
+16 | |         _: ...
+17 | |     );
+   | |______- previous definition of the value `error` here
+...
+81 |       fn error(status: libc::c_int, errnum: libc::c_int, message: *const libc::c_char, ...) -> ();
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `error` redefined here
+   |
+   = note: `error` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `quotearg_colon` is defined multiple times
+  --> src/closeout.rs:82:5
+   |
+19 |     fn quotearg_colon(arg: *const libc::c_char) -> *mut libc::c_char;
+   |     ----------------------------------------------------------------- previous definition of the value `quotearg_colon` here
+...
+82 |     fn quotearg_colon(arg: *const libc::c_char) -> *mut libc::c_char;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `quotearg_colon` redefined here
+   |
+   = note: `quotearg_colon` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `_exit` is defined multiple times
+  --> src/closeout.rs:83:5
+   |
+9  |     fn _exit(_: libc::c_int) -> !;
+   |     ------------------------------ previous definition of the value `_exit` here
+...
+83 |     fn _exit(status: libc::c_int) -> !;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `_exit` redefined here
+   |
+   = note: `_exit` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `__errno_location` is defined multiple times
+  --> src/closeout.rs:84:5
+   |
+6  |     fn __errno_location() -> *mut libc::c_int;
+   |     ------------------------------------------ previous definition of the value `__errno_location` here
+...
+84 |     fn __errno_location() -> *mut libc::c_int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `__errno_location` redefined here
+   |
+   = note: `__errno_location` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `ignore_EPIPE` is defined multiple times
+  --> src/closeout.rs:87:1
+   |
+70 | static mut ignore_EPIPE: bool = false;
+   | -------------------------------------- previous definition of the value `ignore_EPIPE` here
+...
+87 | static mut ignore_EPIPE: bool = false;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `ignore_EPIPE` redefined here
+   |
+   = note: `ignore_EPIPE` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `stdout` is defined multiple times
+  --> src/closeout.rs:88:1
+   |
+7  |     static mut stdout: *mut FILE;
+   |     ----------------------------- previous definition of the value `stdout` here
+...
+88 | static mut stdout: *mut FILE = std::ptr::null_mut();
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `stdout` redefined here
+   |
+   = note: `stdout` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `stderr` is defined multiple times
+  --> src/closeout.rs:89:1
+   |
+8  |     static mut stderr: *mut FILE;
+   |     ----------------------------- previous definition of the value `stderr` here
+...
+89 | static mut stderr: *mut FILE = std::ptr::null_mut();
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `stderr` redefined here
+   |
+   = note: `stderr` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `exit_failure` is defined multiple times
+  --> src/closeout.rs:90:1
+   |
+18 |     static mut exit_failure: libc::c_int;
+   |     ------------------------------------- previous definition of the value `exit_failure` here
+...
+90 | static mut exit_failure: libc::c_int = 1;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `exit_failure` redefined here
+   |
+   = note: `exit_failure` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `SANITIZE_ADDRESS` is defined multiple times
+  --> src/closeout.rs:91:1
+   |
+59 | pub const SANITIZE_ADDRESS: C2RustUnnamed = 0;
+   | ---------------------------------------------- previous definition of the value `SANITIZE_ADDRESS` here
+...
+91 | static mut SANITIZE_ADDRESS: bool = false;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SANITIZE_ADDRESS` redefined here
+   |
+   = note: `SANITIZE_ADDRESS` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `fputs` is defined multiple times
+  --> src/progname.rs:60:5
+   |
+9  |     fn fputs(__s: *const libc::c_char, __stream: *mut FILE) -> libc::c_int;
+   |     ----------------------------------------------------------------------- previous definition of the value `fputs` here
+...
+60 |     fn fputs(s: *const libc::c_char, stream: *mut FILE) -> libc::c_int;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `fputs` redefined here
+   |
+   = note: `fputs` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `abort` is defined multiple times
+  --> src/progname.rs:61:5
+   |
+10 |     fn abort() -> !;
+   |     ---------------- previous definition of the value `abort` here
+...
+61 |     fn abort() -> !;
+   |     ^^^^^^^^^^^^^^^^ `abort` redefined here
+   |
+   = note: `abort` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `strrchr` is defined multiple times
+  --> src/progname.rs:62:5
+   |
+16 |     fn strrchr(_: *const libc::c_char, _: libc::c_int) -> *mut libc::c_char;
+   |     ------------------------------------------------------------------------ previous definition of the value `strrchr` here
+...
+62 |     fn strrchr(s: *const libc::c_char, c: libc::c_int) -> *mut libc::c_char;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `strrchr` redefined here
+   |
+   = note: `strrchr` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `strncmp` is defined multiple times
+  --> src/progname.rs:63:5
+   |
+11 | /     fn strncmp(
+12 | |         _: *const libc::c_char,
+13 | |         _: *const libc::c_char,
+14 | |         _: libc::c_ulong,
+15 | |     ) -> libc::c_int;
+   | |_____________________- previous definition of the value `strncmp` here
+...
+63 |       fn strncmp(s1: *const libc::c_char, s2: *const libc::c_char, n: libc::c_ulong) -> libc::c_int;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `strncmp` redefined here
+   |
+   = note: `strncmp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `program_name` is defined multiple times
+  --> src/progname.rs:66:1
+   |
+57 | pub static mut program_name: *const libc::c_char = 0 as *const libc::c_char;
+   | ---------------------------------------------------------------------------- previous definition of the value `program_name` here
+...
+66 | static mut program_name: *const libc::c_char = std::ptr::null();
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `program_name` redefined here
+   |
+   = note: `program_name` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `program_invocation_name` is defined multiple times
+  --> src/progname.rs:67:1
+   |
+6  |     static mut program_invocation_name: *mut libc::c_char;
+   |     ------------------------------------------------------ previous definition of the value `program_invocation_name` here
+...
+67 | static mut program_invocation_name: *mut libc::c_char = std::ptr::null_mut();
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `program_invocation_name` redefined here
+   |
+   = note: `program_invocation_name` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `program_invocation_short_name` is defined multiple times
+  --> src/progname.rs:68:1
+   |
+7  |     static mut program_invocation_short_name: *mut libc::c_char;
+   |     ------------------------------------------------------------ previous definition of the value `program_invocation_short_name` here
+...
+68 | static mut program_invocation_short_name: *mut libc::c_char = std::ptr::null_mut();
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `program_invocation_short_name` redefined here
+   |
+   = note: `program_invocation_short_name` must be defined only once in the value namespace of this module
+
+error[E0308]: mismatched types
+   --> src/closeout.rs:133:12
+    |
+133 |         if !SANITIZE_ADDRESS && close_stream(stderr) != 0 {
+    |            ^^^^^^^^^^^^^^^^^ expected `bool`, found `u32`
+
+Some errors have detailed explanations: E0308, E0428.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 20 previous errors
+

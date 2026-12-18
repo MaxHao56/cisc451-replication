@@ -1,0 +1,29 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+    --> src/pwd.rs:1002:48
+     |
+1002 |         find_dir_entry(&mut dot_sb, file_name, fresh0);
+     |         --------------                         ^^^^^^ expected `u64`, found `usize`
+     |         |
+     |         arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/pwd.rs:556:22
+     |
+556  | unsafe extern "C" fn find_dir_entry(
+     |                      ^^^^^^^^^^^^^^
+557  |     mut dot_sb: *mut stat,
+     |     ---------------------
+558  |     mut file_name: *mut file_name,
+     |     -----------------------------
+559  |     mut parent_height: size_t,
+     |     -------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1002 |         find_dir_entry(&mut dot_sb, file_name, fresh0.try_into().unwrap());
+     |                                                      ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

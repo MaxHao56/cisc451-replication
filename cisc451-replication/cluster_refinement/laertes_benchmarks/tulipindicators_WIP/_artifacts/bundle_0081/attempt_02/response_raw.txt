@@ -1,0 +1,87 @@
+<FUNC 1>
+pub extern "C" fn ti_zlema_start(options: *const f64) -> i32 {
+    unsafe { ((*options.offset(0 as i32 as isize) as i32 - 1) / 2) - 1 }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_max(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let input = *inputs.offset(0);
+        let period = *options.offset(0) as i32;
+        let output = *outputs.offset(0);
+
+        if period < 1 {
+            return 1;
+        }
+        if size <= ti_max_start(options) {
+            return 0;
+        }
+
+        let mut trail = 0;
+        let mut maxi = -1;
+        let mut max = *input.offset(0);
+        let mut i = period - 1;
+        let mut j: i32;
+
+        while i < size {
+            let bar = *input.offset(i as isize);
+            if maxi < trail {
+                maxi = trail;
+                max = *input.offset(maxi as isize);
+                j = trail;
+                loop {
+                    j += 1;
+                    if !(j <= i) {
+                        break;
+                    }
+                    let bar = *input.offset(j as isize);
+                    if bar >= max {
+                        max = bar;
+                        maxi = j;
+                    }
+                }
+            } else if bar >= max {
+                maxi = i;
+                max = bar;
+            }
+            *output.offset((i - ti_max_start(options)) as isize) = max;
+            i += 1;
+            trail += 1;
+        }
+
+        assert_eq!(
+            output.offset_from(*outputs.offset(0)) as i64,
+            (size - ti_max_start(options)) as i64,
+            "output - outputs[0] == size - ti_max_start(options)"
+        );
+
+        0
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_ceil(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let in1 = *inputs.offset(0);
+        let output = *outputs.offset(0);
+
+        for i in 0..size {
+            *output.offset(i as isize) = ceil(*in1.offset(i as isize));
+        }
+
+        0
+    }
+}
+</FUNC 3>

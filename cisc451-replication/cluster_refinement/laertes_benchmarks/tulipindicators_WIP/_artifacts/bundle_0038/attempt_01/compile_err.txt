@@ -1,0 +1,73 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0603]: function `ti_adosc_start` is private
+   --> indicators_index.rs:431:35
+    |
+431 | pub use crate::indicators::adosc::ti_adosc_start;
+    |                                   ^^^^^^^^^^^^^^ private function
+    |
+note: the function `ti_adosc_start` is defined here
+   --> indicators/adosc.rs:30:1
+    |
+30  | fn ti_adosc_start(options: &[f64]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `ti_wcprice` is private
+   --> indicators_index.rs:620:37
+    |
+620 | pub use crate::indicators::wcprice::ti_wcprice;
+    |                                     ^^^^^^^^^^ private function
+    |
+note: the function `ti_wcprice` is defined here
+   --> indicators/wcprice.rs:29:1
+    |
+29  | fn ti_wcprice(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `ti_wcprice_start` is private
+   --> indicators_index.rs:621:37
+    |
+621 | pub use crate::indicators::wcprice::ti_wcprice_start;
+    |                                     ^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `ti_wcprice_start` is defined here
+   --> indicators/wcprice.rs:25:1
+    |
+25  | fn ti_wcprice_start(options: &[f64]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> indicators/adosc.rs:54:31
+   |
+54 |     if size <= ti_adosc_start(options) { return 0 as std::os::raw::c_int }
+   |                -------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected reference `&[f64]`
+            found raw pointer `*const f64`
+note: function defined here
+  --> indicators/adosc.rs:30:4
+   |
+30 | fn ti_adosc_start(options: &[f64]) -> i32 {
+   |    ^^^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+  --> indicators/adosc.rs:95:61
+   |
+95 |              std::os::raw::c_long == (size - ti_adosc_start(options)) as std::os::raw::c_long)
+   |                                              -------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+   |                                              |
+   |                                              arguments to this function are incorrect
+   |
+   = note: expected reference `&[f64]`
+            found raw pointer `*const f64`
+note: function defined here
+  --> indicators/adosc.rs:30:4
+   |
+30 | fn ti_adosc_start(options: &[f64]) -> i32 {
+   |    ^^^^^^^^^^^^^^ ---------------
+
+Some errors have detailed explanations: E0308, E0603.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

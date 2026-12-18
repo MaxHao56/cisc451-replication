@@ -1,0 +1,61 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn file_name_free(mut p: *mut file_name) {
+    free((*p).buf as *mut libc::c_void);
+    free(p as *mut libc::c_void);
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn file_name_init() -> *mut file_name {
+    let mut p: *mut file_name = xmalloc(
+        ::core::mem::size_of::<file_name>() as libc::c_ulong,
+    ) as *mut file_name;
+    (*p)
+        .n_alloc = (if (2 as libc::c_int * 4096 as libc::c_int)
+        < 32 as libc::c_int * 1024 as libc::c_int
+    {
+        2 as libc::c_int * 4096 as libc::c_int
+    } else {
+        32 as libc::c_int * 1024 as libc::c_int
+    }) as size_t;
+    (*p).buf = xmalloc((*p).n_alloc) as *mut libc::c_char;
+    (*p)
+        .start = ((*p).buf)
+        .offset(((*p).n_alloc).wrapping_sub(1 as libc::c_int as libc::c_ulong) as isize);
+    *((*p).start).offset(0 as libc::c_int as isize) = '\0' as i32 as libc::c_char;
+    return p;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() {
+    let mut args: Vec::<*mut libc::c_char> = Vec::new();
+    for arg in ::std::env::args() {
+        args.push(
+            (::std::ffi::CString::new(arg))
+                .expect("Failed to convert argument into CString.")
+                .into_raw(),
+        );
+    }
+    args.push(::core::ptr::null_mut());
+    unsafe {
+        ::std::process::exit(
+            main_0(
+                (args.len() - 1) as libc::c_int,
+                args.as_mut_ptr() as *mut *mut libc::c_char,
+            ) as i32,
+        )
+    }
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

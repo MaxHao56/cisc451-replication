@@ -1,0 +1,8 @@
+<FUNC 1>
+pub fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 1>

@@ -1,0 +1,11 @@
+<FUNC 1>
+unsafe extern "C" fn file_name_free(mut p: *mut file_name) {
+    if !p.is_null() {
+        let file_name = *p;
+        if !file_name.buf.is_null() {
+            free(file_name.buf as *mut libc::c_void);
+        }
+        free(p as *mut libc::c_void);
+    }
+}
+</FUNC 1>

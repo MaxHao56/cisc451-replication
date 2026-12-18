@@ -1,0 +1,19 @@
+--- src/fd_reopen.rs.old
++++ src/fd_reopen.rs
+@@ -15,13 +15,13 @@
+     mut mode: mode_t,
+ ) -> libc::c_int {
+     let mut fd: libc::c_int = open(file, flags, mode);
+-    if fd == desired_fd || fd < 0 as libc::c_int {
+-        return fd
++    if fd == desired_fd || fd < 0 {
++        return fd;
+     } else {
+         let mut fd2: libc::c_int = dup2(fd, desired_fd);
+         let mut saved_errno: libc::c_int = *__errno_location();
+         close(fd);
+         *__errno_location() = saved_errno;
+         return fd2;
+-    };
++    }
+ }

@@ -1,0 +1,17 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn stdc_leading_zeros_ull(
+    mut n: libc::c_ulonglong,
+) -> libc::c_uint {
+    return __gl_stdbit_clzll(n) as libc::c_uint;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Avoid unsafe in external function calls and avoid having Foreign Function Interface
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

@@ -1,0 +1,16 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0518]: attribute should be applied to function or closure
+   --> src/pwd.rs:218:1
+    |
+218 |   #[inline]
+    |   ^^^^^^^^^
+219 |   #[derive(Copy, Clone)]
+220 | / struct infomap_t {
+221 | |     program: *const libc::c_char,
+222 | |     node: *const libc::c_char,
+223 | | }
+    | |_- not a function or closure
+
+For more information about this error, try `rustc --explain E0518`.
+error: could not compile `rust` due to previous error
+

@@ -1,0 +1,13 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:175:17
+    |
+171 |     let mut n: size_t = *pn;
+    |                ------ expected due to this type
+...
+175 |             n = (DEFAULT_MXFAST as usize).wrapping_div(s.try_into().unwrap());
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

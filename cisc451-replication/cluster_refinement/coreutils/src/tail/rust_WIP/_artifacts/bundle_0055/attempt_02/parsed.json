@@ -1,0 +1,21 @@
+{
+  "bundle": 55,
+  "attempt": 2,
+  "timestamp": "2026-02-09T06:00:56.802147",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:617:1: 621:2 (#0)",
+    "src/hash.rs:622:1: 669:2 (#0)",
+    "src/xmalloc.rs:155:1: 157:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn free_entry(table: &mut Hash_table, entry: &mut hash_entry) {\n    entry.data = std::ptr::null_mut();\n    entry.next = table.free_entry_list;\n    table.free_entry_list = entry;\n}",
+    "fn hash_find_entry(\n    table: &mut Hash_table,\n    entry: *const libc::c_void,\n    bucket_head: &mut *mut hash_entry,\n    delete: bool,\n) -> *mut libc::c_void {\n    let mut bucket: *mut hash_entry = safe_hasher(table, entry);\n    let mut cursor: *mut hash_entry = std::ptr::null_mut();\n    *bucket_head = bucket;\n    if unsafe { (*bucket).data }.is_null() {\n        return std::ptr::null_mut();\n    }\n    if entry == unsafe { (*bucket).data } as *const libc::c_void\n        || (table.comparator)\n            .expect(\"non-null function pointer\")(entry, unsafe { (*bucket).data }) as libc::c_int\n            != 0\n    {\n        let mut data: *mut libc::c_void = unsafe { (*bucket).data };\n        if delete {\n            if unsafe { !((*bucket).next).is_null() } {\n                let mut next: *mut hash_entry = unsafe { (*bucket).next };\n                unsafe { *bucket = *next };\n                free_entry(table, unsafe { &mut *next });\n            } else {\n                unsafe { (*bucket).data = std::ptr::null_mut() };\n            }\n        }\n        return data;\n    }\n    cursor = bucket;\n    while unsafe { !((*cursor).next).is_null() } {\n        if entry == unsafe { (*(*cursor).next).data } as *const libc::c_void\n            || (table.comparator)\n                .expect(\"non-null function pointer\")(entry, unsafe { (*(*cursor).next).data })\n                as libc::c_int != 0\n        {\n            let mut data_0: *mut libc::c_void = unsafe { (*(*cursor).next).data };\n            if delete {\n                let mut next_0: *mut hash_entry = unsafe { (*cursor).next };\n                unsafe { (*cursor).next = (*next_0).next };\n                free_entry(table, unsafe { &mut *next_0 });\n            }\n            return data_0;\n        }\n        cursor = unsafe { (*cursor).next };\n    }\n    return std::ptr::null_mut();\n}",
+    "pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    xireallocarray(std::ptr::null_mut(), n, s)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,95 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `env` on type `*mut _lil_t`
+    --> lil.rs:3588:48
+     |
+3588 |     let mut upenv: lil_env_t = unsafe { (*lil).env };
+     |                                         -------^^^
+     |                                         |
+     |                                         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0609]: no field `downenv` on type `*mut _lil_t`
+    --> lil.rs:3589:50
+     |
+3589 |     let mut downenv: lil_env_t = unsafe { (*lil).downenv };
+     |                                           -------^^^^^^^
+     |                                           |
+     |                                           help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).downenv`
+
+error[E0308]: mismatched types
+    --> lil.rs:3590:44
+     |
+3590 |     if downenv.is_null() { return fnc_eval(lil, argc.try_into().unwrap(), argv) }
+     |                                   -------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                                   |
+     |                                   arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:3539:22
+     |
+3539 | unsafe extern "C" fn fnc_eval(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {
+     |                      ^^^^^^^^ ----------  ---------  ----------------------
+
+error[E0609]: no field `downenv` on type `*mut _lil_t`
+    --> lil.rs:3591:21
+     |
+3591 |     unsafe { (*lil).downenv = std::ptr::null_mut() };
+     |              -------^^^^^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).downenv`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+    --> lil.rs:3592:21
+     |
+3592 |     unsafe { (*lil).env = downenv };
+     |              -------^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0308]: mismatched types
+    --> lil.rs:3593:18
+     |
+3593 |     r = fnc_eval(lil, argc.try_into().unwrap(), argv);
+     |         -------- ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:3539:22
+     |
+3539 | unsafe extern "C" fn fnc_eval(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {
+     |                      ^^^^^^^^ ----------  ---------  ----------------------
+
+error[E0609]: no field `downenv` on type `*mut _lil_t`
+    --> lil.rs:3594:21
+     |
+3594 |     unsafe { (*lil).downenv = downenv };
+     |              -------^^^^^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).downenv`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+    --> lil.rs:3595:21
+     |
+3595 |     unsafe { (*lil).env = upenv };
+     |              -------^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0605]: non-primitive cast: `fn(*mut *mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_downeval}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4796:23
+     |
+4796 |                    Some(fnc_downeval as
+     |  _______________________^
+4797 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4798 | |                                                _: *mut lil_value_t)
+4799 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

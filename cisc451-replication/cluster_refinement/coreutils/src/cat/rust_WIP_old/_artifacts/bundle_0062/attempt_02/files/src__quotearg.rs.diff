@@ -1,0 +1,24 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -161,15 +161,12 @@
+     p
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn get_quoting_style(
+-    mut o: *const quoting_options,
+-) -> quoting_style {
+-    return (*if !o.is_null() {
+-        o
+-    } else {
+-        &mut default_quoting_options as *mut quoting_options as *const quoting_options
+-    })
+-        .style;
++pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {
++    let options = match o {
++        Some(opt) => opt,
++        None => unsafe { &default_quoting_options },
++    };
++    options.style
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn set_quoting_style(

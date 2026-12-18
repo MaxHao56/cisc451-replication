@@ -1,0 +1,19 @@
+{
+  "bundle": 27,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:09:54.952247",
+  "imports_block": "",
+  "spans": [
+    "src/fcntl.rs:196:1: 202:2 (#0)",
+    "src/quotearg.rs:221:1: 232:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn run_static_initializers() {\n    have_dupfd_cloexec = if false {\n        -1\n    } else {\n        0\n    };\n}",
+    "pub unsafe extern \"C\" fn set_quoting_flags(\n    mut o: *mut quoting_options,\n    mut i: libc::c_int,\n) -> libc::c_int {\n    let mut r: libc::c_int = 0;\n    let o = if o.is_null() {\n        &mut default_quoting_options\n    } else {\n        o\n    };\n    r = (*o).flags;\n    (*o).flags = i;\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

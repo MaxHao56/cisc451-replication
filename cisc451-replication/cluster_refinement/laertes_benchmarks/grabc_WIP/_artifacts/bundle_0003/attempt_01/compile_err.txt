@@ -1,0 +1,13 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/grabc_WIP)
+error[E0308]: mismatched types
+    --> grabc.rs:1057:51
+     |
+1057 | static INIT_ARRAY: [unsafe extern "C" fn(); 1] = [run_static_initializers];
+     |                                                   ^^^^^^^^^^^^^^^^^^^^^^^ expected "C" fn, found "Rust" fn
+     |
+     = note: expected fn pointer `unsafe extern "C" fn()`
+                   found fn item `fn() {run_static_initializers}`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to previous error
+

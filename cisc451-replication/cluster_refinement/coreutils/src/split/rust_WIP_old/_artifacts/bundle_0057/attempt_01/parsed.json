@@ -1,0 +1,17 @@
+{
+  "bundle": 57,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:12:48.475968",
+  "imports_block": "",
+  "spans": [
+    "src/dup_safer.rs:6:1: 8:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn dup_safer(fd: libc::c_int) -> libc::c_int {\n    rpl_fcntl(fd, 0, libc::F_DUPFD)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

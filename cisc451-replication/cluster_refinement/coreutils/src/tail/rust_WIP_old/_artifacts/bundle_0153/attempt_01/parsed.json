@@ -1,0 +1,17 @@
+{
+  "bundle": 153,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:09:38.911837",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1081:1: 1084:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn valid_file_spec(f: *const File_spec) -> bool {\n    (*f).fd == -1 ^ (*f).errnum == 0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

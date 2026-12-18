@@ -1,0 +1,36 @@
+<FUNC 1>
+fn close_stream(stream: *mut FILE) -> i32 {
+    let some_pending: bool = unsafe { __fpending(stream) != 0 };
+    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };
+    let fclose_fail: bool = unsafe { rpl_fclose(stream) != 0 };
+    if prev_fail
+        || fclose_fail
+            && (some_pending
+                || unsafe { *__errno_location() != 9 })
+    {
+        if !fclose_fail {
+            unsafe { *__errno_location() = 0 };
+        }
+        return -1;
+    }
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ximemdup0(p: *const libc::c_void, s: idx_t) -> *mut libc::c_char {
+    let result = ximalloc(s + 1) as *mut libc::c_char;
+    unsafe {
+        *result.offset(s as isize) = 0;
+    }
+    unsafe {
+        memcpy(result as *mut libc::c_void, p, (s as usize).try_into().unwrap()) as *mut libc::c_char
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ximemdup(p: *const libc::c_void, s: idx_t) -> *mut libc::c_void {
+    unsafe { memcpy(ximalloc(s), p, (s as usize).try_into().unwrap()) }
+}
+</FUNC 3>

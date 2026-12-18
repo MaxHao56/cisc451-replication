@@ -1,0 +1,7 @@
+<FUNC 1>
+fn run_static_initializers() {
+    unsafe {
+        cross_cursor = std::ptr::null_mut() as Cursor;
+    }
+}
+</FUNC 1>

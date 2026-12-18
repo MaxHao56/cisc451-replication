@@ -1,0 +1,14 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+  --> src/c_strtod.rs:29:43
+   |
+29 |     static mut C_LOCALE_CACHE: locale_t = 0 as *mut libc::c_void;
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^ expected struct `__locale_struct`, found enum `c_void`
+   |
+   = note: expected raw pointer `*mut __locale_struct`
+              found raw pointer `*mut c_void`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

@@ -1,0 +1,20 @@
+The error message indicates a type mismatch: the `error` and `gettext` functions expect raw pointers (`*const i8`, which is equivalent to `*const c_char`), but the code is passing string literals (`&'static str`). To fix this, we need to convert the string literals to raw pointers using `.as_ptr()`. Also, since the function is marked as `extern "C"` in the original C code, it's best to keep it `unsafe` in Rust to acknowledge the potential for undefined behavior when interacting with C code.
+
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus = exit_failure;
+    unsafe {
+        error(
+            errstatus,
+            0,
+            b"%s\0".as_ptr() as *const i8,
+            gettext(b"memory exhausted\0".as_ptr() as *const i8),
+        );
+    }
+    if errstatus != 0 {
+        unreachable!();
+    }
+
+    abort();
+}
+</FUNC 1>

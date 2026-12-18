@@ -1,0 +1,188 @@
+<FUNC 1>
+fn emit_ancillary_info(program: *const libc::c_char) {
+    let infomap_0: [infomap; 7] = [
+        infomap {
+            program: b"[\0" as *const u8 as *const libc::c_char,
+            node: b"test invocation\0" as *const u8 as *const libc::c_char,
+        },
+        infomap {
+            program: b"coreutils\0" as *const u8 as *const libc::c_char,
+            node: b"Multi-call invocation\0" as *const u8 as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha224sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha256sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha384sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap {
+            program: b"sha512sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap {
+            program: core::ptr::null(),
+            node: core::ptr::null(),
+        },
+    ];
+    let mut node: *const libc::c_char = program;
+    let mut map_prog: *const infomap = infomap_0.as_ptr();
+    unsafe {
+        while !((*map_prog).program).is_null()
+            && strcmp(program, (*map_prog).program) != 0
+        {
+            map_prog = map_prog.offset(1);
+        }
+        if !((*map_prog).node).is_null() {
+            node = (*map_prog).node;
+        }
+
+        printf(
+            gettext(b"\n%s online help: <%s>\n\0" as *const u8 as *const libc::c_char),
+            b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+            b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+        );
+
+        let lc_messages: *const libc::c_char =
+            setlocale(5 as libc::c_int, core::ptr::null());
+        if !lc_messages.is_null()
+            && strncmp(
+                lc_messages,
+                b"en_\0" as *const u8 as *const libc::c_char,
+                (core::mem::size_of::<[libc::c_char; 4]>() as libc::c_ulong)
+                    .wrapping_sub(1 as libc::c_int as libc::c_ulong),
+            ) != 0
+        {
+            fputs_unlocked(
+                gettext(
+                    b"Report any translation bugs to <https://translationproject.org/team/>\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+        }
+        let url_program: *const libc::c_char = if strcmp(
+            program,
+            b"[\0" as *const u8 as *const libc::c_char,
+        ) == 0
+        {
+            b"test\0" as *const u8 as *const libc::c_char
+        } else {
+            program
+        };
+        printf(
+            gettext(b"Full documentation <%s%s>\n\0" as *const u8 as *const libc::c_char),
+            b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+            url_program,
+        );
+        printf(
+            gettext(
+                b"or available locally via: info '(coreutils) %s%s'\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            node,
+            if node == program {
+                b" invocation\0" as *const u8 as *const libc::c_char
+            } else {
+                b"\0" as *const u8 as *const libc::c_char
+            },
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn emit_size_note() {
+    unsafe {
+        fputs_unlocked(
+            gettext(
+                b"\nThe SIZE argument is an integer and optional unit (example: 10K is 10*1024).\nUnits are K,M,G,T,P,E,Z,Y,R,Q (powers of 1024) or KB,MB,... (powers of 1000).\nBinary prefixes can be used, too: KiB=K, MiB=M, and so on.\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn usage(status: libc::c_int) {
+    if status != 0 {
+        unsafe {
+            fprintf(
+                stderr,
+                gettext(
+                    b"Try '%s --help' for more information.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                program_name,
+            );
+        }
+    } else {
+        unsafe {
+            printf(
+                gettext(
+                    b"Usage: %s [OPTION]... [FILE [PREFIX]]\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                program_name,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"Output pieces of FILE to PREFIXaa, PREFIXab, ...;\ndefault size is 1000 lines, and default PREFIX is 'x'.\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+            emit_stdin_note();
+            emit_mandatory_arg_note();
+            fprintf(
+                stdout,
+                gettext(
+                    b"  -a, --suffix-length=N   generate suffixes of length N (default %d)\n      --additional-suffix=SUFFIX  append an additional SUFFIX to file names\n  -b, --bytes=SIZE        put SIZE bytes per output file\n  -C, --line-bytes=SIZE   put at most SIZE bytes of records per output file\n  -d                      use numeric suffixes starting at 0, not alphabetic\n      --numeric-suffixes[=FROM]  same as -d, but allow setting the start value\n  -x                      use hex suffixes starting at 0, not alphabetic\n      --hex-suffixes[=FROM]  same as -x, but allow setting the start value\n  -e, --elide-empty-files  do not generate empty output files with '-n'\n      --filter=COMMAND    write to shell COMMAND; file name is $FILE\n  -l, --lines=NUMBER      put NUMBER lines/records per output file\n  -n, --number=CHUNKS     generate CHUNKS output files; see explanation below\n  -t, --separator=SEP     use SEP instead of newline as the record separator;\n                            '\\0' (zero) specifies the NUL character\n  -u, --unbuffered        immediately copy input to output with '-n r/...'\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                2 as libc::c_int,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"      --verbose           print a diagnostic just before each\n                            output file is opened\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"      --help        display this help and exit\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"      --version     output version information and exit\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+            emit_size_note();
+            fputs_unlocked(
+                gettext(
+                    b"\nCHUNKS may be:\n  N       split into N files based on size of input\n  K/N     output Kth of N to stdout\n  l/N     split into N files without splitting lines/records\n  l/K/N   output Kth of N to stdout without splitting lines/records\n  r/N     like 'l' but use round robin distribution\n  r/K/N   likewise but only output Kth of N to stdout\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+            emit_ancillary_info(b"split\0" as *const u8 as *const libc::c_char);
+        }
+    }
+    unsafe {
+        exit(status);
+    }
+}
+</FUNC 3>

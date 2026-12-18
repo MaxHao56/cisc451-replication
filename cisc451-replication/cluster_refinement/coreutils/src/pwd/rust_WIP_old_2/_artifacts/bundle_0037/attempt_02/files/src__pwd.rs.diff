@@ -1,0 +1,13 @@
+--- src/pwd.rs.old
++++ src/pwd.rs
+@@ -356,8 +356,8 @@
+     };
+ }
+ #[inline]
+-unsafe extern "C" fn psame_inode(mut a: *const stat, mut b: *const stat) -> bool {
+-    return (*a).st_dev ^ (*b).st_dev | (*a).st_ino ^ (*b).st_ino == 0;
++unsafe extern "C" fn psame_inode(a: *const stat, b: *const stat) -> bool {
++    (*a).st_dev ^ (*b).st_dev | (*a).st_ino ^ (*b).st_ino == 0
+ }
+ static mut longopts: [option; 5] = [
+     {

@@ -1,0 +1,16 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0364]: `lil_free_list` is only public within the crate, and cannot be re-exported outside
+  --> main.rs:78:9
+   |
+78 | pub use crate::lil::lil_free_list;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: consider marking `lil_free_list` as `pub` in the imported module
+  --> main.rs:78:9
+   |
+78 | pub use crate::lil::lil_free_list;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0364`.
+error: could not compile `c2rust_out` due to previous error
+

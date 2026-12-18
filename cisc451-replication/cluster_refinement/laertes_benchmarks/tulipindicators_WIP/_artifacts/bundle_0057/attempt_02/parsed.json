@@ -1,0 +1,17 @@
+{
+  "bundle": 57,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:38:57.489621",
+  "imports_block": "",
+  "spans": [
+    "indicators/natr.rs:32:1: 36:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_natr_start(options: *const f64) -> i32 {\n    unsafe { (*options as i32) - 1 }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

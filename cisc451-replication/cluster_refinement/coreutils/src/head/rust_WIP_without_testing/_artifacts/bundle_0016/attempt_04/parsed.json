@@ -1,0 +1,21 @@
+{
+  "bundle": 16,
+  "attempt": 4,
+  "timestamp": "2026-02-13T21:22:06.600439",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:114:1: 123:2 (#0)",
+    "src/fflush.rs:49:1: 53:2 (#0)",
+    "src/fflush.rs:55:1: 61:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {\n    let r = unsafe { realloc(p, s as libc::c_ulong) };\n    if r.is_null() && (p.is_null() || s != 0) {\n        unsafe { xalloc_die() };\n    }\n    r\n}",
+    "fn clear_ungetc_buffer_preserving_position(fp: *mut FILE) {\n    unsafe {\n        if (*fp)._flags & 0x100 != 0 {\n            rpl_fseeko(fp, 0, 1);\n        }\n    }\n}",
+    "pub fn rpl_fflush(stream: *mut FILE) -> libc::c_int {\n    unsafe {\n        if stream.is_null() || !(__freading(stream) != 0) {\n            return fflush(stream);\n        }\n        clear_ungetc_buffer_preserving_position(stream);\n        fflush(stream)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

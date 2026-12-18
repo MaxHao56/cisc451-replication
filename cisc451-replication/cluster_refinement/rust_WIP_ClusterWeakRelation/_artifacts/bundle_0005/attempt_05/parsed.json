@@ -1,0 +1,19 @@
+{
+  "bundle": 5,
+  "attempt": 5,
+  "timestamp": "2026-01-18T22:02:05.812305",
+  "imports_block": "",
+  "spans": [
+    "src/tmpdir.rs:77:1: 144:2 (#0)",
+    "src/fd_reopen.rs:11:1: 27:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn path_search(\n    mut tmpl: *mut libc::c_char,\n    mut tmpl_len: size_t,\n    mut dir: *const libc::c_char,\n    mut pfx: *const libc::c_char,\n    mut try_tmpdir: bool,\n) -> libc::c_int {\n    let mut d: *const libc::c_char = std::ptr::null();\n    let mut dlen: size_t = 0;\n    let mut plen: size_t = 0;\n    let mut add_slash: bool = false;\n\n    let default_pfx = b\"file\\0\".as_ptr() as *const libc::c_char;\n\n    if pfx.is_null() || *pfx.offset(0) == 0 {\n        pfx = default_pfx;\n        plen = 4;\n    } else {\n        plen = strlen(pfx);\n        if plen > 5 {\n            plen = 5;\n        }\n    }\n\n    if try_tmpdir {\n        d = secure_getenv(b\"TMPDIR\\0\".as_ptr() as *const libc::c_char);\n        if !d.is_null() && direxists(d) != 0 {\n            dir = d;\n        } else if !(!dir.is_null() && direxists(dir) != 0) {\n            dir = std::ptr::null();\n        }\n    }\n\n    if dir.is_null() {\n        if direxists(b\"/tmp\\0\".as_ptr() as *const libc::c_char) != 0 {\n            dir = b\"/tmp\\0\".as_ptr() as *const libc::c_char;\n        } else if strcmp(\n            b\"/tmp\\0\".as_ptr() as *const libc::c_char,\n            b\"/tmp\\0\".as_ptr() as *const libc::c_char,\n        ) != 0\n            && direxists(b\"/tmp\\0\".as_ptr() as *const libc::c_char) != 0\n        {\n            dir = b\"/tmp\\0\".as_ptr() as *const libc::c_char;\n        } else {\n            *__errno_location() = 2;\n            return -1;\n        }\n    }\n\n    dlen = strlen(dir);\n    add_slash = dlen != 0\n        && *dir.offset(dlen.wrapping_sub(1) as isize) as libc::c_int != '/' as i32;\n\n    if tmpl_len\n        < dlen\n            .wrapping_add(add_slash as libc::c_ulong)\n            .wrapping_add(plen)\n            .wrapping_add(6)\n            .wrapping_add(1)\n    {\n        *__errno_location() = 22;\n        return -1;\n    }\n\n    memcpy(tmpl as *mut libc::c_void, dir as *const libc::c_void, dlen);\n\n    if !add_slash {\n        sprintf(\n            tmpl.offset(dlen as isize),\n            b\"/%.*sXXXXXX\\0\".as_ptr() as *const libc::c_char,\n            plen as libc::c_int,\n            pfx,\n        );\n    } else {\n        sprintf(\n            tmpl.offset(dlen as isize),\n            b\"/%s%.*sXXXXXX\\0\".as_ptr() as *const libc::c_char,\n            b\"/\\0\".as_ptr() as *const libc::c_char,\n            plen as libc::c_int,\n            pfx,\n        );\n    }\n\n    0\n}",
+    "pub unsafe extern \"C\" fn fd_reopen(\n    mut desired_fd: libc::c_int,\n    mut file: *const libc::c_char,\n    mut flags: libc::c_int,\n    mut mode: mode_t,\n) -> libc::c_int {\n    let mut fd: libc::c_int = open(file, flags, mode);\n    if fd == desired_fd || fd < 0 {\n        return fd;\n    } else {\n        let mut fd2: libc::c_int = dup2(fd, desired_fd);\n        let mut saved_errno: libc::c_int = *__errno_location();\n        close(fd);\n        *__errno_location() = saved_errno;\n        return fd2;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

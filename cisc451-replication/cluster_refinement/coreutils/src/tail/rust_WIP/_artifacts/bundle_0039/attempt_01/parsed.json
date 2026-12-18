@@ -1,0 +1,21 @@
+{
+  "bundle": 39,
+  "attempt": 1,
+  "timestamp": "2026-02-09T05:52:25.412521",
+  "imports_block": "",
+  "spans": [
+    "src/binary_io.rs:14:1: 19:2 (#0)",
+    "src/binary_io.rs:5:1: 10:2 (#0)",
+    "src/version_etc.rs:310:1: 328:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn __gl_setmode(fd: i32, mode: i32) -> i32 {\n    0\n}",
+    "pub fn set_binary_mode(fd: i32, mode: i32) -> i32 {\n    __gl_setmode(fd, mode)\n}",
+    "pub fn emit_bug_reporting_address() {\n    unsafe {\n        fputs_unlocked(b\"\\n\\0\" as *const u8 as *const libc::c_char, stdout);\n        printf(\n            gettext(b\"Report bugs to: %s\\n\\0\" as *const u8 as *const libc::c_char),\n            b\"bug-coreutils@gnu.org\\0\" as *const u8 as *const libc::c_char,\n        );\n        printf(\n            gettext(b\"%s home page: <%s>\\n\\0\" as *const u8 as *const libc::c_char),\n            b\"GNU coreutils\\0\" as *const u8 as *const libc::c_char,\n            b\"https://www.gnu.org/software/coreutils/\\0\" as *const u8 as *const libc::c_char,\n        );\n        printf(\n            gettext(\n                b\"General help using GNU software: <%s>\\n\\0\" as *const u8\n                    as *const libc::c_char,\n            ),\n            b\"https://www.gnu.org/gethelp/\\0\" as *const u8 as *const libc::c_char,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

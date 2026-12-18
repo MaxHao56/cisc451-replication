@@ -1,0 +1,17 @@
+{
+  "bundle": 218,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:28:41.757220",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:40:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {\n    if usize::MAX < n as usize {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        n = 0;\n    }\n    if usize::MAX < s as usize {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        s = 0;\n    }\n    calloc(n as libc::c_ulong, s as libc::c_ulong)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

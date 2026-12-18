@@ -1,0 +1,21 @@
+{
+  "bundle": 2,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:31:59.216342",
+  "imports_block": "",
+  "spans": [
+    "grabc.rs:1006:1: 1035:2 (#0)",
+    "grabc.rs:777:1: 837:2 (#0)",
+    "grabc.rs:1036:1: 1047:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn MXError(display: *mut Display, error: *mut XErrorEvent) -> i32 {\n    let xerrcode = error.read().error_code as i32;\n    if xerrcode == 11 || (xerrcode == 10 && error.read().request_code as i32 == 88) {\n        return 0;\n    } else {\n        match error.read().request_code as i32 {\n            14 => {\n                if error.read().error_code as i32 == 9 {\n                    return 0;\n                }\n            }\n            3 | 15 => {\n                if error.read().error_code as i32 == 3 {\n                    return 0;\n                }\n            }\n            91 => {\n                if error.read().error_code as i32 == 2 {\n                    return 0;\n                }\n            }\n            _ => {}\n        }\n    }\n    1\n}",
+    "fn main_0(argc: i32, argv: *mut *mut std::os::raw::c_char) -> i32 {\n    let mut display: *mut Display = std::ptr::null_mut();\n    let mut status: i32 = 0;\n    let mut color: XColor = XColor {\n        pixel: 0,\n        red: 0,\n        green: 0,\n        blue: 0,\n        flags: 0,\n        pad: 0,\n    };\n    let mut cmap: Colormap = 0;\n    let mut i: i32 = 0;\n    let mut r: i32 = 0;\n    let mut g: i32 = 0;\n    let mut b: i32 = 0;\n\n    i = 1;\n    while i < argc {\n        unsafe {\n            if strncmp(*argv.offset(i as isize),\n                       b\"-h\\x00\" as *const u8 as *const std::os::raw::c_char,\n                       2 as std::os::raw::c_int as std::os::raw::c_ulong) == 0 {\n                fprintf(stderr,\n                        b\"grabc 1.1 by Muhammad A Muquit\\n\\x00\" as *const u8 as\n                            *const std::os::raw::c_char);\n                exit(1);\n            }\n        }\n        i += 1;\n    }\n\n    unsafe {\n        display = XOpenDisplay(std::ptr::null_mut() as *mut std::os::raw::c_void as *mut std::os::raw::c_char);\n    }\n\n    unsafe {\n        cmap = (*(*(display as *mut _XPrivDisplay)).screens.offset((*(display as *mut _XPrivDisplay)).default_screen as isize)).cmap;\n    }\n\n    unsafe {\n        XSetErrorHandler(Some(MXError as unsafe extern \"C\" fn(_: *mut Display, _: *mut XErrorEvent) -> std::os::raw::c_int));\n    }\n\n    if display.is_null() {\n        unsafe {\n            fprintf(stderr,\n                    b\"Failed to open local DISPLAY!\\'n\\x00\" as *const u8 as\n                        *const std::os::raw::c_char);\n            exit(1);\n        }\n    }\n\n    status = getWindowColor(display, &mut color);\n\n    if status == 1 {\n        unsafe {\n            XQueryColor(display, cmap, &mut color);\n        }\n        r = color.red as i32 >> 8;\n        g = color.green as i32 >> 8;\n        b = color.blue as i32 >> 8;\n\n        unsafe {\n            fprintf(stdout,\n                    b\"#%02x%02x%02x\\n\\x00\" as *const u8 as *const std::os::raw::c_char, r,\n                    g, b);\n            fflush(stdout);\n\n            fprintf(stderr, b\"%d,%d,%d\\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n                    r, g, b);\n        }\n    } else {\n        unsafe {\n            fprintf(stderr,\n                    b\"Failed to grab color!\\n\\x00\" as *const u8 as\n                        *const std::os::raw::c_char);\n        }\n    }\n\n    0\n}",
+    "pub fn main() {\n    let mut args: Vec<*mut std::os::raw::c_char> = Vec::new();\n    for arg in ::std::env::args() {\n        args.push(::std::ffi::CString::new(arg).expect(\"Failed to convert argument into CString.\").into_raw());\n    };\n    args.push(::std::ptr::null_mut());\n    let exit_code = unsafe {\n        main_0((args.len() - 1) as i32,\n               args.as_mut_ptr() as *mut *mut std::os::raw::c_char)\n    };\n    ::std::process::exit(exit_code);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

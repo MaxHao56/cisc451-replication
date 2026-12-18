@@ -1,0 +1,39 @@
+<FUNC 1>
+fn _gl_alloc_nomem() -> *mut libc::c_void {
+    unsafe {
+        *__errno_location() = 12;
+    }
+    std::ptr::null_mut()
+}
+</FUNC 1>
+
+<FUNC 2>
+fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if s <= i64::MAX as idx_t {
+        let s_usize = s as usize;
+        unsafe {
+            malloc(s_usize)
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if n <= i64::MAX as idx_t && s <= i64::MAX as idx_t {
+        let mut nx = n as usize;
+        let mut sx = s as usize;
+        if n == 0 || s == 0 {
+            sx = 1;
+            nx = sx;
+        }
+        unsafe {
+            reallocarray(p, nx, sx)
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 3>

@@ -1,0 +1,56 @@
+<FUNC 1>
+pub fn ti_decay(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let input = unsafe { *inputs.get_unchecked(0) };
+    let output = unsafe { *outputs.get_unchecked(0) };
+    let period = options[0] as i32;
+    let scale = 1.0 / period as f64;
+
+    unsafe {
+        *output = *input;
+        for i in 1..size {
+            let d = *output.offset((i - 1) as isize) - scale;
+            let current_input = *input.offset(i as isize);
+            let value = if current_input > d {
+                current_input
+            } else {
+                d
+            };
+            *output.offset(i as isize) = value;
+        }
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_atan_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_atan(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let in1 = unsafe { *inputs.get_unchecked(0) };
+    let output = unsafe { *outputs.get_unchecked(0) };
+
+    unsafe {
+        for i in 0..size {
+            let value = atan(*in1.offset(i as isize));
+            *output.offset(i as isize) = value;
+        }
+    }
+
+    0
+}
+</FUNC 3>

@@ -1,0 +1,17 @@
+{
+  "bundle": 20,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:00:34.351689",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:72:1: 78:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe fn imalloc(s: idx_t) -> *mut libc::c_void {\n    if s <= usize::MAX as idx_t {\n        malloc(s as usize)\n    } else {\n        _gl_alloc_nomem()\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

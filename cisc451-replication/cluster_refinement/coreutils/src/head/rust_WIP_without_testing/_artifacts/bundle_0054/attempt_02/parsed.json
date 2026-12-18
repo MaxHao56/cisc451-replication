@@ -1,0 +1,21 @@
+{
+  "bundle": 54,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:39:47.626955",
+  "imports_block": "",
+  "spans": [
+    "src/xalloc_die.rs:14:1: 54:2 (#0)",
+    "src/head.rs:409:1: 409:49 (#0)",
+    "src/head.rs:411:1: 415:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn xalloc_die() -> ! {\n    unsafe {\n        if false {\n            error(\n                exit_failure,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if exit_failure != 0 {\n                unreachable!();\n            }\n        } else {\n            let __errstatus: i32 = exit_failure;\n            error(\n                __errstatus,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n\n            let __errstatus: i32 = exit_failure;\n            error(\n                __errstatus,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        };\n        abort();\n    }\n}",
+    "fn xset_binary_mode_error() {}",
+    "fn xset_binary_mode(fd: i32, mode: i32) {\n    if unsafe { set_binary_mode(fd, mode) } < 0 {\n        xset_binary_mode_error();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": 146,
+  "attempt": 1,
+  "timestamp": "2026-01-17T07:00:03.918934",
+  "imports_block": "",
+  "spans": [
+    "src/skipchars.rs:100:1: 126:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn mcel_scan(\n    p: *const libc::c_char,\n    lim: *const libc::c_char,\n) -> mcel_t {\n    let c = *p;\n    if mcel_isbasic(c) {\n        return mcel_ch(c as char32_t, 1);\n    }\n\n    let mut mbs: mbstate_t = mbstate_t {\n        __count: 0,\n        __value: C2RustUnnamed { __wch: 0 },\n    };\n    mbs.__count = 0;\n    let mut ch: char32_t = 0;\n    let len = mbrtoc32(\n        &mut ch,\n        p,\n        lim.offset_from(p) as libc::c_long as size_t,\n        &mut mbs,\n    );\n\n    if usize::MAX / 2 < len {\n        return mcel_err(c as libc::c_uchar);\n    }\n\n    return mcel_ch(ch, len);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,402 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:802:27
+    |
+802 |                 if s.strm.avail_out == 0 {
+    |                    -------^^^^^^^^^
+    |                    |
+    |                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:803:28
+    |
+803 |                     return false;
+    |                            ^^^^^ expected `u8`, found `bool`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:809:29
+    |
+809 |                     *s.strm.next_out.cast::<UChar>() = s.state_out_ch;
+    |                      -------^^^^^^^^
+    |                      |
+    |                      help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:815:24
+    |
+815 |                 s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+    |                 -------^^^^^^^^
+    |                 |
+    |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:815:51
+    |
+815 |                 s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+    |                                            -------^^^^^^^^
+    |                                            |
+    |                                            help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:816:24
+    |
+816 |                 s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+    |                 -------^^^^^^^^^
+    |                 |
+    |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:816:43
+    |
+816 |                 s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+    |                                    -------^^^^^^^^^
+    |                                    |
+    |                                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:817:24
+    |
+817 |                 s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+    |                 -------^^^^^^^^^^^^^^
+    |                 |
+    |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:817:48
+    |
+817 |                 s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+    |                                         -------^^^^^^^^^^^^^^
+    |                                         |
+    |                                         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:818:27
+    |
+818 |                 if s.strm.total_out_lo32 == 0 {
+    |                    -------^^^^^^^^^^^^^^
+    |                    |
+    |                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:819:28
+    |
+819 |                     s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+    |                     -------^^^^^^^^^^^^^^
+    |                     |
+    |                     help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:819:52
+    |
+819 |                     s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+    |                                             -------^^^^^^^^^^^^^^
+    |                                             |
+    |                                             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:946:65
+    |
+946 |         let mut cs_next_out: *mut std::os::raw::c_char = s.strm.next_out;
+    |                                                          -------^^^^^^^^
+    |                                                          |
+    |                                                          help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:947:61
+    |
+947 |         let mut cs_avail_out: std::os::raw::c_uint = s.strm.avail_out;
+    |                                                      -------^^^^^^^^^
+    |                                                      |
+    |                                                      help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1083:37
+     |
+1083 |         total_out_lo32_old = s.strm.total_out_lo32;
+     |                              -------^^^^^^^^^^^^^^
+     |                              |
+     |                              help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1084:16
+     |
+1084 |         s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(avail_out_INIT.wrapping_sub(cs_avail_out));
+     |         -------^^^^^^^^^^^^^^
+     |         |
+     |         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1084:40
+     |
+1084 |         s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(avail_out_INIT.wrapping_sub(cs_avail_out));
+     |                                 -------^^^^^^^^^^^^^^
+     |                                 |
+     |                                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1085:19
+     |
+1085 |         if s.strm.total_out_lo32 < total_out_lo32_old {
+     |            -------^^^^^^^^^^^^^^
+     |            |
+     |            help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1086:20
+     |
+1086 |             s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+     |             -------^^^^^^^^^^^^^^
+     |             |
+     |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1086:44
+     |
+1086 |             s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+     |                                     -------^^^^^^^^^^^^^^
+     |                                     |
+     |                                     help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1096:16
+     |
+1096 |         s.strm.next_out = cs_next_out;
+     |         -------^^^^^^^^
+     |         |
+     |         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1097:16
+     |
+1097 |         s.strm.avail_out = cs_avail_out;
+     |         -------^^^^^^^^^
+     |         |
+     |         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1100:5
+     |
+795  | fn unRLE_obuf_to_output_FAST(s: &mut DState) -> Bool {
+     |                                                 ---- expected `u8` because of return type
+...
+1100 |     false
+     |     ^^^^^ expected `u8`, found `bool`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1130:27
+     |
+1130 |                 if s.strm.avail_out == 0 {
+     |                    -------^^^^^^^^^
+     |                    |
+     |                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1131:28
+     |
+1131 |                     return false;
+     |                            ^^^^^ expected `u8`, found `bool`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1137:29
+     |
+1137 |                     *s.strm.next_out.cast::<UChar>() = s.state_out_ch;
+     |                      -------^^^^^^^^
+     |                      |
+     |                      help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1143:24
+     |
+1143 |                 s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+     |                 -------^^^^^^^^
+     |                 |
+     |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1143:51
+     |
+1143 |                 s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+     |                                            -------^^^^^^^^
+     |                                            |
+     |                                            help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1144:24
+     |
+1144 |                 s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+     |                 -------^^^^^^^^^
+     |                 |
+     |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1144:43
+     |
+1144 |                 s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+     |                                    -------^^^^^^^^^
+     |                                    |
+     |                                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1145:24
+     |
+1145 |                 s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+     |                 -------^^^^^^^^^^^^^^
+     |                 |
+     |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1145:48
+     |
+1145 |                 s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+     |                                         -------^^^^^^^^^^^^^^
+     |                                         |
+     |                                         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1146:27
+     |
+1146 |                 if s.strm.total_out_lo32 == 0 {
+     |                    -------^^^^^^^^^^^^^^
+     |                    |
+     |                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1147:28
+     |
+1147 |                     s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+     |                     -------^^^^^^^^^^^^^^
+     |                     |
+     |                     help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1147:52
+     |
+1147 |                     s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+     |                                             -------^^^^^^^^^^^^^^
+     |                                             |
+     |                                             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1284:27
+     |
+1284 |                 if s.strm.avail_out == 0 {
+     |                    -------^^^^^^^^^
+     |                    |
+     |                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1291:29
+     |
+1291 |                     *s.strm.next_out.cast::<UChar>() = s.state_out_ch;
+     |                      -------^^^^^^^^
+     |                      |
+     |                      help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1297:24
+     |
+1297 |                 s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+     |                 -------^^^^^^^^
+     |                 |
+     |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1297:51
+     |
+1297 |                 s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+     |                                            -------^^^^^^^^
+     |                                            |
+     |                                            help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1298:24
+     |
+1298 |                 s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+     |                 -------^^^^^^^^^
+     |                 |
+     |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1298:43
+     |
+1298 |                 s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+     |                                    -------^^^^^^^^^
+     |                                    |
+     |                                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1299:24
+     |
+1299 |                 s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+     |                 -------^^^^^^^^^^^^^^
+     |                 |
+     |                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1299:48
+     |
+1299 |                 s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+     |                                         -------^^^^^^^^^^^^^^
+     |                                         |
+     |                                         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1300:27
+     |
+1300 |                 if s.strm.total_out_lo32 == 0 {
+     |                    -------^^^^^^^^^^^^^^
+     |                    |
+     |                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1301:28
+     |
+1301 |                     s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+     |                     -------^^^^^^^^^^^^^^
+     |                     |
+     |                     help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+    --> bzlib.rs:1301:52
+     |
+1301 |                     s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+     |                                             -------^^^^^^^^^^^^^^
+     |                                             |
+     |                                             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1405:54
+     |
+1405 |                 corrupt = unRLE_obuf_to_output_SMALL(s)
+     |                           -------------------------- ^ expected `&mut bzlib::DState`, found *-ptr
+     |                           |
+     |                           arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut bzlib::DState`
+                      found raw pointer `*mut bzlib::DState`
+note: function defined here
+    --> bzlib.rs:1124:4
+     |
+1124 | fn unRLE_obuf_to_output_SMALL(s: &mut DState) -> Bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1406:58
+     |
+1406 |             } else { corrupt = unRLE_obuf_to_output_FAST(s) }
+     |                                ------------------------- ^ expected `&mut bzlib::DState`, found *-ptr
+     |                                |
+     |                                arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut bzlib::DState`
+                      found raw pointer `*mut bzlib::DState`
+note: function defined here
+    --> bzlib.rs:795:4
+     |
+795  | fn unRLE_obuf_to_output_FAST(s: &mut DState) -> Bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^ --------------
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 48 previous errors
+

@@ -1,0 +1,44 @@
+<FUNC 1>
+pub unsafe extern "C" fn xalloc_die() {
+    if false {
+        error(
+            exit_failure,
+            0,
+            b"%s\0" as *const u8 as *const libc::c_char,
+            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+        );
+        if exit_failure != 0 {
+            unreachable!();
+        }
+    } else {
+        let errstatus = exit_failure;
+        error(
+            errstatus,
+            0,
+            b"%s\0" as *const u8 as *const libc::c_char,
+            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+        );
+        if errstatus != 0 {
+            unreachable!();
+        }
+
+        let errstatus = exit_failure;
+        error(
+            errstatus,
+            0,
+            b"%s\0" as *const u8 as *const libc::c_char,
+            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+        );
+        if errstatus != 0 {
+            unreachable!();
+        }
+    };
+    abort();
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn psame_inode(a: *const stat, b: *const stat) -> bool {
+    (*a).st_dev ^ (*b).st_dev | (*a).st_ino ^ (*b).st_ino == 0
+}
+</FUNC 2>

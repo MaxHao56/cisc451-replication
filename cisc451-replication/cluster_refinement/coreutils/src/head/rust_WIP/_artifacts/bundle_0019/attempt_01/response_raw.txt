@@ -1,0 +1,27 @@
+<FUNC 1>
+fn imalloc(s: usize) -> *mut libc::c_void {
+    if s <= usize::MAX {
+        unsafe { malloc(s) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xcharalloc(n: usize) -> *mut libc::c_char {
+    if core::mem::size_of::<libc::c_char>() == 1 {
+        unsafe { xmalloc(n) as *mut libc::c_char }
+    } else {
+        unsafe { xnmalloc(n, core::mem::size_of::<libc::c_char>()) as *mut libc::c_char }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ximemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {
+    unsafe {
+        memcpy(ximalloc(s), p, s)
+    }
+}
+</FUNC 3>

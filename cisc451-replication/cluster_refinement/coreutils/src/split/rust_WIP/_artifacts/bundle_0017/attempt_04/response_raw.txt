@@ -1,0 +1,62 @@
+<FUNC 1>
+pub unsafe fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0 as libc::c_int;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0 as libc::c_int;
+    fd = fileno(fp);
+    if fd < 0 as libc::c_int {
+        return fclose(fp);
+    }
+    if (!(__freading(fp) != 0 as libc::c_int)
+        || lseek(fileno(fp), 0 as libc::c_int as __off_t, 1 as libc::c_int)
+            != -(1 as libc::c_int) as libc::c_long) && rpl_fflush(fp) != 0
+    {
+        saved_errno = *__errno_location();
+    }
+    result = fclose(fp);
+    if saved_errno != 0 as libc::c_int {
+        *__errno_location() = saved_errno;
+        result = -(1 as libc::c_int);
+    }
+    return result;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe fn x2nrealloc(
+    mut p: *mut libc::c_void,
+    mut pn: *mut size_t,
+    mut s: size_t,
+) -> *mut libc::c_void {
+    let mut n: size_t = *pn;
+    if p.is_null() {
+        if n == 0 {
+            n = (DEFAULT_MXFAST as libc::c_int as libc::c_ulong).wrapping_div(s);
+            n = (n as libc::c_ulong)
+                .wrapping_add((n == 0) as libc::c_int as libc::c_ulong) as size_t
+                as size_t;
+        }
+    } else {
+        let (fresh0, fresh1) = n
+            .overflowing_add(
+                (n >> 1 as libc::c_int).wrapping_add(1 as libc::c_int as libc::c_ulong),
+            );
+        *(&mut n as *mut size_t) = fresh0;
+        if fresh1 {
+            xalloc_die();
+        }
+    }
+    p = xreallocarray(p, n, s);
+    *pn = n;
+    return p;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe fn x2realloc(
+    mut p: *mut libc::c_void,
+    mut ps: *mut size_t,
+) -> *mut libc::c_void {
+    return x2nrealloc(p, ps, 1 as libc::c_int as size_t);
+}
+</FUNC 3>

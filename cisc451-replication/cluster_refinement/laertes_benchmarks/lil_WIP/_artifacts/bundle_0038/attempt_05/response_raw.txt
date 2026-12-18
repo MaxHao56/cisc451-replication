@@ -1,0 +1,19 @@
+<FUNC 1>
+use std::ffi::CStr;
+
+fn fnc_rtrim(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc == 0 {
+        return 0 as lil_value_t;
+    }
+
+    let string_to_trim = lil_to_string(unsafe { *argv.offset(0) });
+
+    let trim_chars = if argc < 2 {
+        unsafe { CStr::from_bytes_with_nul_unchecked(b" \x0c\n\r\t\x0b\x00") }.as_ptr()
+    } else {
+        lil_to_string(unsafe { *argv.offset(1) })
+    };
+
+    real_trim(string_to_trim, trim_chars, 0, 1)
+}
+</FUNC 1>

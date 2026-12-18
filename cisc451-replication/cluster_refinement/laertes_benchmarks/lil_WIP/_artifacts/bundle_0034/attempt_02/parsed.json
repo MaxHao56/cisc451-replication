@@ -1,0 +1,21 @@
+{
+  "bundle": 34,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:54:48.760258",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:2819:1: 2822:2 (#0)",
+    "lil.rs:3997:1: 4007:2 (#0)",
+    "lil.rs:4008:1: 4017:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_to_double(val: lil_value_t) -> f64 {\n    let s = unsafe { std::ffi::CStr::from_ptr(lil_to_string(val)) }.to_str().unwrap_or(\"0.0\");\n    s.parse().unwrap_or(0.0)\n}",
+    "fn real_inc(lil: lil_t, varname: &std::ffi::CStr, v: f32) -> lil_value_t {\n    let pv: lil_value_t = lil_get_var(lil, varname.as_ptr() as _);\n    let dv: f64 = lil_to_double(pv) + v as f64;\n    let pv = if dv.fract() != 0.0 {\n        lil_alloc_double(dv)\n    } else {\n        lil_alloc_integer(dv as lilint_t)\n    };\n    lil_set_var(lil, varname.as_ptr() as _, pv, 1);\n    pv\n}",
+    "fn fnc_inc(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 1 {\n        return 0 as lil_value_t;\n    }\n\n    let arg0 = unsafe { *argv.offset(0) };\n    let varname = unsafe { std::ffi::CStr::from_ptr(lil_to_string(arg0)) };\n\n    let increment = if argc > 1 {\n        let arg1 = unsafe { *argv.offset(1) };\n        lil_to_double(arg1) as f32\n    } else {\n        1.0\n    };\n\n    real_inc(lil, varname, increment)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

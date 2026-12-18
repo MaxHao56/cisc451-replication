@@ -1,0 +1,44 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:2333:9
+     |
+2333 |     if !disable_inotify && unsafe { lstat((*f).name, &mut new_stats) == 0 }
+     |         ^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:2410:39
+     |
+2410 |         if unsafe { (*f).remote } && !disable_inotify {
+     |                                       ^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4480:12
+     |
+4480 |         if forever {
+     |            ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4502:12
+     |
+4502 |         if print_headers {
+     |            ^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:4506:12
+     |
+4506 |         if forever {
+     |            ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 5 previous errors
+

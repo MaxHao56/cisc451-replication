@@ -1,0 +1,56 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0599]: no method named `parse` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:2820:24
+     |
+2820 |     lil_to_string(val).parse().unwrap_or(0.0)
+     |                        ^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0308]: mismatched types
+    --> lil.rs:4022:19
+     |
+4022 |     real_inc(lil, &varname, increment)
+     |     --------      ^^^^^^^^ expected `str`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+                found reference `&*const i8`
+note: function defined here
+    --> lil.rs:3996:4
+     |
+3996 | fn real_inc(lil: lil_t, varname: &str, v: f32) -> lil_value_t {
+     |    ^^^^^^^^ ----------  -------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:4028:21
+     |
+4027 |     return real_inc(lil,
+     |            -------- arguments to this function are incorrect
+4028 |                     lil_to_string(*argv.offset(0 as std::os::raw::c_int as isize)),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:3996:4
+     |
+3996 | fn real_inc(lil: lil_t, varname: &str, v: f32) -> lil_value_t {
+     |    ^^^^^^^^ ----------  -------------  ------
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_inc}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4858:23
+     |
+4858 |                    Some(fnc_inc as
+     |  _______________________^
+4859 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4860 | |                                                _: *mut lil_value_t)
+4861 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0599, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

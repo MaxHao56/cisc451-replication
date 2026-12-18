@@ -1,0 +1,41 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0382]: borrow of moved value: `ps`
+  --> src/mbrtoc32.rs:68:8
+   |
+56 |     ps: &mut mbstate_t,
+   |     -- move occurs because `ps` has type `&mut mbrtoc32::__mbstate_t`, which does not implement the `Copy` trait
+...
+61 |     let mut ps_ptr = ps;
+   |                      -- value moved here
+...
+68 |     if ps as *mut mbstate_t == core::ptr::null_mut() {
+   |        ^^ value borrowed here after move
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:74:55
+   |
+74 |     if ret < (-(3 as libc::c_int) as usize) as u64 && mbsinit(ps_ptr) == 0 {
+   |                                                       ^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:78:9
+   |
+78 |         abort();
+   |         ^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:80:71
+   |
+80 |     if (-(2 as libc::c_int) as usize) as u64 <= ret && n_val != 0 && !hard_locale(0) {
+   |                                                                       ^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0382.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 4 previous errors
+

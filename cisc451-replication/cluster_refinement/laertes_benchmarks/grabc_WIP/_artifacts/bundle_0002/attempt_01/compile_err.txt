@@ -1,0 +1,33 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/grabc_WIP)
+error[E0609]: no field `screens` on type `*mut C2RustUnnamed`
+   --> grabc.rs:814:53
+    |
+814 |         cmap = (*(*(display as *mut _XPrivDisplay)).screens.offset((*(display as *mut _XPrivDisplay)).default_screen as isize)).cmap;
+    |                                                     ^^^^^^^
+    |
+help: `(*(display as *mut _XPrivDisplay))` is a raw pointer; try dereferencing it
+    |
+814 |         cmap = (*(*(*(display as *mut _XPrivDisplay))).screens.offset((*(display as *mut _XPrivDisplay)).default_screen as isize)).cmap;
+    |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0609]: no field `default_screen` on type `*mut C2RustUnnamed`
+   --> grabc.rs:814:103
+    |
+814 |         cmap = (*(*(display as *mut _XPrivDisplay)).screens.offset((*(display as *mut _XPrivDisplay)).default_screen as isize)).cmap;
+    |                                                                                                       ^^^^^^^^^^^^^^
+    |
+help: `(*(display as *mut _XPrivDisplay))` is a raw pointer; try dereferencing it
+    |
+814 |         cmap = (*(*(display as *mut _XPrivDisplay)).screens.offset((*(*(display as *mut _XPrivDisplay))).default_screen as isize)).cmap;
+    |                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0605]: non-primitive cast: `fn(*mut _XDisplay, *mut XErrorEvent) -> i32 {MXError}` as `unsafe extern "C" fn(*mut _XDisplay, *mut XErrorEvent) -> i32`
+   --> grabc.rs:818:31
+    |
+818 |         XSetErrorHandler(Some(MXError as unsafe extern "C" fn(_: *mut Display, _: *mut XErrorEvent) -> std::os::raw::c_int));
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+Some errors have detailed explanations: E0605, E0609.
+For more information about an error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

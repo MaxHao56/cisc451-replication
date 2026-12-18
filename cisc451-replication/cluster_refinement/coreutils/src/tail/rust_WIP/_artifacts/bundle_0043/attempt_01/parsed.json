@@ -1,0 +1,19 @@
+{
+  "bundle": 43,
+  "attempt": 1,
+  "timestamp": "2026-02-09T05:53:44.121707",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:40:1: 54:2 (#0)",
+    "src/nanosleep.rs:21:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if usize::MAX < n as usize {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        let n = 0;\n    }\n    if usize::MAX < s as usize {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        let s = 0;\n    }\n    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }\n}",
+    "pub fn rpl_nanosleep(\n    requested_delay: &timespec,\n    remaining_delay: *mut timespec,\n) -> libc::c_int {\n    if requested_delay.tv_nsec < 0\n        || BILLION as libc::c_int as libc::c_long <= requested_delay.tv_nsec\n    {\n        unsafe {\n            *__errno_location() = 22 as libc::c_int;\n        }\n        return -(1 as libc::c_int);\n    }\n    let limit: time_t = (24 as libc::c_int * 24 as libc::c_int * 60 as libc::c_int\n        * 60 as libc::c_int) as time_t;\n    let mut seconds: time_t = requested_delay.tv_sec;\n    let mut intermediate: timespec = *requested_delay;\n    while limit < seconds {\n        let mut result: libc::c_int = 0;\n        intermediate.tv_sec = limit;\n        unsafe {\n            result = nanosleep(&mut intermediate, remaining_delay);\n        }\n        seconds -= limit;\n        if result != 0 {\n            if !remaining_delay.is_null() {\n                unsafe {\n                    (*remaining_delay).tv_sec += seconds;\n                }\n            }\n            return result;\n        }\n        intermediate.tv_nsec = 0 as libc::c_int as __syscall_slong_t;\n    }\n    intermediate.tv_sec = seconds;\n    unsafe {\n        nanosleep(&mut intermediate, remaining_delay)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

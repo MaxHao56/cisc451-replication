@@ -1,0 +1,21 @@
+{
+  "bundle": 7,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:12:35.277547",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:169:1: 195:2 (#0)",
+    "src/xmalloc.rs:162:1: 167:2 (#0)",
+    "src/xmalloc.rs:197:1: 902:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn x2nrealloc(\n    p: *mut libc::c_void,\n    pn: &mut size_t,\n    s: size_t,\n) -> *mut libc::c_void {\n    let mut n: size_t = *pn;\n    if p.is_null() {\n        if n == 0 {\n            n = (DEFAULT_MXFAST as usize).wrapping_div(s as usize) as size_t;\n            n = n.wrapping_add((n == 0) as usize as size_t) as size_t;\n        }\n    } else {\n        n = match n.checked_add(n.wrapping_shr(1).wrapping_add(1)) {\n            Some(val) => val,\n            None => {\n                xalloc_die();\n                return std::ptr::null_mut();\n            }\n        };\n    }\n    let p = xreallocarray(p, n, s);\n    *pn = n;\n    return p;\n}",
+    "pub fn x2realloc(\n    p: *mut libc::c_void,\n    ps: &mut size_t,\n) -> *mut libc::c_void {\n    x2nrealloc(p, ps, 1 as size_t)\n}",
+    "pub fn xpalloc(\n    pa: *mut libc::c_void,\n    pn: &mut idx_t,\n    n_incr_min: idx_t,\n    n_max: ptrdiff_t,\n    s: idx_t,\n) -> *mut libc::c_void {\n    let n0: idx_t = *pn;\n    let mut n: idx_t = 0;\n\n    n = match n0.checked_add(n0.wrapping_shr(1)) {\n        Some(val) => val,\n        None => idx_t::MAX,\n    };\n\n    if 0 <= n_max && n_max < n as ptrdiff_t {\n        n = n_max as idx_t;\n    }\n\n    let mut nbytes: idx_t = 0;\n    let adjusted_nbytes: idx_t = if let Some(product) = n.checked_mul(s) {\n        if product < DEFAULT_MXFAST_0 as idx_t {\n            DEFAULT_MXFAST_0 as idx_t\n        } else {\n            0\n        }\n    } else {\n        if (idx_t::MAX as u64) < (u64::MAX) {\n            idx_t::MAX\n        } else {\n            -1\n        }\n    };\n\n    if adjusted_nbytes != 0 {\n        n = adjusted_nbytes / s;\n        nbytes = adjusted_nbytes - adjusted_nbytes % s;\n    }\n\n    if pa.is_null() {\n        *pn = 0;\n    }\n\n    if let Some(sum) = n0.checked_add(n_incr_min) {\n        if n - n0 < n_incr_min && (sum > n_max as idx_t || sum < n) {\n            xalloc_die();\n        }\n    } else {\n        xalloc_die();\n    }\n\n    let pa = xrealloc(pa, nbytes as size_t);\n    *pn = n;\n    return pa;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

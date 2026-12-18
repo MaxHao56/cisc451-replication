@@ -1,0 +1,93 @@
+<FUNC 1>
+pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    let r = unsafe { realloc(p, s.try_into().unwrap()) };
+    if r.is_null() && (!p.is_null() || s != 0) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n: idx_t;
+    let (new_n, overflow) = n0.overflowing_add(n0 >> 1);
+    n = new_n;
+    if overflow {
+        n = i64::MAX;
+    }
+
+    if 0 <= n_max && n_max < n {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t;
+    let adjusted_nbytes: idx_t = if let Some(product) = n.checked_mul(s) {
+        if product < DEFAULT_MXFAST_0 as idx_t {
+            DEFAULT_MXFAST_0 as idx_t
+        } else {
+            0
+        }
+    } else {
+        if idx_t::MAX < usize::MAX as idx_t {
+            idx_t::MAX
+        } else {
+            usize::MAX as idx_t
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    } else {
+        let (new_nbytes, overflow) = n.overflowing_mul(s);
+        nbytes = new_nbytes;
+        if overflow {
+            xalloc_die();
+        }
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if let Some(sum) = n0.checked_add(n_incr_min) {
+        if n - n0 < n_incr_min && (sum > n || 0 <= n_max && n_max < sum as ptrdiff_t) {
+            xalloc_die();
+        }
+    } else {
+        xalloc_die();
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_fseeko(fp: *mut FILE, offset: off_t, whence: libc::c_int) -> libc::c_int {
+    unsafe {
+        if (*fp)._IO_read_end == (*fp)._IO_read_ptr
+            && (*fp)._IO_write_ptr == (*fp)._IO_write_base
+            && ((*fp)._IO_save_base).is_null()
+        {
+            let pos = lseek(fileno(fp), offset, whence);
+            if pos == -1 {
+                return -1;
+            }
+            (*fp)._flags &= !0x10;
+            (*fp)._offset = pos;
+            return 0;
+        }
+        fseeko(fp, offset, whence)
+    }
+}
+</FUNC 3>

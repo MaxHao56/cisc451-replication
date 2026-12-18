@@ -1,0 +1,21 @@
+{
+  "bundle": 6,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:39:49.108662",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:4509:1: 4527:2 (#0)",
+    "lil.rs:618:1: 620:2 (#0)",
+    "lil.rs:3678:1: 3708:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_try(mut lil: *mut _lil_t, mut argc: usize,\n                             mut argv: *mut *mut _lil_value_t) -> *mut _lil_value_t {\n    let mut r: *mut _lil_value_t = std::ptr::null_mut();\n    if argc < 1 { return std::ptr::null_mut() }\n    if unsafe { (*lil).error != 0 } { return std::ptr::null_mut() }\n    r =\n        unsafe { lil_parse_value(lil, *argv.offset(0 as isize),\n                        0 as std::os::raw::c_int) };\n    if unsafe { (*lil).error != 0 } {\n        unsafe { (*lil).error = 0 };\n        unsafe { lil_free_value(r) };\n        if argc > 1 {\n            r =\n                unsafe { lil_parse_value(lil, *argv.offset(1 as isize),\n                                0 as std::os::raw::c_int) }\n        } else { r = std::ptr::null_mut() }\n    }\n    return r;\n}",
+    "pub fn lil_list_size(mut list: *mut _lil_list_t) -> usize {\n    unsafe { return (*list).c; }\n}",
+    "fn fnc_jaileval(mut lil: *mut _lil_t, mut argc: usize,\n                                  mut argv: *mut *mut _lil_value_t) -> *mut _lil_value_t {\n    let mut i: usize = 0;\n    let mut sublil: *mut _lil_t = std::ptr::null_mut();\n    let mut r: *mut _lil_value_t = std::ptr::null_mut();\n    let mut base: usize = 0;\n    if argc == 0 { return std::ptr::null_mut() }\n    unsafe {\n        if strcmp(lil_to_string(*argv.offset(0 as isize)),\n                  b\"clean\\x00\" as *const u8 as *const std::os::raw::c_char) == 0 {\n            base = 1;\n            if argc == 1 {\n                return std::ptr::null_mut()\n            }\n        }\n    }\n    sublil = lil_new();\n    if base != 1 {\n        unsafe {\n            i = (*lil).syscmds;\n            while i < (*lil).cmds {\n                let mut fnc: *mut _lil_func_t = *(*lil).cmd.offset(i as isize);\n                if !(*fnc).proc_0.is_none() {\n                    lil_register(sublil, (*fnc).name, (*fnc).proc_0);\n                }\n                i = i.wrapping_add(1)\n            }\n        }\n    }\n    r =\n        unsafe { lil_parse_value(sublil, *argv.offset(base as isize),\n                        1 as std::os::raw::c_int) };\n    lil_free(sublil);\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "bundle": 27,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:51:01.218020",
+  "imports_block": "",
+  "spans": [
+    "src/c_strcasecmp.rs:3:1: 11:2 (#0)",
+    "src/c_strcasecmp.rs:13:1: 46:2 (#0)",
+    "src/pwd.rs:501:1: 537:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {\n    let mut p1 = s1 as *const libc::c_uchar;\n    let mut p2 = s2 as *const libc::c_uchar;\n\n    if p1 == p2 {\n        return 0;\n    }\n\n    loop {\n        let c1 = c_tolower(unsafe { *p1 } as i32) as libc::c_uchar;\n        let c2 = c_tolower(unsafe { *p2 } as i32) as libc::c_uchar;\n\n        if c1 as libc::c_int == '\\0' as i32 {\n            break;\n        }\n\n        p1 = unsafe { p1.offset(1) };\n        p2 = unsafe { p2.offset(1) };\n\n        if c1 as libc::c_int != c2 as libc::c_int {\n            break;\n        }\n    }\n\n    if 127 * 2 + 1 <= i32::MAX {\n        c1 as libc::c_int - c2 as libc::c_int\n    } else {\n        (c1 as libc::c_int > c2 as libc::c_int) as libc::c_int\n            - ((c1 as libc::c_int) < c2 as libc::c_int) as libc::c_int\n    }\n}",
+    "fn file_name_prepend(p: *mut file_name, s: *const libc::c_char, s_len: size_t) {\n    let p_ref: &mut file_name = unsafe { &mut *p };\n    let n_free = (p_ref.start as usize).wrapping_sub(p_ref.buf as usize) as size_t;\n\n    if n_free < 1 + s_len {\n        let half = p_ref.n_alloc.wrapping_add(1).wrapping_add(s_len);\n        let q = xnmalloc(2, half) as *mut libc::c_char;\n        let n_used = p_ref.n_alloc.wrapping_sub(n_free);\n\n        p_ref.start = unsafe { q.offset((2 * half) as isize).offset(-(n_used as isize)) };\n        unsafe {\n            memcpy(\n                p_ref.start as *mut libc::c_void,\n                p_ref.buf.add(n_free) as *const libc::c_void,\n                n_used,\n            );\n        }\n        free(p_ref.buf as *mut libc::c_void);\n        p_ref.buf = q;\n        p_ref.n_alloc = 2 * half;\n    }\n\n    p_ref.start = unsafe { p_ref.start.offset(-((1 + s_len) as isize)) };\n    unsafe { *p_ref.start = '/' as i32 as libc::c_char };\n    unsafe {\n        memcpy(\n            p_ref.start.add(1) as *mut libc::c_void,\n            s as *const libc::c_void,\n            s_len,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

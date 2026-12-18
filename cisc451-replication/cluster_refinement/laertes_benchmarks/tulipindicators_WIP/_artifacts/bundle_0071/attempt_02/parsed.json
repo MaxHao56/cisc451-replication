@@ -1,0 +1,21 @@
+{
+  "bundle": 71,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:47:34.508373",
+  "imports_block": "",
+  "spans": [
+    "indicators/bbands.rs:32:1: 36:2 (#0)",
+    "indicators/ao.rs:35:1: 95:2 (#0)",
+    "indicators/ao.rs:30:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_bbands_start(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}",
+    "pub fn ti_ao(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut f64],\n) -> i32 {\n    let high = inputs[0];\n    let low = inputs[1];\n    let period = 34;\n    let output = outputs[0];\n\n    if size <= ti_ao_start(options) {\n        return 0;\n    }\n\n    let mut sum34 = 0.0;\n    let mut sum5 = 0.0;\n    let per34 = 1.0 / 34.0;\n    let per5 = 1.0 / 5.0;\n\n    for i in 0..34 {\n        let hl = 0.5 * (high[i as usize] + low[i as usize]);\n        sum34 += hl;\n        if i >= 29 {\n            sum5 += hl;\n        }\n    }\n\n    output[0] = per5 * sum5 - per34 * sum34;\n\n    for i in period..size {\n        let hl = 0.5 * (high[i as usize] + low[i as usize]);\n        sum34 += hl;\n        sum5 += hl;\n        sum34 -= 0.5 * (high[(i - 34) as usize] + low[(i - 34) as usize]);\n        sum5 -= 0.5 * (high[(i - 5) as usize] + low[(i - 5) as usize]);\n        output[(i - ti_ao_start(options)) as usize] = per5 * sum5 - per34 * sum34;\n    }\n\n    debug_assert!(\n        (output.len() as i32) == (size - ti_ao_start(options)),\n        \"output - outputs[0] == size - ti_ao_start(options)\"\n    );\n\n    0\n}",
+    "pub fn ti_ao_start(options: &[f64]) -> i32 {\n    33\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

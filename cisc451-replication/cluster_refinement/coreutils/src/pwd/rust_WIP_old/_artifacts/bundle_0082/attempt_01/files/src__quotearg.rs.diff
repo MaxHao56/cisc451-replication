@@ -1,0 +1,11 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1479,7 +1479,7 @@
+     mut arg: *const libc::c_char,
+     mut ch: libc::c_char,
+ ) -> *mut libc::c_char {
+-    return quotearg_char_mem(arg, 18446744073709551615 as libc::c_ulong, ch);
++    quotearg_char_mem(arg, u64::MAX, ch)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_colon(mut arg: *const libc::c_char) -> *mut libc::c_char {

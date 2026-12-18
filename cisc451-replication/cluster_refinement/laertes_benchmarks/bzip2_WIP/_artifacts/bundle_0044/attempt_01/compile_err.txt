@@ -1,0 +1,34 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+    --> bzip2.rs:1306:9
+     |
+1306 |         libc::O_WRONLY | libc::O_CREAT | libc::O_TRUNC,
+     |         ^^^^ use of undeclared crate or module `libc`
+
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+    --> bzip2.rs:1306:26
+     |
+1306 |         libc::O_WRONLY | libc::O_CREAT | libc::O_TRUNC,
+     |                          ^^^^ use of undeclared crate or module `libc`
+
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+    --> bzip2.rs:1306:42
+     |
+1306 |         libc::O_WRONLY | libc::O_CREAT | libc::O_TRUNC,
+     |                                          ^^^^ use of undeclared crate or module `libc`
+
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+    --> bzip2.rs:1307:9
+     |
+1307 |         libc::S_IRUSR | libc::S_IWUSR,
+     |         ^^^^ use of undeclared crate or module `libc`
+
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+    --> bzip2.rs:1307:25
+     |
+1307 |         libc::S_IRUSR | libc::S_IWUSR,
+     |                         ^^^^ use of undeclared crate or module `libc`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

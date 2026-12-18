@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 5,
+  "timestamp": "2026-02-10T02:17:11.534236",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:114:1: 123:2 (#0)",
+    "src/xmalloc.rs:195:1: 900:2 (#0)",
+    "src/xmalloc.rs:125:1: 130:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {\n    let r = unsafe { realloc(p, s.try_into().unwrap()) };\n    if r.is_null() && (!p.is_null() || s != 0) {\n        unsafe { xalloc_die() };\n    }\n    r\n}",
+    "pub fn xpalloc(\n    pa: *mut libc::c_void,\n    pn: *mut idx_t,\n    n_incr_min: idx_t,\n    n_max: ptrdiff_t,\n    s: idx_t,\n) -> *mut libc::c_void {\n    let n0 = unsafe { *pn };\n    let mut n: idx_t;\n    let (fresh2, fresh3) = n0.overflowing_add(n0 >> 1);\n    n = fresh2;\n    if fresh3 {\n        n = i64::MAX;\n    }\n    if 0 <= n_max && n_max < n as ptrdiff_t {\n        n = n_max as idx_t;\n    }\n\n    let mut nbytes: idx_t;\n    let adjusted_nbytes: idx_t = if let Some(prod) = n.checked_mul(s) {\n        if prod < DEFAULT_MXFAST_0 as idx_t {\n            DEFAULT_MXFAST_0 as idx_t\n        } else {\n            0\n        }\n    } else {\n        if (i64::MAX as u64) < u64::MAX {\n            i64::MAX as idx_t\n        } else {\n            idx_t::MAX\n        }\n    };\n\n    if adjusted_nbytes != 0 {\n        n = adjusted_nbytes / s;\n        nbytes = adjusted_nbytes - adjusted_nbytes % s;\n    } else {\n        nbytes = n * s;\n    }\n\n    if pa.is_null() {\n        unsafe { *pn = 0 };\n    }\n\n    if let Some(new_n) = n0.checked_add(n_incr_min) {\n        if n - n0 < n_incr_min && (new_n > n || (0 <= n_max && n_max < new_n as ptrdiff_t)) {\n            unsafe { xalloc_die() };\n        }\n    } else {\n        unsafe { xalloc_die() };\n    }\n\n    let pa = xrealloc(pa, nbytes as usize);\n    unsafe { *pn = n };\n    pa\n}",
+    "pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    unsafe { check_nonnull(irealloc(p, s)) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

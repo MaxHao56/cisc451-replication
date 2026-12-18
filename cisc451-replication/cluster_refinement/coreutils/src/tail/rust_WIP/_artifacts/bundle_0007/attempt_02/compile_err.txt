@@ -1,0 +1,20 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:909:5
+    |
+909 |     xicalloc(s, 1 as idx_t)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:913:5
+    |
+913 |     check_nonnull(unsafe { calloc(n.try_into().unwrap(), s.try_into().unwrap()) })
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 2 previous errors
+

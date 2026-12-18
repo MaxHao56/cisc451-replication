@@ -1,0 +1,21 @@
+{
+  "bundle": 44,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:32:06.697673",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:168:1: 177:2 (#0)",
+    "src/quotearg.rs:152:1: 166:2 (#0)",
+    "src/quotearg.rs:179:1: 184:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {\n    let o = o.unwrap_or(&default_quoting_options);\n    o.style\n}",
+    "fn clone_quoting_options(o: Option<&mut quoting_options>) -> *mut quoting_options {\n    let e = unsafe { *__errno_location() };\n    let o = o.map(|o| o as *mut quoting_options).unwrap_or(&mut default_quoting_options);\n    let p = unsafe {\n        xmemdup(\n            o as *mut quoting_options as *const libc::c_void,\n            ::core::mem::size_of::<quoting_options>() as libc::c_ulong,\n        ) as *mut quoting_options\n    };\n    unsafe { *__errno_location() = e };\n    p\n}",
+    "fn set_quoting_style(o: Option<&mut quoting_options>, s: quoting_style) {\n    let o = o.unwrap_or(&mut default_quoting_options);\n    o.style = s;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

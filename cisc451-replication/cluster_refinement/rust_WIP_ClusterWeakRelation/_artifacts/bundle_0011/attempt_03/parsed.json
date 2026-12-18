@@ -1,0 +1,19 @@
+{
+  "bundle": 11,
+  "attempt": 3,
+  "timestamp": "2026-01-18T22:04:30.023561",
+  "imports_block": "",
+  "spans": [
+    "src/fcntl.rs:19:1: 154:2 (#0)",
+    "src/fadvise.rs:70:1: 79:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn rpl_fcntl(\n    fd: libc::c_int,\n    action: libc::c_int,\n    mut args: ...\n) -> libc::c_int {\n    let mut arg: ::core::ffi::VaListImpl;\n    let mut result: libc::c_int = -1;\n\n    arg = args.clone();\n\n    match action {\n        0 => {\n            let target: libc::c_int = arg.arg::<libc::c_int>();\n            result = rpl_fcntl_DUPFD(fd, target);\n        }\n        1030 => {\n            let target: libc::c_int = arg.arg::<libc::c_int>();\n            result = rpl_fcntl_DUPFD_CLOEXEC(fd, target);\n        }\n        1 | 3 | 9 | 11 | 2 | 4 | 8 | 10 | 1024 | 1025 | 1031 | 1032 | 1033 | 1034 => {\n            let val: libc::c_int = arg.arg::<libc::c_int>();\n            result = fcntl(fd, action, val);\n        }\n        _ => {\n            let ptr: *mut libc::c_void = arg.arg::<*mut libc::c_void>();\n            result = fcntl(fd, action, ptr);\n        }\n    }\n\n    result\n}",
+    "pub unsafe extern \"C\" fn fadvise(fp: *mut FILE, advice: fadvice_t) {\n    if !fp.is_null() {\n        fdadvise(\n            fileno(fp),\n            0,\n            0,\n            advice,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

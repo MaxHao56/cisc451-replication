@@ -1,0 +1,17 @@
+{
+  "bundle": 140,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:04:46.777354",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:347:1: 366:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn hash_string(string: *const libc::c_char, n_buckets: usize) -> usize {\n    let mut value: usize = 0;\n    let mut string_ptr = string;\n\n    unsafe {\n        while *string_ptr != 0 {\n            let ch = *string_ptr as libc::c_uchar;\n            value = value\n                .wrapping_mul(31)\n                .wrapping_add(ch as usize)\n                .wrapping_rem(n_buckets);\n            string_ptr = string_ptr.offset(1);\n        }\n    }\n    value\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

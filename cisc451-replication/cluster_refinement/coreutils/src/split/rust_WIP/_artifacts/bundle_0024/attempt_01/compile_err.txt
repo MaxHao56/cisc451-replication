@@ -1,0 +1,29 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:101:5
+    |
+101 |     check_nonnull(imalloc(s))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:924:5
+    |
+924 |     memcpy(ximalloc(s), p, s as libc::c_ulong)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:932:5
+    |
+932 |     memcpy(result as *mut libc::c_void, p, s as libc::c_ulong) as *mut libc::c_char
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 3 previous errors
+

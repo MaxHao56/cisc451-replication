@@ -1,0 +1,17 @@
+{
+  "bundle": 125,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:35:17.731008",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:505:1: 541:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn file_name_prepend(\n    mut p: *mut file_name,\n    mut s: *const libc::c_char,\n    mut s_len: size_t,\n) {\n    let mut n_free: size_t = ((*p).start).offset_from((*p).buf) as libc::c_long\n        as size_t;\n    if n_free < (1 as libc::c_int as libc::c_ulong).wrapping_add(s_len) {\n        let mut half: size_t = ((*p).n_alloc)\n            .wrapping_add(1 as libc::c_int as libc::c_ulong)\n            .wrapping_add(s_len);\n        let mut q: *mut libc::c_char = xnmalloc(2 as libc::c_int as size_t, half)\n            as *mut libc::c_char;\n        let mut n_used: size_t = ((*p).n_alloc).wrapping_sub(n_free);\n        (*p)\n            .start = q\n            .offset((2 as libc::c_int as libc::c_ulong).wrapping_mul(half) as isize)\n            .offset(-(n_used as isize));\n        memcpy(\n            (*p).start as *mut libc::c_void,\n            ((*p).buf).offset(n_free as isize) as *const libc::c_void,\n            n_used,\n        );\n        free((*p).buf as *mut libc::c_void);\n        (*p).buf = q;\n        (*p).n_alloc = (2 as libc::c_int as libc::c_ulong).wrapping_mul(half);\n    }\n    (*p)\n        .start = ((*p).start)\n        .offset(-((1 as libc::c_int as libc::c_ulong).wrapping_add(s_len) as isize));\n    *((*p).start).offset(0 as libc::c_int as isize) = '/' as i32 as libc::c_char;\n    memcpy(\n        ((*p).start).offset(1 as libc::c_int as isize) as *mut libc::c_void,\n        s as *const libc::c_void,\n        s_len,\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

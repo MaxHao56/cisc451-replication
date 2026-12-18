@@ -1,0 +1,17 @@
+{
+  "bundle": 155,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:10:14.854228",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:5837:1: 5864:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn ignore_fifo_and_pipe(\n    mut f: *mut File_spec,\n    mut n_files: size_t,\n) -> size_t {\n    let mut n_viable: size_t = 0;\n    let mut i: size_t = 0;\n    while i < n_files {\n        let file_spec = &mut *f.offset(i as isize);\n        let is_a_fifo_or_pipe: bool = strcmp(\n            file_spec.name,\n            b\"-\\0\" as *const u8 as *const libc::c_char,\n        ) == 0\n            && !file_spec.ignore\n            && 0 <= file_spec.fd\n            && (file_spec.mode & 0o170000 == 0o10000\n                || false\n                    && isapipe(file_spec.fd) != 0);\n        if is_a_fifo_or_pipe {\n            file_spec.fd = -1;\n            file_spec.ignore = true;\n        } else {\n            n_viable = n_viable.wrapping_add(1);\n        }\n        i = i.wrapping_add(1);\n    }\n    return n_viable;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

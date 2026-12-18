@@ -1,0 +1,17 @@
+{
+  "bundle": 157,
+  "attempt": 1,
+  "timestamp": "2026-01-17T07:03:10.332285",
+  "imports_block": "",
+  "spans": [
+    "src/skipchars.rs:133:1: 145:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn mcel_err(err: libc::c_uchar) -> mcel_t {\n    assert!(MCEL_ERR_MIN as libc::c_int <= err as libc::c_int);\n    mcel_t {\n        ch: 0,\n        err,\n        len: 1,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

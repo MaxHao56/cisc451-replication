@@ -1,0 +1,17 @@
+<FUNC 1>
+pub unsafe extern "C" fn x2realloc(
+    p: *mut libc::c_void,
+    ps: *mut size_t,
+) -> *mut libc::c_void {
+    x2nrealloc(p, ps, 1)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn c_isdigit(c: libc::c_int) -> bool {
+    match c {
+        48..=57 => true,
+        _ => false,
+    }
+}
+</FUNC 2>

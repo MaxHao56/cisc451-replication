@@ -1,0 +1,15 @@
+--- src/closeout.rs.old
++++ src/closeout.rs
+@@ -60,7 +60,11 @@
+ pub type C2RustUnnamed = libc::c_uint;
+ static mut file_name: *const libc::c_char = 0 as *const libc::c_char;
+ #[no_mangle]
+-pub unsafe extern "C" fn close_stdout_set_file_name(mut file: *const libc::c_char) {
++extern "C" {
++    static mut file_name: *const libc::c_char;
++}
++
++pub unsafe extern "C" fn close_stdout_set_file_name(file: *const libc::c_char) {
+     file_name = file;
+ }
+ static mut ignore_EPIPE: bool = false;

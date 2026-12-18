@@ -1,0 +1,15 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0277]: no implementation for `bool |= u8`
+   --> bzlib.rs:621:21
+    |
+621 |         progress_in |= copy_input_until_stop(s);
+    |                     ^^ no implementation for `bool |= u8`
+    |
+    = help: the trait `BitOrAssign<u8>` is not implemented for `bool`
+    = help: the following other types implement trait `BitOrAssign<Rhs>`:
+              <bool as BitOrAssign<&bool>>
+              <bool as BitOrAssign>
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to previous error
+

@@ -1,0 +1,71 @@
+<FUNC 1>
+fn size_opt(opt: *const libc::c_char, msgid: *const libc::c_char) -> idx_t {
+    let mut size: intmax_t = 0;
+    if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)
+        < xstrtoimax(
+            opt,
+            0 as *mut *mut libc::c_char,
+            10 as libc::c_int,
+            &mut size,
+            b"\0" as *const u8 as *const libc::c_char,
+        ) as libc::c_uint || size < 0
+    {
+        if 0 != 0 {
+            error(
+                1,
+                0,
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                opt,
+                gettext(msgid),
+            );
+            if 1 != 0 {
+                unreachable!();
+            }
+        } else {
+            ({
+                let __errstatus: libc::c_int = 1;
+                error(
+                    __errstatus,
+                    0,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    opt,
+                    gettext(msgid),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+            });
+            ({
+                let __errstatus: libc::c_int = 1;
+                error(
+                    __errstatus,
+                    0,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    opt,
+                    gettext(msgid),
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+            });
+        };
+    }
+    if size < i64::MAX {
+        size
+    } else {
+        i64::MAX
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn c32isblank(wc: wint_t) -> libc::c_int {
+    iswblank(wc)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn newline_or_blank(g: mcel_t) -> bool {
+    g.ch == '\n' as i32 as libc::c_uint || c32isblank(g.ch) != 0
+}
+</FUNC 3>

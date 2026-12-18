@@ -1,0 +1,21 @@
+{
+  "bundle": 24,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:28:10.884166",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:100:1: 102:2 (#0)",
+    "src/xmalloc.rs:930:1: 939:2 (#0)",
+    "src/xmalloc.rs:923:1: 928:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ximalloc(s: idx_t) -> *mut libc::c_void {\n    check_nonnull(imalloc(s))\n}",
+    "pub fn ximemdup0(p: *const libc::c_void, s: idx_t) -> *mut libc::c_char {\n    let result = ximalloc(s + 1) as *mut libc::c_char;\n    unsafe {\n        *result.offset(s as isize) = 0;\n    }\n    memcpy(result as *mut libc::c_void, p, s as libc::c_ulong) as *mut libc::c_char\n}",
+    "pub fn ximemdup(p: *const libc::c_void, s: idx_t) -> *mut libc::c_void {\n    memcpy(ximalloc(s), p, s as libc::c_ulong)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

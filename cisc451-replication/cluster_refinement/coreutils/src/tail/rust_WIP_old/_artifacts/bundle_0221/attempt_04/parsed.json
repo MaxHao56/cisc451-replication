@@ -1,0 +1,17 @@
+{
+  "bundle": 221,
+  "attempt": 4,
+  "timestamp": "2026-01-17T05:29:26.216475",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:378:1: 388:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn next_prime(mut candidate: usize) -> usize {\n    if candidate < 10 {\n        candidate = 10;\n    }\n    candidate |= 1;\n    while usize::MAX != candidate && !is_prime(candidate as u64) {\n        candidate = candidate.wrapping_add(2);\n    }\n    candidate\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,20 @@
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_style(
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_style(0, s, arg)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn c_iscntrl(c: libc::c_int) -> bool {
+    match c {
+        7 | 8 | 12 | 10 | 13 | 9 | 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 14 | 15 | 16 | 17
+        | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 127 => {
+            true
+        }
+        _ => false,
+    }
+}
+</FUNC 2>

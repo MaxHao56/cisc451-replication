@@ -1,0 +1,28 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1259:5
+     |
+1259 |     setExit(3);
+     |     ^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1260:10
+     |
+1260 |     exit(exitValue);
+     |          ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1260:5
+     |
+1260 |     exit(exitValue);
+     |     ^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

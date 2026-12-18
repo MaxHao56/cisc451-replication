@@ -1,0 +1,19 @@
+{
+  "bundle": 39,
+  "attempt": 1,
+  "timestamp": "2026-02-13T22:01:17.087192",
+  "imports_block": "",
+  "spans": [
+    "src/fseeko.rs:50:1: 67:2 (#0)",
+    "src/xmalloc.rs:240:1: 242:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn rpl_fseeko(mut fp: *mut FILE, mut offset: off_t, mut whence: libc::c_int) -> libc::c_int {\n    unsafe {\n        if (*fp)._IO_read_end == (*fp)._IO_read_ptr\n            && (*fp)._IO_write_ptr == (*fp)._IO_write_base\n            && ((*fp)._IO_save_base).is_null()\n        {\n            let pos = lseek(fileno(fp), offset, whence);\n            if pos == -(1 as libc::c_int) as libc::c_long {\n                return -(1 as libc::c_int);\n            }\n            (*fp)._flags &= !(0x10 as libc::c_int);\n            (*fp)._offset = pos;\n            return 0 as libc::c_int;\n        }\n        fseeko(fp, offset, whence)\n    }\n}",
+    "fn xzalloc(s: size_t) -> *mut libc::c_void {\n    xcalloc(s, 1 as libc::c_int as size_t)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

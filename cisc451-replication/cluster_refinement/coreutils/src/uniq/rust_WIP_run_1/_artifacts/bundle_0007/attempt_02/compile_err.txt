@@ -1,0 +1,44 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:184:17
+    |
+184 |                 xalloc_die();
+    |                 ^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:189:13
+    |
+189 |     let p = xreallocarray(p, n, s);
+    |             ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:239:13
+    |
+239 |             xalloc_die();
+    |             ^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:242:9
+    |
+242 |         xalloc_die();
+    |         ^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xmalloc.rs:245:14
+    |
+245 |     let pa = xrealloc(pa, nbytes as size_t);
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 5 previous errors
+

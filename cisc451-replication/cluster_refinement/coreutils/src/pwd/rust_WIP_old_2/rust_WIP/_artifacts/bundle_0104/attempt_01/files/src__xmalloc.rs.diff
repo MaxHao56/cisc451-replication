@@ -1,0 +1,23 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -127,15 +127,15 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xreallocarray(
+-    mut p: *mut libc::c_void,
+-    mut n: size_t,
+-    mut s: size_t,
++    p: *mut libc::c_void,
++    n: size_t,
++    s: size_t,
+ ) -> *mut libc::c_void {
+-    let mut r: *mut libc::c_void = reallocarray(p, n, s);
++    let r = reallocarray(p, n, s);
+     if r.is_null() && (p.is_null() || n != 0 && s != 0) {
+         xalloc_die();
+     }
+-    return r;
++    r
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xireallocarray(

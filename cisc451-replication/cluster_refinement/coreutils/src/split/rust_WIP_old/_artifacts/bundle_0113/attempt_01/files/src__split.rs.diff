@@ -1,0 +1,13 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -868,8 +868,8 @@
+     },
+ ];
+ #[inline]
+-unsafe extern "C" fn ignorable(mut err: libc::c_int) -> bool {
+-    return !filter_command.is_null() && err == 32 as libc::c_int;
++unsafe extern "C" fn ignorable(err: libc::c_int) -> bool {
++    !filter_command.is_null() && err == 32
+ }
+ unsafe extern "C" fn set_suffix_length(
+     mut n_units: intmax_t,

@@ -1,0 +1,26 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:186:9
+    |
+186 |     p = xreallocarray(p, n, s);
+    |         ^^^^^^^^^^^^^    -  - expected `usize`, found `u64`
+    |                          |
+    |                          expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:132:8
+    |
+132 | pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^^^^^^ --------------------  --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+186 |     p = xreallocarray(p, n.try_into().unwrap(), s);
+    |                           ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+186 |     p = xreallocarray(p, n, s.try_into().unwrap());
+    |                              ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

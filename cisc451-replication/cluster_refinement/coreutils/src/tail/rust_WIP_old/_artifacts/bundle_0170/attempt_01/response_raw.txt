@@ -1,0 +1,16 @@
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_n_custom(
+    mut n: libc::c_int,
+    mut left_quote: *const libc::c_char,
+    mut right_quote: *const libc::c_char,
+    mut arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        n,
+        left_quote,
+        right_quote,
+        arg,
+        u64::MAX,
+    )
+}
+</FUNC 1>

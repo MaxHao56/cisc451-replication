@@ -1,0 +1,19 @@
+{
+  "bundle": 44,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:14:40.688204",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1495:1: 1499:2 (#0)",
+    "src/stdc_leading_zeros.rs:70:1: 72:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_colon(arg: *const libc::c_char) -> *mut libc::c_char {\n    quotearg_char(arg, ':' as i32 as libc::c_char)\n}",
+    "pub unsafe extern \"C\" fn stdc_leading_zeros_ul(n: libc::c_ulong) -> libc::c_uint {\n    __gl_stdbit_clzl(n) as libc::c_uint\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

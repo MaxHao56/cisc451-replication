@@ -1,0 +1,17 @@
+{
+  "bundle": 189,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:19:35.048223",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:908:1: 910:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xicalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    check_nonnull(icalloc(n, s))\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "bundle": 23,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:25:08.171670",
+  "imports_block": "",
+  "spans": [
+    "indicators/pvi.rs:30:1: 33:2 (#0)",
+    "indicators/pvi.rs:35:1: 78:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_pvi_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub fn ti_pvi(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let close: *const f64 = *inputs.offset(0);\n        let volume: *const f64 = *inputs.offset(1);\n        let mut output: *mut f64 = *outputs.offset(0);\n\n        if size <= ti_pvi_start(options) {\n            return 0;\n        }\n\n        let mut pvi: f64 = 1000.0;\n        *output = pvi;\n        output = output.offset(1);\n\n        for i in 1..size {\n            if *volume.offset(i as isize) > *volume.offset((i - 1) as isize) {\n                pvi += (*close.offset(i as isize) - *close.offset((i - 1) as isize))\n                    / *close.offset((i - 1) as isize)\n                    * pvi;\n            }\n            *output = pvi;\n            output = output.offset(1);\n        }\n\n        assert_eq!(\n            output.offset_from(*outputs.offset(0)) as i64,\n            (size - ti_pvi_start(options)) as i64,\n            \"output - outputs[0] == size - ti_pvi_start(options)\"\n        );\n\n        0\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

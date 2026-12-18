@@ -1,0 +1,32 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -365,8 +365,8 @@
+ pub const OFD_APPEND: C2RustUnnamed_4 = -2;
+ pub const OFD_NEW: C2RustUnnamed_4 = -1;
+ #[inline]
+-unsafe extern "C" fn to_uchar(mut ch: libc::c_char) -> libc::c_uchar {
+-    return ch as libc::c_uchar;
++unsafe extern "C" fn to_uchar(ch: libc::c_char) -> libc::c_uchar {
++    ch as libc::c_uchar
+ }
+ #[inline]
+ unsafe extern "C" fn psame_inode(mut a: *const stat, mut b: *const stat) -> bool {
+@@ -519,12 +519,12 @@
+     );
+ }
+ #[inline]
+-unsafe extern "C" fn usable_st_size(mut sb: *const stat) -> bool {
+-    return (*sb).st_mode & 0o170000 as libc::c_int as libc::c_uint
+-        == 0o100000 as libc::c_int as libc::c_uint
+-        || (*sb).st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o120000 as libc::c_int as libc::c_uint
+-        || ((*sb).st_mode).wrapping_sub((*sb).st_mode) != 0 || 0 as libc::c_int != 0;
++unsafe extern "C" fn usable_st_size(sb: *const stat) -> bool {
++    let mode = (*sb).st_mode;
++    mode & 0o170000 as libc::c_uint == 0o100000 as libc::c_uint
++        || mode & 0o170000 as libc::c_uint == 0o120000 as libc::c_uint
++        || mode.wrapping_sub(mode) != 0
++        || false
+ }
+ #[inline]
+ unsafe extern "C" fn write_error() {

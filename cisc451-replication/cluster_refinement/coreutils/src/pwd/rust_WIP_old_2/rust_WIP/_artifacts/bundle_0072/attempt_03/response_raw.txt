@@ -1,0 +1,7 @@
+<FUNC 1>
+pub fn mbszero(ps: *mut mbstate_t) {
+    unsafe {
+        core::ptr::write_bytes(ps as *mut u8, 0, core::mem::size_of::<mbstate_t>());
+    }
+}
+</FUNC 1>

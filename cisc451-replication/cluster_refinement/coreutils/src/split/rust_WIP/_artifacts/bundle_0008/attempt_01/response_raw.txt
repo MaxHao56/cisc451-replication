@@ -1,0 +1,21 @@
+<FUNC 1>
+pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+    let r = unsafe { reallocarray(p, n, s) };
+    if r.is_null() && (p.is_null() || (n != 0 && s != 0)) {
+        unsafe { xalloc_die() };
+    }
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    xreallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    unsafe { check_nonnull(ireallocarray(p, n, s)) }
+}
+</FUNC 3>

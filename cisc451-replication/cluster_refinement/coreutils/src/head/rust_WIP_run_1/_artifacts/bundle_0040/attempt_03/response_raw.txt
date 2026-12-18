@@ -1,0 +1,44 @@
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    let out = unsafe { stdout };
+    unsafe {
+        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, out);
+        printf(
+            gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char),
+            b"bug-coreutils@gnu.org\0".as_ptr() as *const libc::c_char,
+        );
+        printf(
+            gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char),
+            b"GNU coreutils\0".as_ptr() as *const libc::c_char,
+            b"https://www.gnu.org/software/coreutils/\0".as_ptr() as *const libc::c_char,
+        );
+        printf(
+            gettext(
+                b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char,
+            ),
+            b"https://www.gnu.org/gethelp/\0".as_ptr() as *const libc::c_char,
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {
+    unsafe { quote_n(0, arg) }
+}
+</FUNC 2>
+
+<FUNC 3>
+use core::ffi::VaList;
+
+pub unsafe extern "C" fn version_etc(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    mut args: ...
+) {
+    let authors = args.clone();
+    version_etc_va(stream, command_name, package, version, authors);
+}
+</FUNC 3>

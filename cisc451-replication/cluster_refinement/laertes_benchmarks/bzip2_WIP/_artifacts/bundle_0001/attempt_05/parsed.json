@@ -1,0 +1,21 @@
+{
+  "bundle": 1,
+  "attempt": 5,
+  "timestamp": "2026-03-06T05:19:47.423532",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:264:1: 276:2 (#0)",
+    "bzlib.rs:278:1: 281:2 (#0)",
+    "bzlib.rs:290:1: 419:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn prepare_new_block(s: &mut EState) {\n    let mut i: i32 = 0;\n    s.nblock = 0;\n    s.numZ = 0;\n    s.state_out_pos = 0;\n    s.blockCRC = 0xffffffff;\n    i = 0;\n    while i < 256 {\n        s.inUse[i as usize] = 0;\n        i += 1;\n    }\n    s.blockNo += 1;\n}",
+    "fn init_RL(s: &mut EState) {\n    s.state_in_ch = 256;\n    s.state_in_len = 0;\n}",
+    "pub fn BZ2_bzCompressInit(\n    strm: &mut bz_stream,\n    blockSize100k: i32,\n    verbosity: i32,\n    workFactor: i32,\n) -> i32 {\n    let mut n: i32 = 0;\n    let mut s: *mut EState;\n\n    if bz_config_ok() == 0 {\n        return -9;\n    }\n\n    if strm.bzalloc.is_none() || strm.bzfree.is_none() {\n        return -2;\n    }\n\n    if blockSize100k < 1 || blockSize100k > 9 || workFactor < 0 || workFactor > 250 {\n        return -2;\n    }\n\n    let bzalloc = strm.bzalloc.unwrap();\n    let bzfree = strm.bzfree.unwrap();\n\n    let opaque = strm.opaque;\n\n    let e_state_size = std::mem::size_of::<EState>() as i32;\n\n    if workFactor == 0 {\n        let mut workFactor = 30;\n    }\n\n    s = bzalloc(opaque, e_state_size, 1) as *mut EState;\n\n    if s.is_null() {\n        return -3;\n    }\n\n    let s_ref = unsafe { &mut *s };\n\n    s_ref.strm = strm;\n    s_ref.arr1 = std::ptr::null_mut();\n    s_ref.arr2 = std::ptr::null_mut();\n    s_ref.ftab = std::ptr::null_mut();\n\n    n = 100000 * blockSize100k;\n\n    let arr1_size = (n as usize * std::mem::size_of::<u32>()) as i32;\n    s_ref.arr1 = bzalloc(opaque, arr1_size, 1) as *mut u32;\n\n    let arr2_size = ((n + (2 + 12 + 18 + 2)) as usize * std::mem::size_of::<u32>()) as i32;\n    s_ref.arr2 = bzalloc(opaque, arr2_size, 1) as *mut u32;\n\n    let ftab_size = (65537 as usize * std::mem::size_of::<u32>()) as i32;\n    s_ref.ftab = bzalloc(opaque, ftab_size, 1) as *mut u32;\n\n    if s_ref.arr1.is_null() || s_ref.arr2.is_null() || s_ref.ftab.is_null() {\n        if !s_ref.arr1.is_null() {\n            bzfree(opaque, s_ref.arr1 as *mut std::ffi::c_void);\n        }\n        if !s_ref.arr2.is_null() {\n            bzfree(opaque, s_ref.arr2 as *mut std::ffi::c_void);\n        }\n        if !s_ref.ftab.is_null() {\n            bzfree(opaque, s_ref.ftab as *mut std::ffi::c_void);\n        }\n        bzfree(opaque, s as *mut std::ffi::c_void);\n        return -3;\n    }\n\n    s_ref.blockNo = 0;\n    s_ref.state = 2;\n    s_ref.mode = 2;\n    s_ref.combinedCRC = 0;\n    s_ref.blockSize100k = blockSize100k;\n    s_ref.nblockMAX = 100000 * blockSize100k - 19;\n    s_ref.verbosity = verbosity;\n    s_ref.workFactor = workFactor;\n    s_ref.block = s_ref.arr2 as *mut u8;\n    s_ref.mtfv = s_ref.arr1 as *mut u16;\n    s_ref.zbits = std::ptr::null_mut();\n    s_ref.ptr = s_ref.arr1;\n\n    strm.state = s as *mut std::ffi::c_void;\n    strm.total_in_lo32 = 0;\n    strm.total_in_hi32 = 0;\n    strm.total_out_lo32 = 0;\n    strm.total_out_hi32 = 0;\n\n    init_RL(unsafe { &mut *s });\n    prepare_new_block(unsafe { &mut *s });\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

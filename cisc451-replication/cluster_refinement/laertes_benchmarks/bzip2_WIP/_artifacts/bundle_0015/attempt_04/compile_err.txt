@@ -1,0 +1,145 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: arguments to this function are incorrect
+    --> compress.rs:2060:13
+     |
+2060 |               BZ2_hbMakeCodeLengths(&mut *(*(*s).len.as_mut_ptr().offset(t as
+     |  _____________^^^^^^^^^^^^^^^^^^^^^_-
+2061 | |                                                                            isize)).as_mut_ptr().offset(0
+2062 | |                                                                                                            as
+2063 | |                                                                                                            std::os::raw::c_int
+2064 | |                                                                                                            as
+2065 | |                                                                                                            isize),
+     | |_________________________________________________________________________________________________________________- expected slice `[u8]`, found `u8`
+2066 | /                                   &mut *(*(*s).rfreq.as_mut_ptr().offset(t as
+2067 | |                                                                              isize)).as_mut_ptr().offset(0
+2068 | |                                                                                                              as
+2069 | |                                                                                                              std::os::raw::c_int
+2070 | |                                                                                                              as
+2071 | |                                                                                                              isize),
+     | |___________________________________________________________________________________________________________________- expected slice `[i32]`, found `i32`
+     |
+     = note: expected mutable reference `&mut [u8]`
+                found mutable reference `&mut u8`
+     = note: expected mutable reference `&mut [i32]`
+                found mutable reference `&mut i32`
+note: function defined here
+    --> huffman.rs:12:8
+     |
+12   | pub fn BZ2_hbMakeCodeLengths(
+     |        ^^^^^^^^^^^^^^^^^^^^^
+13   |     len: &mut [UChar],
+     |     -----------------
+14   |     freq: &mut [Int32],
+     |     ------------------
+15   |     alpha_size: Int32,
+     |     -----------------
+16   |     max_len: Int32,
+     |     --------------
+
+error[E0308]: arguments to this function are incorrect
+    --> compress.rs:2129:9
+     |
+2129 |           BZ2_hbAssignCodes(&mut *(*(*s).code.as_mut_ptr().offset(t as
+     |  _________^^^^^^^^^^^^^^^^^_-
+2130 | |                                                                     isize)).as_mut_ptr().offset(0
+2131 | |                                                                                                     as
+2132 | |                                                                                                     std::os::raw::c_int
+2133 | |                                                                                                     as
+2134 | |                                                                                                     isize),
+     | |__________________________________________________________________________________________________________- expected slice `[i32]`, found `i32`
+2135 | /                           &mut *(*(*s).len.as_mut_ptr().offset(t as
+2136 | |                                                                    isize)).as_mut_ptr().offset(0
+2137 | |                                                                                                    as
+2138 | |                                                                                                    std::os::raw::c_int
+2139 | |                                                                                                    as
+2140 | |                                                                                                    isize),
+     | |_________________________________________________________________________________________________________- expected slice `[u8]`, found `u8`
+     |
+     = note: expected mutable reference `&mut [i32]`
+                found mutable reference `&mut i32`
+     = note: expected mutable reference `&mut [u8]`
+                found mutable reference `&mut u8`
+note: function defined here
+    --> huffman.rs:173:8
+     |
+173  | pub fn BZ2_hbAssignCodes(
+     |        ^^^^^^^^^^^^^^^^^
+174  |     code: &mut [Int32],
+     |     ------------------
+175  |     length: &mut [UChar],
+     |     --------------------
+176  |     min_len: Int32,
+     |     --------------
+177  |     max_len: Int32,
+     |     --------------
+178  |     alpha_size: Int32,
+     |     -----------------
+
+error[E0308]: arguments to this function are incorrect
+    --> decompress.rs:3236:25
+     |
+3236 |                           BZ2_hbCreateDecodeTables(&mut *(*(*s).limit.as_mut_ptr().offset(t
+     |  _________________________^^^^^^^^^^^^^^^^^^^^^^^^_-
+3237 | |                                                                                             as
+3238 | |                                                                                             isize)).as_mut_ptr().offset(0
+3239 | |                                                                                                                             as
+3240 | |                                                                                                                             std:...
+3241 | |                                                                                                                             as
+3242 | |                                                                                                                             isize),
+     | |__________________________________________________________________________________________________________________________________- expected slice `[i32]`, found `i32`
+3243 | /                                                  &mut *(*(*s).base.as_mut_ptr().offset(t
+3244 | |                                                                                            as
+3245 | |                                                                                            isize)).as_mut_ptr().offset(0
+3246 | |                                                                                                                            as
+3247 | |                                                                                                                            std::...
+3248 | |                                                                                                                            as
+3249 | |                                                                                                                            isize),
+     | |_________________________________________________________________________________________________________________________________- expected slice `[i32]`, found `i32`
+3250 | /                                                  &mut *(*(*s).perm.as_mut_ptr().offset(t
+3251 | |                                                                                            as
+3252 | |                                                                                            isize)).as_mut_ptr().offset(0
+3253 | |                                                                                                                            as
+3254 | |                                                                                                                            std::...
+3255 | |                                                                                                                            as
+3256 | |                                                                                                                            isize),
+     | |_________________________________________________________________________________________________________________________________- expected slice `[i32]`, found `i32`
+3257 | /                                                  &mut *(*(*s).len.as_mut_ptr().offset(t
+3258 | |                                                                                           as
+3259 | |                                                                                           isize)).as_mut_ptr().offset(0
+3260 | |                                                                                                                           as
+3261 | |                                                                                                                           std::o...
+3262 | |                                                                                                                           as
+3263 | |                                                                                                                           isize),
+     | |________________________________________________________________________________________________________________________________- expected slice `[u8]`, found `u8`
+     |
+     = note: expected mutable reference `&mut [i32]`
+                found mutable reference `&mut i32`
+     = note: expected mutable reference `&mut [i32]`
+                found mutable reference `&mut i32`
+     = note: expected mutable reference `&mut [i32]`
+                found mutable reference `&mut i32`
+     = note: expected mutable reference `&mut [u8]`
+                found mutable reference `&mut u8`
+note: function defined here
+    --> huffman.rs:201:8
+     |
+201  | pub fn BZ2_hbCreateDecodeTables(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^
+202  |     limit: &mut [Int32],
+     |     -------------------
+203  |     base: &mut [Int32],
+     |     ------------------
+204  |     perm: &mut [Int32],
+     |     ------------------
+205  |     length: &mut [UChar],
+     |     --------------------
+206  |     min_len: Int32,
+     |     --------------
+207  |     max_len: Int32,
+     |     --------------
+208  |     alpha_size: Int32,
+     |     -----------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

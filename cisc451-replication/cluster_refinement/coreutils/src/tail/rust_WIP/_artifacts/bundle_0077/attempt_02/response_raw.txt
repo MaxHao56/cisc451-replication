@@ -1,0 +1,90 @@
+<FUNC 1>
+pub fn hash_clear(table: &mut Hash_table) {
+    let mut bucket = table.bucket;
+    while bucket < table.bucket_limit {
+        if !unsafe { (*bucket).data }.is_null() {
+            let mut cursor = unsafe { (*bucket).next };
+            while let Some(mut c) = NonNull::new(cursor) {
+                let c_ref = unsafe { c.as_mut() };
+                if let Some(data_freer) = table.data_freer {
+                    data_freer(c_ref.data);
+                }
+                c_ref.data = null_mut();
+                let next = c_ref.next;
+                c_ref.next = table.free_entry_list;
+                table.free_entry_list = cursor;
+                cursor = next;
+            }
+            if let Some(data_freer) = table.data_freer {
+                data_freer(unsafe { (*bucket).data });
+            }
+            unsafe { (*bucket).data = null_mut() };
+            unsafe { (*bucket).next = null_mut() };
+        }
+        bucket = bucket.wrapping_add(1);
+    }
+    table.n_buckets_used = 0;
+    table.n_entries = 0;
+}
+</FUNC 1>
+
+<FUNC 2>
+fn is_prime(candidate: usize) -> bool {
+    let mut divisor: usize = 3;
+    let mut square: usize = divisor.wrapping_mul(divisor);
+    while square < candidate && candidate.wrapping_rem(divisor) != 0 {
+        divisor = divisor.wrapping_add(1);
+        square = square.wrapping_add(4usize.wrapping_mul(divisor));
+        divisor = divisor.wrapping_add(1);
+    }
+    candidate.wrapping_rem(divisor) != 0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn hash_free(table: *mut Hash_table) {
+    let table_ref = unsafe { &mut *table };
+    let err: libc::c_int = unsafe { *__errno_location() };
+
+    if table_ref.data_freer.is_some() && table_ref.n_entries != 0 {
+        let mut bucket = table_ref.bucket;
+        while bucket < table_ref.bucket_limit {
+            if !unsafe { (*bucket).data }.is_null() {
+                let mut cursor = bucket;
+                while let Some(mut c) = NonNull::new(cursor) {
+                    let c_ref = unsafe { c.as_mut() };
+                    if let Some(data_freer) = table_ref.data_freer {
+                        data_freer(c_ref.data);
+                    }
+                    cursor = c_ref.next;
+                }
+            }
+            bucket = bucket.wrapping_add(1);
+        }
+    }
+
+    let mut bucket = table_ref.bucket;
+    while bucket < table_ref.bucket_limit {
+        let mut cursor = unsafe { (*bucket).next };
+        while let Some(mut c) = NonNull::new(cursor) {
+            let c_ref = unsafe { c.as_mut() };
+            let next = c_ref.next;
+            unsafe { free(cursor as *mut libc::c_void) };
+            cursor = next;
+        }
+        bucket = bucket.wrapping_add(1);
+    }
+
+    let mut cursor = table_ref.free_entry_list;
+    while let Some(mut c) = NonNull::new(cursor) {
+        let c_ref = unsafe { c.as_mut() };
+        let next = c_ref.next;
+        unsafe { free(cursor as *mut libc::c_void) };
+        cursor = next;
+    }
+
+    unsafe { free(table_ref.bucket as *mut libc::c_void) };
+    unsafe { free(table as *mut libc::c_void) };
+    unsafe { *__errno_location() = err };
+}
+</FUNC 3>

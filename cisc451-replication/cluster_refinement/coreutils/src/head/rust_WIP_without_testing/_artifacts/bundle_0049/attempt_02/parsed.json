@@ -1,0 +1,21 @@
+{
+  "bundle": 49,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:34:42.756655",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:294:1: 304:2 (#0)",
+    "src/setlocale_null.rs:12:1: 18:2 (#0)",
+    "src/version_etc.rs:306:1: 324:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn version_etc(\n    mut stream: *mut FILE,\n    mut command_name: *const libc::c_char,\n    mut package: *const libc::c_char,\n    mut version: *const libc::c_char,\n    args: ...\n) {\n    let mut authors: ::core::ffi::VaListImpl;\n    authors = args.clone();\n    version_etc_va(stream, command_name, package, version, authors.as_va_list());\n}",
+    "pub fn setlocale_null_r(\n    mut category: libc::c_int,\n    mut buf: *mut libc::c_char,\n    mut bufsize: size_t,\n) -> libc::c_int {\n    unsafe {\n        setlocale_null_r_unlocked(category, buf, bufsize)\n    }\n}",
+    "pub fn emit_bug_reporting_address() {\n    unsafe {\n        fputs_unlocked(b\"\\n\\0\" as *const u8 as *const libc::c_char, stdout);\n        printf(\n            gettext(b\"Report bugs to: %s\\n\\0\" as *const u8 as *const libc::c_char),\n            b\"bug-coreutils@gnu.org\\0\" as *const u8 as *const libc::c_char,\n        );\n        printf(\n            gettext(b\"%s home page: <%s>\\n\\0\" as *const u8 as *const libc::c_char),\n            b\"GNU coreutils\\0\" as *const u8 as *const libc::c_char,\n            b\"https://www.gnu.org/software/coreutils/\\0\" as *const u8 as *const libc::c_char,\n        );\n        printf(\n            gettext(\n                b\"General help using GNU software: <%s>\\n\\0\" as *const u8\n                    as *const libc::c_char,\n            ),\n            b\"https://www.gnu.org/gethelp/\\0\" as *const u8 as *const libc::c_char,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

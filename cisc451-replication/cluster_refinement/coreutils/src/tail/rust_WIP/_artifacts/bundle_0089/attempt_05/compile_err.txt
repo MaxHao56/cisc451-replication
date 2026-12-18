@@ -1,0 +1,36 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+  --> src/fflush.rs:62:33
+   |
+62 |                 if !(__freading(*stream_ref) != 0) {
+   |                      ---------- ^^^^^^^^^^^ expected *-ptr, found struct `fflush::_IO_FILE`
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut fflush::_IO_FILE`
+                   found struct `fflush::_IO_FILE`
+note: function defined here
+  --> src/fflush.rs:8:8
+   |
+8  |     fn __freading(__fp: *mut FILE) -> libc::c_int;
+   |        ^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/fflush.rs:65:57
+   |
+65 |                 clear_ungetc_buffer_preserving_position(*stream_ref);
+   |                 --------------------------------------- ^^^^^^^^^^^
+   |                 |                                       |
+   |                 |                                       expected `&mut fflush::_IO_FILE`, found struct `fflush::_IO_FILE`
+   |                 |                                       help: consider mutably borrowing here: `&mut *stream_ref`
+   |                 arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/fflush.rs:49:4
+   |
+49 | fn clear_ungetc_buffer_preserving_position(fp: &mut FILE) {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ -------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

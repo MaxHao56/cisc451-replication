@@ -1,0 +1,1223 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+   --> lil.rs:801:28
+    |
+801 |         let cmd = add_func(lil, name.as_ptr());
+    |                   -------- ^^^ expected struct `_lil_t`, found *-ptr
+    |                   |
+    |                   arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:734:22
+    |
+734 | unsafe extern "C" fn add_func(mut lil: lil_t, mut name: *const std::os::raw::c_char)
+    |                      ^^^^^^^^ --------------  -------------------------------------
+
+error[E0609]: no field `data` on type `*mut _lil_t`
+    --> lil.rs:2927:21
+     |
+2927 |     unsafe { (*lil).data }
+     |              -------^^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).data`
+
+error[E0609]: no field `embed` on type `*mut _lil_t`
+    --> lil.rs:2933:16
+     |
+2933 |         (*lil).embed = realloc(
+     |         -------^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).embed`
+
+error[E0609]: no field `embed` on type `*mut _lil_t`
+    --> lil.rs:2934:20
+     |
+2934 |             (*lil).embed as *mut std::os::raw::c_void,
+     |             -------^^^^^
+     |             |
+     |             help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).embed`
+
+error[E0609]: no field `embedlen` on type `*mut _lil_t`
+    --> lil.rs:2935:20
+     |
+2935 |             (*lil).embedlen.wrapping_add(len),
+     |             -------^^^^^^^^
+     |             |
+     |             help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).embedlen`
+
+error[E0609]: no field `embed` on type `*mut _lil_t`
+    --> lil.rs:2938:20
+     |
+2938 |             (*lil).embed.offset((*lil).embedlen as isize) as *mut std::os::raw::c_void,
+     |             -------^^^^^
+     |             |
+     |             help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).embed`
+
+error[E0609]: no field `embedlen` on type `*mut _lil_t`
+    --> lil.rs:2938:40
+     |
+2938 |             (*lil).embed.offset((*lil).embedlen as isize) as *mut std::os::raw::c_void,
+     |                                 -------^^^^^^^^
+     |                                 |
+     |                                 help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).embedlen`
+
+error[E0609]: no field `embedlen` on type `*mut _lil_t`
+    --> lil.rs:2942:16
+     |
+2942 |         (*lil).embedlen =
+     |         -------^^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).embedlen`
+
+error[E0609]: no field `embedlen` on type `*mut _lil_t`
+    --> lil.rs:2943:21
+     |
+2943 |             ((*lil).embedlen as std::os::raw::c_ulong).wrapping_add(len.wrapping_sub(1))
+     |              -------^^^^^^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).embedlen`
+
+error[E0605]: non-primitive cast: `for<'r> fn(*mut *mut _lil_t, &'r CStr) {fnc_embed_write}` as `unsafe extern "C" fn(*mut _lil_t, *const i8)`
+    --> lil.rs:2968:59
+     |
+2968 |   ...                   lil_callback_proc_t>(Some(fnc_embed_write as
+     |  _________________________________________________^
+2969 | | ...                                                 unsafe extern "C" fn(_:
+2970 | | ...                                                                          lil_t,
+2971 | | ...                                                                      _:
+2972 | | ...                                                                          *const std::os::raw::c_char)
+2973 | | ...                                                     -> ()));
+     | |_____________________________________________________________^ invalid cast
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3718:17
+     |
+3718 |                 lil_register(sublil, (*fnc).name, (*fnc).proc_0);
+     |                 ^^^^^^^^^^^^ ------  ----------- expected `&CStr`, found *-ptr
+     |                              |
+     |                              expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4715:5
+     |
+4715 |     lil_register(lil, b"reflect\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ---------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4720:5
+     |
+4720 |     lil_register(lil, b"func\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4725:5
+     |
+4725 |     lil_register(lil, b"rename\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4730:5
+     |
+4730 |     lil_register(lil, b"unusedname\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4735:5
+     |
+4735 |     lil_register(lil, b"quote\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4740:5
+     |
+4740 |     lil_register(lil, b"set\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------ expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4745:5
+     |
+4745 |     lil_register(lil, b"local\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4750:5
+     |
+4750 |     lil_register(lil, b"write\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4755:5
+     |
+4755 |     lil_register(lil, b"print\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4760:5
+     |
+4760 |     lil_register(lil, b"eval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4765:5
+     |
+4765 |     lil_register(lil, b"topeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ---------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4770:5
+     |
+4770 |     lil_register(lil, b"upeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4775:5
+     |
+4775 |     lil_register(lil, b"downeval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ----------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4780:5
+     |
+4780 |     lil_register(lil, b"enveval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ---------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4785:5
+     |
+4785 |     lil_register(lil, b"jaileval\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ----------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4790:5
+     |
+4790 |     lil_register(lil, b"count\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4795:5
+     |
+4795 |     lil_register(lil, b"index\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4800:5
+     |
+4800 |     lil_register(lil, b"indexof\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ---------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4805:5
+     |
+4805 |     lil_register(lil, b"filter\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4810:5
+     |
+4810 |     lil_register(lil, b"list\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4815:5
+     |
+4815 |     lil_register(lil, b"append\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4820:5
+     |
+4820 |     lil_register(lil, b"slice\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4825:5
+     |
+4825 |     lil_register(lil, b"subst\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4830:5
+     |
+4830 |     lil_register(lil, b"concat\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4835:5
+     |
+4835 |     lil_register(lil, b"foreach\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ---------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4840:5
+     |
+4840 |     lil_register(lil, b"return\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4845:5
+     |
+4845 |     lil_register(lil, b"result\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4850:5
+     |
+4850 |     lil_register(lil, b"expr\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4855:5
+     |
+4855 |     lil_register(lil, b"inc\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------ expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4860:5
+     |
+4860 |     lil_register(lil, b"dec\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------ expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4865:5
+     |
+4865 |     lil_register(lil, b"read\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4870:5
+     |
+4870 |     lil_register(lil, b"store\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4875:5
+     |
+4875 |     lil_register(lil, b"if\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ----------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4880:5
+     |
+4880 |     lil_register(lil, b"while\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4885:5
+     |
+4885 |     lil_register(lil, b"for\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------ expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4890:5
+     |
+4890 |     lil_register(lil, b"char\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4895:5
+     |
+4895 |     lil_register(lil, b"charat\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4900:5
+     |
+4900 |     lil_register(lil, b"codeat\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4905:5
+     |
+4905 |     lil_register(lil, b"substr\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4910:5
+     |
+4910 |     lil_register(lil, b"strpos\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4915:5
+     |
+4915 |     lil_register(lil, b"length\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4920:5
+     |
+4920 |     lil_register(lil, b"trim\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4925:5
+     |
+4925 |     lil_register(lil, b"ltrim\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4930:5
+     |
+4930 |     lil_register(lil, b"rtrim\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4935:5
+     |
+4935 |     lil_register(lil, b"strcmp\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4940:5
+     |
+4940 |     lil_register(lil, b"streq\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4945:5
+     |
+4945 |     lil_register(lil, b"repstr\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4950:5
+     |
+4950 |     lil_register(lil, b"split\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4955:5
+     |
+4955 |     lil_register(lil, b"try\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------ expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4960:5
+     |
+4960 |     lil_register(lil, b"error\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4965:5
+     |
+4965 |     lil_register(lil, b"exit\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4970:5
+     |
+4970 |     lil_register(lil, b"source\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  --------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4975:5
+     |
+4975 |     lil_register(lil, b"lmap\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4980:5
+     |
+4980 |     lil_register(lil, b"rand\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4985:5
+     |
+4985 |     lil_register(lil, b"catcher\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  ---------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4990:5
+     |
+4990 |     lil_register(lil, b"watch\x00" as *const u8 as *const std::os::raw::c_char,
+     |     ^^^^^^^^^^^^ ---  -------------------------------------------------------- expected `&CStr`, found *-ptr
+     |                  |
+     |                  expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+     = note: expected reference `&CStr`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:799:8
+     |
+799  | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+     |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> main.rs:288:9
+    |
+288 |         lil_register(
+    |         ^^^^^^^^^^^^
+289 |             lil,
+    |             --- expected *-ptr, found struct `_lil_t`
+290 |             b"writechar\x00".as_ptr() as *const i8,
+    |             -------------------------------------- expected `&CStr`, found *-ptr
+    |
+    = note: expected raw pointer `*mut *mut _lil_t`
+               found raw pointer `*mut _lil_t`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+    |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> main.rs:293:9
+    |
+293 |         lil_register(
+    |         ^^^^^^^^^^^^
+294 |             lil,
+    |             --- expected *-ptr, found struct `_lil_t`
+295 |             b"system\x00".as_ptr() as *const i8,
+    |             ----------------------------------- expected `&CStr`, found *-ptr
+    |
+    = note: expected raw pointer `*mut *mut _lil_t`
+               found raw pointer `*mut _lil_t`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+    |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> main.rs:298:9
+    |
+298 |         lil_register(
+    |         ^^^^^^^^^^^^
+299 |             lil,
+    |             --- expected *-ptr, found struct `_lil_t`
+300 |             b"readline\x00".as_ptr() as *const i8,
+    |             ------------------------------------- expected `&CStr`, found *-ptr
+    |
+    = note: expected raw pointer `*mut *mut _lil_t`
+               found raw pointer `*mut _lil_t`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+    |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> main.rs:356:9
+    |
+356 |         lil_register(
+    |         ^^^^^^^^^^^^
+357 |             lil,
+    |             --- expected *-ptr, found struct `_lil_t`
+358 |             b"writechar\x00".as_ptr() as *const i8,
+    |             -------------------------------------- expected `&CStr`, found *-ptr
+    |
+    = note: expected raw pointer `*mut *mut _lil_t`
+               found raw pointer `*mut _lil_t`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+    |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> main.rs:361:9
+    |
+361 |         lil_register(
+    |         ^^^^^^^^^^^^
+362 |             lil,
+    |             --- expected *-ptr, found struct `_lil_t`
+363 |             b"system\x00".as_ptr() as *const i8,
+    |             ----------------------------------- expected `&CStr`, found *-ptr
+    |
+    = note: expected raw pointer `*mut *mut _lil_t`
+               found raw pointer `*mut _lil_t`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+note: function defined here
+   --> lil.rs:799:8
+    |
+799 | pub fn lil_register(lil: *mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+    |        ^^^^^^^^^^^^ ---------------  ---------------------  -----------------------
+
+Some errors have detailed explanations: E0308, E0605, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 72 previous errors
+

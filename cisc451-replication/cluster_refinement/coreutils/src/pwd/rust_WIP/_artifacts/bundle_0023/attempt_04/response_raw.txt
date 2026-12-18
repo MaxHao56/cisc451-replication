@@ -1,0 +1,267 @@
+<FUNC 1>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    let ptr = unsafe { irealloc(p, s) };
+    check_nonnull(ptr)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xrealloc(p: *mut libc::c_void, s: size_t) -> *mut libc::c_void {
+    let r = unsafe { realloc(p, s) };
+    if r.is_null() && (!p.is_null() || s != 0) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let mut n0: idx_t = unsafe { *pn };
+    let mut n: idx_t = 0;
+    let (fresh2, fresh3) = n0.overflowing_add(n0 >> 1);
+    n = fresh2;
+    if fresh3 {
+        n = i64::MAX;
+    }
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+    let mut nbytes: idx_t = 0;
+    let mut adjusted_nbytes: idx_t = if (0 as idx_t) < idx_t::MIN
+        && ((if true { 0 } else { n }) - 1) < 0
+        && ((if true { 0 } else { s }) - 1) < 0
+        && (if s < 0 {
+            if n < 0 {
+                if ((if true { 0 } else { idx_t::MIN + s }) - 1) < 0 {
+                    (n < idx_t::MIN / s) as i32
+                } else {
+                    if (if (if (if true { 0 } else { s }) - 1) < 0 {
+                        !(((((if true { 0 } else { s }) + 1)
+                            << (core::mem::size_of::<idx_t>() * 8 - 2))
+                            - 1)
+                            * 2
+                            + 1)
+                    } else {
+                        (if true { 0 } else { s }) + 0
+                    }) < 0
+                    {
+                        (s < -(if (if true { 0 } else { s }) - 1) < 0 {
+                            ((((if true { 0 } else { s }) + 1)
+                                << (core::mem::size_of::<idx_t>() * 8 - 2))
+                                - 1)
+                                * 2
+                                + 1
+                        } else {
+                            (if true { 0 } else { s }) - 1
+                        }) as i32)
+                    } else {
+                        ((0) < s) as i32
+                    }
+                }
+            } else {
+                if (if (if (if true { 0 } else { s }) + 0 - 1) < 0 {
+                    !(((((if true { 0 } else { s }) + 0 + 1)
+                        << (core::mem::size_of::<i64>() * 8 - 2))
+                        - 1)
+                        * 2
+                        + 1)
+                } else {
+                    (if true { 0 } else { s }) + 0 + 0
+                }) < 0
+                {
+                    ((if true { 0 } else { s }) + 0 < -(if (if true { 0 } else { s }) + 0 - 1) < 0
+                    {
+                        ((((if true { 0 } else { s }) + 0 + 1)
+                            << (core::mem::size_of::<i64>() * 8 - 2))
+                            - 1)
+                            * 2
+                            + 1
+                    } else {
+                        (if true { 0 } else { s }) + 0 - 1
+                    }) as i32)
+                } else {
+                    ((0) < (if true { 0 } else { s }) + 0) as i32
+                }
+            }
+        } else {
+            if s == 0 {
+                0
+            } else {
+                if n < 0 {
+                    if (if (if (if true { 0 } else { n }) + 0 - 1) < 0 {
+                        !(((((if true { 0 } else { n }) + 0 + 1)
+                            << (core::mem::size_of::<i64>() * 8 - 2))
+                            - 1)
+                            * 2
+                            + 1)
+                    } else {
+                        (if true { 0 } else { n }) + 0 + 0
+                    }) < 0
+                    {
+                        ((if true { 0 } else { n }) + 0 < -(if (if true { 0 } else { n }) + 0 - 1) < 0
+                        {
+                            ((((if true { 0 } else { n }) + 0 + 1)
+                                << (core::mem::size_of::<i64>() * 8 - 2))
+                                - 1)
+                                * 2
+                                + 1
+                        } else {
+                            (if true { 0 } else { n }) + 0 - 1
+                        }) as i32)
+                    } else {
+                        ((0) < (if true { 0 } else { n }) + 0) as i32
+                    }
+                } else {
+                    (idx_t::MIN / s < n) as i32
+                }
+            }
+        }) != 0
+    {
+        let (fresh8, _fresh9) = n.overflowing_mul(s);
+        nbytes = fresh8;
+        1
+    } else {
+        let (fresh10, fresh11) = n.overflowing_mul(s);
+        nbytes = fresh10;
+        fresh11 as i32
+    } != 0
+    {
+        if (i64::MAX as u64) < u64::MAX {
+            i64::MAX as u64
+        } else {
+            u64::MAX
+        }
+    } else {
+        (if nbytes < DEFAULT_MXFAST_0 as i64 {
+            DEFAULT_MXFAST_0
+        } else {
+            0
+        }) as u64
+    } as idx_t;
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+    if n - n0 < n_incr_min
+        && {
+            let (fresh12, fresh13) = n0.overflowing_add(n_incr_min);
+            n = fresh12;
+            fresh13 as i32 != 0
+                || 0 <= n_max && n_max < n as ptrdiff_t
+                || (0 < idx_t::MIN
+                    && ((if true { 0 } else { n }) - 1) < 0
+                    && ((if true { 0 } else { s }) - 1) < 0
+                    && (if s < 0 {
+                        if n < 0 {
+                            if ((if true { 0 } else { idx_t::MIN + s }) - 1) < 0 {
+                                (n < idx_t::MIN / s) as i32
+                            } else {
+                                if (if (if (if true { 0 } else { s }) - 1) < 0 {
+                                    !(((((if true { 0 } else { s }) + 1)
+                                        << (core::mem::size_of::<idx_t>() * 8 - 2))
+                                        - 1)
+                                        * 2
+                                        + 1)
+                                } else {
+                                    (if true { 0 } else { s }) + 0
+                                }) < 0
+                                {
+                                    (s < -(if (if true { 0 } else { s }) - 1) < 0 {
+                                        ((((if true { 0 } else { s }) + 1)
+                                            << (core::mem::size_of::<idx_t>() * 8 - 2))
+                                            - 1)
+                                            * 2
+                                            + 1
+                                    } else {
+                                        (if true { 0 } else { s }) - 1
+                                    }) as i32)
+                                } else {
+                                    ((0) < s) as i32
+                                }
+                            }
+                        } else {
+                            if (if (if (if true { 0 } else { s }) + 0 - 1) < 0 {
+                                !(((((if true { 0 } else { s }) + 0 + 1)
+                                    << (core::mem::size_of::<i64>() * 8 - 2))
+                                    - 1)
+                                    * 2
+                                    + 1)
+                            } else {
+                                (if true { 0 } else { s }) + 0 + 0
+                            }) < 0
+                            {
+                                ((if true { 0 } else { s }) + 0 < -(if (if true { 0 } else { s }) + 0 - 1) < 0
+                                {
+                                    ((((if true { 0 } else { s }) + 0 + 1)
+                                        << (core::mem::size_of::<i64>() * 8 - 2))
+                                        - 1)
+                                        * 2
+                                        + 1
+                                } else {
+                                    (if true { 0 } else { s }) + 0 - 1
+                                }) as i32)
+                            } else {
+                                ((0) < (if true { 0 } else { s }) + 0) as i32
+                            }
+                        }
+                    } else {
+                        if s == 0 {
+                            0
+                        } else {
+                            if n < 0 {
+                                if (if (if (if true { 0 } else { n }) + 0 - 1) < 0 {
+                                    !(((((if true { 0 } else { n }) + 0 + 1)
+                                        << (core::mem::size_of::<i64>() * 8 - 2))
+                                        - 1)
+                                        * 2
+                                        + 1)
+                                } else {
+                                    (if true { 0 } else { n }) + 0 + 0
+                                }) < 0
+                                {
+                                    ((if true { 0 } else { n }) + 0 < -(if (if true { 0 } else { n }) + 0 - 1) < 0
+                                    {
+                                        ((((if true { 0 } else { n }) + 0 + 1)
+                                            << (core::mem::size_of::<i64>() * 8 - 2))
+                                            - 1)
+                                            * 2
+                                            + 1
+                                } else {
+                                    (if true { 0 } else { n }) + 0 - 1
+                                }) as i32)
+                                } else {
+                                    ((0) < (if true { 0 } else { n }) + 0) as i32
+                                }
+                            } else {
+                                (idx_t::MIN / s < n) as i32
+                            }
+                        }
+                    }) != 0
+                {
+                    let (fresh18, _fresh19) = n.overflowing_mul(s);
+                    nbytes = fresh18;
+                    1
+                } else {
+                    let (fresh20, fresh21) = n.overflowing_mul(s);
+                    nbytes = fresh20;
+                    fresh21 as i32
+                }) != 0
+        }
+    {
+        xalloc_die();
+    }
+    let pa = xrealloc(pa, nbytes as size_t);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 3>

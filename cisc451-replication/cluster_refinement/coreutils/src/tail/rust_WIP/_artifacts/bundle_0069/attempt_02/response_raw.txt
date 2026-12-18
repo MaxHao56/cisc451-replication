@@ -1,0 +1,534 @@
+<FUNC 1>
+fn write_error() {
+    let saved_errno: libc::c_int = unsafe { *__errno_location() };
+    unsafe {
+        fflush_unlocked(stdout);
+        fpurge(stdout);
+        clearerr_unlocked(stdout);
+    }
+    if false {
+        error(
+            1,
+            saved_errno,
+            unsafe { gettext(b"write error\0" as *const u8 as *const libc::c_char) },
+        );
+        if true {
+            unreachable!();
+        }
+    } else {
+        let __errstatus: libc::c_int = 1;
+        error(
+            __errstatus,
+            saved_errno,
+            unsafe { gettext(b"write error\0" as *const u8 as *const libc::c_char) },
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+
+        let __errstatus: libc::c_int = 1;
+        error(
+            __errstatus,
+            saved_errno,
+            unsafe { gettext(b"write error\0" as *const u8 as *const libc::c_char) },
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn writers_are_dead() -> bool {
+    if nbpids == 0 {
+        return true;
+    }
+    let mut i: libc::c_int = 0;
+    while i < nbpids {
+        if unsafe { kill(*pids.offset(i as isize), 0) } == 0
+            || unsafe { *__errno_location() } == 1
+        {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+</FUNC 2>
+
+<FUNC 3>
+fn tail_forever(
+    mut f: *mut File_spec,
+    mut n_files: size_t,
+    mut sleep_interval: libc::c_double,
+) {
+    let blocking: bool = nbpids == 0
+        && follow_mode as libc::c_uint == Follow_descriptor as libc::c_int as libc::c_uint
+        && n_files == 1
+        && unsafe { (*f.offset(0)).fd } != -1
+        && !(unsafe { (*f.offset(0)).mode } & 0o170000 == 0o100000);
+    let mut last: size_t = 0;
+    let mut writers_dead: bool = false;
+    last = n_files.wrapping_sub(1);
+    loop {
+        let mut i: size_t = 0;
+        let mut any_input: bool = false;
+        i = 0;
+        while i < n_files {
+            let mut fd: libc::c_int = 0;
+            let mut name: *const libc::c_char = std::ptr::null();
+            let mut mode: mode_t = 0;
+            let mut stats: stat = stat {
+                st_dev: 0,
+                st_ino: 0,
+                st_mode: 0,
+                st_nlink: 0,
+                st_uid: 0,
+                st_gid: 0,
+                st_rdev: 0,
+                __pad1: 0,
+                st_size: 0,
+                st_blksize: 0,
+                __pad2: 0,
+                st_blocks: 0,
+                st_atim: timespec { tv_sec: 0, tv_nsec: 0 },
+                st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },
+                st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+                __glibc_reserved: [0; 2],
+            };
+            let mut bytes_read: uintmax_t = 0;
+            if unsafe { !(*f.offset(i as isize)).ignore } {
+                if unsafe { (*f.offset(i as isize)).fd } < 0 {
+                    unsafe { recheck(&mut *f.offset(i as isize), blocking) };
+                } else {
+                    fd = unsafe { (*f.offset(i as isize)).fd };
+                    name = unsafe { pretty_name(&mut *f.offset(i as isize)) };
+                    mode = unsafe { (*f.offset(i as isize)).mode };
+                    if unsafe { (*f.offset(i as isize)).blocking } != blocking as libc::c_int {
+                        let mut old_flags: libc::c_int = unsafe { rpl_fcntl(fd, 3) };
+                        let mut new_flags: libc::c_int = old_flags
+                            | (if blocking {
+                                0
+                            } else {
+                                0o4000
+                            });
+                        if old_flags < 0
+                            || new_flags != old_flags
+                                && unsafe { rpl_fcntl(fd, 4, new_flags) } == -1
+                        {
+                            if !(unsafe { (*f.offset(i as isize)).mode } & 0o170000 == 0o100000
+                                && unsafe { *__errno_location() } == 1)
+                            {
+                                if false {
+                                    error(
+                                        1,
+                                        unsafe { *__errno_location() },
+                                        unsafe {
+                                            gettext(
+                                                b"%s: cannot change nonblocking mode\0" as *const u8
+                                                    as *const libc::c_char,
+                                            )
+                                        },
+                                        unsafe {
+                                            quotearg_n_style_colon(
+                                                0,
+                                                shell_escape_quoting_style,
+                                                name,
+                                            )
+                                        },
+                                    );
+                                    if true {
+                                        unreachable!();
+                                    }
+                                } else {
+                                    let __errstatus: libc::c_int = 1;
+                                    error(
+                                        __errstatus,
+                                        unsafe { *__errno_location() },
+                                        unsafe {
+                                            gettext(
+                                                b"%s: cannot change nonblocking mode\0" as *const u8
+                                                    as *const libc::c_char,
+                                            )
+                                        },
+                                        unsafe {
+                                            quotearg_n_style_colon(
+                                                0,
+                                                shell_escape_quoting_style,
+                                                name,
+                                            )
+                                        },
+                                    );
+                                    if __errstatus != 0 {
+                                        unreachable!();
+                                    }
+
+                                    let __errstatus: libc::c_int = 1;
+                                    error(
+                                        __errstatus,
+                                        unsafe { *__errno_location() },
+                                        unsafe {
+                                            gettext(
+                                                b"%s: cannot change nonblocking mode\0" as *const u8
+                                                    as *const libc::c_char,
+                                            )
+                                        },
+                                        unsafe {
+                                            quotearg_n_style_colon(
+                                                0,
+                                                shell_escape_quoting_style,
+                                                name,
+                                            )
+                                        },
+                                    );
+                                    if __errstatus != 0 {
+                                        unreachable!();
+                                    }
+                                };
+                            }
+                        } else {
+                            unsafe { (*f.offset(i as isize)).blocking = blocking as libc::c_int };
+                        }
+                    }
+                    let mut read_unchanged: bool = false;
+                    if unsafe { (*f.offset(i as isize)).blocking } == 0 {
+                        if unsafe { fstat(fd, &mut stats) } != 0 {
+                            unsafe { (*f.offset(i as isize)).fd = -1 };
+                            unsafe { (*f.offset(i as isize)).errnum = *__errno_location() };
+                            if false {
+                                error(
+                                    0,
+                                    unsafe { *__errno_location() },
+                                    b"%s\0" as *const u8 as *const libc::c_char,
+                                    unsafe {
+                                        quotearg_n_style_colon(
+                                            0,
+                                            shell_escape_quoting_style,
+                                            name,
+                                        )
+                                    },
+                                );
+                                if false {
+                                    unreachable!();
+                                }
+                            } else {
+                                let __errstatus: libc::c_int = 0;
+                                error(
+                                    __errstatus,
+                                    unsafe { *__errno_location() },
+                                    b"%s\0" as *const u8 as *const libc::c_char,
+                                    unsafe {
+                                        quotearg_n_style_colon(
+                                            0,
+                                            shell_escape_quoting_style,
+                                            name,
+                                        )
+                                    },
+                                );
+                                if __errstatus != 0 {
+                                    unreachable!();
+                                }
+
+                                let __errstatus: libc::c_int = 0;
+                                error(
+                                    __errstatus,
+                                    unsafe { *__errno_location() },
+                                    b"%s\0" as *const u8 as *const libc::c_char,
+                                    unsafe {
+                                        quotearg_n_style_colon(
+                                            0,
+                                            shell_escape_quoting_style,
+                                            name,
+                                        )
+                                    },
+                                );
+                                if __errstatus != 0 {
+                                    unreachable!();
+                                }
+                            };
+                            unsafe { close(fd) };
+                            continue;
+                        } else {
+                            if unsafe { (*f.offset(i as isize)).mode } == stats.st_mode
+                                && (!(stats.st_mode & 0o170000 == 0o100000)
+                                    || unsafe { (*f.offset(i as isize)).size } == stats.st_size)
+                                && unsafe {
+                                    timespec_cmp(
+                                        (*f.offset(i as isize)).mtime,
+                                        get_stat_mtime(&mut stats),
+                                    )
+                                } == 0
+                            {
+                                let fresh1 = unsafe { &mut (*f.offset(i as isize)).n_unchanged_stats };
+                                *fresh1 = (*fresh1).wrapping_add(1);
+                                if max_n_unchanged_stats_between_opens <= *fresh1
+                                    && follow_mode as libc::c_uint
+                                        == Follow_name as libc::c_int as libc::c_uint
+                                {
+                                    unsafe {
+                                        recheck(
+                                            &mut *f.offset(i as isize),
+                                            (*f.offset(i as isize)).blocking != 0,
+                                        )
+                                    };
+                                    unsafe {
+                                        (*f.offset(i as isize))
+                                            .n_unchanged_stats = 0
+                                    };
+                                }
+                                if fd != unsafe { (*f.offset(i as isize)).fd }
+                                    || stats.st_mode & 0o170000 == 0o100000
+                                    || 1 < n_files
+                                {
+                                    {}
+                                } else {
+                                    read_unchanged = true;
+                                    {}
+                                }
+                            } else {
+                                {}
+                            }
+                            if fd == unsafe { (*f.offset(i as isize)).fd } {} else {
+                                unsafe {
+                                    __assert_fail(
+                                        b"fd == f[i].fd\0" as *const u8 as *const libc::c_char,
+                                        b"tail.c\0" as *const u8 as *const libc::c_char,
+                                        1258,
+                                        (*::core::mem::transmute::<
+                                            &[u8; 54],
+                                            &[libc::c_char; 54],
+                                        >(
+                                            b"void tail_forever(struct File_spec *, size_t, double)\0",
+                                        ))
+                                            .as_ptr(),
+                                    )
+                                };
+                            }
+                            unsafe {
+                                (*f.offset(i as isize)).mtime = get_stat_mtime(&mut stats);
+                                (*f.offset(i as isize)).mode = stats.st_mode;
+                            }
+                            if !read_unchanged {
+                                unsafe {
+                                    (*f.offset(i as isize))
+                                        .n_unchanged_stats = 0
+                                };
+                            }
+                            if mode & 0o170000 == 0o100000
+                                && stats.st_size < unsafe { (*f.offset(i as isize)).size }
+                            {
+                                if false {
+                                    error(
+                                        0,
+                                        0,
+                                        unsafe {
+                                            gettext(
+                                                b"%s: file truncated\0" as *const u8
+                                                    as *const libc::c_char,
+                                            )
+                                        },
+                                        unsafe {
+                                            quotearg_n_style_colon(
+                                                0,
+                                                shell_escape_quoting_style,
+                                                name,
+                                            )
+                                        },
+                                    );
+                                    if false {
+                                        unreachable!();
+                                    }
+                                } else {
+                                    let __errstatus: libc::c_int = 0;
+                                    error(
+                                        __errstatus,
+                                        0,
+                                        unsafe {
+                                            gettext(
+                                                b"%s: file truncated\0" as *const u8
+                                                    as *const libc::c_char,
+                                            )
+                                        },
+                                        unsafe {
+                                            quotearg_n_style_colon(
+                                                0,
+                                                shell_escape_quoting_style,
+                                                name,
+                                            )
+                                        },
+                                    );
+                                    if __errstatus != 0 {
+                                        unreachable!();
+                                    }
+
+                                    let __errstatus: libc::c_int = 0;
+                                    error(
+                                        __errstatus,
+                                        0,
+                                        unsafe {
+                                            gettext(
+                                                b"%s: file truncated\0" as *const u8
+                                                    as *const libc::c_char,
+                                            )
+                                        },
+                                        unsafe {
+                                            quotearg_n_style_colon(
+                                                0,
+                                                shell_escape_quoting_style,
+                                                name,
+                                            )
+                                        },
+                                    );
+                                    if __errstatus != 0 {
+                                        unreachable!();
+                                    }
+                                };
+                                unsafe {
+                                    xlseek(
+                                        fd,
+                                        0,
+                                        0,
+                                        name,
+                                    )
+                                };
+                                unsafe { (*f.offset(i as isize)).size = 0 };
+                            }
+                            if i != last {
+                                if print_headers {
+                                    unsafe { write_header(name) };
+                                }
+                                last = i;
+                            }
+                            {}
+                        }
+                    } else {
+                        {}
+                    }
+                    let mut bytes_to_read: uintmax_t = 0;
+                    if unsafe { (*f.offset(i as isize)).blocking } != 0 {
+                        bytes_to_read = u64::MAX.wrapping_sub(1);
+                    } else if mode & 0o170000 == 0o100000
+                        && unsafe { (*f.offset(i as isize)).remote } != 0
+                    {
+                        bytes_to_read = (stats.st_size
+                            - unsafe { (*f.offset(i as isize)).size }) as uintmax_t;
+                    } else {
+                        bytes_to_read = u64::MAX;
+                    }
+                    bytes_read = unsafe {
+                        dump_remainder(
+                            false,
+                            name,
+                            fd,
+                            bytes_to_read,
+                        )
+                    };
+                    if read_unchanged && bytes_read != 0 {
+                        unsafe {
+                            (*f.offset(i as isize))
+                                .n_unchanged_stats = 0
+                        };
+                    }
+                    any_input = (any_input as i32 | (bytes_read != 0) as i32) != 0;
+                    let fresh3 = unsafe { &mut (*f.offset(i as isize)).size };
+                    *fresh3 = (*fresh3 as u64).wrapping_add(bytes_read) as off_t;
+                }
+            }
+            i = i.wrapping_add(1);
+        }
+        if !unsafe { any_live_files(f, n_files) } {
+            if false {
+                error(
+                    0,
+                    0,
+                    unsafe { gettext(b"no files remaining\0" as *const u8 as *const libc::c_char) },
+                );
+                if false {
+                    unreachable!();
+                }
+            } else {
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    0,
+                    unsafe { gettext(b"no files remaining\0" as *const u8 as *const libc::c_char) },
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    0,
+                    unsafe { gettext(b"no files remaining\0" as *const u8 as *const libc::c_char) },
+                );
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+            };
+            break;
+        } else {
+            if (!any_input || blocking) && unsafe { fflush_unlocked(stdout) } != 0 {
+                write_error();
+            }
+            unsafe { check_output_alive() };
+            if any_input {
+                continue;
+            }
+            if writers_dead {
+                break;
+            }
+            writers_dead = writers_are_dead();
+            if !writers_dead && unsafe { xnanosleep(sleep_interval) } != 0 {
+                if false {
+                    error(
+                        1,
+                        unsafe { *__errno_location() },
+                        unsafe {
+                            gettext(
+                                b"cannot read realtime clock\0" as *const u8
+                                    as *const libc::c_char,
+                            )
+                        },
+                    );
+                    if true {
+                        unreachable!();
+                    }
+                } else {
+                    let __errstatus: libc::c_int = 1;
+                    error(
+                        __errstatus,
+                        unsafe { *__errno_location() },
+                        unsafe {
+                            gettext(
+                                b"cannot read realtime clock\0" as *const u8
+                                    as *const libc::c_char,
+                            )
+                        },
+                    );
+                    if __errstatus != 0 {
+                        unreachable!();
+                    }
+
+                    let __errstatus: libc::c_int = 1;
+                    error(
+                        __errstatus,
+                        unsafe { *__errno_location() },
+                        unsafe {
+                            gettext(
+                                b"cannot read realtime clock\0" as *const u8
+                                    as *const libc::c_char,
+                            )
+                        },
+                    );
+                    if __errstatus != 0 {
+                        unreachable!();
+                    }
+                };
+            }
+        }
+    }
+}
+</FUNC 3>

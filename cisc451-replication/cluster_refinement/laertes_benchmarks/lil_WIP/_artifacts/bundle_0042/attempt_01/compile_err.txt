@@ -1,0 +1,37 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_free_list` is private
+   --> main.rs:78:21
+    |
+78  | pub use crate::lil::lil_free_list;
+    |                     ^^^^^^^^^^^^^ private function
+    |
+note: the function `lil_free_list` is defined here
+   --> lil.rs:580:1
+    |
+580 | fn lil_free_list(list: lil_list_t) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_filter}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4812:23
+     |
+4812 |                    Some(fnc_filter as
+     |  _______________________^
+4813 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4814 | |                                                _: *mut lil_value_t)
+4815 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_list}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4817:23
+     |
+4817 |                    Some(fnc_list as
+     |  _______________________^
+4818 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4819 | |                                                _: *mut lil_value_t)
+4820 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0603, E0605.
+For more information about an error, try `rustc --explain E0603`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

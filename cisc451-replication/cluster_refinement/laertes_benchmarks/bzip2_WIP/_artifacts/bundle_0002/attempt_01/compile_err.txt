@@ -1,0 +1,208 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+   --> bzlib.rs:285:16
+    |
+282 | fn isempty_RL(s: &mut EState) -> Bool {
+    |                                  ---- expected `u8` because of return type
+...
+285 |         return false
+    |                ^^^^^ expected `u8`, found `bool`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:432:39
+    |
+432 |     s.inUse[s.state_in_ch as usize] = true;
+    |     -------------------------------   ^^^^ expected `u8`, found `bool`
+    |     |
+    |     expected due to the type of this binding
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:435:13
+    |
+435 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:439:13
+    |
+439 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:441:13
+    |
+441 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:445:13
+    |
+445 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:447:13
+    |
+447 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:449:13
+    |
+449 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> bzlib.rs:453:54
+    |
+453 |             s.inUse[(s.state_in_len - 4) as usize] = true;
+    |             --------------------------------------   ^^^^ expected `u8`, found `bool`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:454:13
+    |
+454 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:456:13
+    |
+456 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:458:13
+    |
+458 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:460:13
+    |
+460 |             s.block[s.nblock as usize] = ch;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut u8`
+   --> bzlib.rs:462:13
+    |
+462 |             s.block[s.nblock as usize] = (s.state_in_len - 4) as u8;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> bzlib.rs:507:39
+    |
+507 |                     add_pair_to_block(s);
+    |                     ----------------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:421:4
+    |
+421 | fn add_pair_to_block(s: &mut EState) {
+    |    ^^^^^^^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:553:39
+    |
+553 |                     add_pair_to_block(s);
+    |                     ----------------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:421:4
+    |
+421 | fn add_pair_to_block(s: &mut EState) {
+    |    ^^^^^^^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:610:31
+    |
+610 |                    isempty_RL(s) as std::os::raw::c_int != 0 {
+    |                    ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> Bool {
+    |    ^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:617:31
+    |
+617 |                    isempty_RL(s) as std::os::raw::c_int != 0 {
+    |                    ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> Bool {
+    |    ^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:627:22
+    |
+627 |             flush_RL(s);
+    |             -------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:468:4
+    |
+468 | fn flush_RL(s: &mut EState) {
+    |    ^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:677:35
+    |
+677 |                        isempty_RL(s) == 0 || (*s).state_out_pos < (*s).numZ {
+    |                        ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                        |
+    |                        arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> Bool {
+    |    ^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:691:35
+    |
+691 |                        isempty_RL(s) == 0 || (*s).state_out_pos < (*s).numZ {
+    |                        ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                        |
+    |                        arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> Bool {
+    |    ^^^^^^^^^^ --------------
+
+Some errors have detailed explanations: E0308, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 21 previous errors
+

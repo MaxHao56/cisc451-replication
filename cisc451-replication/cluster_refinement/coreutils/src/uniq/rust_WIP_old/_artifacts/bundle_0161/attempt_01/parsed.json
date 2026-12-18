@@ -1,0 +1,17 @@
+{
+  "bundle": 161,
+  "attempt": 1,
+  "timestamp": "2026-01-17T07:04:10.707495",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:854:1: 902:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn find_field(\n    mut line: *const linebuffer,\n    mut plen: *mut idx_t,\n) -> *mut libc::c_char {\n    let mut lp: *mut libc::c_char = (*line).buffer;\n    let mut lim: *const libc::c_char = lp\n        .offset((*line).length as isize)\n        .offset(-(1 as libc::c_int as isize));\n    let mut i: idx_t = skip_fields;\n    while 0 < i && lp < lim as *mut libc::c_char {\n        lp = skip_buf_matching(\n            lp,\n            lim,\n            Some(newline_or_blank as unsafe extern \"C\" fn(mcel_t) -> bool),\n            1 != 0,\n        );\n        lp = skip_buf_matching(\n            lp,\n            lim,\n            Some(newline_or_blank as unsafe extern \"C\" fn(mcel_t) -> bool),\n            0 != 0,\n        );\n        i -= 1;\n    }\n    let mut i_0: idx_t = skip_chars;\n    while 0 < i_0 && lp < lim as *mut libc::c_char {\n        lp = lp.offset((mcel_scan(lp, lim)).len as libc::c_int as isize);\n        i_0 -= 1;\n    }\n    let mut len: idx_t = 0;\n    if lim.offset_from(lp) as libc::c_long <= check_chars {\n        len = lim.offset_from(lp) as libc::c_long;\n    } else if __ctype_get_mb_cur_max() <= 1 as libc::c_int as libc::c_ulong {\n        len = check_chars;\n    } else {\n        let mut ep: *mut libc::c_char = lp;\n        let mut i_1: idx_t = check_chars;\n        while 0 < i_1 && lp < lim as *mut libc::c_char {\n            ep = ep.offset((mcel_scan(lp, lim)).len as libc::c_int as isize);\n            i_1 -= 1;\n        }\n        len = ep.offset_from(lp) as libc::c_long;\n    }\n    *plen = len;\n    return lp;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

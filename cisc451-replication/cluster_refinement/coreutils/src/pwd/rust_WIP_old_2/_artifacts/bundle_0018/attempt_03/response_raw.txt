@@ -1,0 +1,36 @@
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_mem(
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_mem(0, arg, argsize)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn setlocale_null_r_unlocked(
+    mut category: libc::c_int,
+    mut buf: *mut libc::c_char,
+    mut bufsize: size_t,
+) -> libc::c_int {
+    let result = setlocale_null_unlocked(category);
+    if result.is_null() {
+        if bufsize > 0 {
+            *buf = 0;
+        }
+        22
+    } else {
+        let length = strlen(result);
+        if length < bufsize {
+            memcpy(buf as *mut _, result as *const _, length + 1);
+            0
+        } else {
+            if bufsize > 0 {
+                memcpy(buf as *mut _, result as *const _, bufsize - 1);
+                *buf.offset((bufsize - 1) as isize) = 0;
+            }
+            34
+        }
+    }
+}
+</FUNC 2>

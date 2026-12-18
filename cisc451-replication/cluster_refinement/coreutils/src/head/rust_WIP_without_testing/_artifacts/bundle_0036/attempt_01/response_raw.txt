@@ -1,0 +1,27 @@
+<FUNC 1>
+pub fn quote_n_mem(
+    n: i32,
+    arg: *const libc::c_char,
+    argsize: usize,
+) -> *const libc::c_char {
+    unsafe { quotearg_n_options(n, arg, argsize, &mut quote_quoting_options) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quote_mem(
+    arg: *const libc::c_char,
+    argsize: usize,
+) -> *const libc::c_char {
+    quote_n_mem(0, arg, argsize)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quote_n(
+    n: i32,
+    arg: *const libc::c_char,
+) -> *const libc::c_char {
+    quote_n_mem(n, arg, usize::MAX)
+}
+</FUNC 3>

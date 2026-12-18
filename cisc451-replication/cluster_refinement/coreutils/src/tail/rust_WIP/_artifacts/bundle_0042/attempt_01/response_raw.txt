@@ -1,0 +1,60 @@
+<FUNC 1>
+fn irealloc(mut p: *mut libc::c_void, mut s: idx_t) -> *mut libc::c_void {
+    if s as libc::c_ulong <= 18446744073709551615 {
+        let size = (s | (if s == 0 { 1 } else { 0 })) as libc::c_ulong;
+        p = unsafe { realloc(p, size) };
+        p
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mbszero(mut ps: *mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_mbrtoc32(
+    mut pwc: *mut char32_t,
+    mut s: *const libc::c_char,
+    mut n: size_t,
+    mut ps: *mut mbstate_t,
+) -> size_t {
+    let mut s = s;
+    let mut n = n;
+    let mut pwc = pwc;
+    if s.is_null() {
+        pwc = 0 as *mut char32_t;
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1;
+    }
+    let mut ps = if ps.is_null() {
+        unsafe { &mut internal_state }
+    } else {
+        ps
+    };
+    let mut ret: size_t = unsafe { mbrtoc32(pwc, s, n, ps) };
+    if ret < (-(3 as libc::c_int) as size_t) && unsafe { mbsinit(ps) } == 0 {
+        mbszero(ps);
+    }
+    if ret == (-(3 as libc::c_int) as size_t) {
+        unsafe { abort() };
+    }
+    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 && !hard_locale(0) {
+        if !pwc.is_null() {
+            unsafe { *pwc = *s as libc::c_uchar as char32_t };
+        }
+        return 1;
+    }
+    ret
+}
+</FUNC 3>

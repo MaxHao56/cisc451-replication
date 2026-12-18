@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:18:32.502982",
+  "imports_block": "",
+  "spans": [
+    "fuzzer.rs:102:1: 121:2 (#0)",
+    "fuzzer.rs:403:1: 414:2 (#0)",
+    "indicators/rsi.rs:30:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn banner() {\n    println!(\"  ______ _    _ __________________ _____  \");\n    println!(\" |  ____| |  | |___  /___  /  ____|  __ \\\\ \");\n    println!(\" | |__  | |  | |  / /   / /| |__  | |__) |\");\n    println!(\" |  __| | |  | | / /   / / |  __| |  _  / \");\n    println!(\" | |    | |__| |/ /__ / /__| |____| | \\\\ \\\\ \");\n    println!(\" |_|     \\\\____//_____/_____|______|_|  \\\\_\\\\\\n\");\n    println!(\"This program tries each indicator with a lot of options.\");\n    println!(\"It\\'s good for checking for crashes or assertion failures.\");\n    println!(\"Use with a memory tool to check for memory errors in ti.\\n\");\n}",
+    "pub fn main() {\n    let args: Vec<String> = std::env::args().collect();\n    let exit_code = main_0(args.len() as i32, &args);\n    std::process::exit(exit_code as i32);\n}",
+    "pub fn ti_rsi_start(options: &[f64]) -> i32 {\n    options[0] as i32\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

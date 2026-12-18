@@ -1,0 +1,98 @@
+<FUNC 1>
+fn write_error() {
+    let saved_errno: i32 = unsafe { *__errno_location() };
+    unsafe {
+        fflush_unlocked(stdout);
+        fpurge(stdout);
+        clearerr_unlocked(stdout);
+    }
+    if 0 != 0 {
+        error(
+            1,
+            saved_errno,
+            unsafe { gettext(b"write error\0" as *const u8 as *const libc::c_char) },
+        );
+        if 1 != 0 {
+            unreachable!();
+        }
+    } else {
+        let __errstatus: i32 = 1;
+        error(
+            __errstatus,
+            saved_errno,
+            unsafe { gettext(b"write error\0" as *const u8 as *const libc::c_char) },
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+
+        let __errstatus: i32 = 1;
+        error(
+            __errstatus,
+            saved_errno,
+            unsafe { gettext(b"write error\0" as *const u8 as *const libc::c_char) },
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn writeline(line: &linebuffer, match_0: bool, linecount: intmax_t) {
+    if if linecount == 0 {
+        output_unique
+    } else if !match_0 {
+        output_first_repeated
+    } else {
+        output_later_repeated
+    } == 0
+    {
+        return;
+    }
+    if count_occurrences {
+        unsafe {
+            printf(
+                b"%7jd \0" as *const u8 as *const libc::c_char,
+                linecount + 1,
+            );
+        }
+    }
+    unsafe {
+        if fwrite_unlocked(
+            line.buffer as *const libc::c_void,
+            ::core::mem::size_of::<libc::c_char>() as u64,
+            line.length as usize,
+            stdout,
+        ) != line.length as u64
+        {
+            write_error();
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn different(old: *mut libc::c_char, new: *mut libc::c_char, oldlen: idx_t, newlen: idx_t) -> bool {
+    if ignore_case {
+        oldlen != newlen
+            || unsafe {
+                memcasecmp(
+                    old as *const libc::c_void,
+                    new as *const libc::c_void,
+                    oldlen as usize,
+                )
+            } != 0
+    } else {
+        oldlen != newlen
+            || unsafe {
+                memcmp(
+                    old as *const libc::c_void,
+                    new as *const libc::c_void,
+                    oldlen as u64,
+                )
+            } != 0
+    }
+}
+</FUNC 3>

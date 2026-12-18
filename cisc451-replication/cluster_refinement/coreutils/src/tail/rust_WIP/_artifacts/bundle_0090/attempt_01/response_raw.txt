@@ -1,0 +1,30 @@
+<FUNC 1>
+pub fn proper_name_lite(name_ascii: *const libc::c_char, name_utf8: *const libc::c_char) -> *const libc::c_char {
+    let translation = unsafe { gettext(name_ascii) };
+    if translation != name_ascii {
+        translation
+    } else {
+        let charset = unsafe { locale_charset() };
+        if unsafe { c_strcasecmp(charset, b"UTF-8\0" as *const u8 as *const libc::c_char) == 0 } {
+            name_utf8
+        } else {
+            name_ascii
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn get_stat_ctime(st: &stat) -> timespec {
+    st.st_ctim
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn get_stat_birthtime(_st: &stat) -> timespec {
+    timespec {
+        tv_sec: -1,
+        tv_nsec: -1,
+    }
+}
+</FUNC 3>

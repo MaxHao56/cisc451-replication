@@ -1,0 +1,44 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0605]: non-primitive cast: `fn(i32) {mySIGSEGVorSIGBUScatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2281:17
+     |
+2281 |              Some(mySIGSEGVorSIGBUScatcher as
+     |  _________________^
+2282 | |                     unsafe extern "C" fn(_: IntNative) -> ()));
+     | |____________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySIGSEGVorSIGBUScatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2284:17
+     |
+2284 |              Some(mySIGSEGVorSIGBUScatcher as
+     |  _________________^
+2285 | |                     unsafe extern "C" fn(_: IntNative) -> ()));
+     | |____________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySignalCatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2527:21
+     |
+2527 |                  Some(mySignalCatcher as
+     |  _____________________^
+2528 | |                         unsafe extern "C" fn(_: IntNative) -> ()));
+     | |________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySignalCatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2530:21
+     |
+2530 |                  Some(mySignalCatcher as
+     |  _____________________^
+2531 | |                         unsafe extern "C" fn(_: IntNative) -> ()));
+     | |________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySignalCatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2533:21
+     |
+2533 |                  Some(mySignalCatcher as
+     |  _____________________^
+2534 | |                         unsafe extern "C" fn(_: IntNative) -> ()));
+     | |________________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

@@ -1,0 +1,19 @@
+{
+  "bundle": 47,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:04:19.402815",
+  "imports_block": "",
+  "spans": [
+    "src/c_strcasecmp.rs:3:1: 11:2 (#0)",
+    "src/xmalloc.rs:116:1: 125:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn c_tolower(c: libc::c_int) -> libc::c_int {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub unsafe extern \"C\" fn xrealloc(\n    p: *mut libc::c_void,\n    s: size_t,\n) -> *mut libc::c_void {\n    let r = realloc(p, s);\n    if r.is_null() && (p.is_null() || s != 0) {\n        xalloc_die();\n    }\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

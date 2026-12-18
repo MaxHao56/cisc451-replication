@@ -1,0 +1,21 @@
+{
+  "bundle": 17,
+  "attempt": 2,
+  "timestamp": "2026-02-09T05:39:05.439910",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:152:1: 180:2 (#0)",
+    "src/hash.rs:112:1: 114:2 (#0)",
+    "src/hash.rs:116:1: 120:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn hash_table_ok(table: &Hash_table) -> bool {\n    let mut n_buckets_used: size_t = 0;\n    let mut n_entries: size_t = 0;\n\n    for i in 0..table.n_buckets {\n        let bucket = unsafe { table.bucket.add(i.try_into().unwrap()) };\n        if !unsafe { (*bucket).data }.is_null() {\n            let mut cursor: *const hash_entry = bucket;\n            n_buckets_used = n_buckets_used.wrapping_add(1);\n            n_entries = n_entries.wrapping_add(1);\n            loop {\n                let next_ptr = unsafe { (*cursor).next };\n                if next_ptr.is_null() {\n                    break;\n                }\n                cursor = next_ptr;\n                n_entries = n_entries.wrapping_add(1);\n            }\n        }\n    }\n\n    n_buckets_used == table.n_buckets_used && n_entries == table.n_entries\n}",
+    "pub fn hash_get_n_buckets(table: &Hash_table) -> size_t {\n    table.n_buckets\n}",
+    "pub fn hash_get_n_buckets_used(table: &Hash_table) -> size_t {\n    table.n_buckets_used\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

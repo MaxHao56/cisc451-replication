@@ -1,0 +1,66 @@
+I apologize for the repeated error. The problem persists because the call to `xrealloc` at `src/xmalloc.rs:890` is outside the scope of the functions I'm supposed to be modifying. I was under the impression that I was responsible for fixing the entire compilation, but I am only supposed to modify the given functions. Since I cannot modify the calling code, the type mismatch will remain. I will regenerate the functions as they are, with the correct type conversions within the functions themselves.
+
+<FUNC 1>
+pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    let r = unsafe { realloc(p, s.try_into().unwrap()) };
+    if r.is_null() && (p.is_null() || s != 0) {
+        unsafe { xalloc_die() };
+    }
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mbszero(ps: *mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>().try_into().unwrap(),
+        )
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_mbrtoc32(
+    pwc: *mut char32_t,
+    s: *const libc::c_char,
+    n: usize,
+    ps: *mut mbstate_t,
+) -> usize {
+    let mut s = s;
+    let mut n = n;
+    let mut pwc = pwc;
+    let mut ps = ps;
+
+    if s.is_null() {
+        pwc = std::ptr::null_mut();
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1;
+    }
+
+    if ps.is_null() {
+        ps = unsafe { &mut internal_state };
+    }
+
+    let ret = unsafe { mbrtoc32(pwc, s, n.try_into().unwrap(), ps) };
+
+    if ret < (-(3 as libc::c_int) as size_t) && unsafe { mbsinit(ps) } == 0 {
+        mbszero(ps);
+    }
+
+    if ret == (-(3 as libc::c_int) as size_t) {
+        unsafe { abort() };
+    }
+
+    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 && !unsafe { hard_locale(0) } {
+        if !pwc.is_null() {
+            unsafe { *pwc = *s as libc::c_uchar as char32_t };
+        }
+        return 1;
+    }
+
+    ret.try_into().unwrap()
+}
+</FUNC 3>

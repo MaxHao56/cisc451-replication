@@ -1,0 +1,21 @@
+{
+  "bundle": 20,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:52:02.657754",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:28:1: 38:2 (#0)",
+    "src/xmalloc.rs:124:1: 129:2 (#0)",
+    "src/xmalloc.rs:113:1: 122:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    if s as libc::c_ulong <= 18446744073709551615 {\n        let size = (s | (s == 0) as i64) as libc::c_ulong;\n        let p = unsafe { realloc(p, size) };\n        p\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    unsafe { check_nonnull(irealloc(p, s)) }\n}",
+    "pub fn xrealloc(p: *mut libc::c_void, s: size_t) -> *mut libc::c_void {\n    let r = unsafe { realloc(p, s) };\n    if r.is_null() && (p.is_null() || s != 0) {\n        unsafe { xalloc_die() };\n    }\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

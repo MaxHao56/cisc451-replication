@@ -1,0 +1,44 @@
+--- src/version_etc.rs.old
++++ src/version_etc.rs
+@@ -301,22 +301,22 @@
+     version_etc_va(stream, command_name, package, version, authors.as_va_list());
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn emit_bug_reporting_address() {
+-    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stdout);
+-    printf(
+-        gettext(b"Report bugs to: %s\n\0" as *const u8 as *const libc::c_char),
+-        b"bug-coreutils@gnu.org\0" as *const u8 as *const libc::c_char,
+-    );
+-    printf(
+-        gettext(b"%s home page: <%s>\n\0" as *const u8 as *const libc::c_char),
+-        b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+-        b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+-    );
+-    printf(
+-        gettext(
+-            b"General help using GNU software: <%s>\n\0" as *const u8
+-                as *const libc::c_char,
+-        ),
+-        b"https://www.gnu.org/gethelp/\0" as *const u8 as *const libc::c_char,
+-    );
+-}
++pub fn emit_bug_reporting_address() {
++    let bug_report_address = "bug-coreutils@gnu.org\0";
++    let coreutils_homepage = "https://www.gnu.org/software/coreutils/\0";
++    let general_help_page = "https://www.gnu.org/gethelp/\0";
++    let gnu_coreutils = "GNU coreutils\0";
++
++    unsafe {
++        let stdout = libc::stdout;
++        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, stdout);
++        let fmt_str = gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char);
++        printf(fmt_str, bug_report_address.as_ptr() as *const libc::c_char);
++
++        let fmt_str = gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char);
++        printf(fmt_str, gnu_coreutils.as_ptr() as *const libc::c_char, coreutils_homepage.as_ptr() as *const libc::c_char);
++
++        let fmt_str = gettext(b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char);
++        printf(fmt_str, general_help_page.as_ptr() as *const libc::c_char);
++    }
++}

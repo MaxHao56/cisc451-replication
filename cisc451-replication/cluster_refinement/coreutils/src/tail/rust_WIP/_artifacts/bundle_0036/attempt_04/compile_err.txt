@@ -1,0 +1,42 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1538:28
+     |
+1538 |         set_custom_quoting(&mut o, left_quote, right_quote);
+     |         ------------------ ^^^^^^ expected enum `Option`, found `&mut quoting_options`
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut quoting_options>`
+             found mutable reference `&mut quoting_options`
+note: function defined here
+    --> src/quotearg.rs:216:8
+     |
+216  | pub fn set_custom_quoting(
+     |        ^^^^^^^^^^^^^^^^^^
+217  |     o: Option<&mut quoting_options>,
+     |     -------------------------------
+218  |     left_quote: *const libc::c_char,
+     |     -------------------------------
+219  |     right_quote: *const libc::c_char,
+     |     --------------------------------
+help: try wrapping the expression in `Some`
+     |
+1538 |         set_custom_quoting(Some(&mut o), left_quote, right_quote);
+     |                            +++++      +
+
+error[E0282]: type annotations needed
+  --> src/setlocale_null_unlocked.rs:50:63
+   |
+50 |                     *buf.add((bufsize.wrapping_sub(1) as u64).try_into().unwrap() as usize) = 0;
+   |                                                               ^^^^^^^^
+   |
+help: try using a fully qualified path to specify the expected types
+   |
+50 |                     *buf.add(<u64 as TryInto<T>>::try_into((bufsize.wrapping_sub(1) as u64)).unwrap() as usize) = 0;
+   |                              ++++++++++++++++++++++++++++++                                ~
+
+Some errors have detailed explanations: E0282, E0308.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `rust` due to 2 previous errors
+

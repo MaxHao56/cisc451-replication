@@ -1,0 +1,21 @@
+{
+  "bundle": 42,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:42:06.386632",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:19:1: 39:2 (#0)",
+    "src/binary_io.rs:14:1: 19:2 (#0)",
+    "src/binary_io.rs:5:1: 10:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ireallocarray(\n    p: *mut libc::c_void,\n    n: idx_t,\n    s: idx_t,\n) -> *mut libc::c_void {\n    if n as u64 <= u64::MAX && s as u64 <= u64::MAX {\n        let mut nx = n as usize;\n        let mut sx = s as usize;\n        if n == 0 || s == 0 {\n            sx = 1;\n            nx = sx;\n        }\n        unsafe {\n            reallocarray(p, nx.try_into().unwrap(), sx.try_into().unwrap())\n        }\n    } else {\n        unsafe {\n            _gl_alloc_nomem()\n        }\n    }\n}",
+    "pub fn __gl_setmode(\n    _fd: libc::c_int,\n    _mode: libc::c_int,\n) -> libc::c_int {\n    0\n}",
+    "pub fn set_binary_mode(\n    fd: libc::c_int,\n    mode: libc::c_int,\n) -> libc::c_int {\n    __gl_setmode(fd, mode)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

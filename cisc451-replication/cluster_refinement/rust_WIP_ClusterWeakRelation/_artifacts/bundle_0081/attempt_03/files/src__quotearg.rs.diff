@@ -1,0 +1,11 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1577,7 +1577,7 @@
+     mut arg: *const libc::c_char,
+     mut argsize: size_t,
+ ) -> *const libc::c_char {
+-    return quotearg_n_options(n, arg, argsize, &mut quote_quoting_options);
++    quotearg_n_options(n, arg, argsize, &mut quote_quoting_options)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quote_mem(

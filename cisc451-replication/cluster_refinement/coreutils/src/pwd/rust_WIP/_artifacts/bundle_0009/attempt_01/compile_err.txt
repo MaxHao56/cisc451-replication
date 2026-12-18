@@ -1,0 +1,27 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0428]: the name `file_name` is defined multiple times
+  --> src/closeout.rs:63:1
+   |
+61 | static mut file_name: *const libc::c_char = 0 as *const libc::c_char;
+   | --------------------------------------------------------------------- previous definition of the value `file_name` here
+62 | #[no_mangle]
+63 | static mut file_name: *const libc::c_char = std::ptr::null();
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `file_name` redefined here
+   |
+   = note: `file_name` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `ignore_EPIPE` is defined multiple times
+  --> src/closeout.rs:72:1
+   |
+70 | static mut ignore_EPIPE: bool = false;
+   | -------------------------------------- previous definition of the value `ignore_EPIPE` here
+71 | #[no_mangle]
+72 | static mut ignore_EPIPE: bool = false;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `ignore_EPIPE` redefined here
+   |
+   = note: `ignore_EPIPE` must be defined only once in the value namespace of this module
+
+For more information about this error, try `rustc --explain E0428`.
+error: could not compile `rust` due to 2 previous errors
+

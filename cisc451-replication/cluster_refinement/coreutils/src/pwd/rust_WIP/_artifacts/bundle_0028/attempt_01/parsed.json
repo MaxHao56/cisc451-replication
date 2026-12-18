@@ -1,0 +1,21 @@
+{
+  "bundle": 28,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:51:29.791394",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:478:1: 481:2 (#0)",
+    "src/pwd.rs:482:1: 500:2 (#0)",
+    "src/pwd.rs:1212:1: 1230:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn file_name_free(p: *mut file_name) {\n    unsafe {\n        free((*p).buf as *mut libc::c_void);\n        free(p as *mut libc::c_void);\n    }\n}",
+    "fn file_name_init() -> *mut file_name {\n    unsafe {\n        let mut p: *mut file_name = xmalloc(\n            ::core::mem::size_of::<file_name>() as libc::c_ulong,\n        ) as *mut file_name;\n        (*p).n_alloc = if (2 * 4096) < 32 * 1024 {\n            2 * 4096\n        } else {\n            32 * 1024\n        } as size_t;\n        (*p).buf = xmalloc((*p).n_alloc) as *mut libc::c_char;\n        (*p).start = ((*p).buf).offset(((*p).n_alloc).wrapping_sub(1) as isize);\n        *((*p).start).offset(0) = '\\0' as i8;\n        p\n    }\n}",
+    "pub fn main() {\n    let args: Vec<String> = ::std::env::args().collect();\n    let c_args: Vec<::std::ffi::CString> = args\n        .iter()\n        .map(|arg| ::std::ffi::CString::new(arg.clone()).expect(\"Failed to convert argument into CString.\"))\n        .collect();\n    let mut arg_pointers: Vec<*mut libc::c_char> = c_args\n        .iter()\n        .map(|arg| arg.as_ptr() as *mut libc::c_char)\n        .collect();\n    arg_pointers.push(::core::ptr::null_mut());\n\n    unsafe {\n        ::std::process::exit(\n            main_0(\n                (arg_pointers.len() - 1) as libc::c_int,\n                arg_pointers.as_mut_ptr(),\n            ) as i32,\n        )\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

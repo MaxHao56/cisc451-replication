@@ -1,0 +1,28 @@
+<FUNC 1>
+fn imalloc(s: usize) -> *mut libc::c_void {
+    if s <= usize::MAX {
+        unsafe { malloc(s) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn fpurge(fp: *mut FILE) -> libc::c_int {
+    unsafe { __fpurge(fp) };
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn initbuffer(linebuffer: *mut linebuffer) {
+    unsafe {
+        memset(
+            linebuffer as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<linebuffer>() as libc::c_ulong,
+        )
+    }
+}
+</FUNC 3>

@@ -1,0 +1,17 @@
+{
+  "bundle": 27,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:02:46.297551",
+  "imports_block": "",
+  "spans": [
+    "src/stdc_leading_zeros.rs:38:1: 49:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn stdc_leading_zeros_uc(n: libc::c_uchar) -> libc::c_uint {\n    (stdc_leading_zeros_ui(n as libc::c_uint) as libc::c_ulong)\n        .wrapping_sub(\n            (8 as libc::c_int as libc::c_ulong)\n                .wrapping_mul(\n                    (core::mem::size_of::<libc::c_uint>() as libc::c_ulong)\n                        .wrapping_sub(\n                            core::mem::size_of::<libc::c_uchar>() as libc::c_ulong,\n                        ),\n                ),\n        ) as libc::c_uint\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

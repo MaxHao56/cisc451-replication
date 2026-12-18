@@ -1,0 +1,27 @@
+<FUNC 1>
+fn quotearg_style_mem(
+    s: quoting_style,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_style_mem(0, s, arg, argsize)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn __gl_setmode(
+    _fd: libc::c_int,
+    _mode: libc::c_int,
+) -> libc::c_int {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+fn set_binary_mode(
+    fd: libc::c_int,
+    mode: libc::c_int,
+) -> libc::c_int {
+    __gl_setmode(fd, mode)
+}
+</FUNC 3>

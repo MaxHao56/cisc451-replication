@@ -1,0 +1,16 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0364]: `lil_to_string` is only public within the crate, and cannot be re-exported outside
+  --> main.rs:87:9
+   |
+87 | pub use crate::lil::lil_to_string;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: consider marking `lil_to_string` as `pub` in the imported module
+  --> main.rs:87:9
+   |
+87 | pub use crate::lil::lil_to_string;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0364`.
+error: could not compile `c2rust_out` due to previous error
+

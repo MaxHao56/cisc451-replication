@@ -1,0 +1,19 @@
+{
+  "bundle": 12,
+  "attempt": 1,
+  "timestamp": "2026-01-12T16:55:24.290034",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:57:1: 67:2 (#0)",
+    "src/xmalloc.rs:904:1: 906:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn irealloc(\n    p: *mut libc::c_void,\n    s: idx_t,\n) -> *mut libc::c_void {\n    if s as u64 <= u64::MAX {\n        let size = if s == 0 { 1 } else { s as libc::c_long } as u64;\n        let p = realloc(p, size);\n        return p;\n    } else {\n        return _gl_alloc_nomem();\n    }\n}",
+    "pub unsafe extern \"C\" fn xzalloc(s: size_t) -> *mut libc::c_void {\n    return xcalloc(s, 1 as size_t);\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

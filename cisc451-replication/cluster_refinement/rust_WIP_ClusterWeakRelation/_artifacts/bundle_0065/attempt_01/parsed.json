@@ -1,0 +1,19 @@
+{
+  "bundle": 65,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:21:06.860676",
+  "imports_block": "",
+  "spans": [
+    "src/fadvise.rs:61:1: 68:2 (#0)",
+    "src/xmalloc.rs:28:1: 38:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) {\n    posix_fadvise(fd, offset, len, advice as libc::c_int);\n}",
+    "unsafe fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    if s as libc::c_ulong <= 18446744073709551615 {\n        let size = if s == 0 { 1 } else { s };\n        let ptr = realloc(p, size as libc::c_ulong);\n        return ptr;\n    } else {\n        return _gl_alloc_nomem();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

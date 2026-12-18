@@ -1,0 +1,141 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:379:19
+    |
+379 |       let message = gettext(
+    |  ___________________^
+380 | |         b"\nWith no FILE, or when FILE is -, read standard input.\n\0".as_ptr() as *const libc::c_char,
+381 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:386:19
+    |
+386 |       let message = gettext(
+    |  ___________________^
+387 | |         b"\nMandatory arguments to long options are mandatory for short options too.\n\0"
+388 | |             .as_ptr() as *const libc::c_char,
+389 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:513:23
+    |
+513 |           let message = gettext(
+    |  _______________________^
+514 | |             b"Try '%s --help' for more information.\n\0".as_ptr() as *const libc::c_char,
+515 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:520:29
+    |
+520 |           let usage_message = gettext(
+    |  _____________________________^
+521 | |             b"Usage: %s [OPTION]... [FILE]...\n\0".as_ptr() as *const libc::c_char,
+522 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:527:35
+    |
+527 |   ...   let description_message = gettext(
+    |  _________________________________^
+528 | | ...       b"Print the first %d lines of each FILE to standard output.\nWith more than one FILE, precede each with a header giving the fil...
+529 | | ...           .as_ptr() as *const libc::c_char,
+530 | | ...   );
+    | |_______^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:538:31
+    |
+538 |   ...   let options_message = gettext(
+    |  _____________________________^
+539 | | ...       b"  -c, --bytes=[-]NUM       print the first NUM bytes of each file;\n                             with the leading '-', print ...
+540 | | ...           .as_ptr() as *const libc::c_char,
+541 | | ...   );
+    | |_______^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:546:37
+    |
+546 |   ...   let quiet_verbose_message = gettext(
+    |  ___________________________________^
+547 | | ...       b"  -q, --quiet, --silent    never print headers giving file names\n  -v, --verbose            always print headers giving file...
+548 | | ...           .as_ptr() as *const libc::c_char,
+549 | | ...   );
+    | |_______^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:552:39
+    |
+552 |           let zero_terminated_message = gettext(
+    |  _______________________________________^
+553 | |             b"  -z, --zero-terminated    line delimiter is NUL, not newline\n\0"
+554 | |                 .as_ptr() as *const libc::c_char,
+555 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:558:28
+    |
+558 |           let help_message = gettext(
+    |  ____________________________^
+559 | |             b"      --help        display this help and exit\n\0".as_ptr() as *const libc::c_char,
+560 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:563:31
+    |
+563 |           let version_message = gettext(
+    |  _______________________________^
+564 | |             b"      --version     output version information and exit\n\0"
+565 | |                 .as_ptr() as *const libc::c_char,
+566 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:569:34
+    |
+569 |   ...   let num_suffix_message = gettext(
+    |  ________________________________^
+570 | | ...       b"\nNUM may have a multiplier suffix:\nb 512, kB 1000, K 1024, MB 1000*1000, M 1024*1024,\nGB 1000*1000*1000, G 1024*1024*1024,...
+571 | | ...           .as_ptr() as *const libc::c_char,
+572 | | ...   );
+    | |_______^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:579:5
+    |
+579 |     exit(status);
+    |     ^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 12 previous errors
+

@@ -1,0 +1,21 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/quotearg.rs:190:22
+    |
+190 |     let o = o.map_or(&mut default_quoting_options, |o| o);
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1461:15
+     |
+1461 |     options = default_quoting_options;
+     |               ^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 2 previous errors
+

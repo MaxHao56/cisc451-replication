@@ -1,0 +1,12 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/grabc_WIP)
+error[E0609]: no field `screens` on type `*mut C2RustUnnamed`
+   --> grabc.rs:815:34
+    |
+815 |         cmap = (*(*priv_display).screens.offset(((*priv_display).read()).default_screen as isize)).cmap;
+    |                  ----------------^^^^^^^
+    |                  |
+    |                  help: `(*priv_display)` is a raw pointer; try dereferencing it: `(*(*priv_display)).screens`
+
+For more information about this error, try `rustc --explain E0609`.
+error: could not compile `c2rust_out` due to previous error
+

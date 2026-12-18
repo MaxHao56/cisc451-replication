@@ -1,0 +1,20 @@
+use ::libc;
+extern "C" {
+    fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int;
+    fn gettext(__msgid: *const libc::c_char) -> *mut libc::c_char;
+    fn locale_charset() -> *const libc::c_char;
+}
+#[no_mangle]
+pub fn proper_name_lite(name_ascii: *const libc::c_char, name_utf8: *const libc::c_char) -> *const libc::c_char {
+    let translation = unsafe { gettext(name_ascii) };
+    if translation != name_ascii as *mut libc::c_char {
+        translation
+    } else {
+        let charset = unsafe { locale_charset() };
+        if unsafe { c_strcasecmp(charset, b"UTF-8\0" as *const u8 as *const libc::c_char) == 0 } {
+            name_utf8
+        } else {
+            name_ascii
+        }
+    }
+}

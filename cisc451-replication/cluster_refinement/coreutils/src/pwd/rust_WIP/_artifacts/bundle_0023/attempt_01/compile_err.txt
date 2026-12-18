@@ -1,0 +1,42 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error: unexpected closing delimiter: `)`
+   --> src/xmalloc.rs:240:39
+    |
+238 |                     } else {
+    |                            - this opening brace...
+239 |                         idx_t::MIN / -s
+240 |                     }) <= i64::MIN - n) as i32
+    |                     -                 ^ unexpected closing delimiter
+    |                     |
+    |                     ...matches this closing brace
+
+error: mismatched closing delimiter: `)`
+   --> src/xmalloc.rs:222:21
+    |
+222 |                     {
+    |                     ^ unclosed delimiter
+...
+231 |                         }) as i32)
+    |                                  ^ mismatched closing delimiter
+
+error: mismatched closing delimiter: `)`
+   --> src/xmalloc.rs:209:22
+    |
+209 |             if n < 0 {
+    |                      ^ unclosed delimiter
+...
+234 |                     }) != 0
+    |                      ^ mismatched closing delimiter
+
+error: mismatched closing delimiter: `)`
+   --> src/xmalloc.rs:193:24
+    |
+193 | ) -> *mut libc::c_void {
+    |                        ^ unclosed delimiter
+...
+240 |                     }) <= i64::MIN - n) as i32
+    |                      ^ mismatched closing delimiter
+
+error: could not compile `rust` due to 4 previous errors
+

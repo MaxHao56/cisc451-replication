@@ -1,0 +1,10 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0605]: non-primitive cast: `*mut VaListImpl<'_>` as `VaListImpl<'_>`
+   --> src/version_etc.rs:306:19
+    |
+306 |         va_list = args.as_ptr() as *mut ::core::ffi::VaListImpl as ::core::ffi::VaListImpl;
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `rust` due to previous error
+

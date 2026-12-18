@@ -1,0 +1,119 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `umax`
+  --> src/xstrtoumax.rs:82:13
+   |
+82 |             umax::MAX
+   |             ^^^^ use of undeclared crate or module `umax`
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:39:22
+   |
+39 | fn bkm_scale(x: &mut umax, scale_factor: i32) -> strtol_error {
+   |                      ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:40:21
+   |
+40 |     let mut scaled: umax = 0;
+   |                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:41:29
+   |
+41 |     let overflow = if (0 as umax) < (-(1 as i32) as umax)
+   |                             ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:41:53
+   |
+41 |     let overflow = if (0 as umax) < (-(1 as i32) as umax)
+   |                                                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:48:39
+   |
+48 |                 if (-(1i32 as i64) as umax).wrapping_add(scale_factor as u64).wrapping_sub(1) < 0 {
+   |                                       ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:49:46
+   |
+49 |                     (*x < (-(1i32 as i64) as umax).wrapping_div(scale_factor as u64)) as i32
+   |                                              ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:64:36
+   |
+64 |                 (-(1i32 as i64) as umax).wrapping_div(scale_factor as u64) < *x
+   |                                    ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:90:31
+   |
+90 | fn bkm_scale_by_power(x: &mut umax, base: i32, mut power: i32) -> strtol_error {
+   |                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:107:15
+    |
+107 |     val: &mut umax,
+    |               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:112:18
+    |
+112 |     let mut tmp: umax = 0;
+    |                  ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:152:14
+    |
+152 |     if (0 as umax) < (-(1 as i32) as umax) {
+    |              ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:152:38
+    |
+152 |     if (0 as umax) < (-(1 as i32) as umax) {
+    |                                      ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:173:31
+    |
+173 |             tmp = 1 as i32 as umax;
+    |                               ^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src/xstrtoumax.rs:49:21
+   |
+49 |                     (*x < (-(1i32 as i64) as umax).wrapping_div(scale_factor as u64)) as i32
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `bool`, found `i32`
+
+error[E0308]: mismatched types
+  --> src/xstrtoumax.rs:51:21
+   |
+51 |                     0
+   |                     ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+  --> src/xstrtoumax.rs:55:21
+   |
+55 |                     0
+   |                     ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+  --> src/xstrtoumax.rs:57:21
+   |
+57 |                     0
+   |                     ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+  --> src/xstrtoumax.rs:62:17
+   |
+62 |                 0
+   |                 ^ expected `bool`, found integer
+
+Some errors have detailed explanations: E0308, E0412, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 19 previous errors
+

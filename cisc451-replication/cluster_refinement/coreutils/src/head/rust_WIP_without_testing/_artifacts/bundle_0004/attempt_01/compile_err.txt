@@ -1,0 +1,50 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/quotearg.rs:190:40
+    |
+190 |     let o = o.as_deref_mut().unwrap_or(&mut default_quoting_options);
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1466:15
+     |
+1466 |     options = default_quoting_options;
+     |               ^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1468:5
+     |
+1468 |     quotearg_n_options(0 as libc::c_int, arg, argsize, &mut options)
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1503:15
+     |
+1503 |     options = quoting_options_from_style(s);
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1505:5
+     |
+1505 | /     quotearg_n_options(
+1506 | |         n,
+1507 | |         arg,
+1508 | |         18446744073709551615 as libc::c_ulong,
+1509 | |         &mut options,
+1510 | |     )
+     | |_____^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 5 previous errors
+

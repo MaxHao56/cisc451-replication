@@ -1,0 +1,21 @@
+{
+  "bundle": 83,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:19:30.212390",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:3117:1: 3135:2 (#0)",
+    "src/tail.rs:3143:1: 3150:2 (#0)",
+    "src/tail.rs:3136:1: 3142:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn tailable_stdin(f: &[File_spec], n_files: usize) -> bool {\n    for i in 0..n_files {\n        if !f[i].ignore && f[i].name == \"-\" {\n            return true;\n        }\n    }\n    false\n}",
+    "fn wd_comparator(e1: &File_spec, e2: &File_spec) -> bool {\n    e1.wd == e2.wd\n}",
+    "fn wd_hasher(entry: &File_spec, tabsize: usize) -> usize {\n    (entry.wd as usize) % tabsize\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

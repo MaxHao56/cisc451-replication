@@ -1,0 +1,190 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0428]: the name `strcat` is defined multiple times
+    --> bzlib.rs:2240:5
+     |
+41   | /     fn strcat(_: *mut std::os::raw::c_char, _: *const std::os::raw::c_char)
+42   | |      -> *mut std::os::raw::c_char;
+     | |__________________________________- previous definition of the value `strcat` here
+...
+2240 |       fn strcat(_: *mut c_char, _: *const c_char) -> *mut c_char;
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `strcat` redefined here
+     |
+     = note: `strcat` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `strcmp` is defined multiple times
+    --> bzlib.rs:2241:5
+     |
+44   |     fn strcmp(_: *const std::os::raw::c_char, _: *const std::os::raw::c_char) -> std::os::raw::c_int;
+     |     ------------------------------------------------------------------------------------------------- previous definition of the value `strcmp` here
+...
+2241 |     fn strcmp(_: *const c_char, _: *const c_char) -> c_int;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `strcmp` redefined here
+     |
+     = note: `strcmp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `fopen` is defined multiple times
+    --> bzlib.rs:2242:5
+     |
+19   |     fn fopen(_: *const std::os::raw::c_char, _: *const std::os::raw::c_char) -> *mut FILE;
+     |     -------------------------------------------------------------------------------------- previous definition of the value `fopen` here
+...
+2242 |     fn fopen(_: *const c_char, _: *const c_char) -> *mut FILE;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `fopen` redefined here
+     |
+     = note: `fopen` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `fdopen` is defined multiple times
+    --> bzlib.rs:2243:5
+     |
+37   |     fn fdopen(_: std::os::raw::c_int, _: *const std::os::raw::c_char) -> *mut FILE;
+     |     ------------------------------------------------------------------------------- previous definition of the value `fdopen` here
+...
+2243 |     fn fdopen(_: c_int, _: *const c_char) -> *mut FILE;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `fdopen` redefined here
+     |
+     = note: `fdopen` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `fclose` is defined multiple times
+    --> bzlib.rs:2244:5
+     |
+11   |     fn fclose(_: *mut FILE) -> std::os::raw::c_int;
+     |     ----------------------------------------------- previous definition of the value `fclose` here
+...
+2244 |     fn fclose(_: *mut FILE) -> c_int;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `fclose` redefined here
+     |
+     = note: `fclose` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `__stdinp` is defined multiple times
+    --> bzlib.rs:2245:5
+     |
+5    |     static mut __stdinp: *mut FILE;
+     |     ------------------------------- previous definition of the value `__stdinp` here
+...
+2245 |     static __stdinp: *mut FILE;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ `__stdinp` redefined here
+     |
+     = note: `__stdinp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `__stdoutp` is defined multiple times
+    --> bzlib.rs:2246:5
+     |
+7    |     static mut __stdoutp: *mut FILE;
+     |     -------------------------------- previous definition of the value `__stdoutp` here
+...
+2246 |     static __stdoutp: *mut FILE;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `__stdoutp` redefined here
+     |
+     = note: `__stdoutp` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `isdigit` is defined multiple times
+    --> bzlib.rs:2247:5
+     |
+190  | pub unsafe extern "C" fn isdigit(mut _c: std::os::raw::c_int) -> std::os::raw::c_int {
+     | ------------------------------------------------------------------------------------ previous definition of the value `isdigit` here
+...
+2247 |     fn isdigit(_: c_int) -> c_int;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `isdigit` redefined here
+     |
+     = note: `isdigit` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `BZ2_bzWriteOpen` is defined multiple times
+    --> bzlib.rs:2248:5
+     |
+1680 | / pub unsafe extern "C" fn BZ2_bzWriteOpen(mut bzerror: *mut std::os::raw::c_int,
+1681 | |                                          mut f: *mut FILE,
+1682 | |                                          mut blockSize100k: std::os::raw::c_int,
+1683 | |                                          mut verbosity: std::os::raw::c_int,
+...    |
+1733 | |     return bzf as *mut std::os::raw::c_void;
+1734 | | }
+     | |_- previous definition of the value `BZ2_bzWriteOpen` here
+...
+2248 | /     fn BZ2_bzWriteOpen(
+2249 | |         errcode: *mut c_int,
+2250 | |         f: *mut FILE,
+2251 | |         blockSize100k: c_int,
+2252 | |         verbosity: c_int,
+2253 | |         workFactor: c_int,
+2254 | |     ) -> *mut c_void;
+     | |_____________________^ `BZ2_bzWriteOpen` redefined here
+     |
+     = note: `BZ2_bzWriteOpen` must be defined only once in the value namespace of this module
+
+error[E0428]: the name `BZ2_bzReadOpen` is defined multiple times
+    --> bzlib.rs:2255:5
+     |
+1908 | / pub unsafe extern "C" fn BZ2_bzReadOpen(mut bzerror: *mut std::os::raw::c_int,
+1909 | |                                         mut f: *mut FILE,
+1910 | |                                         mut verbosity: std::os::raw::c_int,
+1911 | |                                         mut small: std::os::raw::c_int,
+...    |
+1968 | |     return bzf as *mut std::os::raw::c_void;
+1969 | | }
+     | |_- previous definition of the value `BZ2_bzReadOpen` here
+...
+2255 | /     fn BZ2_bzReadOpen(
+2256 | |         errcode: *mut c_int,
+2257 | |         f: *mut FILE,
+2258 | |         verbosity: c_int,
+...    |
+2261 | |         nUnused: c_int,
+2262 | |     ) -> *mut c_void;
+     | |_____________________^ `BZ2_bzReadOpen` redefined here
+     |
+     = note: `BZ2_bzReadOpen` must be defined only once in the value namespace of this module
+
+error[E0252]: the name `CStr` is defined multiple times
+    --> bzlib.rs:2372:16
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                ------
+     |                |
+     |                previous import of the type `CStr` here
+     |                help: remove unnecessary import
+...
+2372 | use std::ffi::{CStr, c_void};
+     |                ^^^^ `CStr` reimported here
+     |
+     = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+    --> bzlib.rs:2372:22
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                      ------ previous import of the type `c_void` here
+...
+2372 | use std::ffi::{CStr, c_void};
+     |                      ^^^^^^ `c_void` reimported here
+     |
+     = note: `c_void` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `CStr` is defined multiple times
+    --> bzlib.rs:2379:16
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                ------
+     |                |
+     |                previous import of the type `CStr` here
+     |                help: remove unnecessary import
+...
+2379 | use std::ffi::{CStr, c_void};
+     |                ^^^^ `CStr` reimported here
+     |
+     = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+    --> bzlib.rs:2379:22
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                      ------ previous import of the type `c_void` here
+...
+2379 | use std::ffi::{CStr, c_void};
+     |                      ^^^^^^ `c_void` reimported here
+     |
+     = note: `c_void` must be defined only once in the type namespace of this module
+
+Some errors have detailed explanations: E0252, E0428.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `c2rust_out` due to 14 previous errors
+

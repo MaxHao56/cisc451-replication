@@ -1,0 +1,153 @@
+<FUNC 1>
+pub fn ti_tr_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_dx(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let close = inputs[2];
+    let period = options[0] as i32;
+    let output = &mut outputs[0];
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_dx_start(options) {
+        return 0;
+    }
+
+    let per = (period as f64 - 1.0) / period as f64;
+    let mut atr = 0.0;
+    let mut dmup = 0.0;
+    let mut dmdown = 0.0;
+
+    for i in 1..period {
+        let l = low[i as usize];
+        let h = high[i as usize];
+        let c = close[(i - 1) as usize];
+        let ych = f64::abs(h - c);
+        let ycl = f64::abs(l - c);
+        let mut v = h - l;
+        if ych > v {
+            v = ych;
+        }
+        if ycl > v {
+            v = ycl;
+        }
+        let truerange = v;
+        atr += truerange;
+
+        let dp = high[i as usize] - high[(i - 1) as usize];
+        let dm = low[(i - 1) as usize] - low[i as usize];
+
+        let dp = if dp < 0.0 {
+            0.0
+        } else if dp > dm {
+            0.0
+        } else {
+            dp
+        };
+        let dm = if dm < 0.0 {
+            0.0
+        } else if dm > dp {
+            0.0
+        } else {
+            dm
+        };
+
+        dmup += dp;
+        dmdown += dm;
+    }
+
+    let di_up = dmup / atr;
+    let di_down = dmdown / atr;
+    let dm_diff = f64::abs(di_up - di_down);
+    let dm_sum = di_up + di_down;
+    let dx = dm_diff / dm_sum * 100.0;
+
+    output[0] = dx;
+
+    for i in period..size {
+        let l = low[i as usize];
+        let h = high[i as usize];
+        let c = close[(i - 1) as usize];
+        let ych = f64::abs(h - c);
+        let ycl = f64::abs(l - c);
+        let mut v = h - l;
+        if ych > v {
+            v = ych;
+        }
+        if ycl > v {
+            v = ycl;
+        }
+        let truerange = v;
+        atr = atr * per + truerange;
+
+        let dp = high[i as usize] - high[(i - 1) as usize];
+        let dm = low[(i - 1) as usize] - low[i as usize];
+
+        let dp = if dp < 0.0 {
+            0.0
+        } else if dp > dm {
+            0.0
+        } else {
+            dp
+        };
+        let dm = if dm < 0.0 {
+            0.0
+        } else if dm > dp {
+            0.0
+        } else {
+            dm
+        };
+
+        dmup = dmup * per + dp;
+        dmdown = dmdown * per + dm;
+
+        let di_up = dmup / atr;
+        let di_down = dmdown / atr;
+        let dm_diff = f64::abs(di_up - di_down);
+        let dm_sum = di_up + di_down;
+        let dx = dm_diff / dm_sum * 100.0;
+
+        output[(i - period + 1) as usize] = dx;
+    }
+
+    if output.len() as i32 != size - ti_dx_start(options) {
+        __assert_rtn(
+            (b"ti_dx\x00").as_ptr() as *const i8,
+            b"indicators/dx.c\x00" as *const u8 as *const i8,
+            101,
+            b"output - outputs[0] == size - ti_dx_start(options)\x00" as *const u8 as *const i8,
+        );
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_exp(
+    size: i32,
+    inputs: &[&[f64]],
+    _options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let in1 = inputs[0];
+    let output = &mut outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = f64::exp(in1[i as usize]);
+    }
+
+    0
+}
+</FUNC 3>

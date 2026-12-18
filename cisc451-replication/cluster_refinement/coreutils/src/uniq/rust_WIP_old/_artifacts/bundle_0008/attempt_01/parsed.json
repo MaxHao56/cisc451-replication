@@ -1,0 +1,17 @@
+{
+  "bundle": 8,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:56:28.419511",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:127:1: 132:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xirealloc(mut p: *mut libc::c_void, mut s: idx_t) -> *mut libc::c_void {\n    check_nonnull(irealloc(p, s))\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

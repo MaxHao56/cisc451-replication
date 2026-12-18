@@ -1,0 +1,102 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1196,32 +1196,34 @@
+     };
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn quotearg_buffer(
+-    mut buffer: *mut libc::c_char,
+-    mut buffersize: size_t,
+-    mut arg: *const libc::c_char,
+-    mut argsize: size_t,
+-    mut o: *const quoting_options,
++pub fn quotearg_buffer(
++    buffer: *mut libc::c_char,
++    buffersize: size_t,
++    arg: *const libc::c_char,
++    argsize: size_t,
++    o: *const quoting_options,
+ ) -> size_t {
+-    let mut p: *const quoting_options = if !o.is_null() {
++    let p: *const quoting_options = if !o.is_null() {
+         o
+     } else {
+-        &mut default_quoting_options as *mut quoting_options as *const quoting_options
++        unsafe { &default_quoting_options }
+     };
+-    let mut e: libc::c_int = *__errno_location();
+-    let mut r: size_t = quotearg_buffer_restyled(
+-        buffer,
+-        buffersize,
+-        arg,
+-        argsize,
+-        (*p).style,
+-        (*p).flags,
+-        ((*p).quote_these_too).as_ptr(),
+-        (*p).left_quote,
+-        (*p).right_quote,
+-    );
+-    *__errno_location() = e;
+-    return r;
++    let e: libc::c_int = unsafe { *__errno_location() };
++    let r: size_t = unsafe {
++        quotearg_buffer_restyled(
++            buffer,
++            buffersize,
++            arg,
++            argsize,
++            (*p).style,
++            (*p).flags,
++            ((*p).quote_these_too).as_ptr(),
++            (*p).left_quote,
++            (*p).right_quote,
++        )
++    };
++    unsafe { *__errno_location() = e };
++    r
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_alloc(
+@@ -1497,26 +1499,28 @@
+     return quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char);
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn quotearg_n_style_colon(
+-    mut n: libc::c_int,
+-    mut s: quoting_style,
+-    mut arg: *const libc::c_char,
++pub fn quotearg_n_style_colon(
++    n: libc::c_int,
++    s: quoting_style,
++    arg: *const libc::c_char,
+ ) -> *mut libc::c_char {
+     let mut options: quoting_options = quoting_options {
+         style: literal_quoting_style,
+         flags: 0,
+         quote_these_too: [0; 8],
+-        left_quote: 0 as *const libc::c_char,
+-        right_quote: 0 as *const libc::c_char,
++        left_quote: std::ptr::null(),
++        right_quote: std::ptr::null(),
+     };
+-    options = quoting_options_from_style(s);
+-    set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1 as libc::c_int);
+-    return quotearg_n_options(
+-        n,
+-        arg,
+-        18446744073709551615 as libc::c_ulong,
+-        &mut options,
+-    );
++    unsafe {
++        options = quoting_options_from_style(s);
++        set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1 as libc::c_int);
++        quotearg_n_options(
++            n,
++            arg,
++            usize::MAX as u64,
++            &mut options,
++        )
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_n_custom(

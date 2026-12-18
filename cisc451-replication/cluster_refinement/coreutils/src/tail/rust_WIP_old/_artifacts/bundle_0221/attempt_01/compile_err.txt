@@ -1,0 +1,50 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:383:48
+    |
+383 |     while usize::MAX != candidate && !is_prime(candidate) {
+    |                                       -------- ^^^^^^^^^ expected `u64`, found `usize`
+    |                                       |
+    |                                       arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:360:22
+    |
+360 | unsafe extern "C" fn is_prime(mut candidate: size_t) -> bool {
+    |                      ^^^^^^^^ ---------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+383 |     while usize::MAX != candidate && !is_prime(candidate.try_into().unwrap()) {
+    |                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:433:28
+    |
+433 |     candidate = next_prime(candidate);
+    |                 ---------- ^^^^^^^^^ expected `usize`, found `u64`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:378:22
+    |
+378 | unsafe extern "C" fn next_prime(mut candidate: usize) -> usize {
+    |                      ^^^^^^^^^^ --------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+433 |     candidate = next_prime(candidate.try_into().unwrap());
+    |                                     ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:433:17
+    |
+420 |     mut candidate: size_t,
+    |                    ------ expected due to this parameter type
+...
+433 |     candidate = next_prime(candidate);
+    |                 ^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

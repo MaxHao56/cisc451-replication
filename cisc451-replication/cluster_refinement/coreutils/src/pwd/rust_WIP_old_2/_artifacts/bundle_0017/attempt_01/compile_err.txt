@@ -1,0 +1,59 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+   --> src/c_ctype.rs:139:17
+    |
+139 |     matches!(c, b'0'..=b'9' | b'a'..=b'f' | b'A'..=b'F')
+    |              -  ^^^^   ---- this is of type `u8`
+    |              |  |
+    |              |  expected `i32`, found `u8`
+    |              this expression has type `i32`
+
+error[E0308]: mismatched types
+   --> src/c_ctype.rs:139:24
+    |
+139 |     matches!(c, b'0'..=b'9' | b'a'..=b'f' | b'A'..=b'F')
+    |              -  ----   ^^^^ expected `i32`, found `u8`
+    |              |  |
+    |              |  this is of type `u8`
+    |              this expression has type `i32`
+
+error[E0308]: mismatched types
+   --> src/c_ctype.rs:139:31
+    |
+139 |     matches!(c, b'0'..=b'9' | b'a'..=b'f' | b'A'..=b'F')
+    |              -                ^^^^   ---- this is of type `u8`
+    |              |                |
+    |              |                expected `i32`, found `u8`
+    |              this expression has type `i32`
+
+error[E0308]: mismatched types
+   --> src/c_ctype.rs:139:38
+    |
+139 |     matches!(c, b'0'..=b'9' | b'a'..=b'f' | b'A'..=b'F')
+    |              -                ----   ^^^^ expected `i32`, found `u8`
+    |              |                |
+    |              |                this is of type `u8`
+    |              this expression has type `i32`
+
+error[E0308]: mismatched types
+   --> src/c_ctype.rs:139:45
+    |
+139 |     matches!(c, b'0'..=b'9' | b'a'..=b'f' | b'A'..=b'F')
+    |              -                              ^^^^   ---- this is of type `u8`
+    |              |                              |
+    |              |                              expected `i32`, found `u8`
+    |              this expression has type `i32`
+
+error[E0308]: mismatched types
+   --> src/c_ctype.rs:139:52
+    |
+139 |     matches!(c, b'0'..=b'9' | b'a'..=b'f' | b'A'..=b'F')
+    |              -                              ----   ^^^^ expected `i32`, found `u8`
+    |              |                              |
+    |              |                              this is of type `u8`
+    |              this expression has type `i32`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

@@ -1,0 +1,76 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1321,26 +1321,23 @@
+ ) -> *mut libc::c_char {
+     let mut e: libc::c_int = *__errno_location();
+     let mut sv: *mut slotvec = slotvec;
+-    let mut nslots_max: libc::c_int = (if (2147483647 as libc::c_int as libc::c_long)
+-        < 9223372036854775807 as libc::c_long
+-    {
+-        2147483647 as libc::c_int as libc::c_long
+-    } else {
+-        9223372036854775807 as libc::c_long
+-    }) as libc::c_int;
+-    if !(0 as libc::c_int <= n && n < nslots_max) {
++    let mut nslots_max: libc::c_int = i32::MAX;
++    if !(0 <= n && n < nslots_max) {
+         abort();
+     }
+     if nslots <= n {
+         let mut preallocated: bool = sv == &mut slotvec0 as *mut slotvec;
+         let mut new_nslots: idx_t = nslots as idx_t;
+         sv = xpalloc(
+-            (if preallocated as libc::c_int != 0 { 0 as *mut slotvec } else { sv })
+-                as *mut libc::c_void,
++            if preallocated {
++                std::ptr::null_mut()
++            } else {
++                sv as *mut libc::c_void
++            },
+             &mut new_nslots,
+-            (n - nslots + 1 as libc::c_int) as idx_t,
++            (n - nslots + 1) as idx_t,
+             nslots_max as ptrdiff_t,
+-            ::core::mem::size_of::<slotvec>() as libc::c_ulong as idx_t,
++            std::mem::size_of::<slotvec>() as libc::c_ulong as idx_t,
+         ) as *mut slotvec;
+         slotvec = sv;
+         if preallocated {
+@@ -1348,9 +1345,9 @@
+         }
+         memset(
+             sv.offset(nslots as isize) as *mut libc::c_void,
+-            0 as libc::c_int,
++            0,
+             ((new_nslots - nslots as libc::c_long) as libc::c_ulong)
+-                .wrapping_mul(::core::mem::size_of::<slotvec>() as libc::c_ulong),
++                .wrapping_mul(std::mem::size_of::<slotvec>() as libc::culong),
+         );
+         nslots = new_nslots as libc::c_int;
+     }
+@@ -1369,14 +1366,13 @@
+         (*options).right_quote,
+     );
+     if size <= qsize {
+-        size = qsize.wrapping_add(1 as libc::c_int as libc::c_ulong);
++        size = qsize.wrapping_add(1);
+         (*sv.offset(n as isize)).size = size;
+         if val != slot0.as_mut_ptr() {
+             free(val as *mut libc::c_void);
+         }
+         val = xcharalloc(size);
+-        let ref mut fresh0 = (*sv.offset(n as isize)).val;
+-        *fresh0 = val;
++        (*sv.offset(n as isize)).val = val;
+         quotearg_buffer_restyled(
+             val,
+             size,
+@@ -1390,7 +1386,7 @@
+         );
+     }
+     *__errno_location() = e;
+-    return val;
++    val
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_n(

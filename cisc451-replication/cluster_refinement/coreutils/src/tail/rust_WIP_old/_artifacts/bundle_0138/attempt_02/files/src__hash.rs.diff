@@ -1,0 +1,13 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -394,8 +394,8 @@
+     return candidate;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn hash_reset_tuning(mut tuning: *mut Hash_tuning) {
+-    *tuning = default_tuning;
++pub fn hash_reset_tuning(tuning: &mut Hash_tuning) {
++    unsafe { *tuning = default_tuning; }
+ }
+ unsafe extern "C" fn raw_hasher(data: *const libc::c_void, n: size_t) -> size_t {
+     let val: size_t = rotr_sz(data as size_t, 3);

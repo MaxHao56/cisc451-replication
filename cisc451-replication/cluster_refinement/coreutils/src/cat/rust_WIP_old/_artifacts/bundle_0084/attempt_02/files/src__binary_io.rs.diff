@@ -1,0 +1,16 @@
+--- src/binary_io.rs.old
++++ src/binary_io.rs
+@@ -2,11 +2,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn set_binary_mode(
+-    mut fd: libc::c_int,
+-    mut mode: libc::c_int,
+-) -> libc::c_int {
+-    return __gl_setmode(fd, mode);
++pub fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {
++    unsafe { __gl_setmode(fd, mode) }
+ }
+ #[no_mangle]
+ #[inline]

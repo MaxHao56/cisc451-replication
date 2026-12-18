@@ -1,0 +1,51 @@
+<FUNC 1>
+fn file_name_free(p: *mut file_name) {
+    unsafe {
+        free((*p).buf as *mut libc::c_void);
+        free(p as *mut libc::c_void);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn file_name_init() -> *mut file_name {
+    unsafe {
+        let mut p: *mut file_name = xmalloc(
+            ::core::mem::size_of::<file_name>() as libc::c_ulong,
+        ) as *mut file_name;
+        (*p).n_alloc = if (2 * 4096) < 32 * 1024 {
+            2 * 4096
+        } else {
+            32 * 1024
+        } as size_t;
+        (*p).buf = xmalloc((*p).n_alloc) as *mut libc::c_char;
+        (*p).start = ((*p).buf).offset(((*p).n_alloc).wrapping_sub(1) as isize);
+        *((*p).start).offset(0) = '\0' as i8;
+        p
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() {
+    let args: Vec<String> = ::std::env::args().collect();
+    let c_args: Vec<::std::ffi::CString> = args
+        .iter()
+        .map(|arg| ::std::ffi::CString::new(arg.clone()).expect("Failed to convert argument into CString."))
+        .collect();
+    let mut arg_pointers: Vec<*mut libc::c_char> = c_args
+        .iter()
+        .map(|arg| arg.as_ptr() as *mut libc::c_char)
+        .collect();
+    arg_pointers.push(::core::ptr::null_mut());
+
+    unsafe {
+        ::std::process::exit(
+            main_0(
+                (arg_pointers.len() - 1) as libc::c_int,
+                arg_pointers.as_mut_ptr(),
+            ) as i32,
+        )
+    }
+}
+</FUNC 3>

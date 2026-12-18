@@ -1,0 +1,20 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+    --> lil.rs:2696:14
+     |
+2696 |     ee_logor(ee);
+     |     -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2640:4
+     |
+2640 | fn ee_logor(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to previous error
+

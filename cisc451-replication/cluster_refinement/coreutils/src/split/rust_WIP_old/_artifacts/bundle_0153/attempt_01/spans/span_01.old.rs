@@ -1,0 +1,1 @@
+pub unsafe extern "C" fn xset_binary_mode_error() {}

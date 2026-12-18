@@ -1,0 +1,122 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error: expected one of `:`, `@`, or `|`, found `,`
+   --> src/hash.rs:791:42
+    |
+791 |     matched_ent: &mut *const libc::c void,
+    |                                          ^ expected one of `:`, `@`, or `|`
+    |
+    = note: anonymous parameters are removed in the 2018 edition (see RFC 1685)
+help: if this is a parameter name, give it a type
+    |
+791 |     matched_ent: &mut *const libc::c void: TypeName,
+    |                                          ++++++++++
+help: if this is a type, explicitly ignore the parameter name
+    |
+791 |     matched_ent: &mut *const libc::c _: void,
+    |                                      ++
+
+error: expected one of `!`, `(`, `)`, `,`, `::`, or `<`, found `void`
+   --> src/hash.rs:791:38
+    |
+791 |     matched_ent: &mut *const libc::c void,
+    |                                     -^^^^ expected one of `!`, `(`, `)`, `,`, `::`, or `<`
+    |                                     |
+    |                                     help: missing `,`
+
+error[E0412]: cannot find type `c` in crate `libc`
+   --> src/hash.rs:791:36
+    |
+791 |     matched_ent: &mut *const libc::c void,
+    |                                    ^ not found in `libc`
+
+error[E0308]: mismatched types
+   --> src/hash.rs:704:73
+    |
+704 |                     let mut new_entry: *mut hash_entry = allocate_entry(dst);
+    |                                                          -------------- ^^^ expected `&mut hash_table`, found *-ptr
+    |                                                          |
+    |                                                          arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut hash_table`
+                     found raw pointer `*mut hash_table`
+note: function defined here
+   --> src/hash.rs:606:4
+    |
+606 | fn allocate_entry(table: &mut Hash_table) -> *mut hash_entry {
+    |    ^^^^^^^^^^^^^^ ----------------------
+
+error[E0609]: no field `growth_threshold` on type `*const hash_tuning`
+   --> src/hash.rs:809:51
+    |
+809 |     if table.n_buckets_used as f32 > table.tuning.growth_threshold * table.n_buckets as f32 {
+    |                                      -------------^^^^^^^^^^^^^^^^
+    |                                      |
+    |                                      help: `table.tuning` is a raw pointer; try dereferencing it: `(*table.tuning).growth_threshold`
+
+error[E0609]: no field `growth_threshold` on type `*const hash_tuning`
+   --> src/hash.rs:811:55
+    |
+811 |         if table.n_buckets_used as f32 > table.tuning.growth_threshold * table.n_buckets as f32 {
+    |                                          -------------^^^^^^^^^^^^^^^^
+    |                                          |
+    |                                          help: `table.tuning` is a raw pointer; try dereferencing it: `(*table.tuning).growth_threshold`
+
+error[E0609]: no field `is_n_buckets` on type `&*const hash_tuning`
+   --> src/hash.rs:813:44
+    |
+813 |             let candidate: f32 = if tuning.is_n_buckets {
+    |                                     -------^^^^^^^^^^^^
+    |                                     |
+    |                                     help: `tuning` is a raw pointer; try dereferencing it: `(*tuning).is_n_buckets`
+
+error[E0609]: no field `growth_factor` on type `&*const hash_tuning`
+   --> src/hash.rs:814:49
+    |
+814 |                 table.n_buckets as f32 * tuning.growth_factor
+    |                                          -------^^^^^^^^^^^^^
+    |                                          |
+    |                                          help: `tuning` is a raw pointer; try dereferencing it: `(*tuning).growth_factor`
+
+error[E0609]: no field `growth_factor` on type `&*const hash_tuning`
+   --> src/hash.rs:816:49
+    |
+816 |                 table.n_buckets as f32 * tuning.growth_factor * tuning.growth_threshold
+    |                                          -------^^^^^^^^^^^^^
+    |                                          |
+    |                                          help: `tuning` is a raw pointer; try dereferencing it: `(*tuning).growth_factor`
+
+error[E0609]: no field `growth_threshold` on type `&*const hash_tuning`
+   --> src/hash.rs:816:72
+    |
+816 |                 table.n_buckets as f32 * tuning.growth_factor * tuning.growth_threshold
+    |                                                                 -------^^^^^^^^^^^^^^^^
+    |                                                                 |
+    |                                                                 help: `tuning` is a raw pointer; try dereferencing it: `(*tuning).growth_threshold`
+
+error[E0061]: this function takes 4 arguments but 3 arguments were supplied
+   --> src/hash.rs:861:28
+    |
+861 |     let err: libc::c_int = hash_insert_if_absent(table, entry, &mut matched_ent);
+    |                            ^^^^^^^^^^^^^^^^^^^^^-------------------------------- an argument is missing
+    |
+note: function defined here
+   --> src/hash.rs:788:8
+    |
+788 | pub fn hash_insert_if_absent(
+    |        ^^^^^^^^^^^^^^^^^^^^^
+789 |     table: &mut Hash_table,
+    |     ----------------------
+790 |     entry: *const libc::c_void,
+    |     --------------------------
+791 |     matched_ent: &mut *const libc::c void,
+    |     -------------------------------------
+help: provide the argument
+    |
+861 |     let err: libc::c_int = hash_insert_if_absent(table, entry, &mut matched_ent, /* value */);
+    |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some errors have detailed explanations: E0061, E0308, E0412, E0609.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `rust` due to 11 previous errors
+

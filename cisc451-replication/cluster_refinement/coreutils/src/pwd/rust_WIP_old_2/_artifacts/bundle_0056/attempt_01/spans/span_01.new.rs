@@ -1,0 +1,19 @@
+unsafe extern "C" fn quoting_options_from_style(
+    mut style: quoting_style,
+) -> quoting_options {
+    let mut o: quoting_options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+
+    if style as u32 == custom_quoting_style as i32 as u32 {
+        abort();
+    }
+
+    o.style = style;
+    o
+}
+u

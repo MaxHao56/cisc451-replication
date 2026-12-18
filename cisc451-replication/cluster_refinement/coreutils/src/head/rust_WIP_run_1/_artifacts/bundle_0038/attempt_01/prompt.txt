@@ -1,0 +1,38 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn quote_n_mem(
+    mut n: libc::c_int,
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *const libc::c_char {
+    return quotearg_n_options(n, arg, argsize, &mut quote_quoting_options);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quote_n(
+    mut n: libc::c_int,
+    mut arg: *const libc::c_char,
+) -> *const libc::c_char {
+    return quote_n_mem(n, arg, 18446744073709551615 as libc::c_ulong);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn quote_mem(
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *const libc::c_char {
+    return quote_n_mem(0 as libc::c_int, arg, argsize);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

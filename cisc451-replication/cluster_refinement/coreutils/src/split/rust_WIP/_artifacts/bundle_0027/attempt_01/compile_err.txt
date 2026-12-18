@@ -1,0 +1,14 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0384]: cannot assign to immutable argument `pwc`
+  --> src/mbrtoc32.rs:61:13
+   |
+51 |     pwc: *mut char32_t,
+   |     --- help: consider making this binding mutable: `mut pwc`
+...
+61 |             pwc = 0 as *mut char32_t;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rust` due to previous error
+

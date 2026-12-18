@@ -1,0 +1,82 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+  --> src/full_read.rs:14:60
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count);
+   |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                    |
+   |                    arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/full_read.rs:3:8
+   |
+3  |     fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, count: size_t) -> size_t;
+   |        ^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count.try_into().unwrap());
+   |                                                                           ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/full_read.rs:16:20
+   |
+16 |         if n_rw == usize::MAX {
+   |                    ^^^^^^^^^^ expected `u64`, found `usize`
+   |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+16 |         if n_rw == usize::MAX.try_into().unwrap() {
+   |                              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/full_read.rs:26:40
+    |
+26  |             total = total.wrapping_add(n_rw);
+    |                           ------------ ^^^^ expected `usize`, found `u64`
+    |                           |
+    |                           arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+26  |             total = total.wrapping_add(n_rw.try_into().unwrap());
+    |                                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/full_read.rs:30:60
+    |
+30  |             remaining_count = remaining_count.wrapping_sub(n_rw);
+    |                                               ------------ ^^^^ expected `usize`, found `u64`
+    |                                               |
+    |                                               arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+30  |             remaining_count = remaining_count.wrapping_sub(n_rw.try_into().unwrap());
+    |                                                                ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

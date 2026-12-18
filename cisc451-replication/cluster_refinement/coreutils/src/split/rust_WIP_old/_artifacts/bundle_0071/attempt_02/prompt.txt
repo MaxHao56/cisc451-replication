@@ -1,0 +1,22 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn version_etc(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    mut args: ...
+) {
+    let mut authors: ::core::ffi::VaListImpl;
+    authors = args.clone();
+    version_etc_va(stream, command_name, package, version, authors.as_va_list());
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

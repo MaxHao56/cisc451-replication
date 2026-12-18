@@ -1,0 +1,19 @@
+{
+  "bundle": 57,
+  "attempt": 4,
+  "timestamp": "2026-02-09T04:32:38.867303",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:40:1: 54:2 (#0)",
+    "src/xalloc_die.rs:14:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[no_mangle]\npub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if (u64::MAX) < n as u64 {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        let n = 0 as idx_t;\n    }\n    if (u64::MAX) < s as u64 {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        let s = 0 as idx_t;\n    }\n    let n_usize = n as usize;\n    let s_usize = s as usize;\n    unsafe { calloc(n_usize.try_into().unwrap(), s_usize.try_into().unwrap()) }\n}",
+    "#[no_mangle]\npub fn xalloc_die() {\n    if false {\n        unsafe {\n            error(\n                exit_failure,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if exit_failure != 0 {\n                unreachable!();\n            }\n        }\n    } else {\n        let __errstatus: libc::c_int = unsafe { exit_failure };\n        unsafe {\n            error(\n                __errstatus,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        }\n\n        let __errstatus: libc::c_int = unsafe { exit_failure };\n        unsafe {\n            error(\n                __errstatus,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        }\n    };\n    unsafe { abort() };\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

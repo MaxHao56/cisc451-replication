@@ -1,0 +1,37 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fclose.rs:57:10
+   |
+57 |     fd = fileno(fp);
+   |          ^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fclose.rs:59:16
+   |
+59 |         return fclose(fp);
+   |                ^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fclose.rs:64:10
+   |
+64 |     } && rpl_fflush(fp) != 0
+   |          ^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fclose.rs:69:14
+   |
+69 |     result = fclose(fp);
+   |              ^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 4 previous errors
+

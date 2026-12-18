@@ -1,0 +1,14 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+  --> src/propername_lite.rs:13:23
+   |
+13 |     if translation != name_ascii {
+   |                       ^^^^^^^^^^ types differ in mutability
+   |
+   = note: expected raw pointer `*mut i8`
+              found raw pointer `*const i8`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

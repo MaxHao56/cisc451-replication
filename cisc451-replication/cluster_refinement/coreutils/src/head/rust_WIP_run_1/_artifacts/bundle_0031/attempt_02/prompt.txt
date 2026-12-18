@@ -1,0 +1,46 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0 as libc::c_int;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0 as libc::c_int;
+    fd = fileno(fp);
+    if fd < 0 as libc::c_int {
+        return fclose(fp);
+    }
+    if (!(__freading(fp) != 0 as libc::c_int)
+        || lseek(fileno(fp), 0 as libc::c_int as __off_t, 1 as libc::c_int)
+            != -(1 as libc::c_int) as libc::c_long) && rpl_fflush(fp) != 0
+    {
+        saved_errno = *__errno_location();
+    }
+    result = fclose(fp);
+    if saved_errno != 0 as libc::c_int {
+        *__errno_location() = saved_errno;
+        result = -(1 as libc::c_int);
+    }
+    return result;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn xset_binary_mode_error() {}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn xset_binary_mode(mut fd: libc::c_int, mut mode: libc::c_int) {
+    if set_binary_mode(fd, mode) < 0 as libc::c_int {
+        xset_binary_mode_error();
+    }
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

@@ -1,0 +1,5 @@
+<FUNC 1>
+pub fn psame_inode(a: &stat, b: &stat) -> bool {
+    a.st_dev ^ b.st_dev | a.st_ino ^ b.st_ino == 0
+}
+</FUNC 1>

@@ -1,0 +1,29 @@
+--- src/isapipe.rs.old
++++ src/isapipe.rs
+@@ -46,7 +46,7 @@
+ #[no_mangle]
+ pub unsafe extern "C" fn isapipe(mut fd: libc::c_int) -> libc::c_int {
+     let mut pipe_link_count_max: nlink_t = 1 as libc::c_int as nlink_t;
+-    let mut check_for_fifo: bool = 1 as libc::c_int == 1 as libc::c_int;
++    let mut check_for_fifo: bool = true;
+     let mut st: stat = stat {
+         st_dev: 0,
+         st_ino: 0,
+@@ -69,7 +69,7 @@
+     if fstat_result != 0 as libc::c_int {
+         return fstat_result;
+     }
+-    if !((1 as libc::c_int == 0 as libc::c_int || 1 as libc::c_int == 1 as libc::c_int)
++    if !((true || true)
+         && 1 as libc::c_int as libc::c_uint != -(1 as libc::c_int) as nlink_t)
+         && (st.st_mode & 0o170000 as libc::c_int as libc::c_uint
+             == 0o10000 as libc::c_int as libc::c_uint) as libc::c_int
+@@ -117,7 +117,7 @@
+         }
+     }
+     return (st.st_nlink <= pipe_link_count_max
+-        && (if check_for_fifo as libc::c_int != 0 {
++        && (if check_for_fifo {
+             (st.st_mode & 0o170000 as libc::c_int as libc::c_uint
+                 == 0o10000 as libc::c_int as libc::c_uint) as libc::c_int
+         } else {

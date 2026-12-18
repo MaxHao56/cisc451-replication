@@ -1,0 +1,116 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+   --> bzlib.rs:507:39
+    |
+507 |                     add_pair_to_block(s);
+    |                     ----------------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:421:4
+    |
+421 | fn add_pair_to_block(s: &mut EState) {
+    |    ^^^^^^^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:553:39
+    |
+553 |                     add_pair_to_block(s);
+    |                     ----------------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:421:4
+    |
+421 | fn add_pair_to_block(s: &mut EState) {
+    |    ^^^^^^^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:610:31
+    |
+610 |                    isempty_RL(s) as std::os::raw::c_int != 0 {
+    |                    ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> i32 {
+    |    ^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:617:31
+    |
+617 |                    isempty_RL(s) as std::os::raw::c_int != 0 {
+    |                    ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> i32 {
+    |    ^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:627:22
+    |
+627 |             flush_RL(s);
+    |             -------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:468:4
+    |
+468 | fn flush_RL(s: &mut EState) {
+    |    ^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:677:35
+    |
+677 |                        isempty_RL(s) == 0 || (*s).state_out_pos < (*s).numZ {
+    |                        ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                        |
+    |                        arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> i32 {
+    |    ^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+   --> bzlib.rs:691:35
+    |
+691 |                        isempty_RL(s) == 0 || (*s).state_out_pos < (*s).numZ {
+    |                        ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+    |                        |
+    |                        arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut blocksort::EState`
+                     found raw pointer `*mut blocksort::EState`
+note: function defined here
+   --> bzlib.rs:282:4
+    |
+282 | fn isempty_RL(s: &mut EState) -> i32 {
+    |    ^^^^^^^^^^ --------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

@@ -1,0 +1,10 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0605]: non-primitive cast: `unsafe extern "C" fn(*const c_void, usize) -> usize {raw_hasher}` as `unsafe extern "C" fn(*const c_void, u64) -> u64`
+   --> src/hash.rs:481:13
+    |
+481 |             raw_hasher as unsafe extern "C" fn(*const libc::c_void, size_t) -> size_t,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `rust` due to previous error
+

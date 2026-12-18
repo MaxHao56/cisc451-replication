@@ -1,0 +1,29 @@
+<FUNC 1>
+pub fn xireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    check_nonnull(ireallocarray(p, n, s))
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    xireallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+    if u64::MAX < n as u64 {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        n = 0;
+    }
+    if u64::MAX < s as u64 {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        s = 0;
+    }
+    unsafe { calloc(n as u64, s as u64) }
+}
+</FUNC 3>

@@ -1,0 +1,21 @@
+{
+  "bundle": 46,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:00:20.996912",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3914:1: 3950:2 (#0)",
+    "lil.rs:4639:1: 4656:2 (#0)",
+    "lil.rs:3890:1: 3894:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_foreach(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {\n    let mut list: lil_list_t = std::ptr::null_mut();\n    let mut rlist: lil_list_t = std::ptr::null_mut();\n    let mut r: lil_value_t = std::ptr::null_mut();\n    let mut i: usize = 0;\n    let mut listidx: usize = 0;\n    let mut codeidx: usize = 1;\n    let mut varname: *const std::os::raw::c_char =\n        b\"i\\x00\" as *const u8 as *const std::os::raw::c_char;\n    if argc < 2 { return std::ptr::null_mut() }\n    if argc >= 3 {\n        varname = lil_to_string(unsafe { *argv.offset(0) });\n        listidx = 1;\n        codeidx = 2\n    }\n    rlist = lil_alloc_list();\n    list = lil_subst_to_list(lil, unsafe { *argv.offset(listidx as isize) });\n    i = 0;\n    while i < unsafe { (*list).c } {\n        let mut rv: lil_value_t = std::ptr::null_mut();\n        lil_set_var(lil, varname, unsafe { *(*list).v.offset(i as isize) },\n                    3);\n        rv =\n            lil_parse_value(lil, unsafe { *argv.offset(codeidx as isize) },\n                            0);\n        if unsafe { (*rv).l } != 0 {\n            lil_list_append(rlist, rv);\n        } else { lil_free_value(rv); }\n        if unsafe { (*(*lil).env).breakrun } != 0 || unsafe { (*lil).error } != 0 { break ; }\n        i = i.wrapping_add(1)\n    }\n    r = lil_list_to_value(rlist, 1);\n    lil_free_list(list);\n    lil_free_list(rlist);\n    return r;\n}",
+    "fn fnc_lmap(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {\n    let mut list: lil_list_t = std::ptr::null_mut();\n    let mut i: usize = 0;\n    if argc < 2 { return std::ptr::null_mut() }\n    list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });\n    i = 1;\n    while i < argc {\n        lil_set_var(lil, lil_to_string(unsafe { *argv.offset(i as isize) }),\n                    lil_list_get(list,\n                                 i.wrapping_sub(1)),\n                    1);\n        i = i.wrapping_add(1)\n    }\n    lil_free_list(list);\n    return std::ptr::null_mut();\n}",
+    "fn fnc_subst(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 1 { return std::ptr::null_mut() }\n    return lil_subst_to_value(lil, unsafe { *argv.offset(0) });\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

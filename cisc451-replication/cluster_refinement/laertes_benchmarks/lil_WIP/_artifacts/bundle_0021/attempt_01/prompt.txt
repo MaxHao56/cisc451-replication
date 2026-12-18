@@ -1,0 +1,136 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn nonint(mut argc: std::os::raw::c_int,
+                            mut argv: *mut *const std::os::raw::c_char)
+ -> std::os::raw::c_int {
+    let mut lil: lil_t = lil_new();
+    let mut filename: *const std::os::raw::c_char =
+        *argv.offset(1 as std::os::raw::c_int as isize);
+    let mut err_msg: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+    let mut pos: size_t = 0;
+    let mut arglist: lil_list_t = lil_alloc_list();
+    let mut args: lil_value_t = 0 as *mut _lil_value_t;
+    let mut result: lil_value_t = 0 as *mut _lil_value_t;
+    let mut tmpcode: *mut std::os::raw::c_char = 0 as *mut std::os::raw::c_char;
+    let mut i: std::os::raw::c_int = 0;
+    lil_register(lil, b"writechar\x00" as *const u8 as *const std::os::raw::c_char,
+                 Some(fnc_writechar as
+                          unsafe extern "C" fn(_: lil_t, _: size_t,
+                                               _: *mut lil_value_t)
+                              -> lil_value_t));
+    lil_register(lil, b"system\x00" as *const u8 as *const std::os::raw::c_char,
+                 Some(fnc_system as
+                          unsafe extern "C" fn(_: lil_t, _: size_t,
+                                               _: *mut lil_value_t)
+                              -> lil_value_t));
+    i = 2 as std::os::raw::c_int;
+    while i < argc {
+        lil_list_append(arglist, lil_alloc_string(*argv.offset(i as isize)));
+        i += 1
+    }
+    args = lil_list_to_value(arglist, 1 as std::os::raw::c_int);
+    lil_free_list(arglist);
+    lil_set_var(lil, b"argv\x00" as *const u8 as *const std::os::raw::c_char, args,
+                0 as std::os::raw::c_int);
+    lil_free_value(args);
+    tmpcode =
+        malloc(strlen(filename).wrapping_add(256 as std::os::raw::c_int as
+                                                 std::os::raw::c_ulong)) as
+            *mut std::os::raw::c_char;
+    sprintf(tmpcode,
+            b"set __lilmain:code__ [read {%s}]\nif [streq $__lilmain:code__ \'\'] {print There is no code in the file or the file does not exist} {eval $__lilmain:code__}\n\x00"
+                as *const u8 as *const std::os::raw::c_char, filename);
+    result =
+        lil_parse(lil, tmpcode, 0 as std::os::raw::c_int as size_t, 1 as std::os::raw::c_int);
+    free(tmpcode as *mut std::os::raw::c_void);
+    lil_free_value(result);
+    if lil_error(lil, &mut err_msg, &mut pos) != 0 {
+        fprintf(__stderrp,
+                b"lil: error at %i: %s\n\x00" as *const u8 as
+                    *const std::os::raw::c_char, pos as std::os::raw::c_int, err_msg);
+    }
+    lil_free(lil);
+    return exit_code;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn repl() -> std::os::raw::c_int {
+    let mut buffer: [std::os::raw::c_char; 16384] = [0; 16384];
+    let mut lil: lil_t = lil_new();
+    lil_register(lil, b"writechar\x00" as *const u8 as *const std::os::raw::c_char,
+                 Some(fnc_writechar as
+                          unsafe extern "C" fn(_: lil_t, _: size_t,
+                                               _: *mut lil_value_t)
+                              -> lil_value_t));
+    lil_register(lil, b"system\x00" as *const u8 as *const std::os::raw::c_char,
+                 Some(fnc_system as
+                          unsafe extern "C" fn(_: lil_t, _: size_t,
+                                               _: *mut lil_value_t)
+                              -> lil_value_t));
+    lil_register(lil, b"readline\x00" as *const u8 as *const std::os::raw::c_char,
+                 Some(fnc_readline as
+                          unsafe extern "C" fn(_: lil_t, _: size_t,
+                                               _: *mut lil_value_t)
+                              -> lil_value_t));
+    printf(b"Little Interpreted Language Interactive Shell\n\x00" as *const u8
+               as *const std::os::raw::c_char);
+    lil_callback(lil, 0 as std::os::raw::c_int,
+                 ::std::mem::transmute::<Option<unsafe extern "C" fn(_: lil_t,
+                                                                     _:
+                                                                         lil_value_t)
+                                                    -> ()>,
+                                         lil_callback_proc_t>(Some(do_exit as
+                                                                       unsafe extern "C" fn(_:
+                                                                                                lil_t,
+                                                                                            _:
+                                                                                                lil_value_t)
+                                                                           ->
+                                                                               ())));
+    while running != 0 {
+        let mut result: lil_value_t = 0 as *mut _lil_value_t;
+        let mut strres: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+        let mut err_msg: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+        let mut pos: size_t = 0;
+        buffer[0 as std::os::raw::c_int as usize] = 0 as std::os::raw::c_int as std::os::raw::c_char;
+        printf(b"# \x00" as *const u8 as *const std::os::raw::c_char);
+        if fgets(buffer.as_mut_ptr(), 16384 as std::os::raw::c_int,
+                 __stdinp).is_null() {
+            break ;
+        }
+        result =
+            lil_parse(lil, buffer.as_mut_ptr(), 0 as std::os::raw::c_int as size_t,
+                      0 as std::os::raw::c_int);
+        strres = lil_to_string(result);
+        if *strres.offset(0 as std::os::raw::c_int as isize) != 0 {
+            printf(b"%s\n\x00" as *const u8 as *const std::os::raw::c_char, strres);
+        }
+        lil_free_value(result);
+        if lil_error(lil, &mut err_msg, &mut pos) != 0 {
+            printf(b"error at %i: %s\n\x00" as *const u8 as
+                       *const std::os::raw::c_char, pos as std::os::raw::c_int, err_msg);
+        }
+    }
+    lil_free(lil);
+    return exit_code;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe fn main_0(mut argc: std::os::raw::c_int, mut argv: *mut *const std::os::raw::c_char)
+ -> std::os::raw::c_int {
+    if argc < 2 as std::os::raw::c_int {
+        return repl()
+    } else { return nonint(argc, argv) };
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

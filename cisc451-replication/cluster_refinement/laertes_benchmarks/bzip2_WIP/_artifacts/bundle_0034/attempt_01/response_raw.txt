@@ -1,0 +1,75 @@
+<FUNC 1>
+fn readError() {
+    unsafe {
+        fprintf(
+            __stderrp,
+            b"%s: I/O error reading `%s\', possible reason follows.\n\x00" as *const u8
+                as *const i8,
+            progName.as_mut_ptr(),
+            inFileName.as_mut_ptr(),
+        );
+        perror(progName.as_mut_ptr());
+        fprintf(
+            __stderrp,
+            b"%s: warning: output file(s) may be incomplete.\n\x00" as *const u8
+                as *const i8,
+            progName.as_mut_ptr(),
+        );
+        exit(1);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn writeError() {
+    unsafe {
+        fprintf(
+            __stderrp,
+            b"%s: I/O error reading `%s\', possible reason follows.\n\x00" as *const u8
+                as *const i8,
+            progName.as_mut_ptr(),
+            inFileName.as_mut_ptr(),
+        );
+        perror(progName.as_mut_ptr());
+        fprintf(
+            __stderrp,
+            b"%s: warning: output file(s) may be incomplete.\n\x00" as *const u8
+                as *const i8,
+            progName.as_mut_ptr(),
+        );
+        exit(1);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn bsClose(mut bs: *mut BitStream) {
+    unsafe {
+        let mut retVal: i32 = 0;
+        if (*bs).mode as i32 == 'w' as i32 {
+            while (*bs).buffLive < 8 {
+                (*bs).buffLive += 1;
+                (*bs).buffer <<= 1;
+            }
+            retVal = putc((*bs).buffer as u8 as i32, (*bs).handle);
+            if retVal == -1 {
+                writeError();
+            }
+            bytesOut = bytesOut.wrapping_add(1);
+            retVal = fflush((*bs).handle);
+            if retVal == -1 {
+                writeError();
+            }
+        }
+        retVal = fclose((*bs).handle);
+        if retVal == -1 {
+            if (*bs).mode as i32 == 'w' as i32 {
+                writeError();
+            } else {
+                readError();
+            }
+        }
+        free(bs as *mut std::ffi::c_void);
+    }
+}
+</FUNC 3>

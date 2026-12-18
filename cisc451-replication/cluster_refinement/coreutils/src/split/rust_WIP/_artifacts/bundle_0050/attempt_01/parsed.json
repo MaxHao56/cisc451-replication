@@ -1,0 +1,21 @@
+{
+  "bundle": 50,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:46:51.991872",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null_unlocked.rs:16:1: 21:2 (#0)",
+    "src/setlocale_null_unlocked.rs:23:1: 58:2 (#0)",
+    "src/fadvise.rs:65:1: 74:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn setlocale_null_unlocked(category: libc::c_int) -> *const libc::c_char {\n    let result: *const libc::c_char = unsafe { setlocale(category, std::ptr::null()) };\n    result\n}",
+    "pub fn setlocale_null_r_unlocked(\n    category: libc::c_int,\n    buf: *mut libc::c_char,\n    bufsize: size_t,\n) -> libc::c_int {\n    let result: *const libc::c_char = setlocale_null_unlocked(category);\n    if result.is_null() {\n        if bufsize > 0 {\n            unsafe {\n                *buf.offset(0) = 0;\n            }\n        }\n        22\n    } else {\n        let length: size_t = unsafe { strlen(result) };\n        if length < bufsize {\n            unsafe {\n                memcpy(\n                    buf as *mut libc::c_void,\n                    result as *const libc::c_void,\n                    length.wrapping_add(1),\n                );\n            }\n            0\n        } else {\n            if bufsize > 0 {\n                unsafe {\n                    memcpy(\n                        buf as *mut libc::c_void,\n                        result as *const libc::c_void,\n                        bufsize.wrapping_sub(1),\n                    );\n                    *buf.offset(bufsize.wrapping_sub(1) as isize) = 0;\n                }\n            }\n            34\n        }\n    }\n}",
+    "pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {\n    if !fp.is_null() {\n        unsafe {\n            fdadvise(\n                fileno(fp),\n                0,\n                0,\n                advice,\n            );\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

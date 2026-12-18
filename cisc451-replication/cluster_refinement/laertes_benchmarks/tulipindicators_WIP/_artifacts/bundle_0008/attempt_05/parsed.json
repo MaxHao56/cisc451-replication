@@ -1,0 +1,21 @@
+{
+  "bundle": 8,
+  "attempt": 5,
+  "timestamp": "2026-03-06T06:18:21.784595",
+  "imports_block": "",
+  "spans": [
+    "indicators/rsi.rs:35:1: 108:2 (#0)",
+    "indicators/div.rs:46:1: 49:2 (#0)",
+    "indicators/div.rs:25:1: 44:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_rsi(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let input = *inputs.offset(0);\n    let period = *options.offset(0) as i32;\n    let output = *outputs.offset(0);\n    let per = 1.0f64 / period as f64;\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_rsi_start(options) as i32 {\n        return 0;\n    }\n\n    let mut smooth_up = 0.0f64;\n    let mut smooth_down = 0.0f64;\n\n    for i in 1..=period {\n        let upward = if *input.offset(i as isize) > *input.offset((i - 1) as isize) {\n            *input.offset(i as isize) - *input.offset((i - 1) as isize)\n        } else {\n            0.0f64\n        };\n        let downward = if *input.offset(i as isize) < *input.offset((i - 1) as isize) {\n            *input.offset((i - 1) as isize) - *input.offset(i as isize)\n        } else {\n            0.0f64\n        };\n        smooth_up += upward;\n        smooth_down += downward;\n    }\n\n    smooth_up /= period as f64;\n    smooth_down /= period as f64;\n\n    *output.offset(0) = 100.0f64 * (smooth_up / (smooth_up + smooth_down));\n\n    for i in period + 1..size {\n        let upward = if *input.offset(i as isize) > *input.offset((i - 1) as isize) {\n            *input.offset(i as isize) - *input.offset((i - 1) as isize)\n        } else {\n            0.0f64\n        };\n        let downward = if *input.offset(i as isize) < *input.offset((i - 1) as isize) {\n            *input.offset((i - 1) as isize) - *input.offset(i as isize)\n        } else {\n            0.0f64\n        };\n        smooth_up = (upward - smooth_up) * per + smooth_up;\n        smooth_down = (downward - smooth_down) * per + smooth_down;\n        *output.offset((i - ti_rsi_start(options) as i32) as isize) = 100.0f64 * (smooth_up / (smooth_up + smooth_down));\n    }\n\n    if (output.offset_from(*outputs.offset(0)) as i64) != (size - ti_rsi_start(options) as i32) as i64 {\n        __assert_rtn(\n            b\"ti_rsi\\x00\".as_ptr() as *const i8,\n            b\"indicators/rsi.c\\x00\".as_ptr() as *const i8,\n            66,\n            b\"output - outputs[0] == size - ti_rsi_start(options)\\x00\".as_ptr() as *const i8,\n        );\n    }\n\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_div_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_div(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let in1 = *inputs.offset(0);\n    let in2 = *inputs.offset(1);\n    let output = *outputs.offset(0);\n\n    for i in 0..size {\n        *output.offset(i as isize) = *in1.offset(i as isize) / *in2.offset(i as isize);\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

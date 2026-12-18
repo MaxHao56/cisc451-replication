@@ -1,0 +1,73 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_psar_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:6931:45
+     |
+6931 |   ...                   Some(ti_psar_start as
+     |  ____________________________^
+6932 | | ...                            unsafe extern "C" fn(_:
+6933 | | ...                                                     *const std::os::raw::c_double)
+6934 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut [f64]]) -> i32 {ti_psar}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:6936:45
+     |
+6936 |   ...                   Some(ti_psar as
+     |  ____________________________^
+6937 | | ...                            unsafe extern "C" fn(_:
+6938 | | ...                                                     std::os::raw::c_int,
+6939 | | ...                                                 _:
+...    |
+6944 | | ...                                                     *const *mut std::os::raw::c_double)
+6945 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut [f64]]) -> i32 {ti_qstick}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:7135:45
+     |
+7135 |   ...                   Some(ti_qstick as
+     |  ____________________________^
+7136 | | ...                            unsafe extern "C" fn(_:
+7137 | | ...                                                     std::os::raw::c_int,
+7138 | | ...                                                 _:
+...    |
+7143 | | ...                                                     *const *mut std::os::raw::c_double)
+7144 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/qstick.rs:51:32
+   |
+51 |     if size <= ti_qstick_start(options) {
+   |                --------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/qstick.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_qstick_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+  --> indicators/qstick.rs:70:33
+   |
+70 |         (size - ti_qstick_start(options)) as usize,
+   |                 --------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/qstick.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_qstick_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

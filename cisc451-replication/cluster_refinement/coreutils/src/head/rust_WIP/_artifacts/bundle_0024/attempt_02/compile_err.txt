@@ -1,0 +1,26 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0428]: the name `umax` is defined multiple times
+   --> src/xstrtoumax.rs:317:1
+    |
+39  | type umax = u64;
+    | ---------------- previous definition of the type `umax` here
+...
+317 | type umax = u64;
+    | ^^^^^^^^^^^^^^^^ `umax` redefined here
+    |
+    = note: `umax` must be defined only once in the type namespace of this module
+
+error[E0428]: the name `umax` is defined multiple times
+   --> src/xstrtoumax.rs:332:1
+    |
+39  | type umax = u64;
+    | ---------------- previous definition of the type `umax` here
+...
+332 | type umax = u64;
+    | ^^^^^^^^^^^^^^^^ `umax` redefined here
+    |
+    = note: `umax` must be defined only once in the type namespace of this module
+
+For more information about this error, try `rustc --explain E0428`.
+error: could not compile `rust` due to 2 previous errors
+

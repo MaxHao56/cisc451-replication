@@ -1,0 +1,91 @@
+<FUNC 1>
+pub fn genann_write(ann: &genann, mut out: *mut FILE) {
+    unsafe {
+        fprintf(
+            out,
+            b"%d %d %d %d\x00" as *const u8 as *const std::os::raw::c_char,
+            ann.inputs,
+            ann.hidden_layers,
+            ann.hidden,
+            ann.outputs,
+        );
+        for i in 0..ann.total_weights {
+            fprintf(
+                out,
+                b" %.20e\x00" as *const u8 as *const std::os::raw::c_char,
+                *ann.weight.offset(i as isize),
+            );
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn main_0(argc: i32, argv: *mut *mut std::os::raw::c_char) -> i32 {
+    unsafe {
+        printf(b"GENANN example 1.\n\x00" as *const u8 as *const std::os::raw::c_char);
+        printf(
+            b"Train a small ANN to the XOR function using backpropagation.\n\x00" as *const u8
+                as *const std::os::raw::c_char,
+        );
+
+        let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];
+        let output: [f64; 4] = [0.0, 1.0, 1.0, 0.0];
+
+        let ann: *mut genann =
+            genann_init(2, 1, 2, 1);
+
+        for _ in 0..300 {
+            genann_train(ann, input[0].as_ptr(), output.as_ptr().offset(0), 3.0);
+            genann_train(ann, input[1].as_ptr(), output.as_ptr().offset(1), 3.0);
+            genann_train(ann, input[2].as_ptr(), output.as_ptr().offset(2), 3.0);
+            genann_train(ann, input[3].as_ptr(), output.as_ptr().offset(3), 3.0);
+        }
+
+        printf(
+            b"Output for [%1.f, %1.f] is %1.f.\n\x00" as *const u8 as *const std::os::raw::c_char,
+            input[0][0],
+            input[0][1],
+            *genann_run(ann, input[0].as_ptr()),
+        );
+        printf(
+            b"Output for [%1.f, %1.f] is %1.f.\n\x00" as *const u8 as *const std::os::raw::c_char,
+            input[1][0],
+            input[1][1],
+            *genann_run(ann, input[1].as_ptr()),
+        );
+        printf(
+            b"Output for [%1.f, %1.f] is %1.f.\n\x00" as *const u8 as *const std::os::raw::c_char,
+            input[2][0],
+            input[2][1],
+            *genann_run(ann, input[2].as_ptr()),
+        );
+        printf(
+            b"Output for [%1.f, %1.f] is %1.f.\n\x00" as *const u8 as *const std::os::raw::c_char,
+            input[3][0],
+            input[3][1],
+            *genann_run(ann, input[3].as_ptr()),
+        );
+
+        genann_free(ann);
+        0
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() {
+    let mut args: Vec<*mut std::os::raw::c_char> = Vec::new();
+    for arg in ::std::env::args() {
+        args.push(::std::ffi::CString::new(arg).expect("Failed to convert argument into CString.").into_raw());
+    };
+    args.push(::std::ptr::null_mut());
+    let exit_code = unsafe {
+        let ann = genann_init(2, 1, 2, 1);
+        main_0((args.len() - 1) as std::os::raw::c_int,
+                                    args.as_mut_ptr() as
+                                        *mut *mut std::os::raw::c_char)
+    };
+    std::process::exit(exit_code);
+}
+</FUNC 3>

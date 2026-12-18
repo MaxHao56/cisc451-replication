@@ -1,0 +1,14 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0384]: cannot assign to immutable argument `f`
+   --> src/freopen_safer.rs:133:13
+    |
+79  |     f: *mut FILE,
+    |     - help: consider making this binding mutable: `mut f`
+...
+133 |             f = result;
+    |             ^^^^^^^^^^ cannot assign to immutable argument
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rust` due to previous error
+

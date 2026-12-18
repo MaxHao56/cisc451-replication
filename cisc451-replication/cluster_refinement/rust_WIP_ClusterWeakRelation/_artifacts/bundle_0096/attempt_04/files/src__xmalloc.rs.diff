@@ -1,0 +1,13 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -72,8 +72,8 @@
+ #[cold]
+ #[inline]
+ unsafe extern "C" fn _gl_alloc_nomem() -> *mut libc::c_void {
+-    *__errno_location() = 12 as libc::c_int;
+-    return 0 as *mut libc::c_void;
++    *__errno_location() = libc::ENOMEM;
++    std::ptr::null_mut()
+ }
+ #[inline]
+ pub unsafe fn imalloc(s: idx_t) -> *mut libc::c_void {

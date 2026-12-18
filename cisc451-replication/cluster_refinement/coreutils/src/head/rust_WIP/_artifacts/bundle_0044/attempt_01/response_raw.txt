@@ -1,0 +1,126 @@
+<FUNC 1>
+#[no_mangle]
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut i64,
+    n_incr_min: i64,
+    n_max: isize,
+    s: i64,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n: i64;
+    let (fresh2, fresh3) = n0.overflowing_add(n0 >> 1);
+    n = fresh2;
+    if fresh3 {
+        n = i64::MAX;
+    }
+    if 0 <= n_max && n_max < n as isize {
+        n = n_max as i64;
+    }
+
+    let mut nbytes: i64;
+    let adjusted_nbytes: i64 = if (i64::MIN < -1 && (n - 1) < 0 && (s - 1) < 0 && (s < 0 && n < 0 && ((i64::MIN + s) - 1) < 0 && n < i64::MIN / s)
+        || (s < 0 && n >= 0 && (i64::MIN + s) - 1 < 0 && s == i64::MIN && (n - 1) < 0 && (0 / s < n))
+        || (s >= 0 && n < 0 && (i64::MIN + n) - 1 < 0 && n == i64::MIN && (s - 1) < 0 && (0 / n < s))
+        || (s >= 0 && n >= 0 && i64::MIN / s < n))
+    {
+        let (fresh8, _fresh9) = n.overflowing_mul(s);
+        nbytes = fresh8;
+        1
+    } else {
+        let (fresh10, fresh11) = n.overflowing_mul(s);
+        nbytes = fresh10;
+        fresh11 as i32
+    } != 0
+    {
+        if (i64::MAX as u64) < u64::MAX {
+            i64::MAX as u64
+        } else {
+            u64::MAX
+        }
+    } else {
+        (if nbytes < DEFAULT_MXFAST_0 as i64 {
+            DEFAULT_MXFAST_0
+        } else {
+            0
+        }) as u64
+    } as i64;
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min
+        && {
+            let (fresh12, fresh13) = n0.overflowing_add(n_incr_min);
+            n = fresh12;
+            fresh13 as i32 != 0
+                || 0 <= n_max && n_max < n as isize
+                || (i64::MIN < -1 && (n - 1) < 0 && (s - 1) < 0 && (s < 0 && n < 0 && ((i64::MIN + s) - 1) < 0 && n < i64::MIN / s)
+                    || (s < 0 && n >= 0 && (i64::MIN + s) - 1 < 0 && s == i64::MIN && (n - 1) < 0 && (0 / s < n))
+                    || (s >= 0 && n < 0 && (i64::MIN + n) - 1 < 0 && n == i64::MIN && (s - 1) < 0 && (0 / n < s))
+                    || (s >= 0 && n >= 0 && i64::MIN / s < n))
+        }
+    {
+        xalloc_die();
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub fn rpl_fclose(fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+
+    fd = unsafe { fileno(fp) };
+
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+
+    if unsafe { __freading(fp) == 0 }
+        || unsafe { lseek(fileno(fp), 0, 1) } == -1
+        && rpl_fflush(fp) != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+
+    result = unsafe { fclose(fp) };
+
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+
+    result
+}
+</FUNC 2>
+
+<FUNC 3>
+#[no_mangle]
+pub fn close_stream(stream: *mut FILE) -> libc::c_int {
+    let some_pending: bool = unsafe { __fpending(stream) != 0 };
+    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };
+    let fclose_fail: bool = rpl_fclose(stream) != 0;
+
+    if prev_fail || (fclose_fail && (some_pending || unsafe { *__errno_location() != 9 })) {
+        if !fclose_fail {
+            unsafe { *__errno_location() = 0 };
+        }
+        return -1;
+    }
+
+    0
+}
+</FUNC 3>

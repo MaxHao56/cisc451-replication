@@ -1,0 +1,81 @@
+<FUNC 1>
+pub fn ti_sqrt(
+    size: i32,
+    inputs: &[&[f64]],
+    _options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let in1 = inputs[0];
+    let output = outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = sqrt(in1[i as usize]);
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_stddev(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let input = inputs[0];
+    let period = options[0] as i32;
+    let output = outputs[0];
+
+    let scale = 1.0 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_stddev_start(options) {
+        return 0;
+    }
+
+    let mut sum = 0.0;
+    let mut sum2 = 0.0;
+
+    for i in 0..period {
+        sum += input[i as usize];
+        sum2 += input[i as usize] * input[i as usize];
+    }
+
+    let mut s2s2 = sum2 * scale - sum * scale * (sum * scale);
+    if s2s2 > 0.0 {
+        s2s2 = sqrt(s2s2);
+    }
+
+    output[0] = s2s2;
+
+    for i in period..size {
+        sum += input[i as usize];
+        sum2 += input[i as usize] * input[i as usize];
+        sum -= input[(i - period) as usize];
+        sum2 -= input[(i - period) as usize] * input[(i - period) as usize];
+
+        let mut s2s2_0 = sum2 * scale - sum * scale * (sum * scale);
+        if s2s2_0 > 0.0 {
+            s2s2_0 = sqrt(s2s2_0);
+        }
+
+        output[(i - period + 1) as usize] = s2s2_0;
+    }
+
+    assert_eq!(
+        output.len() as i32,
+        (size - ti_stddev_start(options))
+    );
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_sqrt_start(_options: &[f64]) -> i32 {
+    0
+}
+</FUNC 3>

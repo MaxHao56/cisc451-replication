@@ -1,0 +1,17 @@
+{
+  "bundle": 265,
+  "attempt": 2,
+  "timestamp": "2026-01-17T05:48:56.983524",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1118:1: 1179:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn xwrite_stdout(\n    mut buffer: *const libc::c_char,\n    mut n_bytes: size_t,\n) {\n    if n_bytes > 0\n        && fwrite_unlocked(\n            buffer as *const libc::c_void,\n            1 as libc::c_int as size_t,\n            n_bytes,\n            stdout,\n        ) < n_bytes\n    {\n        clearerr_unlocked(stdout);\n        if 0 != 0 {\n            error(\n                1 as libc::c_int,\n                *__errno_location(),\n                gettext(b\"error writing %s\\0\" as *const u8 as *const libc::c_char),\n                quotearg_style(\n                    shell_escape_always_quoting_style,\n                    b\"standard output\\0\" as *const u8 as *const libc::c_char,\n                ),\n            );\n            if 1 as libc::c_int != 0 as libc::c_int {\n                unreachable!();\n            }\n        } else {\n            let __errstatus: libc::c_int = 1 as libc::c_int;\n            error(\n                __errstatus,\n                *__errno_location(),\n                gettext(b\"error writing %s\\0\" as *const u8 as *const libc::c_char),\n                quotearg_style(\n                    shell_escape_always_quoting_style,\n                    b\"standard output\\0\" as *const u8 as *const libc::c_char,\n                ),\n            );\n            if __errstatus != 0 as libc::c_int {\n                unreachable!();\n            }\n\n            let __errstatus: libc::c_int = 1 as libc::c_int;\n            error(\n                __errstatus,\n                *__errno_location(),\n                gettext(b\"error writing %s\\0\" as *const u8 as *const libc::c_char),\n                quotearg_style(\n                    shell_escape_always_quoting_style,\n                    b\"standard output\\0\" as *const u8 as *const libc::c_char,\n                ),\n            );\n            if __errstatus != 0 as libc::c_int {\n                unreachable!();\n            }\n        };\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

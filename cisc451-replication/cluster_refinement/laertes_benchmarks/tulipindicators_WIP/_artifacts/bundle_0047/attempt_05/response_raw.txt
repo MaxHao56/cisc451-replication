@@ -1,0 +1,221 @@
+```rust
+<FUNC 1>
+pub fn ti_stddev_start(options: &[f64]) -> i32 {
+    options[0] as i32 - 1
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::ffi::{CStr, CString};
+
+pub fn test_ind_name(fp: *mut FILE, name: &str, count: i32) {
+    /*Find indicator from name.*/
+    let c_name = CString::new(name).unwrap();
+    let info = ti_find_indicator(c_name.as_ptr());
+    let info = if !info.is_null() {
+        Some(unsafe { &*info })
+    } else {
+        None
+    };
+
+    let info = match info {
+        Some(info) => info,
+        None => {
+            unsafe {
+                printf(b"Couldn\'t find indicator %s\n\x00" as *const u8 as *const i8, c_name.as_ptr());
+            }
+            unsafe { ltests += 1 };
+            if 0 == 0 {
+                unsafe { lfails += 1 };
+                unsafe {
+                    printf(b"%s:%d error \n\x00" as *const u8 as *const i8,
+                           b"smoke.c\x00" as *const u8 as *const i8,
+                           99);
+                }
+            }
+            return;
+        }
+    };
+
+    let ind_num: i32 = {
+        let ti_indicators_ptr = unsafe { ti_indicators.as_mut_ptr() };
+        let info_ptr = info as *const ti_indicator_info;
+        let offset = unsafe { info_ptr.offset_from(ti_indicators_ptr) };
+        offset as i32
+    };
+
+    if count != 0 {
+        unsafe { tested[ind_num as usize] = 1 };
+    }
+
+    let mut options: [f64; 10] = [0.0; 10];
+    let mut o: *mut f64 = options.as_mut_ptr();
+    let mut s: *const i8 = std::ptr::null();
+
+    loop {
+        unsafe {
+            s = strtok(std::ptr::null_mut(),
+                       b" \n\r\x00" as *const u8 as *const i8);
+        }
+        if s.is_null() {
+            break;
+        }
+        unsafe {
+            *o = atof(s);
+            o = o.offset(1);
+        }
+    }
+
+    unsafe { ltests += 1 };
+    let offset = unsafe { o.offset_from(options.as_mut_ptr()) as i32 };
+    if offset != info.options {
+        unsafe { lfails += 1 };
+        unsafe {
+            printf(b"%s:%d (%d != %d)\n\x00" as *const u8 as *const i8,
+                   b"smoke.c\x00" as *const u8 as *const i8,
+                   117,
+                   offset, info.options);
+        }
+    }
+
+    let mut i: i32 = 0;
+    let mut inputs: [*mut f64; 10] = [std::ptr::null_mut(); 10];
+    let mut answers: [*mut f64; 10] = [std::ptr::null_mut(); 10];
+    let mut outputs: [*mut f64; 10] = [std::ptr::null_mut(); 10];
+    let mut input_size: i32 = 0;
+
+    i = 0;
+    while i < info.inputs {
+        inputs[i as usize] = unsafe {
+            malloc((std::mem::size_of::<f64>() as u64).wrapping_mul(512 as u64)) as *mut f64
+        };
+        input_size = get_array(fp, inputs[i as usize]);
+        i += 1;
+    }
+
+    let mut answer_size: i32 = 0;
+    i = 0;
+    while i < info.outputs {
+        answers[i as usize] = unsafe {
+            malloc((std::mem::size_of::<f64>() as u64).wrapping_mul(512 as u64)) as *mut f64
+        };
+        outputs[i as usize] = unsafe {
+            malloc((std::mem::size_of::<f64>() as u64).wrapping_mul(512 as u64)) as *mut f64
+        };
+        answer_size = get_array(fp, answers[i as usize]);
+        i += 1;
+    }
+
+    let ret: i32 = (info.indicator.expect("non-null function pointer"))(
+        input_size,
+        inputs.as_ptr() as *const *const f64,
+        options.as_mut_ptr(),
+        outputs.as_mut_ptr(),
+    );
+
+    unsafe { ltests += 1 };
+    if ret != 0 {
+        unsafe { lfails += 1 };
+        unsafe {
+            printf(b"%s:%d error \n\x00" as *const u8 as *const i8,
+                   b"smoke.c\x00" as *const u8 as *const i8,
+                   139);
+        }
+    }
+
+    let mut output_size: i32 =
+        input_size - (info.start.expect("non-null function pointer"))(options.as_mut_ptr());
+    if output_size < 0 {
+        output_size = 0;
+    }
+
+    i = 0;
+    while i < info.outputs {
+        compare_arrays(answers[i as usize], outputs[i as usize], answer_size, output_size);
+        i += 1;
+    }
+
+    i = 0;
+    while i < info.inputs {
+        unsafe { free(inputs[i as usize] as *mut std::ffi::c_void) };
+        i += 1;
+    }
+
+    i = 0;
+    while i < info.outputs {
+        unsafe { free(answers[i as usize] as *mut std::ffi::c_void) };
+        i += 1;
+    }
+
+    i = 0;
+    while i < info.outputs {
+        unsafe { free(outputs[i as usize] as *mut std::ffi::c_void) };
+        i += 1;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+use std::ffi::{CStr, CString};
+
+pub fn test(fname: &str, count: i32) {
+    /*Read in test values from external file.*/
+    let c_fname = CString::new(fname).unwrap();
+    unsafe { printf(b"%s:\n\x00" as *const u8 as *const i8, c_fname.as_ptr()) };
+
+    let fp: *mut FILE = unsafe { fopen(c_fname.as_ptr(), b"r\x00" as *const u8 as *const i8) };
+    if fp.is_null() {
+        unsafe { ltests += 1 };
+        if 0 == 0 {
+            unsafe { lfails += 1 };
+            unsafe {
+                printf(b"%s:%d error \n\x00" as *const u8 as *const i8,
+                       b"smoke.c\x00" as *const u8 as *const i8,
+                       159);
+            }
+        }
+        return;
+    }
+
+    let mut line: *mut i8 = std::ptr::null_mut();
+    loop {
+        line = next_line(fp);
+        if line.is_null() {
+            break;
+        }
+
+        /*Looking for function name.*/
+        if unsafe { *line.offset(0) as i32 } < 'a' as i32 ||
+           unsafe { *line.offset(0) as i32 } > 'z' as i32 {
+            unsafe { ltests += 1 };
+            if 0 == 0 {
+                unsafe { lfails += 1 };
+                unsafe {
+                    printf(b"%s:%d error \n\x00" as *const u8 as *const i8,
+                           b"smoke.c\x00" as *const u8 as *const i8,
+                           169);
+                }
+            }
+        } else {
+            /*Found function*/
+            let name: *mut i8 = unsafe { strtok(line, b" \n\r\x00" as *const u8 as *const i8) };
+            let ts: i32 = unsafe { ltests };
+            let fs: i32 = unsafe { lfails };
+            let start: clock_t = unsafe { clock() };
+            unsafe { printf(b"\t%-16s\x00" as *const u8 as *const i8, name) };
+            let name_str = unsafe { CStr::from_ptr(name).to_str().unwrap() };
+            test_ind_name(fp, name_str, count);
+            unsafe {
+                printf(
+                    b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as *const i8,
+                    ltests - ts - (lfails - fs),
+                    lfails - fs,
+                    clock().wrapping_sub(start).wrapping_mul(1000).wrapping_div(1000000) as i32,
+                );
+            }
+        }
+    }
+    unsafe { fclose(fp) };
+}
+</FUNC 3>
+```

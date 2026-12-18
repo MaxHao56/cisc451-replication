@@ -1,0 +1,83 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_sum(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let input = unsafe { *inputs.offset(0) };
+    let period = unsafe { *options.offset(0) as i32 };
+    let output = unsafe { *outputs.offset(0) };
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_sum_start(options) {
+        return 0;
+    }
+
+    let mut sum = 0.0;
+    for i in 0..period {
+        sum += unsafe { *input.offset(i as isize) };
+    }
+
+    unsafe {
+        *output = sum;
+    }
+
+    let mut output_ptr = unsafe { output.offset(1) };
+
+    for i in period..size {
+        unsafe {
+            sum += *input.offset(i as isize);
+            sum -= *input.offset((i - period) as isize);
+            *output_ptr = sum;
+            output_ptr = output_ptr.offset(1);
+        }
+    }
+
+    let outputs_start = unsafe { *outputs.offset(0) };
+    let diff = unsafe { output_ptr.offset_from(outputs_start) };
+
+    if diff != (size - ti_sum_start(options)) as isize {
+        unsafe {
+            __assert_rtn(
+                (b"ti_sum\x00").as_ptr() as *const i8,
+                b"indicators/sum.c\x00" as *const u8 as *const i8,
+                56,
+                b"output - outputs[0] == size - ti_sum_start(options)\x00" as *const u8
+                    as *const i8,
+            );
+        }
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_torad_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn ti_torad(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let in1 = unsafe { *inputs.offset(0) };
+    let output = unsafe { *outputs.offset(0) };
+
+    for i in 0..size {
+        unsafe {
+            *output.offset(i as isize) =
+                *in1.offset(i as isize) * (std::f64::consts::PI / 180.0);
+        }
+    }
+
+    0
+}
+</FUNC 3>

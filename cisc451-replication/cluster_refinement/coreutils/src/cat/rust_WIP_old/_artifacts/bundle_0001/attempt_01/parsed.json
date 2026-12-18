@@ -1,0 +1,17 @@
+{
+  "bundle": 1,
+  "attempt": 1,
+  "timestamp": "2026-01-28T04:53:16.244980",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1199:1: 1225:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_buffer(\n    buffer: *mut libc::c_char,\n    buffersize: size_t,\n    arg: *const libc::c_char,\n    argsize: size_t,\n    o: *const quoting_options,\n) -> size_t {\n    let p: *const quoting_options = if !o.is_null() {\n        o\n    } else {\n        &default_quoting_options\n    };\n    let e: libc::c_int = unsafe { *__errno_location() };\n    let r: size_t = unsafe {\n        quotearg_buffer_restyled(\n            buffer,\n            buffersize,\n            arg,\n            argsize,\n            (*p).style,\n            (*p).flags,\n            ((*p).quote_these_too).as_ptr(),\n            (*p).left_quote,\n            (*p).right_quote,\n        )\n    };\n    unsafe { *__errno_location() = e };\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

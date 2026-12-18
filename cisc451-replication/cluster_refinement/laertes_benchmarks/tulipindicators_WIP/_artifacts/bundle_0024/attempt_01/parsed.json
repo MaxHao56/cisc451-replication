@@ -1,0 +1,21 @@
+{
+  "bundle": 24,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:25:21.886480",
+  "imports_block": "",
+  "spans": [
+    "indicators/round.rs:47:1: 50:2 (#0)",
+    "indicators/nvi.rs:30:1: 33:2 (#0)",
+    "indicators/round.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_round_start(options: &[f64]) -> i32 {\n    0\n}",
+    "pub fn ti_nvi_start(options: &[f64]) -> i32 {\n    0\n}",
+    "pub fn ti_round(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut f64]) -> i32 {\n    let in1 = inputs[0];\n    let output = outputs[0];\n\n    for i in 0..size {\n        output[i as usize] = floor(in1[i as usize] + 0.5f64);\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

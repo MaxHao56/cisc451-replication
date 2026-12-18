@@ -1,0 +1,19 @@
+{
+  "bundle": 34,
+  "attempt": 3,
+  "timestamp": "2026-01-12T17:01:16.025147",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:103:1: 108:2 (#0)",
+    "src/root_dev_ino.rs:51:1: 76:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn c_isspace(c: libc::c_int) -> bool {\n    match c {\n        32 | 9 | 10 | 11 | 12 | 13 => true,\n        _ => false,\n    }\n}",
+    "pub unsafe extern \"C\" fn get_root_dev_ino(root_d_i: *mut dev_ino) -> *mut dev_ino {\n    let mut statbuf: stat = std::mem::zeroed();\n    if lstat(b\"/\\0\".as_ptr() as *const libc::c_char, &mut statbuf) != 0 {\n        return std::ptr::null_mut();\n    }\n    (*root_d_i).st_ino = statbuf.st_ino;\n    (*root_d_i).st_dev = statbuf.st_dev;\n    root_d_i\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

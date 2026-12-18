@@ -1,0 +1,40 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_adx_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:1188:45
+     |
+1188 |   ...                   Some(ti_adx_start as
+     |  ____________________________^
+1189 | | ...                            unsafe extern "C" fn(_:
+1190 | | ...                                                     *const std::os::raw::c_double)
+1191 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_adx}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:1193:45
+     |
+1193 |   ...                   Some(ti_adx as
+     |  ____________________________^
+1194 | | ...                            unsafe extern "C" fn(_:
+1195 | | ...                                                     std::os::raw::c_int,
+1196 | | ...                                                 _:
+...    |
+1201 | | ...                                                     *const *mut std::os::raw::c_double)
+1202 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_md}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:5847:45
+     |
+5847 |   ...                   Some(ti_md as
+     |  ____________________________^
+5848 | | ...                            unsafe extern "C" fn(_:
+5849 | | ...                                                     std::os::raw::c_int,
+5850 | | ...                                                 _:
+...    |
+5855 | | ...                                                     *const *mut std::os::raw::c_double)
+5856 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

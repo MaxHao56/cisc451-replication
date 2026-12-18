@@ -1,0 +1,70 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn ti_decay(mut size: std::os::raw::c_int,
+                                  mut inputs: *const *const std::os::raw::c_double,
+                                  mut options: *const std::os::raw::c_double,
+                                  mut outputs: *const *mut std::os::raw::c_double)
+ -> std::os::raw::c_int {
+    let mut input: *const std::os::raw::c_double =
+        *inputs.offset(0 as std::os::raw::c_int as isize);
+    let mut output: *mut std::os::raw::c_double =
+        *outputs.offset(0 as std::os::raw::c_int as isize);
+    let period: std::os::raw::c_int =
+        *options.offset(0 as std::os::raw::c_int as isize) as std::os::raw::c_int;
+    let scale: std::os::raw::c_double = 1.0f64 / period as std::os::raw::c_double;
+    let fresh0 = output;
+    output = output.offset(1);
+    *fresh0 = *input.offset(0 as std::os::raw::c_int as isize);
+    let mut i: std::os::raw::c_int = 0;
+    i = 1 as std::os::raw::c_int;
+    while i < size {
+        let mut d: std::os::raw::c_double =
+            *output.offset(-(1 as std::os::raw::c_int) as isize) - scale;
+        let fresh1 = output;
+        output = output.offset(1);
+        *fresh1 =
+            if *input.offset(i as isize) > d {
+                *input.offset(i as isize)
+            } else { d };
+        i += 1
+    }
+    return 0 as std::os::raw::c_int;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_atan_start(mut options: *const std::os::raw::c_double)
+ -> std::os::raw::c_int {
+    return 0 as std::os::raw::c_int;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn ti_atan(mut size: std::os::raw::c_int,
+                                 mut inputs: *const *const std::os::raw::c_double,
+                                 mut options: *const std::os::raw::c_double,
+                                 mut outputs: *const *mut std::os::raw::c_double)
+ -> std::os::raw::c_int {
+    let mut in1: *const std::os::raw::c_double =
+        *inputs.offset(0 as std::os::raw::c_int as isize);
+    let mut output: *mut std::os::raw::c_double =
+        *outputs.offset(0 as std::os::raw::c_int as isize);
+    let mut i: std::os::raw::c_int = 0;
+    i = 0 as std::os::raw::c_int;
+    while i < size {
+        *output.offset(i as isize) = atan(*in1.offset(i as isize));
+        i += 1
+    }
+    return 0 as std::os::raw::c_int;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

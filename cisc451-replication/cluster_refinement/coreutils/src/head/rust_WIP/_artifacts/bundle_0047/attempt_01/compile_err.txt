@@ -1,0 +1,89 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0061]: this function takes 5 arguments but 6 arguments were supplied
+   --> src/version_etc.rs:264:5
+    |
+264 |     version_etc_arn(stream, command_name, package, version, authors, n_authors);
+    |     ^^^^^^^^^^^^^^^         ------------  -------  -------  -------  --------- argument of type `u64` unexpected
+    |                             |             |        |        |
+    |                             |             |        |        expected `&[&str]`, found *-ptr
+    |                             |             |        expected `&str`, found *-ptr
+    |                             |             expected `&str`, found *-ptr
+    |                             expected enum `Option`, found *-ptr
+    |
+    = note:     expected enum `Option<&str>`
+            found raw pointer `*const i8`
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+    = note: expected reference `&[&str]`
+             found raw pointer `*const *const i8`
+note: function defined here
+   --> src/version_etc.rs:65:4
+    |
+65  | fn version_etc_arn(
+    |    ^^^^^^^^^^^^^^^
+66  |     stream: *mut FILE,
+    |     -----------------
+67  |     command_name: Option<&str>,
+    |     --------------------------
+68  |     package: &str,
+    |     -------------
+69  |     version: &str,
+    |     -------------
+70  |     authors: &[&str],
+    |     ----------------
+help: remove the extra argument
+    |
+264 |     version_etc_arn(stream, /* Option<&str> */, /* &str */, /* &str */, /* &[&str] */);
+    |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0061]: this function takes 5 arguments but 6 arguments were supplied
+   --> src/version_etc.rs:289:9
+    |
+289 |         version_etc_arn(
+    |         ^^^^^^^^^^^^^^^
+290 |             stream,
+291 |             command_name,
+    |             ------------ expected enum `Option`, found *-ptr
+292 |             package,
+    |             ------- expected `&str`, found *-ptr
+293 |             version,
+    |             ------- expected `&str`, found *-ptr
+294 |             authtab.as_mut_ptr(),
+    |             -------------------- expected `&[&str]`, found *-ptr
+295 |             n_authors as u64,
+    |             ---------------- argument of type `u64` unexpected
+    |
+    = note:     expected enum `Option<&str>`
+            found raw pointer `*const i8`
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+    = note: expected reference `&[&str]`
+             found raw pointer `*mut *const i8`
+note: function defined here
+   --> src/version_etc.rs:65:4
+    |
+65  | fn version_etc_arn(
+    |    ^^^^^^^^^^^^^^^
+66  |     stream: *mut FILE,
+    |     -----------------
+67  |     command_name: Option<&str>,
+    |     --------------------------
+68  |     package: &str,
+    |     -------------
+69  |     version: &str,
+    |     -------------
+70  |     authors: &[&str],
+    |     ----------------
+help: remove the extra argument
+    |
+289 |         version_etc_arn(stream, /* Option<&str> */, /* &str */, /* &str */, /* &[&str] */);
+    |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `rust` due to 2 previous errors
+

@@ -1,0 +1,84 @@
+<FUNC 1>
+use std::os::raw::{c_char, c_void};
+
+fn strclone(s: *const c_char) -> *mut c_char {
+    let len = unsafe { strlen(s).wrapping_add(1) };
+    let ns = unsafe { malloc(len) as *mut c_char };
+    if ns.is_null() {
+        std::ptr::null_mut()
+    } else {
+        unsafe {
+            memcpy(ns as *mut c_void, s as *const c_void, len);
+        }
+        ns
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::os::raw::{c_char, c_void, c_ulong};
+use std::convert::TryInto;
+
+fn hm_put(hm: *mut hashmap_t, key: *const c_char, value: *mut c_void) {
+    unsafe {
+        let cell = (*hm).cell.as_mut_ptr().offset((hm_hash(key) & 0xff) as isize);
+        let mut i: usize = 0;
+        while i < (*cell).c.try_into().unwrap() {
+            if strcmp(key, (*(*cell).e.offset(i as isize)).k) == 0 {
+                (*(*cell).e.offset(i as isize)).v = value;
+                return;
+            }
+            i = i.wrapping_add(1);
+        }
+        (*cell).e = realloc(
+            (*cell).e as *mut c_void,
+            ((std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1))).try_into().unwrap() as c_ulong,
+        ) as *mut hashentry_t;
+        (*(*cell).e.offset((*cell).c as isize)).k = strclone(key);
+        (*(*cell).e.offset((*cell).c as isize)).v = value;
+        (*cell).c = (*cell).c.wrapping_add(1);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+use std::os::raw::{c_char, c_void, c_ulong};
+use std::convert::TryInto;
+
+fn add_func(lil: lil_t, name: *const c_char) -> lil_func_t {
+    unsafe {
+        let mut cmd: lil_func_t = std::ptr::null_mut();
+        cmd = find_cmd(lil, name);
+        if !cmd.is_null() {
+            if !(*cmd).argnames.is_null() {
+                lil_free_list((*cmd).argnames);
+            }
+            lil_free_value((*cmd).code);
+            (*cmd).argnames = std::ptr::null_mut();
+            (*cmd).code = std::ptr::null_mut();
+            (*cmd).proc_0 = None;
+            return cmd;
+        }
+
+        cmd = calloc(1, (std::mem::size_of::<_lil_func_t>() as usize).try_into().unwrap() as c_ulong) as lil_func_t;
+        (*cmd).name = strclone(name);
+
+        let ncmd = realloc(
+            (*lil).cmd as *mut c_void,
+            ((std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1))).try_into().unwrap() as c_ulong,
+        ) as *mut lil_func_t;
+
+        if ncmd.is_null() {
+            free(cmd as *mut c_void);
+            return std::ptr::null_mut();
+        }
+
+        (*lil).cmd = ncmd;
+        let fresh7 = (*lil).cmds;
+        (*lil).cmds = (*lil).cmds.wrapping_add(1);
+        *ncmd.offset(fresh7 as isize) = cmd;
+        hm_put(&mut (*lil).cmdmap, name, cmd as *mut c_void);
+        return cmd;
+    }
+}
+</FUNC 3>

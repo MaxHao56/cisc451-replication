@@ -1,0 +1,19 @@
+{
+  "bundle": 71,
+  "attempt": 2,
+  "timestamp": "2026-01-18T22:22:41.910064",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:264:1: 291:2 (#0)",
+    "src/xmalloc.rs:114:1: 123:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn version_etc_va(\n    mut stream: *mut FILE,\n    mut command_name: *const libc::c_char,\n    mut package: *const libc::c_char,\n    mut version: *const libc::c_char,\n    mut authors: ::core::ffi::VaList,\n) {\n    let mut n_authors: usize = 0;\n    let mut authtab: [*const libc::c_char; 10] = [std::ptr::null(); 10];\n    n_authors = 0;\n    while n_authors < 10\n        && {\n            authtab[n_authors as usize] = authors.arg::<*const libc::c_char>();\n            !authtab[n_authors as usize].is_null()\n        }\n    {\n        n_authors = n_authors.wrapping_add(1);\n    }\n    version_etc_arn(\n        stream,\n        command_name,\n        package,\n        version,\n        authtab.as_mut_ptr(),\n        n_authors.try_into().unwrap(),\n    );\n}",
+    "pub unsafe extern \"C\" fn xrealloc(\n    mut p: *mut libc::c_void,\n    mut s: size_t,\n) -> *mut libc::c_void {\n    let r: *mut libc::c_void = realloc(p, s);\n    if r.is_null() && (p.is_null() || s != 0) {\n        xalloc_die();\n    }\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

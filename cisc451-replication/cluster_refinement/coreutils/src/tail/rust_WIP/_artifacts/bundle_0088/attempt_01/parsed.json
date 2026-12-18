@@ -1,0 +1,21 @@
+{
+  "bundle": 88,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:21:38.255196",
+  "imports_block": "",
+  "spans": [
+    "src/stat_time.rs:42:1: 47:2 (#0)",
+    "src/dirname_lgpl.rs:13:1: 51:2 (#0)",
+    "src/dirname_lgpl.rs:53:1: 75:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn stat_time_normalize(result: libc::c_int, _st: *mut stat) -> libc::c_int {\n    result\n}",
+    "fn dir_len(file: *const libc::c_char) -> size_t {\n    unsafe {\n        let mut prefix_length: size_t = 0;\n        let mut length: size_t = 0;\n\n        prefix_length = prefix_length.wrapping_add(\n            if prefix_length != 0 {\n                (0 != 0 && *file.offset(prefix_length as isize) as i32 == '/' as i32) as i32 as u64\n            } else if *file.offset(0 as isize) as i32 == '/' as i32 {\n                if 0 != 0\n                    && *file.offset(1 as isize) as i32 == '/' as i32\n                    && !(*file.offset(2 as isize) as i32 == '/' as i32)\n                {\n                    2\n                } else {\n                    1\n                }\n            } else {\n                0\n            } as u64,\n        );\n\n        length = (last_component(file)).offset_from(file) as libc::c_long as size_t;\n\n        while prefix_length < length {\n            if !(*file\n                .offset(length.wrapping_sub(1) as isize) as i32 == '/' as i32)\n            {\n                break;\n            }\n            length = length.wrapping_sub(1);\n        }\n        length\n    }\n}",
+    "fn mdir_name(file: *const libc::c_char) -> *mut libc::c_char {\n    unsafe {\n        let length: size_t = dir_len(file);\n        let append_dot: bool = length == 0\n            || 0 != 0 && length == 0\n                && *file.offset(2 as isize) as i32 != '\\0' as i32\n                && !(*file.offset(2 as isize) as i32 == '/' as i32);\n\n        let dir: *mut libc::c_char = malloc(\n            length\n                .wrapping_add(append_dot as u64)\n                .wrapping_add(1),\n        ) as *mut libc::c_char;\n\n        if dir.is_null() {\n            return 0 as *mut libc::c_char;\n        }\n\n        memcpy(dir as *mut libc::c_void, file as *const libc::c_void, length);\n\n        if append_dot {\n            *dir.offset(length as isize) = '.' as i32 as libc::c_char;\n        }\n        *dir.offset(length.wrapping_add(append_dot as u64) as isize) = '\\0' as i32 as libc::c_char;\n        dir\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

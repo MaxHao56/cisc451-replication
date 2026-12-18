@@ -1,0 +1,295 @@
+<FUNC 1>
+pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    let mut w = ann.weight;
+    let mut o = unsafe { ann.output.add(ann.inputs as usize) };
+    let mut i = ann.output;
+
+    /* Copy the inputs to the scratch area, where we also store each neuron's
+     * output, for consistency. This way the first layer isn't a special case. */
+    unsafe {
+        std::ptr::copy_nonoverlapping(
+            inputs.as_ptr(),
+            ann.output as *mut f64,
+            ann.inputs as usize,
+        );
+    }
+
+    let act = ann.activation_hidden.unwrap();
+    let acto = ann.activation_output.unwrap();
+
+    /* Figure hidden layers, if any. */
+    let mut i_offset = ann.inputs as usize;
+    let mut h = 0;
+    while h < ann.hidden_layers {
+        let mut j = 0;
+        while j < ann.hidden {
+            let sum = unsafe {
+                let bias = *w;
+                w = w.add(1);
+                let mut sum = bias * -1.0;
+                let mut k = 0;
+                while k < (if h == 0 { ann.inputs } else { ann.hidden }) as usize {
+                    sum += *w * *i.add(k);
+                    w = w.add(1);
+                    k += 1;
+                }
+                sum
+            };
+
+            unsafe {
+                *o = act(sum);
+                o = o.add(1);
+            }
+            j += 1;
+        }
+        unsafe {
+            i = i.add(i_offset);
+        }
+        i_offset = ann.hidden as usize;
+        h += 1;
+    }
+
+    let ret = o;
+
+    /* Figure output layer. */
+    let mut i_offset = if ann.hidden_layers != 0 { ann.hidden } else { ann.inputs } as usize;
+    let mut j = 0;
+    while j < ann.outputs {
+        let sum = unsafe {
+            let bias = *w;
+            w = w.add(1);
+            let mut sum = bias * -1.0;
+            let mut k = 0;
+            while k < (if ann.hidden_layers != 0 { ann.hidden } else { ann.inputs }) as usize {
+                sum += *w * *i.add(k);
+                w = w.add(1);
+                k += 1;
+            }
+            sum
+        };
+
+        unsafe {
+            *o = acto(sum);
+            o = o.add(1);
+        }
+        j += 1;
+    }
+
+    /* Sanity check that we used all weights and wrote all outputs. */
+    assert_eq!(unsafe { w.offset_from(ann.weight) }, ann.total_weights as isize);
+    assert_eq!(unsafe { o.offset_from(ann.output) }, ann.total_neurons as isize);
+
+    unsafe { std::slice::from_raw_parts(ret, ann.outputs as usize) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    /* To begin with, we must run the network forward. */
+    genann_run(ann, inputs);
+
+    /* First set the output layer deltas. */
+    let mut o = unsafe {
+        ann.output.add(ann.inputs as usize + ann.hidden as usize * ann.hidden_layers as usize)
+    }; /* First output. */
+    let mut d = unsafe {
+        ann.delta.add(ann.hidden as usize * ann.hidden_layers as usize)
+    }; /* First delta. */
+    let mut t = desired_outputs.as_ptr(); /* First desired output. */
+
+    if ann.activation_output == Some(genann_act_linear) {
+        let mut j = 0;
+        while j < ann.outputs {
+            unsafe {
+                *d = *t - *o;
+                t = t.add(1);
+                o = o.add(1);
+                d = d.add(1);
+            }
+            j += 1;
+        }
+    } else {
+        let mut j = 0;
+        while j < ann.outputs {
+            unsafe {
+                *d = (*t - *o) * *o * (1.0 - *o);
+                o = o.add(1);
+                t = t.add(1);
+                d = d.add(1);
+            }
+            j += 1;
+        }
+    }
+
+    /* Set output layer deltas. */
+    /* Set hidden layer deltas, start on last layer and work backwards. */
+    /* Note that loop is skipped in the case of hidden_layers == 0. */
+    let mut h = ann.hidden_layers as i32 - 1;
+    while h >= 0 {
+        /* Find first output and delta in this layer. */
+        let mut o_0 = unsafe {
+            ann.output.add(ann.inputs as usize + (h as usize * ann.hidden as usize))
+        };
+        let mut d_0 = unsafe { ann.delta.add(h as usize * ann.hidden as usize) };
+
+        /* Find first delta in following layer (which may be hidden or output). */
+        let dd = unsafe { ann.delta.add((h as usize + 1) * ann.hidden as usize) };
+
+        /* Find first weight in following layer (which may be hidden or output). */
+        let ww = unsafe {
+            ann.weight.add(
+                ((ann.inputs + 1) * ann.hidden) as usize
+                    + ((ann.hidden + 1) * ann.hidden * h as i32) as usize,
+            )
+        };
+
+        let mut j = 0;
+        while j < ann.hidden {
+            let mut delta = 0.0;
+            let mut k = 0;
+            while k < (if h == ann.hidden_layers as i32 - 1 {
+                ann.outputs
+            } else {
+                ann.hidden
+            }) as usize
+            {
+                let forward_delta = unsafe { *dd.add(k) };
+                let windex = k * (ann.hidden + 1) as usize + (j + 1) as usize;
+                let forward_weight = unsafe { *ww.add(windex) };
+                delta += forward_delta * forward_weight;
+                k += 1;
+            }
+            unsafe {
+                *d_0 = *o_0 * (1.0 - *o_0) * delta;
+                d_0 = d_0.add(1);
+                o_0 = o_0.add(1);
+            }
+            j += 1;
+        }
+        h -= 1;
+    }
+
+    /* Train the outputs. */
+    /* Find first output delta. */
+    let mut d_1 = unsafe { ann.delta.add(ann.hidden as usize * ann.hidden_layers as usize) }; /* First output delta. */
+    let mut w = unsafe {
+        ann.weight.add(if ann.hidden_layers != 0 {
+            ((ann.inputs + 1) * ann.hidden) as usize
+                + (ann.hidden + 1) as usize * ann.hidden as usize * (ann.hidden_layers - 1) as usize
+        } else {
+            0
+        })
+    };
+    let i = unsafe {
+        ann.output.add(if ann.hidden_layers != 0 {
+            (ann.inputs) as usize + ann.hidden as usize * (ann.hidden_layers - 1) as usize
+        } else {
+            0
+        })
+    };
+
+    let mut j = 0;
+    while j < ann.outputs {
+        let mut k = 0;
+        while k < (if ann.hidden_layers != 0 {
+            ann.hidden
+        } else {
+            ann.inputs
+        }) as usize + 1
+        {
+            unsafe {
+                if k == 0 {
+                    *w += *d_1 * learning_rate * -1.0;
+                    w = w.add(1);
+                } else {
+                    *w += *d_1 * learning_rate * *i.add(k - 1);
+                    w = w.add(1);
+                }
+            }
+            k += 1;
+        }
+        unsafe {
+            d_1 = d_1.add(1);
+        }
+        j += 1;
+    }
+
+    assert_eq!(unsafe { w.offset_from(ann.weight) }, ann.total_weights as isize);
+
+    /* Find first weight to first output delta. */
+    /* Find first output in previous layer. */
+    /* Set output layer weights. */
+    /* Train the hidden layers. */
+    let mut h = ann.hidden_layers as i32 - 1;
+    while h >= 0 {
+        /* Find first delta in this layer. */
+        let mut d_2 = unsafe { ann.delta.add(h as usize * ann.hidden as usize) };
+
+        /* Find first input to this layer. */
+        let mut i_0 = unsafe {
+            ann.output.add(if h != 0 {
+                (ann.inputs) as usize + ann.hidden as usize * (h - 1) as usize
+            } else {
+                0
+            })
+        };
+
+        /* Find first weight to this layer. */
+        let mut w_0 = unsafe {
+            ann.weight.add(if h != 0 {
+                ((ann.inputs + 1) * ann.hidden) as usize
+                    + (ann.hidden + 1) as usize * ann.hidden as usize * (h - 1) as usize
+            } else {
+                0
+            })
+        };
+
+        let mut j = 0;
+        while j < ann.hidden {
+            let mut k = 0;
+            while k < (if h == 0 { ann.inputs } else { ann.hidden }) as usize + 1 {
+                unsafe {
+                    if k == 0 {
+                        *w_0 += *d_2 * learning_rate * -1.0;
+                        w_0 = w_0.add(1);
+                    } else {
+                        *w_0 += *d_2 * learning_rate * *i_0.add(k - 1);
+                        w_0 = w_0.add(1);
+                    }
+                }
+                k += 1;
+            }
+            unsafe {
+                d_2 = d_2.add(1);
+            }
+            j += 1;
+        }
+        h -= 1;
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn backprop() {
+    let mut ann = genann_init(1, 0, 0, 1);
+    let mut input: f64 = 0.0;
+    let mut output: f64 = 0.0;
+    input = 0.5;
+    output = 1.0;
+    let first_try = genann_run(&ann, &[input])[0];
+    genann_train(&ann, &[input], &[output], 0.5);
+    let second_try = genann_run(&ann, &[input])[0];
+    unsafe {
+        ltests += 1;
+        if !(fabs(first_try - output) > fabs(second_try - output)) {
+            lfails += 1;
+            printf(
+                b"%s:%d error \n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                114,
+            );
+        }
+    }
+    genann_free(ann);
+}
+</FUNC 3>

@@ -1,0 +1,17 @@
+<FUNC 1>
+fn c32isprint(wc: wint_t) -> libc::c_int {
+    unsafe { iswprint(wc) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xset_binary_mode_error() {}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xset_binary_mode(fd: libc::c_int, mode: libc::c_int) {
+    if unsafe { set_binary_mode(fd, mode) } < 0 {
+        xset_binary_mode_error();
+    }
+}
+</FUNC 3>

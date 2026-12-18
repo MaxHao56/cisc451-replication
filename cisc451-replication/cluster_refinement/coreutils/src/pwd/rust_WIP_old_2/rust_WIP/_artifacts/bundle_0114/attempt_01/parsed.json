@@ -1,0 +1,17 @@
+{
+  "bundle": 114,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:32:55.500270",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:410:1: 477:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn usage(mut status: libc::c_int) {\n    if status != 0 {\n        fprintf(\n            stderr,\n            gettext(\n                b\"Try '%s --help' for more information.\\n\\0\" as *const u8\n                    as *const libc::c_char,\n            ),\n            program_name,\n        );\n    } else {\n        printf(\n            gettext(b\"Usage: %s [OPTION]...\\n\\0\" as *const u8 as *const libc::c_char),\n            program_name,\n        );\n        fputs_unlocked(\n            gettext(\n                b\"Print the full filename of the current working directory.\\n\\n\\0\"\n                    as *const u8 as *const libc::c_char,\n            ),\n            stdout,\n        );\n        fputs_unlocked(\n            gettext(\n                b\"  -L, --logical   use PWD from environment, even if it contains symlinks\\n\\0\"\n                    as *const u8 as *const libc::cchar,\n            ),\n            stdout,\n        );\n        fputs_unlocked(\n            gettext(\n                b\"  -P, --physical  resolve all symlinks\\n\\0\" as *const u8\n                    as *const libc::c_char,\n            ),\n            stdout,\n        );\n        fputs_unlocked(\n            gettext(\n                b\"      --help        display this help and exit\\n\\0\" as *const u8\n                    as *const libc::c_char,\n            ),\n            stdout,\n        );\n        fputs_unlocked(\n            gettext(\n                b\"      --version     output version information and exit\\n\\0\"\n                    as *const u8 as *const libc::c_char,\n            ),\n            stdout,\n        );\n        fputs_unlocked(\n            gettext(\n                b\"\\nIf no option is specified, -P is assumed.\\n\\0\" as *const u8\n                    as *const libc::c_char,\n            ),\n            stdout,\n        );\n        printf(\n            gettext(\n                b\"\\nYour shell may have its own version of %s, which usually supersedes\\nthe version described here.  Please refer to your shell's documentation\\nfor details about the options it supports.\\n\\0\"\n                    as *const u8 as *const libc::c_char,\n            ),\n            b\"pwd\\0\" as *const u8 as *const libc::c_char,\n        );\n        emit_ancillary_info(b\"pwd\\0\" as *const u8 as *const libc::c_char);\n    }\n    exit(status);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

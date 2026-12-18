@@ -1,0 +1,40 @@
+<FUNC 1>
+pub fn ti_ad_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_ad(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let close = inputs[2];
+    let volume = inputs[3];
+    let output = outputs[0];
+
+    let mut sum = 0.0;
+
+    for i in 0..size {
+        let hl = high[i as usize] - low[i as usize];
+        if hl != 0.0 {
+            sum += (close[i as usize] - low[i as usize] - high[i as usize] + close[i as usize])
+                / hl
+                * volume[i as usize];
+        }
+        output[i as usize] = sum;
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_vosc_start(options: &[f64]) -> i32 {
+    options[1] as i32 - 1
+}
+</FUNC 3>

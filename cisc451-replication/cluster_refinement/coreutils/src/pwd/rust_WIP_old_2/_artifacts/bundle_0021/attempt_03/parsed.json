@@ -1,0 +1,19 @@
+{
+  "bundle": 21,
+  "attempt": 3,
+  "timestamp": "2026-01-12T16:57:15.492914",
+  "imports_block": "",
+  "spans": [
+    "src/same_inode.rs:42:1: 44:2 (#0)",
+    "src/c_strcasecmp.rs:13:1: 46:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn psame_inode(a: *const stat, b: *const stat) -> bool {\n    ((*a).st_dev ^ (*b).st_dev) | ((*a).st_ino ^ (*b).st_ino) == 0\n}",
+    "pub unsafe extern \"C\" fn c_strcasecmp(\n    s1: *const libc::c_char,\n    s2: *const libc::c_char,\n) -> libc::c_int {\n    let mut p1: *const libc::c_uchar = s1 as *const libc::c_uchar;\n    let mut p2: *const libc::c_uchar = s2 as *const libc::c_uchar;\n    let mut c1: libc::c_uchar = 0;\n    let mut c2: libc::c_uchar = 0;\n    if p1 == p2 {\n        return 0;\n    }\n    loop {\n        c1 = c_tolower(*p1 as libc::c_int) as libc::c_uchar;\n        c2 = c_tolower(*p2 as libc::c_int) as libc::c_uchar;\n        if c1 == 0 {\n            break;\n        }\n        p1 = p1.offset(1);\n        p2 = p2.offset(1);\n        if c1 != c2 {\n            break;\n        }\n    }\n    if 127 * 2 + 1 <= i32::MAX {\n        c1 as libc::c_int - c2 as libc::c_int\n    } else {\n        (c1 > c2) as libc::c_int - (c1 < c2) as libc::c_int\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

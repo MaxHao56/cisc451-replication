@@ -1,0 +1,99 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `env` on type `*mut _lil_t`
+    --> lil.rs:3588:36
+     |
+3588 |     let mut upenv: lil_env_t = lil.env;
+     |                                ----^^^
+     |                                |
+     |                                help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `downenv` on type `*mut _lil_t`
+    --> lil.rs:3589:38
+     |
+3589 |     let mut downenv: lil_env_t = lil.downenv;
+     |                                  ----^^^^^^^
+     |                                  |
+     |                                  help: `lil` is a raw pointer; try dereferencing it: `(*lil).downenv`
+
+error[E0308]: mismatched types
+    --> lil.rs:3590:49
+     |
+3590 |     if downenv.is_null() { return fnc_eval(lil, argc, argv) }
+     |                                   --------      ^^^^ expected `u64`, found `usize`
+     |                                   |
+     |                                   arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:3539:22
+     |
+3539 | unsafe extern "C" fn fnc_eval(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {
+     |                      ^^^^^^^^ ----------  ---------  ----------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+3590 |     if downenv.is_null() { return fnc_eval(lil, argc.try_into().unwrap(), argv) }
+     |                                                     ++++++++++++++++++++
+
+error[E0609]: no field `downenv` on type `*mut _lil_t`
+    --> lil.rs:3591:9
+     |
+3591 |     lil.downenv = std::ptr::null_mut();
+     |     ----^^^^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).downenv`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+    --> lil.rs:3592:9
+     |
+3592 |     lil.env = downenv;
+     |     ----^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0308]: mismatched types
+    --> lil.rs:3593:23
+     |
+3593 |     r = fnc_eval(lil, argc, argv);
+     |         --------      ^^^^ expected `u64`, found `usize`
+     |         |
+     |         arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:3539:22
+     |
+3539 | unsafe extern "C" fn fnc_eval(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {
+     |                      ^^^^^^^^ ----------  ---------  ----------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+3593 |     r = fnc_eval(lil, argc.try_into().unwrap(), argv);
+     |                           ++++++++++++++++++++
+
+error[E0609]: no field `downenv` on type `*mut _lil_t`
+    --> lil.rs:3594:9
+     |
+3594 |     lil.downenv = downenv;
+     |     ----^^^^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).downenv`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+    --> lil.rs:3595:9
+     |
+3595 |     lil.env = upenv;
+     |     ----^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_downeval}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4796:23
+     |
+4796 |                    Some(fnc_downeval as
+     |  _______________________^
+4797 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4798 | |                                                _: *mut lil_value_t)
+4799 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

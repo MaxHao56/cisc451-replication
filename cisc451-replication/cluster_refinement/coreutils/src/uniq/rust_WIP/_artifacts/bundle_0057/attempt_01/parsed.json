@@ -1,0 +1,21 @@
+{
+  "bundle": 57,
+  "attempt": 1,
+  "timestamp": "2026-02-13T22:11:05.175738",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:18:1: 26:2 (#0)",
+    "src/c_ctype.rs:5:1: 14:2 (#0)",
+    "src/c_ctype.rs:30:1: 43:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isalpha(c: i32) -> bool {\n    match c {\n        97..=122 | 65..=90 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isalnum(c: i32) -> bool {\n    match c {\n        48..=57 | 97..=122 | 65..=90 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isascii(c: i32) -> bool {\n    match c {\n        0..=127 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

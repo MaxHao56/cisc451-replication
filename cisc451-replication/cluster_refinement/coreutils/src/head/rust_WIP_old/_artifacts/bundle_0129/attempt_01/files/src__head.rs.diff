@@ -1,0 +1,35 @@
+--- src/head.rs.old
++++ src/head.rs
+@@ -1665,25 +1665,25 @@
+     mut current_pos: off_t,
+ ) -> bool {
+     let mut size: off_t = (*st).st_size;
+-    if presume_input_pipe as libc::c_int != 0
+-        || current_pos < 0 as libc::c_int as libc::c_long
++    if presume_input_pipe != 0
++        || current_pos < 0
+         || size
+-            <= (if (0 as libc::c_int) < (*st).st_blksize
++            <= (if (0) < (*st).st_blksize
+                 && (*st).st_blksize as libc::c_ulong
+-                    <= (-(1 as libc::c_int) as size_t)
++                    <= ((-(1) as size_t)
+                         .wrapping_div(8 as libc::c_int as libc::c_ulong)
+                         .wrapping_add(1 as libc::c_int as libc::c_ulong)
+             {
+                 (*st).st_blksize
+             } else {
+-                512 as libc::c_int
++                512
+             }) as libc::c_long
+     {
+-        return elide_tail_lines_pipe(filename, fd, n_elide, current_pos)
++        return elide_tail_lines_pipe(filename, fd, n_elide, current_pos);
+     } else {
+         return size <= current_pos
+             || elide_tail_lines_seekable(filename, fd, n_elide, current_pos, size)
+-                as libc::c_int != 0
++                != 0;
+     };
+ }
+ unsafe extern "C" fn head_bytes(

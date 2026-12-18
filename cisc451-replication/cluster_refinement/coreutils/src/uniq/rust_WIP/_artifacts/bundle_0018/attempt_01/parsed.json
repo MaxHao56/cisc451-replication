@@ -1,0 +1,21 @@
+{
+  "bundle": 18,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:51:30.523619",
+  "imports_block": "",
+  "spans": [
+    "src/skipchars.rs:135:1: 139:2 (#0)",
+    "src/localcharset.rs:391:1: 401:2 (#0)",
+    "src/skipchars.rs:84:1: 86:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mcel_isbasic(c: i8) -> bool {\n    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)\n}",
+    "pub fn locale_charset() -> &'static str {\n    let codeset_ptr = unsafe { nl_langinfo(CODESET as i32) };\n    if codeset_ptr.is_null() {\n        return \"\";\n    }\n\n    let codeset = unsafe { std::ffi::CStr::from_ptr(codeset_ptr) }.to_str().unwrap_or(\"ASCII\");\n\n    if codeset.is_empty() {\n        return \"ASCII\";\n    }\n\n    codeset\n}",
+    "fn mcel_scanz(p: *const libc::c_char) -> mcel_t {\n    unsafe { mcel_scant(p, 0) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,62 @@
+--- src/uniq.rs.old
++++ src/uniq.rs
+@@ -785,8 +785,8 @@
+     (200112..200809).contains(&posix_ver)
+ }
+ unsafe extern "C" fn size_opt(
+-    mut opt: *const libc::c_char,
+-    mut msgid: *const libc::c_char,
++    opt: *const libc::c_char,
++    msgid: *const libc::c_char,
+ ) -> idx_t {
+     let mut size: intmax_t = 0;
+     if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)
+@@ -796,7 +796,7 @@
+             10 as libc::c_int,
+             &mut size,
+             b"\0" as *const u8 as *const libc::c_char,
+-        ) as libc::c_uint || size < 0 as libc::c_int as libc::c_long
++        ) as libc::c_uint || size < 0
+     {
+         if 0 != 0 {
+             error(
+@@ -808,7 +808,7 @@
+             );
+             if 1 as libc::c_int != 0 as libc::c_int {
+                 unreachable!();
+-            } else {};
++            }
+         } else {
+             ({
+                 let __errstatus: libc::c_int = 1 as libc::c_int;
+@@ -821,8 +821,7 @@
+                 );
+                 if __errstatus != 0 as libc::c_int {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+             ({
+                 let __errstatus: libc::c_int = 1 as libc::c_int;
+@@ -835,16 +834,15 @@
+                 );
+                 if __errstatus != 0 as libc::c_int {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+         };
+     }
+-    return if size < 9223372036854775807 as libc::c_long {
++    if size < i64::MAX {
+         size
+     } else {
+-        9223372036854775807 as libc::c_long
+-    };
++        i64::MAX
++    }
+ }
+ unsafe extern "C" fn newline_or_blank(mut g: mcel_t) -> bool {
+     g.ch == '\n' as i32 as libc::c_uint || c32isblank(g.ch) != 0

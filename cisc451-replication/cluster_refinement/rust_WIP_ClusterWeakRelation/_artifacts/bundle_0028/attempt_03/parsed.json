@@ -1,0 +1,19 @@
+{
+  "bundle": 28,
+  "attempt": 3,
+  "timestamp": "2026-01-18T22:10:18.814974",
+  "imports_block": "",
+  "spans": [
+    "src/closeout.rs:63:1: 65:2 (#0)",
+    "src/stdbit.rs:26:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "static mut file_name: *const libc::c_char = std::ptr::null();\n\npub unsafe extern \"C\" fn close_stdout_set_file_name(file: *const libc::c_char) {\n    file_name = file;\n}",
+    "pub unsafe extern \"C\" fn __gl_stdbit_clzll(n: libc::c_ulonglong) -> libc::c_int {\n    if n != 0 {\n        n.leading_zeros() as i32\n    } else {\n        (8 * std::mem::size_of::<libc::c_ulonglong>() as usize) as i32\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

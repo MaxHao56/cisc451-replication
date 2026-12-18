@@ -1,0 +1,57 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -677,14 +677,14 @@
+     mut src: *mut Hash_table,
+     mut safe: bool,
+ ) -> bool {
+-    let mut bucket: *mut hash_entry = 0 as *mut hash_entry;
+-    let mut cursor: *mut hash_entry = 0 as *mut hash_entry;
+-    let mut next: *mut hash_entry = 0 as *mut hash_entry;
++    let mut bucket: *mut hash_entry = std::ptr::null_mut();
++    let mut cursor: *mut hash_entry = std::ptr::null_mut();
++    let mut next: *mut hash_entry = std::ptr::null_mut();
+     bucket = (*src).bucket;
+     while bucket < (*src).bucket_limit as *mut hash_entry {
+         if !((*bucket).data).is_null() {
+-            let mut data: *mut libc::c_void = 0 as *mut libc::c_void;
+-            let mut new_bucket: *mut hash_entry = 0 as *mut hash_entry;
++            let mut data: *mut libc::c_void = std::ptr::null_mut();
++            let mut new_bucket: *mut hash_entry = std::ptr::null_mut();
+             cursor = (*bucket).next;
+             while !cursor.is_null() {
+                 data = (*cursor).data;
+@@ -702,13 +702,13 @@
+                 cursor = next;
+             }
+             data = (*bucket).data;
+-            (*bucket).next = 0 as *mut hash_entry;
++            (*bucket).next = std::ptr::null_mut();
+             if !safe {
+                 new_bucket = safe_hasher(dst, data);
+                 if !((*new_bucket).data).is_null() {
+                     let mut new_entry: *mut hash_entry = allocate_entry(dst);
+                     if new_entry.is_null() {
+-                        return 0 as libc::c_int != 0;
++                        return false;
+                     }
+                     (*new_entry).data = data;
+                     (*new_entry).next = (*new_bucket).next;
+@@ -718,15 +718,14 @@
+                     (*dst).n_buckets_used = ((*dst).n_buckets_used).wrapping_add(1);
+                     (*dst).n_buckets_used;
+                 }
+-                (*bucket).data = 0 as *mut libc::c_void;
++                (*bucket).data = std::ptr::null_mut();
+                 (*src).n_buckets_used = ((*src).n_buckets_used).wrapping_sub(1);
+                 (*src).n_buckets_used;
+             }
+         }
+         bucket = bucket.offset(1);
+-        bucket;
+-    }
+-    return 1 as libc::c_int != 0;
++    }
++    return true;
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn hash_rehash(

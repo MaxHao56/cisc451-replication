@@ -1,0 +1,69 @@
+The error message indicates a type mismatch: `version_etc_arn` expects a `size_t` (which is likely a `u64` on the target architecture), but we're passing a `usize`. The `usize` type's size depends on the architecture (32-bit or 64-bit), while `size_t` is explicitly defined as `u64` in this context.
+
+To fix this, we need to convert the `usize` to a `size_t`. Since `size_t` is `u64`, we can use `n_authors as size_t` or `n_authors as u64`.
+
+<FUNC 1>
+fn set_program_name(argv0: *const libc::c_char) {
+    if argv0.is_null() {
+        unsafe {
+            fputs(
+                b"A NULL argv[0] was passed through an exec system call.\n\0" as *const u8
+                    as *const libc::c_char,
+                stderr,
+            );
+            abort();
+        }
+    }
+
+    unsafe {
+        let slash = strrchr(argv0, '/' as i32);
+        let base = if !slash.is_null() {
+            slash.offset(1)
+        } else {
+            argv0
+        };
+
+        if base.offset_from(argv0) >= 7
+            && strncmp(
+                base.offset(-7),
+                b"/.libs/\0" as *const u8 as *const libc::c_char,
+                7,
+            ) == 0
+        {
+            let mut argv0_mut = base;
+            if strncmp(
+                base,
+                b"lt-\0" as *const u8 as *const libc::c_char,
+                3,
+            ) == 0
+            {
+                argv0_mut = base.offset(3);
+                program_invocation_short_name = argv0_mut as *mut libc::c_char;
+            }
+            program_name = argv0_mut;
+            program_invocation_name = argv0_mut as *mut libc::c_char;
+        } else {
+            program_name = argv0;
+            program_invocation_name = argv0 as *mut libc::c_char;
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn version_etc_ar(
+    stream: *mut FILE,
+    command_name: *const libc::c_char,
+    package: *const libc::c_char,
+    version: *const libc::c_char,
+    authors: *const *const libc::c_char,
+) {
+    let mut n_authors: usize = 0;
+    unsafe {
+        while !(*authors.offset(n_authors as isize)).is_null() {
+            n_authors = n_authors.wrapping_add(1);
+        }
+    }
+    version_etc_arn(stream, command_name, package, version, authors, n_authors as size_t);
+}
+</FUNC 2>

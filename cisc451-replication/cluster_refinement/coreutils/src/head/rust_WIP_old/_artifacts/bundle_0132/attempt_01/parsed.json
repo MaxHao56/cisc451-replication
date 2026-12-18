@@ -1,0 +1,17 @@
+{
+  "bundle": 132,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:40:51.801750",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:720:1: 732:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn write_header(filename: *const libc::c_char) {\n    static mut FIRST_FILE: bool = true;\n    printf(\n        b\"%s==> %s <==\\n\\0\" as *const u8 as *const libc::c_char,\n        if FIRST_FILE {\n            b\"\\0\" as *const u8 as *const libc::c_char\n        } else {\n            b\"\\n\\0\" as *const u8 as *const libc::c_char\n        },\n        filename,\n    );\n    FIRST_FILE = false;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

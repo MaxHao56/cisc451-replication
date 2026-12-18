@@ -1,0 +1,19 @@
+{
+  "bundle": 38,
+  "attempt": 2,
+  "timestamp": "2026-01-18T22:12:43.041032",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:44:1: 46:2 (#0)",
+    "src/c_ctype.rs:5:1: 14:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isblank(c: libc::c_int) -> bool {\n    c == ' ' as i32 || c == '\\t' as i32\n}",
+    "pub fn c_isalnum(c: libc::c_int) -> bool {\n    (c >= '0' as i32 && c <= '9' as i32) ||\n    (c >= 'a' as i32 && c <= 'z' as i32) ||\n    (c >= 'A' as i32 && c <= 'Z' as i32)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

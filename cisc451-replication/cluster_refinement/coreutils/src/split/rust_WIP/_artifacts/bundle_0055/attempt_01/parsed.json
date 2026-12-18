@@ -1,0 +1,21 @@
+{
+  "bundle": 55,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:48:32.750938",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null.rs:12:1: 18:2 (#0)",
+    "src/setlocale_null.rs:20:1: 24:2 (#0)",
+    "src/c_ctype.rs:33:1: 35:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn setlocale_null_r(category: i32, buf: *mut i8, bufsize: usize) -> i32 {\n    unsafe { setlocale_null_r_unlocked(category, buf, bufsize) }\n}",
+    "pub fn setlocale_null(category: i32) -> *const i8 {\n    unsafe { setlocale_null_unlocked(category) }\n}",
+    "pub fn c_isblank(c: i32) -> bool {\n    c == ' ' as i32 || c == '\\t' as i32\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

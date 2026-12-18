@@ -1,0 +1,21 @@
+{
+  "bundle": 33,
+  "attempt": 1,
+  "timestamp": "2026-02-09T05:50:12.210326",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:205:1: 216:2 (#0)",
+    "src/quotearg.rs:108:1: 114:2 (#0)",
+    "src/quotearg.rs:104:1: 106:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_quoting_flags(mut o: Option<&mut quoting_options>, i: i32) -> i32 {\n    let mut o = o.map_or(&mut default_quoting_options, |x| x);\n    let r = o.flags;\n    o.flags = i;\n    r\n}",
+    "fn mbszero(ps: &mut mbstate_t) {\n    unsafe {\n        memset(\n            ps as *mut mbstate_t as *mut libc::c_void,\n            0,\n            std::mem::size_of::<mbstate_t>() as libc::c_ulong,\n        );\n    }\n}",
+    "fn c32isprint(wc: wint_t) -> i32 {\n    unsafe { iswprint(wc) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

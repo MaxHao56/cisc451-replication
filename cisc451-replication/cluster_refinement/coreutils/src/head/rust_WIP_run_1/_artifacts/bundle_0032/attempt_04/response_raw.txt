@@ -1,0 +1,107 @@
+```rust
+<FUNC 1>
+fn diagnose_copy_fd_failure(err: Copy_fd_status, filename: *const libc::c_char) {
+    match err {
+        Copy_fd_status::COPY_FD_READ_ERROR => {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                gettext(b"error reading %s\0".as_ptr() as *const libc::c_char),
+                quotearg_style(shell_escape_always_quoting_style, filename),
+            );
+        }
+        Copy_fd_status::COPY_FD_UNEXPECTED_EOF => {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                gettext(
+                    b"%s: file has shrunk too much\0".as_ptr() as *const libc::c_char,
+                ),
+                quotearg_n_style_colon(0, shell_escape_quoting_style, filename),
+            );
+        }
+        _ => {
+            unsafe {
+                __assert_fail(
+                    b"0\0" as *const u8 as *const libc::c_char,
+                    b"head.c\0" as *const u8 as *const libc::c_char,
+                    162,
+                    (*::core::mem::transmute::<
+                        &[u8; 65],
+                        &[libc::c_char; 65],
+                    >(b"void diagnose_copy_fd_failure(enum Copy_fd_status, const char *)\0"))
+                        .as_ptr(),
+                );
+            }
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn copy_fd(src_fd: libc::c_int, mut n_bytes: u64) -> Copy_fd_status {
+    let mut buf: [libc::c_char; 8192] = [0; 8192];
+    let buf_size: usize = buf.len();
+
+    while 0 < n_bytes {
+        let n_to_read: usize = if buf_size < n_bytes as usize {
+            buf_size
+        } else {
+            n_bytes as usize
+        };
+
+        let n_read: isize = unsafe {
+            safe_read(
+                src_fd,
+                buf.as_mut_ptr() as *mut libc::c_void,
+                n_to_read.try_into().unwrap(),
+            )
+        };
+
+        if n_read == -1 {
+            return Copy_fd_status::COPY_FD_READ_ERROR;
+        }
+
+        n_bytes -= n_read as u64;
+
+        if n_read == 0 && n_bytes != 0 {
+            return Copy_fd_status::COPY_FD_UNEXPECTED_EOF;
+        }
+
+        unsafe { xwrite_stdout(buf.as_mut_ptr(), n_read.try_into().unwrap()) };
+    }
+
+    Copy_fd_status::COPY_FD_OK
+}
+</FUNC 2>
+
+<FUNC 3>
+fn elseek(
+    fd: libc::c_int,
+    offset: off_t,
+    whence: libc::c_int,
+    filename: *const libc::c_char,
+) -> off_t {
+    let new_offset: off_t = unsafe { lseek(fd, offset, whence) };
+    let mut buf: [libc::c_char; 21] = [0; 21];
+
+    if new_offset < 0 {
+        let message = if whence == 0 {
+            b"%s: cannot seek to offset %s\0".as_ptr() as *const libc::c_char
+        } else {
+            b"%s: cannot seek to relative offset %s\0".as_ptr() as *const libc::c_char
+        };
+
+        error(
+            0,
+            unsafe { *__errno_location() },
+            gettext(message),
+            quotearg_n_style_colon(0, shell_escape_quoting_style, filename),
+            unsafe { offtostr(offset, buf.as_mut_ptr()) },
+        );
+    }
+
+    new_offset
+}
+</FUNC 3>
+```

@@ -1,0 +1,22 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+   --> main.rs:205:54
+    |
+205 |     let mut sargv: Vec<*mut i8> = Vec::with_capacity(argc + 1);
+    |                                   ------------------ ^^^^^^^^ expected `usize`, found `u64`
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs:482:12
+    |
+482 |     pub fn with_capacity(capacity: usize) -> Self {
+    |            ^^^^^^^^^^^^^
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+205 |     let mut sargv: Vec<*mut i8> = Vec::with_capacity((argc + 1).try_into().unwrap());
+    |                                                      +        +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to previous error
+

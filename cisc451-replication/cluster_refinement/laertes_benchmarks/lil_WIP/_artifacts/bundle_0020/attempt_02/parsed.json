@@ -1,0 +1,21 @@
+{
+  "bundle": 20,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:50:00.444160",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:1582:1: 1618:2 (#0)",
+    "lil.rs:1619:1: 1631:2 (#0)",
+    "lil.rs:2720:1: 2728:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn ee_numeric_element(ee: &mut expreval_t) {\n    let mut fpart: lilint_t = 0;\n    let mut fpartlen: lilint_t = 1;\n    ee.type_0 = 0;\n    ee_skip_spaces(ee);\n    ee.ival = 0;\n    ee.dval = 0.0;\n    while ee.head < ee.len {\n        if unsafe { *ee.code.offset(ee.head as isize) as i32 == '.' as i32 } {\n            if ee.type_0 == 1 {\n                break;\n            }\n            ee.type_0 = 1;\n            ee.head = ee.head.wrapping_add(1);\n        } else if unsafe { isdigit(*ee.code.offset(ee.head as isize) as i32) == 0 } {\n            break;\n        }\n        if ee.type_0 == 0 {\n            ee.ival = ee.ival * 10 + unsafe { (*ee.code.offset(ee.head as isize) as i32 - '0' as i32) as lilint_t };\n        } else {\n            fpart = fpart * 10 + unsafe { (*ee.code.offset(ee.head as isize) as i32 - '0' as i32) as lilint_t };\n            fpartlen *= 10;\n        }\n        ee.head = ee.head.wrapping_add(1);\n    }\n    if ee.type_0 == 1 {\n        ee.dval = ee.ival as f64 + fpart as f64 / fpartlen as f64;\n    };\n}",
+    "fn ee_element(ee: &mut expreval_t) {\n    if unsafe { isdigit(*ee.code.offset(ee.head as isize) as i32) != 0 } {\n        ee_numeric_element(ee);\n        return;\n    }\n    /* for anything else that might creep in (usually from strings), we set the\n     * value to 1 so that strings evaluate as \"true\" when used in conditional\n     * expressions */\n    ee.type_0 = 0;\n    ee.ival = 1;\n    ee.error = 4;\n    /* special flag, will be cleared */\n}",
+    "fn ee_expr(ee: &mut expreval_t) {\n    ee_logor(ee);\n    /* invalid expression doesn't really matter, it is only used to stop\n     * the expression parsing. */\n    if ee.error == 4 {\n        ee.error = 0;\n        ee.ival = 1;\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

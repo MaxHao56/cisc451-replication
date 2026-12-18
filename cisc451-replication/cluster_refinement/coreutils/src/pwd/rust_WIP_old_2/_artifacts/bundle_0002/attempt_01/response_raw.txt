@@ -1,0 +1,18 @@
+<FUNC 1>
+pub fn c_isupper(c: libc::c_int) -> bool {
+    match c {
+        65..=90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+static mut file_name: *const libc::c_char = std::ptr::null();
+
+pub fn close_stdout_set_file_name(file: *const libc::c_char) {
+    unsafe {
+        file_name = file;
+    }
+}
+</FUNC 2>

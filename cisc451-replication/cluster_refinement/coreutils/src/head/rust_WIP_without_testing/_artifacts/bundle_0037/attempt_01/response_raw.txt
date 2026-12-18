@@ -1,0 +1,17 @@
+<FUNC 1>
+fn __gl_setmode(_fd: i32, _mode: i32) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+fn set_binary_mode(fd: i32, mode: i32) -> i32 {
+    __gl_setmode(fd, mode)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {
+    quote_n(0, arg)
+}
+</FUNC 3>

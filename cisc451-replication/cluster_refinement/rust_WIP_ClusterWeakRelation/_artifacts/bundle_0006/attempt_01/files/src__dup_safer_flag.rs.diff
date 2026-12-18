@@ -1,0 +1,27 @@
+--- src/dup_safer_flag.rs.old
++++ src/dup_safer_flag.rs
+@@ -4,16 +4,16 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn dup_safer_flag(
+-    mut fd: libc::c_int,
+-    mut flag: libc::c_int,
++    fd: libc::c_int,
++    flag: libc::c_int,
+ ) -> libc::c_int {
+-    return rpl_fcntl(
++    rpl_fcntl(
+         fd,
+-        if flag & 0o2000000 as libc::c_int != 0 {
+-            1030 as libc::c_int
++        if flag & 0o2000000 != 0 {
++            1030
+         } else {
+-            0 as libc::c_int
++            0
+         },
+-        2 as libc::c_int + 1 as libc::c_int,
+-    );
++        2 + 1,
++    )
+ }

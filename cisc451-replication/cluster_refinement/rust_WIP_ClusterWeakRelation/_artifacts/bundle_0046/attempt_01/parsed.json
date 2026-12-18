@@ -1,0 +1,19 @@
+{
+  "bundle": 46,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:15:20.994145",
+  "imports_block": "",
+  "spans": [
+    "src/tmpdir.rs:53:1: 75:2 (#0)",
+    "src/stdc_leading_zeros.rs:76:1: 80:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe fn direxists(dir: *const libc::c_char) -> bool {\n    let mut buf: stat = std::mem::zeroed();\n    stat(dir, &mut buf) == 0\n        && buf.st_mode & 0o170000 == 0o40000\n}",
+    "pub unsafe extern \"C\" fn stdc_leading_zeros_ull(\n    n: libc::c_ulonglong,\n) -> libc::c_uint {\n    __gl_stdbit_clzll(n) as libc::c_uint\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

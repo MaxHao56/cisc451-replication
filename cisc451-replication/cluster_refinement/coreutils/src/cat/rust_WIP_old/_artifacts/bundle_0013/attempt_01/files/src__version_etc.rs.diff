@@ -1,0 +1,29 @@
+--- src/version_etc.rs.old
++++ src/version_etc.rs
+@@ -289,16 +289,17 @@
+     );
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn version_etc(
+-    mut stream: *mut FILE,
+-    mut command_name: *const libc::c_char,
+-    mut package: *const libc::c_char,
+-    mut version: *const libc::c_char,
+-    mut args: ...
++pub fn version_etc(
++    stream: *mut FILE,
++    command_name: *const libc::c_char,
++    package: *const libc::c_char,
++    version: *const libc::c_char,
++    args: ...
+ ) {
+-    let mut authors: ::core::ffi::VaListImpl;
+-    authors = args.clone();
+-    version_etc_va(stream, command_name, package, version, authors.as_va_list());
++    unsafe {
++        let authors = args.clone();
++        version_etc_va(stream, command_name, package, version, authors.as_va_list());
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn emit_bug_reporting_address() {

@@ -1,0 +1,21 @@
+{
+  "bundle": 17,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:15:21.942312",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:76:1: 82:2 (#0)",
+    "src/fpurge.rs:47:1: 50:2 (#0)",
+    "src/linebuffer.rs:71:1: 77:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn imalloc(s: usize) -> *mut libc::c_void {\n    if s <= usize::MAX {\n        unsafe { malloc(s) }\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "pub fn fpurge(fp: *mut FILE) -> libc::c_int {\n    unsafe { __fpurge(fp) };\n    0\n}",
+    "pub fn initbuffer(linebuffer: *mut linebuffer) {\n    unsafe {\n        memset(\n            linebuffer as *mut libc::c_void,\n            0,\n            ::core::mem::size_of::<linebuffer>() as libc::c_ulong,\n        )\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

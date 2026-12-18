@@ -1,0 +1,19 @@
+{
+  "bundle": 24,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:46:46.770185",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:899:1: 901:2 (#0)",
+    "src/xmalloc.rs:903:1: 905:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xzalloc(s: usize) -> *mut libc::c_void {\n    xcalloc(s, 1)\n}",
+    "pub fn xizalloc(s: idx_t) -> *mut libc::c_void {\n    xicalloc(s, 1)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

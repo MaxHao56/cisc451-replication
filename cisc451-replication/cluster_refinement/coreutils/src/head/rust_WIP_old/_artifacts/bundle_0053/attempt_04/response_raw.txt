@@ -1,0 +1,68 @@
+<FUNC 1>
+pub unsafe extern "C" fn xpalloc(
+    mut pa: *mut libc::c_void,
+    mut pn: *mut idx_t,
+    mut n_incr_min: idx_t,
+    mut n_max: ptrdiff_t,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    let n0: idx_t = *pn;
+    let mut n: idx_t = n0;
+    n = n.overflowing_add(n0 >> 1).0;
+    if n0.overflowing_add(n0 >> 1).1 {
+        n = idx_t::MAX;
+    }
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t;
+    let adjusted_nbytes: idx_t = if let Some(result) = n.checked_mul(s) {
+        nbytes = result;
+        0
+    } else {
+        if (i64::MAX as libc::c_ulong) < u64::MAX {
+            i64::MAX as idx_t
+        } else {
+            idx_t::MAX
+        }
+    };
+
+    let adjusted_nbytes = if adjusted_nbytes != 0 {
+        if adjusted_nbytes < DEFAULT_MXFAST_0 as idx_t {
+            DEFAULT_MXFAST_0 as idx_t
+        } else {
+            0
+        }
+    } else {
+        0
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    } else {
+        nbytes = n * s;
+    }
+
+    if pa.is_null() {
+        *pn = 0;
+    }
+
+    if n - n0 < n_incr_min {
+        let (new_n, overflow) = n0.overflowing_add(n_incr_min);
+        if overflow || (0 <= n_max && n_max < new_n as ptrdiff_t) {
+            xalloc_die();
+        }
+        if new_n.checked_mul(s).is_none() {
+            xalloc_die();
+        }
+        n = new_n;
+        nbytes = n * s;
+    }
+
+    pa = xrealloc(pa, nbytes as size_t);
+    *pn = n;
+    return pa;
+}
+</FUNC 1>

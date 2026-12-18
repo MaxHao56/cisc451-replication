@@ -1,0 +1,11 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1526,7 +1526,7 @@
+         left_quote,
+         right_quote,
+         arg,
+-        18446744073709551615 as libc::c_ulong,
++        u64::MAX,
+     );
+ }
+ #[no_mangle]

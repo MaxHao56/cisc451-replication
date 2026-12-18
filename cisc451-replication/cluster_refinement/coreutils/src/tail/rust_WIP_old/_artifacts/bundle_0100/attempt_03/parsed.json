@@ -1,0 +1,17 @@
+{
+  "bundle": 100,
+  "attempt": 3,
+  "timestamp": "2026-01-17T04:54:50.928011",
+  "imports_block": "",
+  "spans": [
+    "src/hard_locale.rs:12:1: 30:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hard_locale(category: libc::c_int) -> bool {\n    let mut locale: [libc::c_char; 257] = [0; 257];\n    if setlocale_null_r(\n        category,\n        locale.as_mut_ptr(),\n        core::mem::size_of::<[libc::c_char; 257]>() as libc::c_ulong,\n    ) != 0\n    {\n        return false;\n    }\n    if strcmp(locale.as_mut_ptr(), b\"C\\0\".as_ptr() as *const libc::c_char) == 0\n        || strcmp(locale.as_mut_ptr(), b\"POSIX\\0\".as_ptr() as *const libc::c_char) == 0\n    {\n        return false;\n    }\n    true\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

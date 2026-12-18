@@ -1,0 +1,46 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -371,23 +371,26 @@
+     }
+     return value;
+ }
+-unsafe extern "C" fn is_prime(mut candidate: size_t) -> bool {
+-    let mut divisor: size_t = 3 as libc::c_int as size_t;
+-    let mut square: size_t = divisor.wrapping_mul(divisor);
+-    while square < candidate && candidate.wrapping_rem(divisor) != 0 {
+-        divisor = divisor.wrapping_add(1);
+-        divisor;
+-        square = (square as libc::c_ulong)
+-            .wrapping_add((4 as libc::c_int as libc::c_ulong).wrapping_mul(divisor))
+-            as size_t as size_t;
+-        divisor = divisor.wrapping_add(1);
+-        divisor;
+-    }
+-    return if candidate.wrapping_rem(divisor) != 0 {
+-        1 as libc::c_int
+-    } else {
+-        0 as libc::c_int
+-    } != 0;
++unsafe extern "C" fn is_prime(candidate: usize) -> bool {
++    if candidate <= 1 {
++        return false;
++    }
++    if candidate <= 3 {
++        return true;
++    }
++    if candidate % 2 == 0 {
++        return false;
++    }
++
++    let mut divisor: usize = 3;
++    while divisor.wrapping_mul(divisor) <= candidate {
++        if candidate % divisor == 0 {
++            return false;
++        }
++        divisor += 2;
++    }
++
++    true
+ }
+ unsafe extern "C" fn next_prime(mut candidate: size_t) -> size_t {
+     if candidate < 10 as libc::c_int as libc::c_ulong {

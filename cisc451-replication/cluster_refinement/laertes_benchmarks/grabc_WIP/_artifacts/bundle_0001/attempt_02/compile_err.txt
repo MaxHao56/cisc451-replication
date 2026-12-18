@@ -1,0 +1,23 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/grabc_WIP)
+error[E0618]: expected function, found `Option<unsafe extern "C" fn(*mut _XImage, i32, i32) -> u64>`
+    --> grabc.rs:1002:9
+     |
+1002 |           (Some((*ximage).f.get_pixel.expect("non-null function pointer")))(ximage,
+     |           -^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^- help: consider using a semicolon here: `;`
+     |  _________|
+     | |
+1003 | |                                                                                                             0,
+1004 | |                                                                                                             0);
+     | |______________________________________________________________________________________________________________- call expression requires function
+
+error[E0618]: expected function, found `Option<unsafe extern "C" fn(*mut _XImage) -> i32>`
+    --> grabc.rs:1007:9
+     |
+1007 |         (Some((*ximage).f.destroy_image.expect("non-null function pointer")))(ximage);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^--------
+     |         |
+     |         call expression requires function
+
+For more information about this error, try `rustc --explain E0618`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

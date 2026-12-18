@@ -1,0 +1,141 @@
+<FUNC 1>
+pub fn ti_medprice_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_di(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let close = inputs[2];
+    let period = options[0] as i32;
+    let plus_di = &mut outputs[0];
+    let minus_di = &mut outputs[1];
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_di_start(options) {
+        return 0;
+    }
+
+    let per = (period as f64 - 1.0) / period as f64;
+    let mut atr = 0.0;
+    let mut dmup = 0.0;
+    let mut dmdown = 0.0;
+
+    for i in 1..period {
+        let l = low[i];
+        let h = high[i];
+        let c = close[i - 1];
+        let ych = f64::abs(h - c);
+        let ycl = f64::abs(l - c);
+        let mut v = h - l;
+        if ych > v {
+            v = ych;
+        }
+        if ycl > v {
+            v = ycl;
+        }
+        let truerange = v;
+        atr += truerange;
+
+        let mut dp = 0.0;
+        let mut dm = 0.0;
+        dp = high[i] - high[i - 1];
+        dm = low[i - 1] - low[i];
+
+        if dp < 0.0 {
+            dp = 0.0;
+        } else if dp > dm {
+            dm = 0.0;
+        }
+        if dm < 0.0 {
+            dm = 0.0;
+        } else if dm > dp {
+            dp = 0.0;
+        }
+
+        dmup += dp;
+        dmdown += dm;
+    }
+
+    plus_di[0] = 100.0 * dmup / atr;
+    minus_di[0] = 100.0 * dmdown / atr;
+
+    for i in period..size {
+        let l = low[i];
+        let h = high[i];
+        let c = close[i - 1];
+        let ych = f64::abs(h - c);
+        let ycl = f64::abs(l - c);
+        let mut v = h - l;
+        if ych > v {
+            v = ych;
+        }
+        if ycl > v {
+            v = ycl;
+        }
+        let truerange = v;
+        atr = atr * per + truerange;
+
+        let mut dp = 0.0;
+        let mut dm = 0.0;
+        dp = high[i] - high[i - 1];
+        dm = low[i - 1] - low[i];
+
+        if dp < 0.0 {
+            dp = 0.0;
+        } else if dp > dm {
+            dm = 0.0;
+        }
+        if dm < 0.0 {
+            dm = 0.0;
+        } else if dm > dp {
+            dp = 0.0;
+        }
+
+        dmup = dmup * per + dp;
+        dmdown = dmdown * per + dm;
+
+        plus_di[i - ti_di_start(options)] = 100.0 * dmup / atr;
+        minus_di[i - ti_di_start(options)] = 100.0 * dmdown / atr;
+    }
+
+    debug_assert!(
+        plus_di.len() == (size - ti_di_start(options)) as usize,
+        "plus_di - outputs[0] == size - ti_di_start(options)"
+    );
+    debug_assert!(
+        minus_di.len() == (size - ti_di_start(options)) as usize,
+        "minus_di - outputs[1] == size - ti_di_start(options)"
+    );
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_medprice(
+    size: i32,
+    inputs: &[&[f64]],
+    _options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let output = &mut outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = (high[i as usize] + low[i as usize]) * 0.5;
+    }
+
+    0
+}
+</FUNC 3>

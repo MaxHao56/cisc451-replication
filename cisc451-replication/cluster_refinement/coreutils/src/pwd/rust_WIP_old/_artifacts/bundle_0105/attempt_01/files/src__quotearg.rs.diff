@@ -1,0 +1,18 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1467,12 +1467,12 @@
+         style: literal_quoting_style,
+         flags: 0,
+         quote_these_too: [0; 8],
+-        left_quote: 0 as *const libc::c_char,
+-        right_quote: 0 as *const libc::c_char,
++        left_quote: std::ptr::null(),
++        right_quote: std::ptr::null(),
+     };
+     options = default_quoting_options;
+     set_char_quoting(&mut options, ch, 1 as libc::c_int);
+-    return quotearg_n_options(0 as libc::c_int, arg, argsize, &mut options);
++    quotearg_n_options(0 as libc::c_int, arg, argsize, &mut options)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_char(

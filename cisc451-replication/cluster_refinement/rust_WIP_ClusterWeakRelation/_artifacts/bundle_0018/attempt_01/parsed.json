@@ -1,0 +1,19 @@
+{
+  "bundle": 18,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:06:32.981499",
+  "imports_block": "",
+  "spans": [
+    "src/xbinary_io.rs:15:1: 20:2 (#0)",
+    "src/xmalloc.rs:908:1: 910:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {\n    __gl_setmode(fd, mode)\n}",
+    "pub unsafe extern \"C\" fn xizalloc(s: idx_t) -> *mut libc::c_void {\n    xicalloc(s, 1 as libc::c_int as idx_t)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

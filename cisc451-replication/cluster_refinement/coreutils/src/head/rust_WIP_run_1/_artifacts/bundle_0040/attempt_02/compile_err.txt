@@ -1,0 +1,22 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0530]: let bindings cannot shadow statics
+   --> src/version_etc.rs:312:9
+    |
+6   |     static mut stdout: *mut FILE;
+    |     ----------------------------- the static `stdout` is defined here
+...
+312 |     let stdout = unsafe { stdout };
+    |         ^^^^^^ cannot be named the same as a static
+
+error[E0308]: mismatched types
+   --> src/version_etc.rs:307:27
+    |
+307 |     let authors: VaList = args.clone();
+    |                  ------   ^^^^^^^^^^^^ expected struct `VaList`, found struct `VaListImpl`
+    |                  |
+    |                  expected due to this
+
+Some errors have detailed explanations: E0308, E0530.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

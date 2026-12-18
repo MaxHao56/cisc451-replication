@@ -1,0 +1,17 @@
+{
+  "bundle": 53,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:37:00.971986",
+  "imports_block": "",
+  "spans": [
+    "indicators/vosc.rs:34:1: 93:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_vosc(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut f64],\n) -> i32 {\n    let input = inputs[0];\n    let output = &mut outputs[0];\n    let short_period = options[0] as i32;\n    let long_period = options[1] as i32;\n    let short_div = 1.0 / short_period as f64;\n    let long_div = 1.0 / long_period as f64;\n\n    if short_period < 1 {\n        return 1;\n    }\n    if long_period < short_period {\n        return 1;\n    }\n    if size <= ti_vosc_start(options) {\n        return 0;\n    }\n\n    let mut short_sum = 0.0;\n    let mut long_sum = 0.0;\n\n    for i in 0..long_period {\n        if i >= long_period - short_period {\n            short_sum += input[i as usize];\n        }\n        long_sum += input[i as usize];\n    }\n\n    let savg = short_sum * short_div;\n    let lavg = long_sum * long_div;\n\n    output[0] = 100.0 * (savg - lavg) / lavg;\n\n    for i in long_period..size {\n        short_sum += input[i as usize];\n        short_sum -= input[(i - short_period) as usize];\n        long_sum += input[i as usize];\n        long_sum -= input[(i - long_period) as usize];\n\n        let savg_0 = short_sum * short_div;\n        let lavg_0 = long_sum * long_div;\n\n        output[(i - ti_vosc_start(options)) as usize] = 100.0 * (savg_0 - lavg_0) / lavg_0;\n    }\n\n    if output.len() as i32 != size - ti_vosc_start(options) {\n        __assert_rtn(\n            (b\"ti_vosc\\x00\").as_ptr() as *const i8,\n            b\"indicators/vosc.c\\x00\" as *const u8 as *const i8,\n            76,\n            b\"output - outputs[0] == size - ti_vosc_start(options)\\x00\" as *const u8 as *const i8,\n        );\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

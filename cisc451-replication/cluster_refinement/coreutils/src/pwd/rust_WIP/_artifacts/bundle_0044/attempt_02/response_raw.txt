@@ -1,0 +1,70 @@
+<FUNC 1>
+pub fn hard_locale(category: libc::c_int) -> bool {
+    let mut locale = [0i8; 257];
+    if unsafe {
+        setlocale_null_r(
+            category,
+            locale.as_mut_ptr(),
+            locale.len() as libc::c_ulong,
+        )
+    } != 0
+    {
+        return false;
+    }
+    let locale_ptr = locale.as_mut_ptr();
+    if unsafe { strcmp(locale_ptr, b"C\0".as_ptr() as *const libc::c_char) == 0 }
+        || unsafe { strcmp(locale_ptr, b"POSIX\0".as_ptr() as *const libc::c_char) == 0 }
+    {
+        return false;
+    }
+    true
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn setlocale_null_unlocked(category: libc::c_int) -> *const libc::c_char {
+    unsafe { setlocale(category, std::ptr::null()) }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn setlocale_null_r_unlocked(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    let result = setlocale_null_unlocked(category);
+    if result.is_null() {
+        if bufsize > 0 {
+            unsafe {
+                *buf.offset(0) = 0;
+            }
+        }
+        22
+    } else {
+        let length = unsafe { strlen(result) };
+        if length < bufsize {
+            unsafe {
+                memcpy(
+                    buf as *mut libc::c_void,
+                    result as *const libc::c_void,
+                    length.wrapping_add(1),
+                );
+            }
+            0
+        } else {
+            if bufsize > 0 {
+                unsafe {
+                    memcpy(
+                        buf as *mut libc::c_void,
+                        result as *const libc::c_void,
+                        bufsize.wrapping_sub(1),
+                    );
+                    *buf.offset(bufsize.wrapping_sub(1) as isize) = 0;
+                }
+            }
+            34
+        }
+    }
+}
+</FUNC 3>

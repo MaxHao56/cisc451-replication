@@ -1,0 +1,70 @@
+The error message `expected u64, found usize` indicates a type mismatch. The `memset` function expects a `u64` (libc::size_t on some platforms), but `::core::mem::size_of::<mbstate_t>() as libc::size_t` results in a `usize`. We need to convert the `usize` to `u64`. The suggestion `try_into().unwrap()` is a valid approach, but it panics if the conversion fails. A safer approach is to use `as u64` directly, which will perform a wrapping conversion if the `usize` is larger than `u64::MAX`. Since we are dealing with the size of a type, it's unlikely to be larger than `u64::MAX`, so `as u64` is generally safe and more concise.
+
+<FUNC 1>
+pub fn close_stdout_set_ignore_EPIPE(ignore: bool) {
+    unsafe {
+        ignore_EPIPE = ignore;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn mbszero(ps: *mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>() as u64,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn close_stdout() {
+    unsafe {
+        if close_stream(stdout) != 0
+            && !(ignore_EPIPE && *__errno_location() == 32)
+        {
+            let write_error: *const libc::c_char = gettext(
+                b"write error\0" as *const u8 as *const libc::c_char,
+            );
+            if !file_name.is_null() {
+                let errstatus: libc::c_int = 0;
+                error(
+                    errstatus,
+                    *__errno_location(),
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+                error(
+                    errstatus,
+                    *__errno_location(),
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+            } else {
+                let errstatus: libc::c_int = 0;
+                error(
+                    errstatus,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    write_error,
+                );
+                error(
+                    errstatus,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    write_error,
+                );
+            }
+            _exit(exit_failure);
+        }
+        if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {
+            _exit(exit_failure);
+        }
+    }
+}
+</FUNC 3>

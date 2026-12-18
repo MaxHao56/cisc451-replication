@@ -1,0 +1,198 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared type `NonNull`
+   --> src/hash.rs:529:37
+    |
+529 |             while let Some(mut c) = NonNull::new(cursor) {
+    |                                     ^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::NonNull;
+    |
+1   | use std::ptr::NonNull;
+    |
+
+error[E0425]: cannot find function `null_mut` in this scope
+   --> src/hash.rs:534:30
+    |
+534 |                 c_ref.data = null_mut();
+    |                              ^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::null_mut;
+    |
+1   | use std::ptr::null_mut;
+    |
+
+error[E0425]: cannot find function `null_mut` in this scope
+   --> src/hash.rs:543:27
+    |
+543 |             bucket.data = null_mut();
+    |                           ^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::null_mut;
+    |
+1   | use std::ptr::null_mut;
+    |
+
+error[E0425]: cannot find function `null_mut` in this scope
+   --> src/hash.rs:544:27
+    |
+544 |             bucket.next = null_mut();
+    |                           ^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::null_mut;
+    |
+1   | use std::ptr::null_mut;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `NonNull`
+   --> src/hash.rs:561:41
+    |
+561 |                 while let Some(mut c) = NonNull::new(cursor) {
+    |                                         ^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::NonNull;
+    |
+1   | use std::ptr::NonNull;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `NonNull`
+   --> src/hash.rs:576:33
+    |
+576 |         while let Some(mut c) = NonNull::new(cursor) {
+    |                                 ^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::NonNull;
+    |
+1   | use std::ptr::NonNull;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `NonNull`
+   --> src/hash.rs:586:29
+    |
+586 |     while let Some(mut c) = NonNull::new(cursor) {
+    |                             ^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::NonNull;
+    |
+1   | use std::ptr::NonNull;
+    |
+
+error[E0308]: mismatched types
+   --> src/hash.rs:385:75
+    |
+385 |     while 18446744073709551615 as libc::c_ulong != candidate && !is_prime(candidate) {
+    |                                                                  -------- ^^^^^^^^^ expected `usize`, found `u64`
+    |                                                                  |
+    |                                                                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:370:4
+    |
+370 | fn is_prime(candidate: usize) -> bool {
+    |    ^^^^^^^^ ----------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+385 |     while 18446744073709551615 as libc::c_ulong != candidate && !is_prime(candidate.try_into().unwrap()) {
+    |                                                                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:526:20
+    |
+526 |     while bucket < table.bucket_limit {
+    |                    ^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut hash_entry`
+               found raw pointer `*const hash_entry`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:527:20
+    |
+527 |         if !bucket.data.is_null() {
+    |             -------^^^^
+    |             |
+    |             help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).data`
+
+error[E0609]: no field `next` on type `*mut hash_entry`
+   --> src/hash.rs:528:37
+    |
+528 |             let mut cursor = bucket.next;
+    |                              -------^^^^
+    |                              |
+    |                              help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).next`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:541:35
+    |
+541 |                 data_freer(bucket.data);
+    |                            -------^^^^
+    |                            |
+    |                            help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).data`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:543:20
+    |
+543 |             bucket.data = null_mut();
+    |             -------^^^^
+    |             |
+    |             help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).data`
+
+error[E0609]: no field `next` on type `*mut hash_entry`
+   --> src/hash.rs:544:20
+    |
+544 |             bucket.next = null_mut();
+    |             -------^^^^
+    |             |
+    |             help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).next`
+
+error[E0308]: mismatched types
+   --> src/hash.rs:558:24
+    |
+558 |         while bucket < table_ref.bucket_limit {
+    |                        ^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut hash_entry`
+               found raw pointer `*const hash_entry`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:559:24
+    |
+559 |             if !bucket.data.is_null() {
+    |                 -------^^^^
+    |                 |
+    |                 help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).data`
+
+error[E0308]: mismatched types
+   --> src/hash.rs:574:20
+    |
+574 |     while bucket < table_ref.bucket_limit {
+    |                    ^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut hash_entry`
+               found raw pointer `*const hash_entry`
+
+error[E0609]: no field `next` on type `*mut hash_entry`
+   --> src/hash.rs:575:33
+    |
+575 |         let mut cursor = bucket.next;
+    |                          -------^^^^
+    |                          |
+    |                          help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).next`
+
+Some errors have detailed explanations: E0308, E0425, E0433, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 18 previous errors
+

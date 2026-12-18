@@ -1,0 +1,144 @@
+<FUNC 1>
+fn strtoint_die(msgid: *const libc::c_char, arg: *const libc::c_char) {
+    if false {
+        error(
+            1,
+            if unsafe { *__errno_location() } == 22 {
+                0
+            } else {
+                unsafe { *__errno_location() }
+            },
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            unsafe { gettext(msgid) },
+            unsafe { quote(arg) },
+        );
+        if 1 != 0 {
+            unreachable!();
+        }
+    } else {
+        let __errstatus: libc::c_int = 1;
+        error(
+            __errstatus,
+            if unsafe { *__errno_location() } == 22 {
+                0
+            } else {
+                unsafe { *__errno_location() }
+            },
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            unsafe { gettext(msgid) },
+            unsafe { quote(arg) },
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+
+        let __errstatus: libc::c_int = 1;
+        error(
+            __errstatus,
+            if unsafe { *__errno_location() } == 22 {
+                0
+            } else {
+                unsafe { *__errno_location() }
+            },
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            unsafe { gettext(msgid) },
+            unsafe { quote(arg) },
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn parse_n_units(arg: *const libc::c_char, multipliers: *const libc::c_char, msgid: *const libc::c_char) -> intmax_t {
+    let mut n: intmax_t = 0;
+    if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)
+        < unsafe { xstrtoimax(
+            arg,
+            0 as *mut *mut libc::c_char,
+            10 as libc::c_int,
+            &mut n,
+            multipliers,
+        ) } as libc::c_uint || n < 1 as libc::c_int as libc::c_long
+    {
+        strtoint_die(msgid, arg);
+    }
+    return n;
+}
+</FUNC 2>
+
+<FUNC 3>
+fn parse_chunk(k_units: *mut intmax_t, n_units: *mut intmax_t, arg: *const libc::c_char) {
+    let mut argend: *mut libc::c_char = 0 as *mut libc::c_char;
+    let e: strtol_error = unsafe { xstrtoimax(
+        arg,
+        &mut argend,
+        10 as libc::c_int,
+        n_units,
+        b"\0" as *const u8 as *const libc::c_char,
+    ) };
+    if e as libc::c_uint == LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint
+        && unsafe { *argend as libc::c_int == '/' as i32 }
+    {
+        unsafe { *k_units = *n_units };
+        unsafe { *n_units = parse_n_units(
+            argend.offset(1 as libc::c_int as isize),
+            b"\0" as *const u8 as *const libc::c_char,
+            b"invalid number of chunks\0" as *const u8 as *const libc::c_char,
+        ) };
+        if !((0 as libc::c_int as libc::c_long) < unsafe { *k_units } && unsafe { *k_units } <= unsafe { *n_units }) {
+            if false {
+                error(
+                    1 as libc::c_int,
+                    0 as libc::c_int,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    unsafe { gettext(
+                        b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+                    ) },
+                    unsafe { quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t) },
+                );
+                if 1 as libc::c_int != 0 as libc::c_int {
+                    unreachable!();
+                }
+            } else {
+                let __errstatus: libc::c_int = 1 as libc::c_int;
+                error(
+                    __errstatus,
+                    0 as libc::c_int,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    unsafe { gettext(
+                        b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+                    ) },
+                    unsafe { quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t) },
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                }
+
+                let __errstatus: libc::c_int = 1 as libc::c_int;
+                error(
+                    __errstatus,
+                    0 as libc::c_int,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    unsafe { gettext(
+                        b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+                    ) },
+                    unsafe { quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t) },
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                }
+            };
+        }
+    } else if !(e as libc::c_uint <= LONGINT_OVERFLOW as libc::c_int as libc::c_uint
+        && (0 as libc::c_int as libc::c_long) < unsafe { *n_units })
+    {
+        strtoint_die(
+            b"invalid number of chunks\0" as *const u8 as *const libc::c_char,
+            arg,
+        );
+    }
+}
+</FUNC 3>

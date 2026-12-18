@@ -1,0 +1,32 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: unexpected closing delimiter: `}`
+  --> src/xstrtoimax.rs:94:17
+   |
+39 | fn bkm_scale(x: *mut intmax_t, scale_factor: libc::c_int) -> strtol_error {
+   |                                                                           - this opening brace...
+...
+93 |                     }
+   |                     - ...matches this closing brace
+94 |                 } else {
+   |                 ^ unexpected closing delimiter
+
+error: mismatched closing delimiter: `)`
+  --> src/xstrtoimax.rs:57:28
+   |
+57 |                     } else {
+   |                            ^ unclosed delimiter
+...
+92 |                         }) <= -(1 as libc::c_int) as libc::c_long - *x) as libc::c_int
+   |                          ^ mismatched closing delimiter
+
+error: mismatched closing delimiter: `)`
+  --> src/xstrtoimax.rs:40:12
+   |
+40 |     unsafe {
+   |            ^ unclosed delimiter
+...
+92 |                         }) <= -(1 as libc::c_int) as libc::c_long - *x) as libc::c_int
+   |                                                                       ^ mismatched closing delimiter
+
+error: could not compile `rust` due to 3 previous errors
+

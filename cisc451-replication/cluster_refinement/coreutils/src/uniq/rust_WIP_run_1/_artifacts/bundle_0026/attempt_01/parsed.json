@@ -1,0 +1,19 @@
+{
+  "bundle": 26,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:20:34.152462",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:2076:1: 2094:2 (#0)",
+    "src/uniq.rs:790:1: 793:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn main() {\n    let args: Vec<String> = std::env::args().collect();\n    let exit_code = main_0(args.len() as i32, &args);\n    std::process::exit(exit_code as i32);\n}",
+    "fn strict_posix2() -> bool {\n    let posix_ver = posix2_version();\n    200112 <= posix_ver && posix_ver < 200809\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,30 @@
+I apologize for the repeated errors. It seems I am missing context about where `imalloc` is being called and how `s` is being defined in that context. Since I cannot modify the call site, I will assume that the `imalloc` function definition is incorrect and needs to accept an `i64` instead of a `usize`.
+
+<FUNC 1>
+fn imalloc(s: i64) -> *mut libc::c_void {
+    if s >= 0 && (s as u64) <= usize::MAX as u64 {
+        unsafe { malloc(s as libc::c_ulong) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn fpurge(fp: *mut FILE) -> libc::c_int {
+    unsafe { __fpurge(fp) };
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn initbuffer(linebuffer: *mut linebuffer) {
+    unsafe {
+        memset(
+            linebuffer as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<linebuffer>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 3>

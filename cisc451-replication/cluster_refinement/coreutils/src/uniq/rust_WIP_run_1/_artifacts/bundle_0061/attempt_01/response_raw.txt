@@ -1,0 +1,95 @@
+<FUNC 1>
+pub fn quotearg_alloc_mem(
+    arg: *const libc::c_char,
+    argsize: size_t,
+    size: *mut size_t,
+    o: *const quoting_options,
+) -> *mut libc::c_char {
+    let p: *const quoting_options = if !o.is_null() {
+        o
+    } else {
+        unsafe { &default_quoting_options }
+    };
+    let e: libc::c_int = unsafe { *__errno_location() };
+    let flags: libc::c_int = unsafe {
+        (*p).flags
+            | (if !size.is_null() {
+                0
+            } else {
+                QA_ELIDE_NULL_BYTES
+            })
+    };
+    let bufsize: size_t = unsafe {
+        quotearg_buffer_restyled(
+            0 as *mut libc::c_char,
+            0 as size_t,
+            arg,
+            argsize,
+            (*p).style,
+            flags,
+            ((*p).quote_these_too).as_ptr(),
+            (*p).left_quote,
+            (*p).right_quote,
+        )
+        .wrapping_add(1)
+    };
+    let buf: *mut libc::c_char = unsafe { xcharalloc(bufsize) };
+    unsafe {
+        quotearg_buffer_restyled(
+            buf,
+            bufsize,
+            arg,
+            argsize,
+            (*p).style,
+            flags,
+            ((*p).quote_these_too).as_ptr(),
+            (*p).left_quote,
+            (*p).right_quote,
+        );
+    }
+    unsafe { *__errno_location() = e };
+    if !size.is_null() {
+        unsafe { *size = bufsize.wrapping_sub(1) };
+    }
+    buf
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg_alloc(
+    arg: *const libc::c_char,
+    argsize: size_t,
+    o: *const quoting_options,
+) -> *mut libc::c_char {
+    quotearg_alloc_mem(arg, argsize, 0 as *mut size_t, o)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn memcasecmp(
+    vs1: *const libc::c_void,
+    vs2: *const libc::c_void,
+    n: size_t,
+) -> libc::c_int {
+    let mut i: size_t = 0;
+    let s1: *const libc::c_char = vs1 as *const libc::c_char;
+    let s2: *const libc::c_char = vs2 as *const libc::c_char;
+    i = 0;
+    while i < n {
+        let u1: libc::c_uchar = unsafe { *s1.offset(i as isize) as libc::c_uchar };
+        let u2: libc::c_uchar = unsafe { *s2.offset(i as isize) as libc::c_uchar };
+        let U1: libc::c_int = toupper(u1 as libc::c_int);
+        let U2: libc::c_int = toupper(u2 as libc::c_int);
+        let diff: libc::c_int = if 127 * 2 + 1 <= 2147483647 {
+            U1 - U2
+        } else {
+            (U1 > U2) as libc::c_int - (U1 < U2) as libc::c_int
+        };
+        if diff != 0 {
+            return diff;
+        }
+        i = i.wrapping_add(1);
+    }
+    0
+}
+</FUNC 3>

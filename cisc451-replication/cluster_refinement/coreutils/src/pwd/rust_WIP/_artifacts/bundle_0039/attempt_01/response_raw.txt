@@ -1,0 +1,26 @@
+<FUNC 1>
+pub fn c_isxdigit(c: i32) -> bool {
+    match c {
+        48..=57 | 97..=102 | 65..=70 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_toupper(c: i32) -> i32 {
+    match c {
+        97..=122 => c - 'a' as i32 + 'A' as i32,
+        _ => c,
+    }
+}
+</FUNC 3>

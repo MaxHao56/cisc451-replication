@@ -1,0 +1,153 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn input_file_size(
+    mut fd: libc::c_int,
+    mut st: *const stat,
+    mut buf: *mut libc::c_char,
+    mut bufsize: idx_t,
+) -> off_t {
+    let mut size: off_t = 0 as libc::c_int as off_t;
+    loop {
+        let mut n_read: ssize_t = read(
+            fd,
+            buf.offset(size as isize) as *mut libc::c_void,
+            (bufsize - size) as size_t,
+        );
+        if n_read <= 0 as libc::c_int as libc::c_long {
+            return if n_read < 0 as libc::c_int as libc::c_long { n_read } else { size };
+        }
+        size += n_read;
+        if !(size < bufsize) {
+            break;
+        }
+    }
+    let mut cur: off_t = 0;
+    let mut end: off_t = 0;
+    if usable_st_size(st) as libc::c_int != 0 && (*st).st_size < size
+        || {
+            cur = lseek(fd, 0 as libc::c_int as __off_t, 1 as libc::c_int);
+            cur < 0 as libc::c_int as libc::c_long
+        } || cur < size
+        || {
+            end = lseek(fd, 0 as libc::c_int as __off_t, 2 as libc::c_int);
+            end < 0 as libc::c_int as libc::c_long
+        }
+    {
+        let mut tmpbuf: *mut libc::c_char = xmalloc(bufsize as size_t)
+            as *mut libc::c_char;
+        end = copy_to_tmpfile(fd, tmpbuf, bufsize);
+        free(tmpbuf as *mut libc::c_void);
+        if end < 0 as libc::c_int as libc::c_long {
+            return end;
+        }
+        cur = 0 as libc::c_int as off_t;
+    }
+    if end
+        == (if (0 as libc::c_int as off_t) < -(1 as libc::c_int) as off_t {
+            -(1 as libc::c_int) as off_t
+        } else {
+            (((1 as libc::c_int as off_t)
+                << (::core::mem::size_of::<off_t>() as libc::c_ulong)
+                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                - 1 as libc::c_int as libc::c_long) * 2 as libc::c_int as libc::c_long
+                + 1 as libc::c_int as libc::c_long
+        })
+        || cur < end
+            && {
+                let (fresh4, fresh5) = size.overflowing_add(end - cur);
+                *(&mut size as *mut off_t) = fresh4;
+                fresh5 as libc::c_int != 0
+            }
+    {
+        *__errno_location() = 75 as libc::c_int;
+        return -(1 as libc::c_int) as off_t;
+    }
+    if cur < end {
+        let mut r: off_t = lseek(fd, cur, 0 as libc::c_int);
+        if r < 0 as libc::c_int as libc::c_long {
+            return r;
+        }
+    }
+    return size;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn io_blksize(mut st: *const stat) -> idx_t {
+    let mut blocksize: idx_t = (if (if (0 as libc::c_int) < (*st).st_blksize
+        && (*st).st_blksize as libc::c_ulong
+            <= (-(1 as libc::c_int) as size_t)
+                .wrapping_div(8 as libc::c_int as libc::c_ulong)
+                .wrapping_add(1 as libc::c_int as libc::c_ulong)
+    {
+        (*st).st_blksize
+    } else {
+        512 as libc::c_int
+    }) <= 0 as libc::c_int
+    {
+        IO_BUFSIZE as libc::c_int
+    } else if (0 as libc::c_int) < (*st).st_blksize
+        && (*st).st_blksize as libc::c_ulong
+            <= (-(1 as libc::c_int) as size_t)
+                .wrapping_div(8 as libc::c_int as libc::c_ulong)
+                .wrapping_add(1 as libc::c_int as libc::c_ulong)
+    {
+        (*st).st_blksize
+    } else {
+        512 as libc::c_int
+    }) as idx_t;
+    blocksize
+        += (IO_BUFSIZE as libc::c_int - 1 as libc::c_int) as libc::c_long
+            - (IO_BUFSIZE as libc::c_int - 1 as libc::c_int) as libc::c_long % blocksize;
+    if (*st).st_mode & 0o170000 as libc::c_int as libc::c_uint
+        == 0o100000 as libc::c_int as libc::c_uint
+        && blocksize & blocksize - 1 as libc::c_int as libc::c_long != 0
+    {
+        let mut leading_zeros: libc::c_int = stdc_leading_zeros_ull(
+            blocksize as libc::c_ulonglong,
+        ) as libc::c_int;
+        if (9223372036854775807 as libc::c_long as libc::c_ulonglong)
+            < (9223372036854775807 as libc::c_longlong as libc::c_ulonglong)
+                .wrapping_mul(2 as libc::c_ulonglong)
+                .wrapping_add(1 as libc::c_ulonglong) || leading_zeros != 0
+        {
+            let mut power: libc::c_ulonglong = (1 as libc::c_ulonglong)
+                << 64 as libc::c_int - leading_zeros;
+            if power <= 9223372036854775807 as libc::c_long as libc::c_ulonglong {
+                blocksize = power as idx_t;
+            }
+        }
+    }
+    return (if (if (9223372036854775807 as libc::c_long as libc::c_ulong)
+        < 18446744073709551615 as libc::c_ulong
+    {
+        9223372036854775807 as libc::c_long as libc::c_ulong
+    } else {
+        18446744073709551615 as libc::c_ulong
+    })
+        .wrapping_div(2 as libc::c_int as libc::c_ulong)
+        .wrapping_add(1 as libc::c_int as libc::c_ulong) < blocksize as libc::c_ulong
+    {
+        (if (9223372036854775807 as libc::c_long as libc::c_ulong)
+            < 18446744073709551615 as libc::c_ulong
+        {
+            9223372036854775807 as libc::c_long as libc::c_ulong
+        } else {
+            18446744073709551615 as libc::c_ulong
+        })
+            .wrapping_div(2 as libc::c_int as libc::c_ulong)
+            .wrapping_add(1 as libc::c_int as libc::c_ulong)
+    } else {
+        blocksize as libc::c_ulong
+    }) as idx_t;
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

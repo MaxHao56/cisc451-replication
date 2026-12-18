@@ -1,0 +1,19 @@
+{
+  "bundle": 19,
+  "attempt": 4,
+  "timestamp": "2026-01-12T16:56:52.942256",
+  "imports_block": "",
+  "spans": [
+    "src/localcharset.rs:391:1: 401:2 (#0)",
+    "src/c_ctype.rs:156:1: 164:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn locale_charset() -> *const libc::c_char {\n    let mut codeset: *const libc::c_char = std::ptr::null();\n    codeset = nl_langinfo(CODESET as i32);\n    if codeset.is_null() {\n        codeset = b\"\\0\".as_ptr() as *const libc::c_char;\n    }\n    if !codeset.is_null() && *codeset.offset(0) == 0 {\n        codeset = b\"ASCII\\0\".as_ptr() as *const libc::c_char;\n    }\n    codeset\n}",
+    "pub extern \"C\" fn c_toupper(c: libc::c_int) -> libc::c_int {\n    if (b'a'..=b'z').contains(&(c as u8)) {\n        c - b'a' as i32 + b'A' as i32\n    } else {\n        c\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

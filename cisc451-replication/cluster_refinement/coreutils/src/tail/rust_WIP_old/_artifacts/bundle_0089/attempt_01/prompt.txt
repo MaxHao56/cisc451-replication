@@ -1,0 +1,29 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn is_prime(mut candidate: size_t) -> bool {
+    let mut divisor: size_t = 3 as libc::c_int as size_t;
+    let mut square: size_t = divisor.wrapping_mul(divisor);
+    while square < candidate && candidate.wrapping_rem(divisor) != 0 {
+        divisor = divisor.wrapping_add(1);
+        divisor;
+        square = (square as libc::c_ulong)
+            .wrapping_add((4 as libc::c_int as libc::c_ulong).wrapping_mul(divisor))
+            as size_t as size_t;
+        divisor = divisor.wrapping_add(1);
+        divisor;
+    }
+    return if candidate.wrapping_rem(divisor) != 0 {
+        1 as libc::c_int
+    } else {
+        0 as libc::c_int
+    } != 0;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

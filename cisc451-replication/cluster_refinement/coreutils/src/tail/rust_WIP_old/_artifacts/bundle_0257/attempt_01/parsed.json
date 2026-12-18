@@ -1,0 +1,17 @@
+{
+  "bundle": 257,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:46:24.318238",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1092:1: 1136:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn close_fd(mut fd: libc::c_int, mut filename: *const libc::c_char) {\n    if fd != -1 && fd != 0 && close(fd) != 0 {\n        error(\n            0,\n            *__errno_location(),\n            gettext(b\"closing %s (fd=%d)\\0\" as *const u8 as *const libc::c_char),\n            quotearg_style(shell_escape_always_quoting_style, filename),\n            fd,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

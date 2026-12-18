@@ -1,0 +1,17 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+    --> bzip2.rs:2118:30
+     |
+2118 |     let prog_name = unsafe { CStr::from_ptr(full_prog_name).to_str().unwrap() };
+     |                              ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+117  | use core::ffi::CStr;
+     |
+117  | use std::ffi::CStr;
+     |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `c2rust_out` due to previous error
+

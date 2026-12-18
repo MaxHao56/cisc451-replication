@@ -1,0 +1,25 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared type `CString`
+   --> src/root_dev_ino.rs:71:16
+    |
+71  |     let path = CString::new("/").unwrap();
+    |                ^^^^^^^
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:366:1
+    |
+366 | pub struct String {
+    | ----------------- similarly named struct `String` defined here
+    |
+help: a struct with a similar name exists
+    |
+71  |     let path = String::new("/").unwrap();
+    |                ~~~~~~
+help: consider importing this struct
+    |
+1   | use std::ffi::CString;
+    |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `rust` due to previous error
+

@@ -1,0 +1,25 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+    --> src/uniq.rs:2078:47
+     |
+2078 |     let exit_code = main_0(args.len() as i32, &args);
+     |                     ------                    ^^^^^ types differ in mutability
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut i8`
+                  found reference `&Vec<String>`
+note: function defined here
+    --> src/uniq.rs:1303:11
+     |
+1303 | unsafe fn main_0(
+     |           ^^^^^^
+1304 |     mut argc: libc::c_int,
+     |     ---------------------
+1305 |     mut argv: *mut *mut libc::c_char,
+     |     --------------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

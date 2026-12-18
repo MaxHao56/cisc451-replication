@@ -1,0 +1,32 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzip2.rs:505:37
+     |
+505  |                         BZ2_bzWrite(&mut bzerr, bzf,
+     |                         ----------- ^^^^^^^^^^ expected enum `Option`, found `&mut i32`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+note: function defined here
+    --> bzlib.rs:1737:8
+     |
+1737 | pub fn BZ2_bzWrite(
+     |        ^^^^^^^^^^^
+1738 |     bzerror: Option<&mut i32>,
+     |     -------------------------
+1739 |     b: *mut std::ffi::c_void,
+     |     ------------------------
+1740 |     buf: *mut std::ffi::c_void,
+     |     --------------------------
+1741 |     len: i32,
+     |     --------
+help: try wrapping the expression in `Some`
+     |
+505  |                         BZ2_bzWrite(Some(&mut bzerr), bzf,
+     |                                     +++++          +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to previous error
+

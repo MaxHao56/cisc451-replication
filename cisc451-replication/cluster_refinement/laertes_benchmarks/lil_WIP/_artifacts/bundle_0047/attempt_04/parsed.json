@@ -1,0 +1,21 @@
+{
+  "bundle": 47,
+  "attempt": 4,
+  "timestamp": "2026-03-06T05:00:57.779067",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:476:1: 498:2 (#0)",
+    "lil.rs:3951:1: 3965:2 (#0)",
+    "lil.rs:3966:1: 3977:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_clone_value(src: lil_value_t) -> lil_value_t {\n    if src.is_null() {\n        return std::ptr::null_mut();\n    }\n\n    unsafe {\n        let val: lil_value_t = calloc(1, std::mem::size_of::<_lil_value_t>().try_into().unwrap()) as lil_value_t;\n        if val.is_null() {\n            return std::ptr::null_mut();\n        }\n\n        (*val).l = (*src).l;\n\n        if (*src).l != 0 {\n            (*val).d = malloc((*val).l.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;\n            if (*val).d.is_null() {\n                free(val as *mut std::os::raw::c_void);\n                return std::ptr::null_mut();\n            }\n            memcpy(\n                (*val).d as *mut std::os::raw::c_void,\n                (*src).d as *const std::os::raw::c_void,\n                (*val).l.wrapping_add(1).try_into().unwrap(),\n            );\n        } else {\n            (*val).d = std::ptr::null_mut();\n        }\n\n        val\n    }\n}",
+    "fn fnc_return(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {\n    unsafe {\n        (*(*lil).env).breakrun = 1;\n        lil_free_value((*(*lil).env).retval);\n        (*(*lil).env).retval = if argc < 1 {\n            std::ptr::null_mut()\n        } else {\n            lil_clone_value(*argv.offset(0))\n        };\n        (*(*lil).env).retval_set = 1;\n        if argc < 1 {\n            std::ptr::null_mut()\n        } else {\n            lil_clone_value(*argv.offset(0))\n        }\n    }\n}",
+    "fn fnc_result(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {\n    if argc > 0 {\n        unsafe {\n            lil_free_value((*(*lil).env).retval);\n            (*(*lil).env).retval = lil_clone_value(*argv.offset(0));\n            (*(*lil).env).retval_set = 1;\n        }\n    }\n\n    unsafe {\n        if (*(*lil).env).retval_set != 0 {\n            lil_clone_value((*(*lil).env).retval)\n        } else {\n            std::ptr::null_mut()\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

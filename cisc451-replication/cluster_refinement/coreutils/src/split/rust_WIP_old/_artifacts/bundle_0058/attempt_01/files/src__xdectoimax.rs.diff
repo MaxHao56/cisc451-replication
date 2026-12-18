@@ -1,0 +1,9 @@
+--- src/xdectoimax.rs.old
++++ src/xdectoimax.rs
+@@ -135,5 +135,5 @@
+     mut err: *const libc::c_char,
+     mut err_exit: libc::c_int,
+ ) -> intmax_t {
+-    return xnumtoimax(n_str, 10 as libc::c_int, min, max, suffixes, err, err_exit);
++    xnumtoimax(n_str, 10, min, max, suffixes, err, err_exit)
+ }

@@ -1,0 +1,30 @@
+<FUNC 1>
+fn alignalloc(alignment: usize, size: usize) -> *mut libc::c_void {
+    let mut alignment = alignment;
+    let mut size = size;
+
+    if usize::MAX < alignment {
+        alignment = usize::MAX;
+    }
+    if usize::MAX < size {
+        size = usize::MAX;
+    }
+    unsafe { aligned_alloc(alignment.try_into().unwrap(), size.try_into().unwrap()) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) {
+    unsafe { posix_fadvise(fd, offset, len, advice as libc::c_int); }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xalignalloc(alignment: usize, size: usize) -> *mut libc::c_void {
+    let p = alignalloc(alignment, size);
+    if p.is_null() {
+        unsafe { xalloc_die() };
+    }
+    p
+}
+</FUNC 3>

@@ -1,0 +1,14 @@
+--- src/bitrotate.rs.old
++++ src/bitrotate.rs
+@@ -11,9 +11,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn rotr8(mut x: uint8_t, mut n: libc::c_int) -> uint8_t {
+-    return ((x as libc::c_uint >> n | (x as libc::c_uint) << 8 as libc::c_int - n)
+-        & 255 as libc::c_int as libc::c_uint) as uint8_t;
++pub fn rotr8(x: u8, n: i32) -> u8 {
++    x.rotate_right(n as u32)
+ }
+ #[no_mangle]
+ #[inline]

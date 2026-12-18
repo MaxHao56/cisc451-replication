@@ -1,0 +1,32 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0428]: the name `real_trim` is defined multiple times
+    --> lil.rs:4401:5
+     |
+4337 | / unsafe extern "C" fn real_trim(mut str: *const std::os::raw::c_char,
+4338 | |                                mut chars: *const std::os::raw::c_char,
+4339 | |                                mut left: std::os::raw::c_int, mut right: std::os::raw::c_int)
+4340 | |  -> lil_value_t {
+...    |
+4374 | |     return r;
+4375 | | }
+     | |_- previous definition of the value `real_trim` here
+...
+4401 |       fn real_trim(s: *const std::os::raw::c_char, chars: *const std::os::raw::c_char, left: i32, right: i32) -> lil_value_t;
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `real_trim` redefined here
+     |
+     = note: `real_trim` must be defined only once in the value namespace of this module
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_rtrim}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4934:23
+     |
+4934 |                    Some(fnc_rtrim as
+     |  _______________________^
+4935 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4936 | |                                                _: *mut lil_value_t)
+4937 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0428, E0605.
+For more information about an error, try `rustc --explain E0428`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

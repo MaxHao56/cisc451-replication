@@ -1,0 +1,71 @@
+use ::libc;
+pub type __uint8_t = libc::c_uchar;
+pub type __uint16_t = libc::c_ushort;
+pub type __uint32_t = libc::c_uint;
+pub type __uint64_t = libc::c_ulong;
+pub type uint8_t = __uint8_t;
+pub type uint16_t = __uint16_t;
+pub type uint32_t = __uint32_t;
+pub type uint64_t = __uint64_t;
+pub type size_t = libc::c_ulong;
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotr8(x: u8, n: i32) -> u8 {
+    x.rotate_right(n as u32)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotl8(x: u8, n: i32) -> u8 {
+    x.rotate_left(n as u32)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotr16(x: u16, n: i32) -> u16 {
+    x.rotate_right(n as u32)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub unsafe extern "C" fn rotl16(mut x: uint16_t, mut n: libc::c_int) -> uint16_t {
+    return (((x as libc::c_uint) << n | x as libc::c_uint >> 16 as libc::c_int - n)
+        & 65535 as libc::c_int as libc::c_uint) as uint16_t;
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotr_sz(x: usize, n: i32) -> usize {
+    x.rotate_right(n as u32)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotl_sz(x: usize, n: i32) -> usize {
+    x.rotate_left(n as u32)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotr32(x: u32, n: i32) -> u32 {
+    x.rotate_right(n as u32)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotl32(x: u32, n: i32) -> u32 {
+    x.rotate_left(n as u32)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotr64(x: u64, n: i32) -> u64 {
+    (x >> n | x << (64 - n)) & u64::MAX
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn rotl64(x: u64, n: i32) -> u64 {
+    (x << n | x >> (64 - n)) & 0xffffffffffffffff
+}

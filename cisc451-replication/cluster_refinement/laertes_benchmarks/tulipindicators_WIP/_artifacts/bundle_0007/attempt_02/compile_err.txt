@@ -1,0 +1,27 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0308]: mismatched types
+   --> sample.rs:185:12
+    |
+105 |     let mut info: *const ti_indicator_info = ti_indicators.as_mut_ptr();
+    |                   ------------------------ expected due to this type
+...
+185 |     info = ti_find_indicator(*argv.offset(1 as std::os::raw::c_int as isize));
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found enum `Option`
+    |
+    = note: expected raw pointer `*const example2::ti_indicator_info`
+                      found enum `Option<&'static example2::ti_indicator_info>`
+
+error[E0308]: mismatched types
+   --> smoke.rs:218:46
+    |
+218 |     let mut info: *const ti_indicator_info = ti_find_indicator(name);
+    |                   ------------------------   ^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found enum `Option`
+    |                   |
+    |                   expected due to this
+    |
+    = note: expected raw pointer `*const example2::ti_indicator_info`
+                      found enum `Option<&'static example2::ti_indicator_info>`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

@@ -1,0 +1,84 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_list_append` is private
+   --> main.rs:80:21
+    |
+80  | pub use crate::lil::lil_list_append;
+    |                     ^^^^^^^^^^^^^^^ private function
+    |
+note: the function `lil_list_append` is defined here
+   --> lil.rs:592:1
+    |
+592 | fn lil_list_append(list: lil_list_t, val: lil_value_t) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> lil.rs:596:17
+    |
+596 |                 (*list).cap + (*list).cap / 2
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+596 |                 ((*list).cap + (*list).cap / 2).try_into().unwrap()
+    |                 +                             +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:602:25
+    |
+601 |                 realloc((*list).v as *mut std::ffi::c_void,
+    |                 ------- arguments to this function are incorrect
+602 |                         (std::mem::size_of::<lil_value_t>() as usize).wrapping_mul(cap)) as
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> lil.rs:17:8
+    |
+17  |     fn realloc(_: *mut std::os::raw::c_void, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+602 |                         (std::mem::size_of::<lil_value_t>() as usize).wrapping_mul(cap).try_into().unwrap()) as
+    |                                                                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:605:27
+    |
+605 |             (*list).cap = cap;
+    |             -----------   ^^^ expected `u64`, found `usize`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> lil.rs:4522:38
+     |
+4522 |                 lil_append_char(val, *str.offset(i as isize) as u8);
+     |                 ---------------      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:500:26
+     |
+500  | pub unsafe extern "C" fn lil_append_char(mut val: lil_value_t,
+     |                          ^^^^^^^^^^^^^^^ --------------------
+501  |                                          mut ch: std::os::raw::c_char)
+     |                                          ----------------------------
+help: you can convert a `u8` to an `i8` and panic if the converted value doesn't fit
+     |
+4522 |                 lil_append_char(val, (*str.offset(i as isize) as u8).try_into().unwrap());
+     |                                      +                             +++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_split}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4951:23
+     |
+4951 |                    Some(fnc_split as
+     |  _______________________^
+4952 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4953 | |                                                _: *mut lil_value_t)
+4954 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0603, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

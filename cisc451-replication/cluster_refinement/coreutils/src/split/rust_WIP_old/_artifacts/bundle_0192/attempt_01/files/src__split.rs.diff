@@ -1,0 +1,22 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -3979,15 +3979,15 @@
+     };
+ }
+ unsafe extern "C" fn parse_n_units(
+-    mut arg: *const libc::c_char,
+-    mut multipliers: *const libc::c_char,
+-    mut msgid: *const libc::c_char,
++    arg: *const libc::c_char,
++    multipliers: *const libc::c_char,
++    msgid: *const libc::c_char,
+ ) -> intmax_t {
+     let mut n: intmax_t = 0;
+     if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)
+         < xstrtoimax(
+             arg,
+-            0 as *mut *mut libc::c_char,
++            std::ptr::null_mut(),
+             10 as libc::c_int,
+             &mut n,
+             multipliers,

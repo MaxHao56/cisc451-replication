@@ -1,0 +1,88 @@
+<FUNC 1>
+pub fn quotearg_alloc_mem(
+    arg: *const libc::c_char,
+    argsize: usize,
+    size: *mut usize,
+    o: *const quoting_options,
+) -> *mut libc::c_char {
+    let p: *const quoting_options = if !o.is_null() {
+        o
+    } else {
+        unsafe { &default_quoting_options }
+    };
+    let mut e: libc::c_int = unsafe { *__errno_location() };
+    let flags: libc::c_int = unsafe {
+        (*p).flags
+            | (if !size.is_null() {
+                0
+            } else {
+                QA_ELIDE_NULL_BYTES as libc::c_int
+            })
+    };
+    let bufsize: usize = unsafe {
+        quotearg_buffer_restyled(
+            0 as *mut libc::c_char,
+            0,
+            arg,
+            argsize.try_into().unwrap(),
+            (*p).style,
+            flags,
+            ((*p).quote_these_too).as_ptr(),
+            (*p).left_quote,
+            (*p).right_quote,
+        )
+    }
+    .wrapping_add(1);
+    let buf: *mut libc::c_char = unsafe { xcharalloc(bufsize.try_into().unwrap()) };
+    unsafe {
+        quotearg_buffer_restyled(
+            buf,
+            bufsize.try_into().unwrap(),
+            arg,
+            argsize.try_into().unwrap(),
+            (*p).style,
+            flags,
+            ((*p).quote_these_too).as_ptr(),
+            (*p).left_quote,
+            (*p).right_quote,
+        );
+    }
+    unsafe { *__errno_location() = e };
+    if !size.is_null() {
+        unsafe { *size = bufsize.wrapping_sub(1) };
+    }
+    buf
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn proper_name_lite(
+    name_ascii: *const libc::c_char,
+    name_utf8: *const libc::c_char,
+) -> *const libc::c_char {
+    let translation: *const libc::c_char = unsafe { gettext(name_ascii) };
+    if translation != name_ascii {
+        translation
+    } else if unsafe {
+        c_strcasecmp(
+            locale_charset(),
+            b"UTF-8\0" as *const u8 as *const libc::c_char,
+        )
+    } == 0
+    {
+        name_utf8
+    } else {
+        name_ascii
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_alloc(
+    arg: *const libc::c_char,
+    argsize: usize,
+    o: *const quoting_options,
+) -> *mut libc::c_char {
+    quotearg_alloc_mem(arg, argsize, 0 as *mut usize, o)
+}
+</FUNC 3>

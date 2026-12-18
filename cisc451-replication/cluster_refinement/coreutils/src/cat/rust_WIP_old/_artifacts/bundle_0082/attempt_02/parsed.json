@@ -1,0 +1,17 @@
+{
+  "bundle": 82,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:09:07.057229",
+  "imports_block": "",
+  "spans": [
+    "src/xalloc_die.rs:14:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xalloc_die() -> ! {\n    let errstatus = exit_failure;\n    error(\n        errstatus,\n        0,\n        \"%s\",\n        gettext(\"memory exhausted\"),\n    );\n    if errstatus != 0 {\n        unreachable!();\n    }\n\n    abort();\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

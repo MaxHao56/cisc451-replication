@@ -1,0 +1,21 @@
+{
+  "bundle": 54,
+  "attempt": 2,
+  "timestamp": "2026-03-01T21:54:03.909608",
+  "imports_block": "",
+  "spans": [
+    "src/xdectoumax.rs:39:1: 134:2 (#0)",
+    "src/xdectoumax.rs:28:1: 37:2 (#0)",
+    "src/ialloc.rs:43:1: 57:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn xnumtoumax(\n    n_str: *const libc::c_char,\n    base: libc::c_int,\n    min: libc::uintmax_t,\n    max: libc::uintmax_t,\n    suffixes: *const libc::c_char,\n    err: *const libc::c_char,\n    err_exit: libc::c_int,\n) -> libc::uintmax_t {\n    let mut s_err: strtol_error = LONGINT_OK;\n    let mut tnum: libc::uintmax_t = 0;\n\n    unsafe {\n        s_err = xstrtoumax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);\n\n        if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {\n            if tnum < min || max < tnum {\n                s_err = LONGINT_OVERFLOW;\n                if tnum > (2147483647 / 2) as libc::uintmax_t {\n                    *__errno_location() = 75;\n                } else {\n                    *__errno_location() = 34;\n                }\n            }\n        } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {\n            *__errno_location() = 75;\n        } else if s_err as libc::c_uint\n            == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint\n        {\n            *__errno_location() = 0;\n        }\n\n        if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {\n            let err_status = if err_exit != 0 { err_exit } else { 1 };\n            error(\n                err_status,\n                if *__errno_location() == 22 {\n                    0\n                } else {\n                    *__errno_location()\n                },\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                err,\n                quote(n_str),\n            );\n            if err_status != 0 {\n                std::process::exit(err_status);\n            }\n        }\n    }\n    tnum\n}",
+    "fn xdectoumax(\n    n_str: *const libc::c_char,\n    min: libc::uintmax_t,\n    max: libc::uintmax_t,\n    suffixes: *const libc::c_char,\n    err: *const libc::c_char,\n    err_exit: libc::c_int,\n) -> libc::uintmax_t {\n    xnumtoumax(n_str, 10, min, max, suffixes, err, err_exit)\n}",
+    "fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if libc::uintmax_t::MAX < n as libc::uintmax_t {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        return unsafe { calloc(0, 0) };\n    }\n    if libc::uintmax_t::MAX < s as libc::uintmax_t {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        return unsafe { calloc(0, 0) };\n    }\n    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

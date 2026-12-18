@@ -1,0 +1,27 @@
+--- src/xstrtoimax.rs.old
++++ src/xstrtoimax.rs
+@@ -390,18 +390,12 @@
+     mut power: libc::c_int,
+ ) -> strtol_error {
+     let mut err: strtol_error = LONGINT_OK;
+-    loop {
+-        let fresh8 = power;
+-        power = power - 1;
+-        if !(fresh8 != 0) {
+-            break;
+-        }
+-        err = ::core::mem::transmute::<
+-            libc::c_uint,
+-            strtol_error,
+-        >(err as libc::c_uint | bkm_scale(x, base) as libc::c_uint);
+-    }
+-    return err;
++    for _ in 0..power {
++        err = core::mem::transmute::<libc::c_uint, strtol_error>(
++            err as libc::c_uint | bkm_scale(x, base) as libc::c_uint,
++        );
++    }
++    err
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xstrtoimax(

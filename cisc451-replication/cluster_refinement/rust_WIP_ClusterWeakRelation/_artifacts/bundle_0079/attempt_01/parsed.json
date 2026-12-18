@@ -1,0 +1,19 @@
+{
+  "bundle": 79,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:25:41.509278",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:144:1: 150:2 (#0)",
+    "src/xmalloc.rs:164:1: 190:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xireallocarray(\n    p: *mut libc::c_void,\n    n: idx_t,\n    s: idx_t,\n) -> *mut libc::c_void {\n    check_nonnull(ireallocarray(p, n, s))\n}",
+    "pub unsafe extern \"C\" fn x2nrealloc(\n    p: *mut libc::c_void,\n    pn: *mut size_t,\n    s: size_t,\n) -> *mut libc::c_void {\n    let mut n: size_t = *pn;\n    if p.is_null() {\n        if n == 0 {\n            n = (DEFAULT_MXFAST as libc::c_int as libc::c_ulong).wrapping_div(s);\n            n = n.wrapping_add((n == 0) as libc::c_int as libc::c_ulong);\n        }\n    } else {\n        let (new_n, overflow) = n.overflowing_add(n >> 1 + 1);\n        n = new_n;\n        if overflow {\n            xalloc_die();\n        }\n    }\n    let p = xreallocarray(p, n, s);\n    *pn = n;\n    p\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,40 @@
+<FUNC 1>
+pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn posix2_version() -> libc::c_int {
+    let mut v: libc::c_long = 200809;
+    let s: *const libc::c_char = unsafe {
+        getenv(
+            b"_POSIX2_VERSION\0" as *const u8 as *const libc::c_char,
+        )
+    };
+    if !s.is_null() && unsafe { *s as libc::c_int != 0 } {
+        let mut e: *mut libc::c_char = 0 as *mut libc::c_char;
+        let mut i: libc::c_long = unsafe { strtol(s, &mut e, 10) };
+        if unsafe { *e == 0 } {
+            v = i;
+        }
+    }
+    (if v < (libc::c_int::MIN as libc::c_long) {
+        libc::c_int::MIN as libc::c_long
+    } else if v < libc::c_int::MAX as libc::c_long {
+        v
+    } else {
+        libc::c_int::MAX as libc::c_long
+    }) as libc::c_int
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn setlocale_null_r(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    unsafe { setlocale_null_r_unlocked(category, buf, bufsize) }
+}
+</FUNC 3>

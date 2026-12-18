@@ -1,0 +1,21 @@
+{
+  "bundle": 1,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:13:55.487212",
+  "imports_block": "",
+  "spans": [
+    "smoke.rs:161:1: 178:2 (#0)",
+    "smoke.rs:130:1: 158:2 (#0)",
+    "smoke.rs:181:1: 211:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn next_line(fp: &mut FILE) -> Option<String> {\n    let mut buf = [0u8; 1024];\n    loop {\n        if fgets(buf.as_mut_ptr() as *mut std::os::raw::c_char, buf.len() as i32, fp).is_null() {\n            return None;\n        }\n\n        let line = unsafe {\n            let len = libc::strlen(buf.as_ptr() as *const i8);\n            String::from_utf8_lossy(&buf[..len]).into_owned()\n        };\n\n        // Skip Comments\n        if line.starts_with('#') {\n            continue;\n        }\n\n        // Skip blank lines\n        if line.trim().is_empty() {\n            continue;\n        }\n\n        return Some(line);\n    }\n}",
+    "pub fn compare_arrays(a: &[f64], b: &[f64]) {\n    unsafe {\n        ltests += 1;\n        if a.len() != b.len() {\n            lfails += 1;\n            printf(b\"%s:%d (%d != %d)\\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n                   b\"smoke.c\\x00\" as *const u8 as *const std::os::raw::c_char,\n                   36 as std::os::raw::c_int, a.len() as i32, b.len() as i32);\n        }\n        if a.len() != b.len() {\n            printf(b\"Size mismatch.\\n\\x00\" as *const u8 as *const std::os::raw::c_char);\n        }\n\n        for i in 0..a.len() {\n            ltests += 1;\n            if f64::abs(a[i] - b[i]) > 0.001 {\n                lfails += 1;\n                printf(b\"%s:%d (%f != %f)\\n\\x00\" as *const u8 as\n                           *const std::os::raw::c_char,\n                       b\"smoke.c\\x00\" as *const u8 as *const std::os::raw::c_char,\n                       42 as std::os::raw::c_int, a[i],\n                       b[i]);\n            }\n        }\n    }\n}",
+    "pub fn get_array(fp: &mut FILE, s: &mut [f64]) -> i32 {\n    unsafe {\n        let line = match next_line(fp) {\n            Some(l) => l,\n            None => {\n                printf(b\"Bad input\\n\\x00\" as *const u8 as *const std::os::raw::c_char);\n                ltests += 1;\n                if 0 == 0 {\n                    lfails += 1;\n                    printf(b\"%s:%d error \\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n                           b\"smoke.c\\x00\" as *const u8 as *const std::os::raw::c_char,\n                           70 as std::os::raw::c_int);\n                }\n                return 0;\n            }\n        };\n\n        if !line.starts_with('{') {\n            printf(b\"Bad input\\n\\x00\" as *const u8 as *const std::os::raw::c_char);\n            ltests += 1;\n            if 0 == 0 {\n                lfails += 1;\n                printf(b\"%s:%d error \\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n                       b\"smoke.c\\x00\" as *const u8 as *const std::os::raw::c_char,\n                       70 as std::os::raw::c_int);\n            }\n            return 0;\n        }\n\n        let data = line[1..].trim_end_matches(|c| c == '}' || c == '\\r' || c == '\\n').split(',');\n        let mut count = 0;\n        for (i, num_str) in data.enumerate() {\n            if i >= s.len() {\n                break;\n            }\n            match num_str.trim().parse::<f64>() {\n                Ok(num) => {\n                    s[i] = num;\n                    count += 1;\n                }\n                Err(_) => {\n                    break;\n                }\n            }\n        }\n        return count as i32;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "bundle": 4,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:21:23.463939",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:405:1: 423:2 (#0)",
+    "bzip2.rs:427:1: 447:2 (#0)",
+    "bzip2.rs:393:1: 403:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn uInt64_qrm10(n: &mut UInt64) -> Int32 {\n    let mut rem: UInt32 = 0;\n    let mut tmp: UInt32 = 0;\n    let mut i: Int32 = 7;\n    rem = 0;\n    while i >= 0 {\n        tmp = rem.wrapping_mul(256).wrapping_add(n.b[i as usize] as UInt32);\n        n.b[i as usize] = (tmp.wrapping_div(10) as UChar);\n        rem = tmp.wrapping_rem(10);\n        i -= 1;\n    }\n    rem as Int32\n}",
+    "fn uInt64_toAscii(outbuf: &mut [i8], n: &mut UInt64) {\n    let mut i: Int32 = 0;\n    let mut q: Int32 = 0;\n    let mut buf: [UChar; 32] = [0; 32];\n    let mut nBuf: Int32 = 0;\n    let mut n_copy: UInt64 = *n;\n    loop {\n        q = uInt64_qrm10(&mut n_copy);\n        buf[nBuf as usize] = (q + '0' as i32) as UChar;\n        nBuf += 1;\n        if uInt64_isZero(&mut n_copy) != 0 {\n            break;\n        }\n    }\n    outbuf[nBuf as usize] = 0;\n    i = 0;\n    while i < nBuf {\n        outbuf[i as usize] = buf[(nBuf - i - 1) as usize] as i8;\n        i += 1;\n    }\n}",
+    "fn uInt64_isZero(n: &mut UInt64) -> Bool {\n    let mut i: Int32 = 0;\n    i = 0;\n    while i < 8 {\n        if n.b[i as usize] as std::os::raw::c_int != 0 {\n            return 0 as Bool;\n        }\n        i += 1;\n    }\n    1 as Bool\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

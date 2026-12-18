@@ -1,0 +1,133 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_stderr_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:8111:45
+     |
+8111 |   ...                   Some(ti_stderr_start as
+     |  ____________________________^
+8112 | | ...                            unsafe extern "C" fn(_:
+8113 | | ...                                                     *const std::os::raw::c_double)
+8114 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_stderr}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:8116:45
+     |
+8116 |   ...                   Some(ti_stderr as
+     |  ____________________________^
+8117 | | ...                            unsafe extern "C" fn(_:
+8118 | | ...                                                     std::os::raw::c_int,
+8119 | | ...                                                 _:
+...    |
+8124 | | ...                                                     *const *mut std::os::raw::c_double)
+8125 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_zlema}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+     --> indicators_index.rs:10884:45
+      |
+10884 |   ...                   Some(ti_zlema as
+      |  ____________________________^
+10885 | | ...                            unsafe extern "C" fn(_:
+10886 | | ...                                                     std::os::raw::c_int,
+10887 | | ...                                                 _:
+...     |
+10892 | | ...                                                     *const *mut std::os::raw::c_double)
+10893 | | ...                                -> std::os::raw::c_int),
+      | |_________________________________________________________^ invalid cast
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/stderr.rs:63:5
+   |
+63 |     output[0] = mul * s2s2;
+   |     ^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/stderr.rs:76:9
+   |
+76 |         output[(i - ti_stderr_start(options)) as usize] = mul * s2s2_0;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: the method `len` exists for mutable reference `&mut f64`, but its trait bounds were not satisfied
+  --> indicators/stderr.rs:79:23
+   |
+79 |     assert_eq!(output.len() as i32, size - ti_stderr_start(options), "output - outputs[0] == size - ti_stderr_start(options)");
+   |                       ^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `f64: ExactSizeIterator`
+           which is required by `&mut f64: ExactSizeIterator`
+
+error[E0308]: mismatched types
+  --> indicators/zlema.rs:45:31
+   |
+45 |     if size <= ti_zlema_start(options) {
+   |                -------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/zlema.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_zlema_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^^ ------------------------------------------
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/zlema.rs:51:5
+   |
+51 |     output[0] = val;
+   |     ^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> indicators/zlema.rs:57:36
+   |
+57 |         output[(i - ti_zlema_start(options)) as usize] = val;
+   |                     -------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                     |
+   |                     arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/zlema.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_zlema_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^^ ------------------------------------------
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/zlema.rs:57:9
+   |
+57 |         output[(i - ti_zlema_start(options)) as usize] = val;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: the method `len` exists for mutable reference `&mut f64`, but its trait bounds were not satisfied
+  --> indicators/zlema.rs:60:23
+   |
+60 |     assert_eq!(output.len() as i32, size - ti_zlema_start(options), "output - outputs[0] == size - ti_zlema_start(options)");
+   |                       ^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `f64: ExactSizeIterator`
+           which is required by `&mut f64: ExactSizeIterator`
+
+error[E0308]: mismatched types
+  --> indicators/zlema.rs:60:59
+   |
+60 |     assert_eq!(output.len() as i32, size - ti_zlema_start(options), "output - outputs[0] == size - ti_zlema_start(options)");
+   |                                            -------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                                            |
+   |                                            arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/zlema.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_zlema_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0599, E0605, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 12 previous errors
+

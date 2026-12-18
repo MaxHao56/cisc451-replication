@@ -1,0 +1,27 @@
+<FUNC 1>
+fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if s as libc::c_ulong <= 18446744073709551615 {
+        let size = (s | (s == 0) as i64) as libc::c_ulong;
+        let p = unsafe { realloc(p, size) };
+        p
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    unsafe { check_nonnull(irealloc(p, s)) }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xrealloc(p: *mut libc::c_void, s: size_t) -> *mut libc::c_void {
+    let r = unsafe { realloc(p, s) };
+    if r.is_null() && (p.is_null() || s != 0) {
+        unsafe { xalloc_die() };
+    }
+    r
+}
+</FUNC 3>

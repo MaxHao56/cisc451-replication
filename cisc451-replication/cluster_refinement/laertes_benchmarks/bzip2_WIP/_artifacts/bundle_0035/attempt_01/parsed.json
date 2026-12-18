@@ -1,0 +1,21 @@
+{
+  "bundle": 35,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:45:23.189892",
+  "imports_block": "",
+  "spans": [
+    "bzip2recover.rs:152:1: 160:2 (#0)",
+    "bzip2recover.rs:176:1: 190:2 (#0)",
+    "bzip2recover.rs:192:1: 206:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mallocFail(n: i32) {\n    unsafe {\n        fprintf(\n            __stderrp,\n            b\"%s: malloc failed on request for %d bytes.\\n\\x00\" as *const u8\n                as *const std::os::raw::c_char,\n            progName.as_mut_ptr(),\n            n,\n        );\n        fprintf(\n            __stderrp,\n            b\"%s: warning: output file(s) may be incomplete.\\n\\x00\" as *const u8\n                as *const std::os::raw::c_char,\n            progName.as_mut_ptr(),\n        );\n        exit(1);\n    }\n}",
+    "fn bsOpenReadStream(stream: *mut FILE) -> *mut BitStream {\n    let bs: *mut BitStream = unsafe {\n        malloc(std::mem::size_of::<BitStream>() as std::os::raw::c_ulong) as *mut BitStream\n    };\n    if bs.is_null() {\n        mallocFail(unsafe { std::mem::size_of::<BitStream>() as std::os::raw::c_ulong as i32 });\n    }\n    unsafe {\n        (*bs).handle = stream;\n        (*bs).buffer = 0;\n        (*bs).buffLive = 0;\n        (*bs).mode = 'r' as i32 as u8;\n    }\n    bs\n}",
+    "fn bsOpenWriteStream(stream: *mut FILE) -> *mut BitStream {\n    let bs: *mut BitStream = unsafe {\n        malloc(std::mem::size_of::<BitStream>() as std::os::raw::c_ulong) as *mut BitStream\n    };\n    if bs.is_null() {\n        mallocFail(unsafe { std::mem::size_of::<BitStream>() as std::os::raw::c_ulong as i32 });\n    }\n    unsafe {\n        (*bs).handle = stream;\n        (*bs).buffer = 0;\n        (*bs).buffLive = 0;\n        (*bs).mode = 'w' as i32 as u8;\n    }\n    bs\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

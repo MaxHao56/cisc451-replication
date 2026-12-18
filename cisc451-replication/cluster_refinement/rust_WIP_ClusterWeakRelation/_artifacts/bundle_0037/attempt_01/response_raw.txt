@@ -1,0 +1,22 @@
+<FUNC 1>
+pub unsafe extern "C" fn xdectoumax(
+    n_str: *const libc::c_char,
+    min: uintmax_t,
+    max: uintmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> uintmax_t {
+    xnumtoumax(n_str, 10, min, max, suffixes, err, err_exit)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn setlocale_null_r(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    setlocale_null_r_unlocked(category, buf, bufsize)
+}
+</FUNC 2>

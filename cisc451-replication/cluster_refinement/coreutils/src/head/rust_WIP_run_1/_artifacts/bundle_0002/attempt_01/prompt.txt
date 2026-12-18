@@ -1,0 +1,52 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+    if (18446744073709551615 as libc::c_ulong) < n as libc::c_ulong {
+        if s != 0 as libc::c_int as libc::c_long {
+            return _gl_alloc_nomem();
+        }
+        n = 0 as libc::c_int as idx_t;
+    }
+    if (18446744073709551615 as libc::c_ulong) < s as libc::c_ulong {
+        if n != 0 as libc::c_int as libc::c_long {
+            return _gl_alloc_nomem();
+        }
+        s = 0 as libc::c_int as idx_t;
+    }
+    return calloc(n as libc::c_ulong, s as libc::c_ulong);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn ireallocarray(
+    mut p: *mut libc::c_void,
+    mut n: idx_t,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    if n as libc::c_ulong <= 18446744073709551615 as libc::c_ulong
+        && s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong
+    {
+        let mut nx: size_t = n as size_t;
+        let mut sx: size_t = s as size_t;
+        if n == 0 as libc::c_int as libc::c_long || s == 0 as libc::c_int as libc::c_long
+        {
+            sx = 1 as libc::c_int as size_t;
+            nx = sx;
+        }
+        p = reallocarray(p, nx, sx);
+        return p;
+    } else {
+        return _gl_alloc_nomem()
+    };
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

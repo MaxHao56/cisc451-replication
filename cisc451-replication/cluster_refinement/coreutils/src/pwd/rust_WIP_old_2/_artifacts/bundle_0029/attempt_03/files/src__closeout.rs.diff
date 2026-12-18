@@ -1,0 +1,13 @@
+--- src/closeout.rs.old
++++ src/closeout.rs
+@@ -65,7 +65,9 @@
+ }
+ static mut ignore_EPIPE: bool = false;
+ #[no_mangle]
+-pub unsafe extern "C" fn close_stdout_set_ignore_EPIPE(mut ignore: bool) {
++static mut ignore_EPIPE: bool = false;
++
++pub unsafe extern "C" fn close_stdout_set_ignore_EPIPE(ignore: bool) {
+     ignore_EPIPE = ignore;
+ }
+ #[no_mangle]

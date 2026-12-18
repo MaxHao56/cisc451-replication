@@ -1,0 +1,17 @@
+{
+  "bundle": 5,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:21:40.747366",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:452:1: 457:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn myfeof(mut f: *mut FILE) -> bool {\n    let c = fgetc(f);\n    if c == -1 { return true }\n    ungetc(c, f);\n    return false;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

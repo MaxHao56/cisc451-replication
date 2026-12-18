@@ -1,0 +1,17 @@
+{
+  "bundle": 92,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:23:12.282545",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:514:1: 532:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn skip_buf_matching(\n    mut buf: *const libc::c_char,\n    mut lim: *const libc::c_char,\n    mut predicate: Option::<unsafe extern \"C\" fn(mcel_t) -> bool>,\n    mut ok: bool,\n) -> *mut libc::c_char {\n    let mut s: *const libc::c_char = buf;\n    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };\n    while s < lim\n        && {\n            g = mcel_scan(s, lim);\n            predicate.expect(\"non-null function pointer\")(g) as libc::c_int\n                == ok as libc::c_int\n        }\n    {\n        s = s.offset(g.len as libc::c_int as isize);\n    }\n    return s as *mut libc::c_char;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

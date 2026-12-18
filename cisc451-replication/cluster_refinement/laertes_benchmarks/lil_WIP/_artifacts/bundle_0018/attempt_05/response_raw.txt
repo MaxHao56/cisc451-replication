@@ -1,0 +1,301 @@
+<FUNC 1>
+fn ee_compare(ee: &mut expreval_t) {
+    ee_shift(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+        (((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '<' &&
+            ee_invalidpunct(unsafe { *ee.code.offset((ee.head + 1) as isize) } as i32) == 0) ||
+         (((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '>' &&
+            ee_invalidpunct(unsafe { *ee.code.offset((ee.head + 1) as isize) } as i32) == 0) ||
+         (((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '<' &&
+            (unsafe { *ee.code.offset((ee.head + 1) as isize) } as u8) as char == '=') ||
+         (((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '>' &&
+            (unsafe { *ee.code.offset((ee.head + 1) as isize) } as u8) as char == '='))))
+    {
+        let odval = ee.dval;
+        let oival = ee.ival;
+        let mut op = 4;
+        if ((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '<' &&
+            ee_invalidpunct(unsafe { *ee.code.offset((ee.head + 1) as isize) } as i32) == 0) {
+            op = 1;
+        } else if ((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '>' &&
+            ee_invalidpunct(unsafe { *ee.code.offset((ee.head + 1) as isize) } as i32) == 0) {
+            op = 2;
+        } else if ((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '<' &&
+            (unsafe { *ee.code.offset((ee.head + 1) as isize) } as u8) as char == '=') {
+            op = 3;
+        }
+
+        ee.head += if op > 2 { 2 } else { 1 };
+
+        match op {
+            1 => {
+                match ee.type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if odval < ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if odval < ee.ival as f64 { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if (oival as f64) < ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if oival < ee.ival { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    _ => { ee.error = 2; }
+                }
+            }
+            2 => {
+                match ee.type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if odval > ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if odval > ee.ival as f64 { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if (oival as f64) > ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if oival > ee.ival { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    _ => { ee.error = 2; }
+                }
+            }
+            3 => {
+                match ee.type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if odval <= ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if odval <= ee.ival as f64 { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if (oival as f64) <= ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if oival <= ee.ival { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    _ => { ee.error = 2; }
+                }
+            }
+            4 => {
+                match ee.type_0 {
+                    1 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if odval >= ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if odval >= ee.ival as f64 { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    0 => {
+                        ee_shift(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if (oival as f64) >= ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if oival >= ee.ival { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    _ => { ee.error = 2; }
+                }
+            }
+            _ => {}
+        }
+        ee_skip_spaces(ee);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ee_equals(ee: &mut expreval_t) {
+    ee_compare(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+        ((((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '=') && ((unsafe { *ee.code.offset((ee.head + 1) as isize) } as u8) as char == '=')) ||
+         (((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '!') && ((unsafe { *ee.code.offset((ee.head + 1) as isize) } as u8) as char == '=')))
+    {
+        let odval = ee.dval;
+        let oival = ee.ival;
+        let op = if ((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '=') { 1 } else { 2 };
+        ee.head += 2;
+
+        match op {
+            1 => {
+                match ee.type_0 {
+                    1 => {
+                        ee_compare(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if odval == ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if odval == ee.ival as f64 { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    0 => {
+                        ee_compare(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if (oival as f64) == ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if oival == ee.ival { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    _ => { ee.error = 2; }
+                }
+            }
+            2 => {
+                match ee.type_0 {
+                    1 => {
+                        ee_compare(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if odval != ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if odval != ee.ival as f64 { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    0 => {
+                        ee_compare(ee);
+                        if ee.error != 0 { return; }
+                        match ee.type_0 {
+                            1 => {
+                                ee.ival = if (oival as f64) != ee.dval { 1 } else { 0 };
+                                ee.type_0 = 0;
+                            }
+                            0 => {
+                                ee.ival = if oival != ee.ival { 1 } else { 0 };
+                            }
+                            _ => { ee.error = 2; }
+                        }
+                    }
+                    _ => { ee.error = 2; }
+                }
+            }
+            _ => {}
+        }
+        ee_skip_spaces(ee);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ee_bitand(ee: &mut expreval_t) {
+    ee_equals(ee);
+    ee_skip_spaces(ee);
+    while ee.head < ee.len && ee.error == 0 &&
+        (((unsafe { *ee.code.offset(ee.head as isize) } as u8) as char == '&' && {
+            let offset = (ee.head + 1) as isize;
+            ee_invalidpunct(unsafe { *ee.code.offset(offset) } as i32) == 0
+        }))
+    {
+        let odval = ee.dval;
+        let oival = ee.ival;
+        ee.head += 1;
+        match ee.type_0 {
+            1 => {
+                ee_equals(ee);
+                if ee.error != 0 { return; }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival = odval as lilint_t & ee.dval as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => { ee.ival = odval as lilint_t & ee.ival; }
+                    _ => { ee.error = 2; }
+                }
+            }
+            0 => {
+                ee_equals(ee);
+                if ee.error != 0 { return; }
+                match ee.type_0 {
+                    1 => {
+                        ee.ival = oival & ee.dval as lilint_t;
+                        ee.type_0 = 0;
+                    }
+                    0 => { ee.ival = oival & ee.ival; }
+                    _ => { ee.error = 2; }
+                }
+            }
+            _ => { ee.error = 2; }
+        }
+        ee_skip_spaces(ee);
+    }
+}
+</FUNC 3>

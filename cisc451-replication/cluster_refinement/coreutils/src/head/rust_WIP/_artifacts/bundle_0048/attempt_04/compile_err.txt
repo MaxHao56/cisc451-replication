@@ -1,0 +1,45 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:612:13
+    |
+612 | /             error(
+613 | |                 0,
+614 | |                 unsafe { *__errno_location() },
+615 | |                 unsafe { gettext(b"error reading %s\0" as *const u8 as *const libc::c_char) },
+616 | |                 unsafe { quotearg_style(shell_escape_always_quoting_style, filename) },
+617 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:620:13
+    |
+620 | /             error(
+621 | |                 0,
+622 | |                 unsafe { *__errno_location() },
+623 | |                 unsafe {
+...   |
+634 | |                 },
+635 | |             );
+    | |_____________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/head.rs:776:9
+    |
+776 | /         error(
+777 | |             0,
+778 | |             unsafe { *__errno_location() },
+779 | |             unsafe { gettext(message) },
+780 | |             unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, filename) },
+781 | |             unsafe { offtostr(offset, buf.as_mut_ptr()) },
+782 | |         );
+    | |_________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 3 previous errors
+

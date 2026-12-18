@@ -1,0 +1,14 @@
+--- src/binary_io.rs.old
++++ src/binary_io.rs
+@@ -12,8 +12,8 @@
+ #[inline]
+ #[linkage = "external"]
+ pub unsafe extern "C" fn __gl_setmode(
+-    mut _fd: libc::c_int,
+-    mut _mode: libc::c_int,
++    _fd: libc::c_int,
++    _mode: libc::c_int,
+ ) -> libc::c_int {
+-    return 0 as libc::c_int;
++    0
+ }

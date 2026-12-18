@@ -1,0 +1,21 @@
+{
+  "bundle": 49,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:01:45.514545",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3179:1: 3191:2 (#0)",
+    "lil.rs:3520:1: 3533:2 (#0)",
+    "lil.rs:3534:1: 3539:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_write(lil: &mut LilT, msg: *const std::os::raw::c_char) {\n    if lil.callback[1].is_some() {\n        let proc_0: Option<LilWriteCallbackProcT> =\n            unsafe { std::mem::transmute(lil.callback[1]) };\n        if let Some(callback) = proc_0 {\n            callback(lil, msg);\n        }\n    } else {\n        unsafe { printf(b\"%s\\x00\" as *const u8 as *const std::os::raw::c_char, msg) };\n    }\n}",
+    "fn fnc_write(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {\n    let mut i: usize = 0;\n    let mut msg: LilValueT = lil_alloc_string(std::ptr::null());\n    i = 0;\n    while i < argc {\n        if i != 0 {\n            lil_append_char(msg, ' ' as i32 as std::os::raw::c_char);\n        }\n        unsafe { lil_append_val(msg, *argv.offset(i as isize)) };\n        i = i.wrapping_add(1);\n    }\n    lil_write(lil, lil_to_string(msg));\n    lil_free_value(msg);\n    0 as LilValueT\n}",
+    "fn fnc_print(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {\n    fnc_write(lil, argc, argv);\n    lil_write(lil, b\"\\n\\x00\" as *const u8 as *const std::os::raw::c_char);\n    0 as LilValueT\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

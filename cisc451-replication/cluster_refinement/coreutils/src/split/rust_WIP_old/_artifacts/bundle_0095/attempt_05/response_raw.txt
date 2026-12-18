@@ -1,0 +1,39 @@
+<FUNC 1>
+pub unsafe extern "C" fn sig2str(
+    signum: libc::c_int,
+    signame: *mut libc::c_char,
+) -> libc::c_int {
+    for entry in &numname_table {
+        if entry.num == signum {
+            strcpy(signame, entry.name.as_ptr());
+            return 0;
+        }
+    }
+
+    let rtmin: libc::c_int = __libc_current_sigrtmin();
+    let rtmax: libc::c_int = __libc_current_sigrtmax();
+
+    if !(rtmin <= signum && signum <= rtmax) {
+        return -1;
+    }
+
+    let (base, name) = if signum <= rtmin + (rtmax - rtmin) / 2 {
+        (rtmin, b"RTMIN\0" as *const u8 as *const libc::c_char)
+    } else {
+        (rtmax, b"RTMAX\0" as *const u8 as *const libc::c_char)
+    };
+
+    strcpy(signame, name);
+
+    let delta = signum - base;
+    if delta != 0 {
+        sprintf(
+            signame.offset(5),
+            b"%+d\0" as *const u8 as *const libc::c_char,
+            delta,
+        );
+    }
+
+    0
+}
+</FUNC 1>

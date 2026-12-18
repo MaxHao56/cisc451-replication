@@ -1,0 +1,16 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -85,11 +85,11 @@
+         _gl_alloc_nomem()
+     }
+ }
+-unsafe extern "C" fn check_nonnull(mut p: *mut libc::c_void) -> *mut libc::c_void {
++unsafe extern "C" fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {
+     if p.is_null() {
+         xalloc_die();
+     }
+-    return p;
++    p
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xmalloc(s: size_t) -> *mut libc::c_void {

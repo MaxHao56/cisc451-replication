@@ -1,0 +1,13 @@
+--- src/mbszero.rs.old
++++ src/mbszero.rs
+@@ -23,9 +23,5 @@
+ #[inline]
+ #[linkage = "external"]
+ pub unsafe extern "C" fn mbszero(mut ps: *mut mbstate_t) {
+-    memset(
+-        ps as *mut libc::c_void,
+-        0 as libc::c_int,
+-        ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+-    );
++    ps.write_bytes(0, 1);
+ }

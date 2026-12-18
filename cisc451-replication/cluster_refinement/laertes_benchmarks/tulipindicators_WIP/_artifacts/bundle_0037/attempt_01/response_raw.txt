@@ -1,0 +1,24 @@
+<FUNC 1>
+pub fn ti_ln_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_ln(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let in1: *const f64 = *inputs.offset(0);
+        let output: *mut f64 = *outputs.offset(0);
+        for i in 0..size {
+            *output.offset(i as isize) = log(*in1.offset(i as isize));
+        }
+    }
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_log10_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 3>

@@ -1,0 +1,21 @@
+{
+  "bundle": 41,
+  "attempt": 1,
+  "timestamp": "2026-02-13T22:03:14.774883",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:154:1: 180:2 (#0)",
+    "src/memcasecmp.rs:7:1: 35:2 (#0)",
+    "src/xmalloc.rs:147:1: 152:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn x2nrealloc(\n    p: *mut libc::c_void,\n    pn: &mut size_t,\n    s: size_t,\n) -> *mut libc::c_void {\n    let mut n: size_t = *pn;\n    if p.is_null() {\n        if n == 0 {\n            n = (DEFAULT_MXFAST as usize).wrapping_div(s);\n            n = n.wrapping_add((n == 0) as usize) as size_t;\n        }\n    } else {\n        let (new_n, overflow) = n.overflowing_add(n.wrapping_shr(1).wrapping_add(1));\n        n = new_n;\n        if overflow {\n            xalloc_die();\n        }\n    }\n    let p = xreallocarray(p, n, s);\n    *pn = n;\n    p\n}",
+    "pub fn memcasecmp(\n    vs1: *const libc::c_void,\n    vs2: *const libc::c_void,\n    n: size_t,\n) -> libc::c_int {\n    let mut i: size_t = 0;\n    let s1: *const libc::c_char = vs1 as *const libc::c_char;\n    let s2: *const libc::c_char = vs2 as *const libc::c_char;\n    i = 0;\n    while i < n {\n        let u1: libc::c_uchar = unsafe { *s1.offset(i as isize) } as libc::c_uchar;\n        let u2: libc::c_uchar = unsafe { *s2.offset(i as isize) } as libc::c_uchar;\n        let u1_int: libc::c_int = u1 as libc::c_int;\n        let u2_int: libc::c_int = u2 as libc::c_int;\n        let u1_upper: libc::c_int = toupper(u1_int);\n        let u2_upper: libc::c_int = toupper(u2_int);\n\n        let diff: libc::c_int = if 127 * 2 + 1 <= i32::MAX {\n            u1_upper - u2_upper\n        } else {\n            (u1_upper > u2_upper) as libc::c_int - (u1_upper < u2_upper) as libc::c_int\n        };\n\n        if diff != 0 {\n            return diff;\n        }\n        i = i.wrapping_add(1);\n    }\n    0\n}",
+    "pub fn x2realloc(\n    p: *mut libc::c_void,\n    ps: &mut size_t,\n) -> *mut libc::c_void {\n    x2nrealloc(p, ps, 1)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

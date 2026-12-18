@@ -1,0 +1,64 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0518]: attribute should be applied to function or closure
+   --> src/head.rs:251:1
+    |
+251 |   #[inline]
+    |   ^^^^^^^^^
+252 |   #[derive(Copy, Clone)]
+253 | / struct infomap_local {
+254 | |     program: *const libc::c_char,
+255 | |     node: *const libc::c_char,
+256 | | }
+    | |_- not a function or closure
+
+error[E0308]: arguments to this function are incorrect
+   --> src/head.rs:353:5
+    |
+353 |     xreallocarray(p, n, s)
+    |     ^^^^^^^^^^^^^    -  - expected `u64`, found `usize`
+    |                      |
+    |                      expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/head.rs:90:8
+    |
+90  |     fn xreallocarray(p: *mut libc::c_void, n: size_t, s: size_t) -> *mut libc::c_void;
+    |        ^^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+353 |     xreallocarray(p, n.try_into().unwrap(), s)
+    |                       ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+353 |     xreallocarray(p, n, s.try_into().unwrap())
+    |                          ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> src/head.rs:1100:23
+     |
+1100 |                 b_0 = xnrealloc(
+     |                       ^^^^^^^^^
+1101 |                     b_0 as *mut libc::c_void,
+1102 |                     n_array_alloc,
+     |                     ------------- expected `usize`, found `u64`
+1103 |                     ::core::mem::size_of::<*mut libc::c_char>() as libc::c_ulong,
+     |                     ------------------------------------------------------------ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/head.rs:352:4
+     |
+352  | fn xnrealloc(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+     |    ^^^^^^^^^ --------------------  --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1102 |                     n_array_alloc.try_into().unwrap(),
+     |                                  ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1103 |                     (::core::mem::size_of::<*mut libc::c_char>() as libc::c_ulong).try_into().unwrap(),
+     |                     +                                                            +++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0518.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

@@ -1,0 +1,94 @@
+<FUNC 1>
+pub fn ti_exp_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_willr(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut f64],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let close = inputs[2];
+    let period = options[0] as i32;
+    let output = outputs[0];
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_willr_start(options) {
+        return 0;
+    }
+
+    let mut trail = 0;
+    let mut maxi = -1;
+    let mut mini = -1;
+    let mut max = high[0];
+    let mut min = low[0];
+    let mut bar: f64;
+
+    let mut i = period - 1;
+    while i < size {
+        /* Maintain highest. */
+        bar = high[i as usize];
+        if maxi < trail {
+            maxi = trail;
+            max = high[maxi as usize];
+            for j in trail + 1..=i {
+                bar = high[j as usize];
+                if bar >= max {
+                    max = bar;
+                    maxi = j;
+                }
+            }
+        } else if bar >= max {
+            maxi = i;
+            max = bar;
+        }
+        /* Maintain lowest. */
+        bar = low[i as usize];
+        if mini < trail {
+            mini = trail;
+            min = low[mini as usize];
+            for j in trail + 1..=i {
+                bar = low[j as usize];
+                if bar <= min {
+                    min = bar;
+                    mini = j;
+                }
+            }
+        } else if bar <= min {
+            mini = i;
+            min = bar;
+        }
+        /* Calculate it. */
+        let highlow = max - min;
+        let r = if highlow == 0.0 {
+            0.0
+        } else {
+            -100.0 * ((max - close[i as usize]) / highlow)
+        };
+        output[i as usize - ti_willr_start(options) as usize] = r;
+        i += 1;
+        trail += 1;
+    }
+
+    assert_eq!(
+        output.len() as i32,
+        size - ti_willr_start(options),
+        "output - outputs[0] == size - ti_willr_start(options)"
+    );
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_willr_start(options: &[f64]) -> i32 {
+    options[0] as i32 - 1
+}
+</FUNC 3>

@@ -1,0 +1,24 @@
+<FUNC 1>
+fn fd_safer(mut fd: libc::c_int) -> libc::c_int {
+    if 0 <= fd && fd <= 2 {
+        let mut f = dup_safer(fd);
+        let mut e = unsafe { *__errno_location() };
+        unsafe { close(fd) };
+        unsafe { *__errno_location() = e };
+        fd = f;
+    }
+    fd
+}
+</FUNC 1>
+
+<FUNC 2>
+fn __gl_setmode(mut _fd: libc::c_int, mut _mode: libc::c_int) -> libc::c_int {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+fn set_binary_mode(mut fd: libc::c_int, mut mode: libc::c_int) -> libc::c_int {
+    __gl_setmode(fd, mode)
+}
+</FUNC 3>

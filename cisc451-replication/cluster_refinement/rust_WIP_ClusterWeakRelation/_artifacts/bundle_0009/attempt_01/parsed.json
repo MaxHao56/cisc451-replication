@@ -1,0 +1,19 @@
+{
+  "bundle": 9,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:03:05.519372",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1549:1: 1555:2 (#0)",
+    "src/alignalloc.rs:12:1: 23:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_custom(\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    quotearg_n_custom(0, left_quote, right_quote, arg)\n}",
+    "pub unsafe extern \"C\" fn alignalloc(\n    mut alignment: idx_t,\n    mut size: idx_t,\n) -> *mut libc::c_void {\n    let max_size_t = usize::max_value() as idx_t;\n\n    let alignment = if (usize::max_value() as idx_t) < alignment {\n        max_size_t\n    } else {\n        alignment\n    };\n\n    let size = if (usize::max_value() as idx_t) < size {\n        max_size_t\n    } else {\n        size\n    };\n\n    aligned_alloc(alignment as usize, size as usize)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

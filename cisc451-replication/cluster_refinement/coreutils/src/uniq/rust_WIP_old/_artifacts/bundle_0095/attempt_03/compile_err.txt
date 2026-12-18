@@ -1,0 +1,45 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0412]: cannot find type `CString` in this scope
+    --> src/uniq.rs:2085:19
+     |
+2085 |     let args: Vec<CString> = std::env::args()
+     |                   ^^^^^^^
+     |
+    ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:366:1
+     |
+366  | pub struct String {
+     | ----------------- similarly named struct `String` defined here
+     |
+help: a struct with a similar name exists
+     |
+2085 |     let args: Vec<String> = std::env::args()
+     |                   ~~~~~~
+help: consider importing this struct
+     |
+3    | use std::ffi::CString;
+     |
+
+error[E0433]: failed to resolve: use of undeclared type `CString`
+    --> src/uniq.rs:2086:20
+     |
+2086 |         .map(|arg| CString::new(arg).expect("Failed to convert argument into CString."))
+     |                    ^^^^^^^
+     |
+    ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:366:1
+     |
+366  | pub struct String {
+     | ----------------- similarly named struct `String` defined here
+     |
+help: a struct with a similar name exists
+     |
+2086 |         .map(|arg| String::new(arg).expect("Failed to convert argument into CString."))
+     |                    ~~~~~~
+help: consider importing this struct
+     |
+3    | use std::ffi::CString;
+     |
+
+Some errors have detailed explanations: E0412, E0433.
+For more information about an error, try `rustc --explain E0412`.
+error: could not compile `rust` due to 2 previous errors
+

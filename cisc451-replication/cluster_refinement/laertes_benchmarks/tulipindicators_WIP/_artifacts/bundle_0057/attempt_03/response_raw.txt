@@ -1,0 +1,5 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_natr_start(options: *const f64) -> i32 {
+    (*options as i32) - 1
+}
+</FUNC 1>

@@ -1,0 +1,11 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0600]: cannot apply unary operator `!` to type `f64`
+  --> src/dtotimespec.rs:30:8
+   |
+30 |     if !(max_time_t as libc::c_double) < sec {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot apply unary operator `!`
+
+For more information about this error, try `rustc --explain E0600`.
+error: could not compile `rust` due to previous error
+

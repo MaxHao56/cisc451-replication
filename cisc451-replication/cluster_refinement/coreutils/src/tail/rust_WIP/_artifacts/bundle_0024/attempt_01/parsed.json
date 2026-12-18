@@ -1,0 +1,21 @@
+{
+  "bundle": 24,
+  "attempt": 1,
+  "timestamp": "2026-02-09T05:43:38.351648",
+  "imports_block": "",
+  "spans": [
+    "src/iopoll.rs:289:1: 336:2 (#0)",
+    "src/quotearg.rs:1428:1: 1433:2 (#0)",
+    "src/iopoll.rs:280:1: 287:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn fwrite_wait(mut buf: *const libc::c_char, mut size: isize, mut f: *mut FILE) -> bool {\n    loop {\n        let written = unsafe { fwrite_unlocked(buf as *const libc::c_void, 1, size as size_t, f) };\n        size = size.wrapping_sub(written as isize);\n        if size <= 0 {\n            return true;\n        }\n        if !fwait_for_nonblocking_write(f) {\n            return false;\n        }\n        buf = unsafe { buf.offset(written as isize) };\n    }\n}",
+    "pub fn quotearg_mem(arg: *const libc::c_char, argsize: size_t) -> *mut libc::c_char {\n    unsafe { quotearg_n_mem(0, arg, argsize) }\n}",
+    "pub fn fclose_wait(f: *mut FILE) -> bool {\n    while unsafe { fflush_unlocked(f) != 0 } {\n        if !fwait_for_nonblocking_write(f) {\n            break;\n        }\n    }\n    unsafe { rpl_fclose(f) == 0 }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

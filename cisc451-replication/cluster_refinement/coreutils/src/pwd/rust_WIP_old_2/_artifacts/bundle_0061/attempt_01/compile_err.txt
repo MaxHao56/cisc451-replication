@@ -1,0 +1,16 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0412]: cannot find type `culong` in crate `libc`
+    --> src/quotearg.rs:1350:71
+     |
+1350 |                 .wrapping_mul(std::mem::size_of::<slotvec>() as libc::culong),
+     |                                                                       ^^^^^^ help: a type alias with a similar name exists: `c_long`
+     |
+    ::: /home/jovyan/.cargo/registry/src/github.com-1ecc6299db9ec823/libc-0.2.158/src/unix/linux_like/linux/gnu/b64/x86_64/not_x32.rs:3:1
+     |
+3    | pub type c_long = i64;
+     | --------------- similarly named type alias `c_long` defined here
+
+For more information about this error, try `rustc --explain E0412`.
+error: could not compile `rust` due to previous error
+

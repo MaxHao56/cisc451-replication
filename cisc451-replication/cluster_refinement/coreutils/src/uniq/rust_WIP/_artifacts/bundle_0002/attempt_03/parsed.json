@@ -1,0 +1,21 @@
+{
+  "bundle": 2,
+  "attempt": 3,
+  "timestamp": "2026-02-13T21:46:57.117248",
+  "imports_block": "",
+  "spans": [
+    "src/mcel.rs:141:1: 153:2 (#0)",
+    "src/mbrtoc32.rs:36:1: 42:2 (#0)",
+    "src/mbrtoc32.rs:48:1: 78:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn mcel_err(err: u8) -> mcel_t {\n    assert!(MCEL_ERR_MIN as i32 <= err as i32);\n    mcel_t {\n        ch: 0,\n        err,\n        len: 1,\n    }\n}",
+    "fn mbszero(ps: &mut mbstate_t) {\n    unsafe {\n        memset(\n            ps as *mut mbstate_t as *mut libc::c_void,\n            0,\n            std::mem::size_of::<mbstate_t>() as libc::c_ulong,\n        );\n    }\n}",
+    "pub fn rpl_mbrtoc32(\n    pwc: Option<&mut char32_t>,\n    s: Option<&libc::c_char>,\n    n: size_t,\n    ps: Option<&mut mbstate_t>,\n) -> size_t {\n    let mut s = s;\n    let mut n = n;\n    let mut ps = ps;\n    if s.is_none() {\n        let null_char: *const libc::c_char = b\"\\0\" as *const u8 as *const libc::c_char;\n        s = Some(unsafe { &*null_char });\n        n = 1;\n    }\n\n    let mut internal_state_val: mbstate_t;\n    let ps_mut = match ps {\n        Some(p) => p,\n        None => {\n            internal_state_val = unsafe { std::mem::zeroed() };\n            &mut internal_state_val\n        }\n    };\n\n    let pwc_ptr = match pwc.as_deref_mut() {\n        Some(p) => p as *mut char32_t,\n        None => std::ptr::null_mut(),\n    };\n\n    let s_ptr = unsafe { s.unwrap() as *const libc::c_char };\n\n    let ret = unsafe { mbrtoc32(pwc_ptr, s_ptr, n, ps_mut) };\n\n    if ret < (-(3 as i32) as size_t) {\n        unsafe {\n            if mbsinit(ps_mut) == 0 {\n                mbszero(ps_mut);\n            }\n        }\n    }\n\n    if ret == (-(3 as i32) as size_t) {\n        unsafe {\n            abort();\n        }\n    }\n\n    if (-(2 as i32) as size_t) <= ret && n != 0 {\n        unsafe {\n            if !hard_locale(0) {\n                if let Some(pwc_mut) = pwc {\n                    unsafe { *pwc_mut = *s.unwrap() as libc::c_uchar as char32_t };\n                }\n                return 1;\n            }\n        }\n    }\n\n    return ret;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

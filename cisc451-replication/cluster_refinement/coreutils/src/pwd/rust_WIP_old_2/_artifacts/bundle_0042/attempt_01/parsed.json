@@ -1,0 +1,19 @@
+{
+  "bundle": 42,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:03:24.852155",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:154:1: 156:2 (#0)",
+    "src/xmalloc.rs:920:1: 925:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {\n    xreallocarray(ptr::null_mut(), n, s)\n}",
+    "pub fn xmemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {\n    unsafe {\n        let new_ptr = xmalloc(s);\n        memcpy(new_ptr, p, s);\n        new_ptr\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

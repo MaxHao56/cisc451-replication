@@ -1,0 +1,19 @@
+{
+  "bundle": 49,
+  "attempt": 2,
+  "timestamp": "2026-03-01T21:50:38.206781",
+  "imports_block": "",
+  "spans": [
+    "src/progname.rs:59:1: 96:2 (#0)",
+    "src/version_etc.rs:252:1: 266:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn set_program_name(argv0: *const libc::c_char) {\n    if argv0.is_null() {\n        unsafe {\n            fputs(\n                b\"A NULL argv[0] was passed through an exec system call.\\n\\0\" as *const u8\n                    as *const libc::c_char,\n                stderr,\n            );\n            abort();\n        }\n    }\n\n    unsafe {\n        let slash = strrchr(argv0, '/' as i32);\n        let base = if !slash.is_null() {\n            slash.offset(1)\n        } else {\n            argv0\n        };\n\n        if base.offset_from(argv0) >= 7\n            && strncmp(\n                base.offset(-7),\n                b\"/.libs/\\0\" as *const u8 as *const libc::c_char,\n                7,\n            ) == 0\n        {\n            let mut argv0_mut = base;\n            if strncmp(\n                base,\n                b\"lt-\\0\" as *const u8 as *const libc::c_char,\n                3,\n            ) == 0\n            {\n                argv0_mut = base.offset(3);\n                program_invocation_short_name = argv0_mut as *mut libc::c_char;\n            }\n            program_name = argv0_mut;\n            program_invocation_name = argv0_mut as *mut libc::c_char;\n        } else {\n            program_name = argv0;\n            program_invocation_name = argv0 as *mut libc::c_char;\n        }\n    }\n}",
+    "fn version_etc_ar(\n    stream: *mut FILE,\n    command_name: *const libc::c_char,\n    package: *const libc::c_char,\n    version: *const libc::c_char,\n    authors: *const *const libc::c_char,\n) {\n    let mut n_authors: usize = 0;\n    unsafe {\n        while !(*authors.offset(n_authors as isize)).is_null() {\n            n_authors = n_authors.wrapping_add(1);\n        }\n    }\n    version_etc_arn(stream, command_name, package, version, authors, n_authors as size_t);\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

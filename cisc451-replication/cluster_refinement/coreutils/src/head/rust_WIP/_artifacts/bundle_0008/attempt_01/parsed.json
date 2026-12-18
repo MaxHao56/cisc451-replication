@@ -1,0 +1,21 @@
+{
+  "bundle": 8,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:31:01.148243",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:64:1: 72:2 (#0)",
+    "src/c_ctype.rs:49:1: 60:2 (#0)",
+    "src/c_ctype.rs:76:1: 87:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_islower(c: i32) -> bool {\n    match c {\n        97..=122 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isgraph(c: i32) -> bool {\n    match c {\n        48..=57 | 97..=122 | 33..=47 | 58..=64 | 91..=96 | 123..=126 | 65..=90 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isprint(c: i32) -> bool {\n    match c {\n        32 | 48..=57 | 97..=122 | 33..=47 | 58..=64 | 91..=96 | 123..=126 | 65..=90 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,214 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> src/quotearg.rs:919:10
+    |
+919 |         (quotearg_buffer_restyled(
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^
+920 |             0 as *mut libc::c_char,
+921 |             0 as libc::c_int as size_t,
+    |             -------------------------- expected `usize`, found `u64`
+922 |             arg,
+923 |             argsize,
+    |             ------- expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/quotearg.rs:261:4
+    |
+261 | fn quotearg_buffer_restyled(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+262 |     buffer: *mut i8,
+    |     ---------------
+263 |     buffersize: usize,
+    |     -----------------
+264 |     arg: *const i8,
+    |     --------------
+265 |     argsize: usize,
+    |     --------------
+266 |     quoting_style: quoting_style,
+    |     ----------------------------
+267 |     flags: i32,
+    |     ----------
+268 |     quote_these_too: *const u32,
+    |     ---------------------------
+269 |     left_quote: *const i8,
+    |     ---------------------
+270 |     right_quote: *const i8,
+    |     ----------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+921 |             (0 as libc::c_int as size_t).try_into().unwrap(),
+    |             +                          +++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+923 |             argsize.try_into().unwrap(),
+    |                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/quotearg.rs:919:9
+    |
+919 | /         (quotearg_buffer_restyled(
+920 | |             0 as *mut libc::c_char,
+921 | |             0 as libc::c_int as size_t,
+922 | |             arg,
+...   |
+929 | |         ))
+930 | |             .wrapping_add(1)
+    | |____________________________^ expected `u64`, found `usize`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+930 |             .wrapping_add(1).try_into().unwrap()
+    |                             ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/quotearg.rs:934:9
+    |
+934 |         quotearg_buffer_restyled(
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^
+935 |             buf,
+936 |             bufsize,
+    |             ------- expected `usize`, found `u64`
+937 |             arg,
+938 |             argsize,
+    |             ------- expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/quotearg.rs:261:4
+    |
+261 | fn quotearg_buffer_restyled(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+262 |     buffer: *mut i8,
+    |     ---------------
+263 |     buffersize: usize,
+    |     -----------------
+264 |     arg: *const i8,
+    |     --------------
+265 |     argsize: usize,
+    |     --------------
+266 |     quoting_style: quoting_style,
+    |     ----------------------------
+267 |     flags: i32,
+    |     ----------
+268 |     quote_these_too: *const u32,
+    |     ---------------------------
+269 |     left_quote: *const i8,
+    |     ---------------------
+270 |     right_quote: *const i8,
+    |     ----------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+936 |             bufsize.try_into().unwrap(),
+    |                    ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+938 |             argsize.try_into().unwrap(),
+    |                    ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> src/quotearg.rs:1035:9
+     |
+1035 |         quotearg_buffer_restyled(
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+1036 |             val,
+1037 |             size,
+     |             ---- expected `usize`, found `u64`
+1038 |             arg,
+1039 |             argsize,
+     |             ------- expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/quotearg.rs:261:4
+     |
+261  | fn quotearg_buffer_restyled(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+262  |     buffer: *mut i8,
+     |     ---------------
+263  |     buffersize: usize,
+     |     -----------------
+264  |     arg: *const i8,
+     |     --------------
+265  |     argsize: usize,
+     |     --------------
+266  |     quoting_style: quoting_style,
+     |     ----------------------------
+267  |     flags: i32,
+     |     ----------
+268  |     quote_these_too: *const u32,
+     |     ---------------------------
+269  |     left_quote: *const i8,
+     |     ---------------------
+270  |     right_quote: *const i8,
+     |     ----------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1037 |             size.try_into().unwrap(),
+     |                 ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1039 |             argsize.try_into().unwrap(),
+     |                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1035:9
+     |
+1035 | /         quotearg_buffer_restyled(
+1036 | |             val,
+1037 | |             size,
+1038 | |             arg,
+...    |
+1044 | |             (*options).right_quote,
+1045 | |         )
+     | |_________^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1045 |         ).try_into().unwrap()
+     |          ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> src/quotearg.rs:1058:13
+     |
+1058 |             quotearg_buffer_restyled(
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^
+1059 |                 val,
+1060 |                 size,
+     |                 ---- expected `usize`, found `u64`
+1061 |                 arg,
+1062 |                 argsize,
+     |                 ------- expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/quotearg.rs:261:4
+     |
+261  | fn quotearg_buffer_restyled(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+262  |     buffer: *mut i8,
+     |     ---------------
+263  |     buffersize: usize,
+     |     -----------------
+264  |     arg: *const i8,
+     |     --------------
+265  |     argsize: usize,
+     |     --------------
+266  |     quoting_style: quoting_style,
+     |     ----------------------------
+267  |     flags: i32,
+     |     ----------
+268  |     quote_these_too: *const u32,
+     |     ---------------------------
+269  |     left_quote: *const i8,
+     |     ---------------------
+270  |     right_quote: *const i8,
+     |     ----------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1060 |                 size.try_into().unwrap(),
+     |                     ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1062 |                 argsize.try_into().unwrap(),
+     |                        ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

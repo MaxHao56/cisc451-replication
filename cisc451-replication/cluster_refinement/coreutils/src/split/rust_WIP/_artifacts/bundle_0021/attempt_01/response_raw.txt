@@ -1,0 +1,24 @@
+<FUNC 1>
+fn clear_ungetc_buffer_preserving_position(fp: *mut FILE) {
+    if unsafe { (*fp)._flags & 0x100 != 0 } {
+        unsafe { rpl_fseeko(fp, 0, 1) };
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn rpl_fflush(stream: *mut FILE) -> libc::c_int {
+    if stream.is_null() || unsafe { __freading(stream) != 0 } {
+        return unsafe { fflush(stream) };
+    }
+    clear_ungetc_buffer_preserving_position(stream);
+    return unsafe { fflush(stream) };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn fpurge(fp: *mut FILE) -> libc::c_int {
+    unsafe { __fpurge(fp) };
+    0
+}
+</FUNC 3>

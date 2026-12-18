@@ -1,0 +1,112 @@
+<FUNC 1>
+fn quotearg_n_options(
+    n: libc::c_int,
+    arg: *const libc::c_char,
+    argsize: size_t,
+    options: *const quoting_options,
+) -> *mut libc::c_char {
+    let e: libc::c_int = unsafe { *__errno_location() };
+    let mut sv: *mut slotvec = unsafe { slotvec };
+    let nslots_max: libc::c_int = i32::MAX;
+    if !(0 <= n && n < nslots_max) {
+        unsafe { abort() };
+    }
+    let current_nslots = unsafe { nslots };
+    if current_nslots <= n {
+        let preallocated: bool = unsafe { sv == &mut slotvec0 as *mut slotvec };
+        let mut new_nslots: idx_t = current_nslots as idx_t;
+        sv = unsafe {
+            xpalloc(
+                (if preallocated {
+                    0 as *mut slotvec
+                } else {
+                    sv
+                }) as *mut libc::c_void,
+                &mut new_nslots,
+                (n - current_nslots + 1) as idx_t,
+                nslots_max as ptrdiff_t,
+                ::core::mem::size_of::<slotvec>() as libc::c_ulong as idx_t,
+            ) as *mut slotvec
+        };
+        unsafe { slotvec = sv };
+        if preallocated {
+            unsafe { *sv = slotvec0 };
+        }
+        unsafe {
+            memset(
+                sv.offset(current_nslots as isize) as *mut libc::c_void,
+                0,
+                ((new_nslots - current_nslots as libc::c_long) as libc::c_ulong)
+                    .wrapping_mul(::core::mem::size_of::<slotvec>() as libc::c_ulong),
+            );
+        }
+        unsafe { nslots = new_nslots as libc::c_int };
+    }
+    let mut size: size_t = unsafe { (*sv.offset(n as isize)).size };
+    let mut val: *mut libc::c_char = unsafe { (*sv.offset(n as isize)).val };
+    let flags: libc::c_int = unsafe { (*options).flags | QA_ELIDE_NULL_BYTES as libc::c_int };
+    let qsize: size_t = unsafe {
+        quotearg_buffer_restyled(
+            val,
+            size,
+            arg,
+            argsize,
+            (*options).style,
+            flags,
+            ((*options).quote_these_too).as_ptr(),
+            (*options).left_quote,
+            (*options).right_quote,
+        )
+    };
+    if size <= qsize {
+        size = qsize.wrapping_add(1);
+        unsafe { (*sv.offset(n as isize)).size = size };
+        if val != unsafe { slot0.as_mut_ptr() } {
+            unsafe { free(val as *mut libc::c_void) };
+        }
+        val = unsafe { xcharalloc(size) };
+        unsafe {
+            (*sv.offset(n as isize)).val = val;
+        }
+        unsafe {
+            quotearg_buffer_restyled(
+                val,
+                size,
+                arg,
+                argsize,
+                (*options).style,
+                flags,
+                ((*options).quote_these_too).as_ptr(),
+                (*options).left_quote,
+                (*options).right_quote,
+            );
+        }
+    }
+    unsafe { *__errno_location() = e };
+    return val;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg_n_mem(
+    n: libc::c_int,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_options(n, arg, argsize, unsafe { &mut default_quoting_options })
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_n(
+    n: libc::c_int,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_options(
+        n,
+        arg,
+        usize::MAX as size_t,
+        unsafe { &mut default_quoting_options },
+    )
+}
+</FUNC 3>

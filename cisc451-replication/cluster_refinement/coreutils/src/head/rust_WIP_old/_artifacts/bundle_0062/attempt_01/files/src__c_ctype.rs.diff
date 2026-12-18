@@ -1,0 +1,19 @@
+--- src/c_ctype.rs.old
++++ src/c_ctype.rs
+@@ -155,12 +155,9 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn c_toupper(mut c: libc::c_int) -> libc::c_int {
++pub fn c_toupper(c: libc::c_int) -> libc::c_int {
+     match c {
+-        97 | 98 | 99 | 100 | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110
+-        | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 => {
+-            return c - 'a' as i32 + 'A' as i32;
+-        }
+-        _ => return c,
+-    };
++        97..=122 => c - 'a' as i32 + 'A' as i32,
++        _ => c,
++    }
+ }

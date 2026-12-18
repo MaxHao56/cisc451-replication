@@ -1,0 +1,21 @@
+{
+  "bundle": 96,
+  "attempt": 2,
+  "timestamp": "2026-02-09T06:24:38.425152",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:210:1: 220:2 (#0)",
+    "src/hash.rs:264:1: 290:2 (#0)",
+    "src/hash.rs:222:1: 243:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn safe_hasher(table: &Hash_table, key: *const libc::c_void) -> *mut hash_entry {\n    let n = (table.hasher)\n        .expect(\"non-null function pointer\")(key, table.n_buckets);\n    if !(n < table.n_buckets) {\n        abort();\n    }\n    table.bucket.wrapping_add(n as usize) as *mut hash_entry\n}",
+    "pub fn hash_get_next(table: &Hash_table, entry: *const libc::c_void) -> *mut libc::c_void {\n    let bucket = safe_hasher(table, entry) as *const hash_entry;\n    let mut cursor: *const hash_entry;\n    unsafe {\n        cursor = bucket;\n        loop {\n            if (*cursor).data == entry as *mut libc::c_void && !((*cursor).next).is_null() {\n                return (*(*cursor).next).data;\n            }\n            cursor = (*cursor).next;\n            if cursor.is_null() {\n                break;\n            }\n        }\n        let mut bucket = bucket;\n        loop {\n            bucket = bucket.offset(1);\n            if !(bucket < table.bucket_limit) {\n                break;\n            }\n            if !((*bucket).data).is_null() {\n                return (*bucket).data;\n            }\n        }\n    }\n    0 as *mut libc::c_void\n}",
+    "pub fn hash_lookup(table: &Hash_table, entry: *const libc::c_void) -> *mut libc::c_void {\n    let bucket = safe_hasher(table, entry) as *const hash_entry;\n    let mut cursor: *const hash_entry;\n    unsafe {\n        if ((*bucket).data).is_null() {\n            return 0 as *mut libc::c_void;\n        }\n        cursor = bucket;\n        while !cursor.is_null() {\n            if entry == (*cursor).data as *const libc::c_void\n                || (table.comparator)\n                    .expect(\"non-null function pointer\")(entry, (*cursor).data)\n                    as libc::c_int != 0\n            {\n                return (*cursor).data;\n            }\n            cursor = (*cursor).next;\n        }\n    }\n    0 as *mut libc::c_void\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

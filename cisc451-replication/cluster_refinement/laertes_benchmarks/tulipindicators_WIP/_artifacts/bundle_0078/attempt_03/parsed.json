@@ -1,0 +1,21 @@
+{
+  "bundle": 78,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:49:54.913615",
+  "imports_block": "",
+  "spans": [
+    "indicators/floor.rs:47:1: 50:2 (#0)",
+    "indicators/max.rs:30:1: 34:2 (#0)",
+    "indicators/floor.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub extern \"C\" fn ti_floor_start(options: *const f64) -> i32 {\n    let options_slice = unsafe { std::slice::from_raw_parts(options, 0) };\n    ti_floor_start_inner(options_slice)\n}\n\nfn ti_floor_start_inner(options: &[f64]) -> i32 {\n    0\n}",
+    "pub extern \"C\" fn ti_max_start(options: *const f64) -> i32 {\n    let options_slice = unsafe { std::slice::from_raw_parts(options, 1) };\n    ti_max_start_inner(options_slice)\n}\n\nfn ti_max_start_inner(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}",
+    "pub extern \"C\" fn ti_floor(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    let inputs_slice = unsafe {\n        std::slice::from_raw_parts(inputs, 1)\n            .iter()\n            .map(|&ptr| std::slice::from_raw_parts(ptr, size as usize))\n            .collect::<Vec<_>>()\n    };\n    let options_slice = unsafe { std::slice::from_raw_parts(options, 0) };\n    let mut outputs_slices = unsafe {\n        std::slice::from_raw_parts(outputs, 1)\n            .iter()\n            .map(|&ptr| std::slice::from_raw_parts_mut(ptr, size as usize))\n            .collect::<Vec<_>>()\n    };\n\n    ti_floor_inner(size, &inputs_slice, options_slice, &mut outputs_slices)\n}\n\nfn ti_floor_inner(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {\n    let in1 = inputs[0];\n    let output = outputs[0];\n    for i in 0..size {\n        output[i as usize] = floor(in1[i as usize]);\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

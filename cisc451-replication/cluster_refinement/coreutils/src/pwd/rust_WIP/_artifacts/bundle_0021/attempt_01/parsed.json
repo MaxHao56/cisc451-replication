@@ -1,0 +1,21 @@
+{
+  "bundle": 21,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:44:46.635586",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:91:1: 96:2 (#0)",
+    "src/xmalloc.rs:911:1: 913:2 (#0)",
+    "src/xmalloc.rs:907:1: 909:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {\n    if p.is_null() {\n        xalloc_die();\n    }\n    p\n}",
+    "pub fn xicalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    check_nonnull(icalloc(n, s))\n}",
+    "pub fn xcalloc(n: size_t, s: size_t) -> *mut libc::c_void {\n    check_nonnull(calloc(n, s))\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

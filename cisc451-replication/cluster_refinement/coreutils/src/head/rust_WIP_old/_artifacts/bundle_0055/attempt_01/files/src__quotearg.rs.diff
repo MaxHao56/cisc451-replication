@@ -1,0 +1,11 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -102,7 +102,7 @@
+ pub const _ISupper: C2RustUnnamed_0 = 256;
+ #[inline]
+ unsafe extern "C" fn c32isprint(mut wc: wint_t) -> libc::c_int {
+-    return iswprint(wc);
++    iswprint(wc)
+ }
+ #[inline]
+ unsafe extern "C" fn mbszero(mut ps: *mut mbstate_t) {

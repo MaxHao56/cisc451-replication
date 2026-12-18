@@ -1,0 +1,212 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzip2.rs:1855:26
+     |
+1855 |             copyFileName(inName.as_mut_ptr(),
+     |             ------------ ^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1858:26
+     |
+1858 |             copyFileName(outName.as_mut_ptr(),
+     |             ------------ ^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1863:26
+     |
+1863 |             copyFileName(inName.as_mut_ptr(), name);
+     |             ------------ ^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1864:26
+     |
+1864 |             copyFileName(outName.as_mut_ptr(), name);
+     |             ------------ ^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1888:26
+     |
+1888 |             copyFileName(inName.as_mut_ptr(), name);
+     |             ------------ ^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1889:26
+     |
+1889 |             copyFileName(outName.as_mut_ptr(),
+     |             ------------ ^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2113:18
+     |
+2113 |     copyFileName(outName.as_mut_ptr(),
+     |     ------------ ^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2118:26
+     |
+2118 |             copyFileName(inName.as_mut_ptr(),
+     |             ------------ ^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2122:29
+     |
+2122 |         3 => { copyFileName(inName.as_mut_ptr(), name); }
+     |                ------------ ^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |                |
+     |                arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2123:29
+     |
+2123 |         2 => { copyFileName(inName.as_mut_ptr(), name); }
+     |                ------------ ^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |                |
+     |                arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2352:18
+     |
+2352 |     copyFileName(inName.as_mut_ptr(),
+     |     ------------ ^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2355:18
+     |
+2355 |     copyFileName(outName.as_mut_ptr(),
+     |     ------------ ^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2358:18
+     |
+2358 |     copyFileName(progNameReally.as_mut_ptr(),
+     |     ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut [i8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1269:4
+     |
+1269 | fn copyFileName(to: &mut [i8], from: *mut i8) {
+     |    ^^^^^^^^^^^^ -------------  -------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 13 previous errors
+

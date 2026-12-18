@@ -1,0 +1,21 @@
+{
+  "bundle": 21,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:36:41.454055",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:116:1: 124:2 (#0)",
+    "src/c_ctype.rs:96:1: 102:2 (#0)",
+    "src/c_ctype.rs:106:1: 112:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_tolower(c: i32) -> i32 {\n    if (65..=90).contains(&c) {\n        c - 'A' as i32 + 'a' as i32\n    } else {\n        c\n    }\n}",
+    "pub fn c_isupper(c: i32) -> bool {\n    (65..=90).contains(&c)\n}",
+    "pub fn c_isxdigit(c: i32) -> bool {\n    (48..=57).contains(&c) || (97..=102).contains(&c) || (65..=70).contains(&c)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

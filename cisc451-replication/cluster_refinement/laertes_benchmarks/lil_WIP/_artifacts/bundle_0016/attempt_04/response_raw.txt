@@ -1,0 +1,81 @@
+<FUNC 1>
+fn ee_skip_spaces(ee: &mut expreval_t) {
+    unsafe {
+        while ee.head < ee.len &&
+                  isspace(*ee.code.add(ee.head.try_into().unwrap()) as i32) != 0 {
+            ee.head = ee.head.wrapping_add(1);
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ee_paren(ee: &mut expreval_t) {
+    ee_skip_spaces(ee);
+    unsafe {
+        if *ee.code.add(ee.head.try_into().unwrap()) as i32 == '(' as i32 {
+            ee.head = ee.head.wrapping_add(1);
+            ee_expr(ee);
+            ee_skip_spaces(ee);
+            if *ee.code.add(ee.head.try_into().unwrap()) as i32 == ')' as i32 {
+                ee.head = ee.head.wrapping_add(1);
+            } else {
+                ee.error = 1;
+            }
+        } else {
+            ee_element(ee);
+        };
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ee_unary(ee: &mut expreval_t) {
+    ee_skip_spaces(ee);
+    unsafe {
+        if ee.head < ee.len && ee.error == 0 &&
+               (*ee.code.add(ee.head.try_into().unwrap()) as i32 == '-' as i32 ||
+                    *ee.code.add(ee.head.try_into().unwrap()) as i32 == '+' as i32 ||
+                    *ee.code.add(ee.head.try_into().unwrap()) as i32 == '~' as i32 ||
+                    *ee.code.add(ee.head.try_into().unwrap()) as i32 == '!' as i32) {
+            let op = *ee.code.add(ee.head.try_into().unwrap());
+            ee.head = ee.head.wrapping_add(1);
+            ee_unary(ee);
+            if ee.error != 0 { return }
+            match op as i32 {
+                45 => {
+                    match ee.type_0 {
+                        1 => { ee.dval = -ee.dval }
+                        0 => { ee.ival = -ee.ival }
+                        _ => { ee.error = 2 }
+                    }
+                }
+                126 => {
+                    match ee.type_0 {
+                        1 => {
+                            ee.ival = !(ee.dval as lilint_t);
+                            ee.type_0 = 0
+                        }
+                        0 => { ee.ival = !ee.ival }
+                        _ => { ee.error = 2 }
+                    }
+                }
+                33 => {
+                    match ee.type_0 {
+                        1 => {
+                            ee.dval =
+                                (ee.dval == 0.) as i32 as f64
+                        }
+                        0 => {
+                            ee.ival =
+                                (ee.ival == 0) as i32 as lilint_t
+                        }
+                        _ => { ee.error = 2 }
+                    }
+                }
+                43 | _ => { }
+            }
+        } else { ee_paren(ee); };
+    }
+}
+</FUNC 3>

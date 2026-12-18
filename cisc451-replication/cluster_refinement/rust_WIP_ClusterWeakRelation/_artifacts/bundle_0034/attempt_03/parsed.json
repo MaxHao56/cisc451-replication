@@ -1,0 +1,19 @@
+{
+  "bundle": 34,
+  "attempt": 3,
+  "timestamp": "2026-01-18T22:11:48.297512",
+  "imports_block": "",
+  "spans": [
+    "src/xalignalloc.rs:23:1: 32:2 (#0)",
+    "src/stdbit.rs:47:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xalignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {\n    let p = unsafe { alignalloc(alignment, size) };\n    if p.is_null() {\n        unsafe { xalloc_die() };\n    }\n    p\n}",
+    "pub fn __gl_stdbit_ctzl(n: libc::c_ulong) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * core::mem::size_of::<libc::c_ulong>()) as i32\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

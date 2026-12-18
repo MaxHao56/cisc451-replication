@@ -1,0 +1,77 @@
+<FUNC 1>
+fn fopen_output_safely(name: *mut Char, mode: *const std::os::raw::c_char) -> *mut FILE {
+    let mut fp: *mut FILE = std::ptr::null_mut();
+    let mut fh: IntNative = 0;
+    unsafe {
+        fh = open(
+            name,
+            0x1 | 0x200 | 0x800,
+            0o200 | 0o400,
+        );
+    }
+    if fh == -1 {
+        return std::ptr::null_mut();
+    }
+    unsafe {
+        fp = fdopen(fh, mode);
+    }
+    if fp.is_null() {
+        unsafe { close(fh); }
+    }
+    fp
+}
+</FUNC 1>
+
+<FUNC 2>
+fn addFlagsFromEnvVar(argList: *mut *mut Cell, varName: *mut Char) {
+    let mut i: Int32 = 0;
+    let mut j: Int32 = 0;
+    let mut k: Int32 = 0;
+    let mut envbase: *mut Char = std::ptr::null_mut();
+    let mut p: *mut Char = std::ptr::null_mut();
+    unsafe {
+        envbase = getenv(varName);
+    }
+    if !envbase.is_null() {
+        p = envbase;
+        i = 0;
+        loop {
+            if unsafe { *p.offset(i as isize) } == 0 {
+                break;
+            }
+            p = unsafe { p.offset(i as isize) };
+            i = 0;
+            while isspace(unsafe { *p.offset(0 as isize) } as Int32) != 0 {
+                p = unsafe { p.offset(1) };
+            }
+            while unsafe { *p.offset(i as isize) } != 0 && isspace(unsafe { *p.offset(i as isize) } as Int32) == 0 {
+                i += 1;
+            }
+            if i > 0 {
+                k = i;
+                if k > 1024 {
+                    k = 1024;
+                }
+                j = 0;
+                while j < k {
+                    unsafe { tmpName[j as usize] = *p.offset(j as isize) };
+                    j += 1;
+                }
+                unsafe { tmpName[k as usize] = 0 };
+                unsafe { *argList = snocString(*argList, tmpName.as_mut_ptr()) };
+            }
+        }
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fileExists(name: *mut Char) -> Bool {
+    let tmp: *mut FILE = unsafe { fopen(name, b"rb\x00" as *const u8 as *const std::os::raw::c_char) };
+    let exists: Bool = (!(tmp.is_null())) as i32 as Bool;
+    if !tmp.is_null() {
+        unsafe { fclose(tmp); }
+    }
+    exists
+}
+</FUNC 3>

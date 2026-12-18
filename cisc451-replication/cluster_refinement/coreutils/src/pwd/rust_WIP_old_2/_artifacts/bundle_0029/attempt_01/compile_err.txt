@@ -1,0 +1,16 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0428]: the name `ignore_EPIPE` is defined multiple times
+  --> src/closeout.rs:68:1
+   |
+66 | static mut ignore_EPIPE: bool = false;
+   | -------------------------------------- previous definition of the value `ignore_EPIPE` here
+67 | #[no_mangle]
+68 | static mut ignore_EPIPE: bool = false;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `ignore_EPIPE` redefined here
+   |
+   = note: `ignore_EPIPE` must be defined only once in the value namespace of this module
+
+For more information about this error, try `rustc --explain E0428`.
+error: could not compile `rust` due to previous error
+

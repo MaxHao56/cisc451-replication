@@ -1,0 +1,38 @@
+--- src/nanosleep.rs.old
++++ src/nanosleep.rs
+@@ -19,19 +19,16 @@
+ pub type C2RustUnnamed = libc::c_uint;
+ #[no_mangle]
+ pub unsafe extern "C" fn rpl_nanosleep(
+-    mut requested_delay: *const timespec,
+-    mut remaining_delay: *mut timespec,
++    requested_delay: *const timespec,
++    remaining_delay: *mut timespec,
+ ) -> libc::c_int {
+-    if (*requested_delay).tv_nsec < 0 as libc::c_int as libc::c_long
+-        || BILLION as libc::c_int as libc::c_long <= (*requested_delay).tv_nsec
+-    {
+-        *__errno_location() = 22 as libc::c_int;
+-        return -(1 as libc::c_int);
++    if (*requested_delay).tv_nsec < 0 || BILLION as i64 <= (*requested_delay).tv_nsec {
++        *__errno_location() = 22;
++        return -1;
+     }
+-    let limit: time_t = (24 as libc::c_int * 24 as libc::c_int * 60 as libc::c_int
+-        * 60 as libc::c_int) as time_t;
++    let limit: time_t = (24 * 24 * 60 * 60) as time_t;
+     let mut seconds: time_t = (*requested_delay).tv_sec;
+-    let mut intermediate: timespec = *requested_delay;
++    let mut intermediate: timespec = *(*requested_delay);
+     while limit < seconds {
+         let mut result: libc::c_int = 0;
+         intermediate.tv_sec = limit;
+@@ -43,7 +40,7 @@
+             }
+             return result;
+         }
+-        intermediate.tv_nsec = 0 as libc::c_int as __syscall_slong_t;
++        intermediate.tv_nsec = 0;
+     }
+     intermediate.tv_sec = seconds;
+     return nanosleep(&mut intermediate, remaining_delay);

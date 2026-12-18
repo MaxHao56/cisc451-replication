@@ -1,0 +1,13 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_sum_start(options: *const f64) -> i32 {
+    *options.offset(0) as i32 - 1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn ti_macd_start(options: *const f64) -> i32 {
+    /* NB we return data before signal is strictly valid. */
+    let long_period: i32 = *options.offset(1) as i32;
+    long_period - 1
+}
+</FUNC 2>

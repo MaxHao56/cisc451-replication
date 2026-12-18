@@ -1,0 +1,17 @@
+{
+  "bundle": 109,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:56:57.596160",
+  "imports_block": "",
+  "spans": [
+    "src/stat_time.rs:90:1: 92:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn get_stat_ctime_ns(st: *const stat) -> libc::c_long {\n    (*st).st_ctim.tv_nsec\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

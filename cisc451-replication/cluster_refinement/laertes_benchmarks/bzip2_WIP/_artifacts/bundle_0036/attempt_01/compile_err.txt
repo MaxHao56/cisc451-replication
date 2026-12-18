@@ -1,0 +1,655 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0382]: borrow of moved value: `out_file_name_with_ofs`
+   --> bzip2recover.rs:561:129
+    |
+546 | ...et mut out_file_name_with_ofs = format!("{}{}", temp_out_file_name, ofs_filename);
+    |       -------------------------- move occurs because `out_file_name_with_ofs` has type `String`, which does not implement the `Copy` trait
+...
+558 | ...et out_file_name_cstr = std::ffi::CString::new(out_file_name_with_ofs).unwrap();
+    |                                                   ---------------------- value moved here
+...
+561 | ...   eprintln!("{}: can't write `{}`", unsafe { std::ffi::CStr::from_ptr(progName.as_mut_ptr()).to_str().unwrap() }, out_file_name_with_of...
+    |                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^ value borrowed here after move
+    |
+    = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:344:5
+    |
+344 |     progName[..copy_len].copy_from_slice(&arg0_bytes[..copy_len].iter().map(|&b| b as i8).collect::<Vec<_>>());
+    |     ^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:345:5
+    |
+345 |     progName[prog_name_len as usize] = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:345:5
+    |
+345 |     progName[prog_name_len as usize] = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:347:5
+    |
+347 |     outFileName[0] = 0;
+    |     ^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:347:5
+    |
+347 |     outFileName[0] = 0;
+    |     ^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:348:21
+    |
+348 |     inFileName[0] = outFileName[0];
+    |                     ^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:348:5
+    |
+348 |     inFileName[0] = outFileName[0];
+    |     ^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:348:5
+    |
+348 |     inFileName[0] = outFileName[0];
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:376:5
+    |
+376 |     inFileName[..filename.len()].copy_from_slice(&filename.as_bytes().iter().map(|&b| b as i8).collect::<Vec<_>>());
+    |     ^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:377:5
+    |
+377 |     inFileName[filename.len()] = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:377:5
+    |
+377 |     inFileName[filename.len()] = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:394:5
+    |
+394 |     bStart[curr_block as usize] = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:394:5
+    |
+394 |     bStart[curr_block as usize] = 0;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:398:13
+    |
+398 |         b = bsGetBit(bs_in);
+    |             ^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:402:29
+    |
+402 |             if bits_read >= bStart[curr_block as usize] &&
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:403:40
+    |
+403 |                 bits_read.wrapping_sub(bStart[curr_block as usize]) >= 40 {
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:404:17
+    |
+404 |                 bEnd[curr_block as usize] = bits_read.wrapping_sub(1);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:404:17
+    |
+404 |                 bEnd[curr_block as usize] = bits_read.wrapping_sub(1);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:406:90
+    |
+406 | ...   eprintln!("   block {} runs from {} to {} (incomplete)", curr_block, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:406:90
+    |
+406 | ...   eprintln!("   block {} runs from {} to {} (incomplete)", curr_block, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+    = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:406:119
+    |
+406 | ..., curr_block, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:406:119
+    |
+406 | ..., curr_block, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+    = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:419:21
+    |
+419 |                     bEnd[curr_block as usize] = bits_read.wrapping_sub(49);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:419:21
+    |
+419 |                     bEnd[curr_block as usize] = bits_read.wrapping_sub(49);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:421:21
+    |
+421 |                     bEnd[curr_block as usize] = 0;
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:421:21
+    |
+421 |                     bEnd[curr_block as usize] = 0;
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:424:38
+    |
+424 |                 if curr_block > 0 && bEnd[curr_block as usize].wrapping_sub(bStart[curr_block as usize]) >= 130 {
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:424:77
+    |
+424 |                 if curr_block > 0 && bEnd[curr_block as usize].wrapping_sub(bStart[curr_block as usize]) >= 130 {
+    |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:425:77
+    |
+425 |                     eprintln!("   block {} runs from {} to {}", rb_ctr + 1, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:425:77
+    |
+425 |                     eprintln!("   block {} runs from {} to {}", rb_ctr + 1, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+    = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:425:106
+    |
+425 |                     eprintln!("   block {} runs from {} to {}", rb_ctr + 1, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:425:106
+    |
+425 |                     eprintln!("   block {} runs from {} to {}", rb_ctr + 1, bStart[curr_block as usize], bEnd[curr_block as usize]);
+    |                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+    = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:426:48
+    |
+426 |                     rbStart[rb_ctr as usize] = bStart[curr_block as usize];
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:426:21
+    |
+426 |                     rbStart[rb_ctr as usize] = bStart[curr_block as usize];
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:426:21
+    |
+426 |                     rbStart[rb_ctr as usize] = bStart[curr_block as usize];
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:427:46
+    |
+427 |                     rbEnd[rb_ctr as usize] = bEnd[curr_block as usize];
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:427:21
+    |
+427 |                     rbEnd[rb_ctr as usize] = bEnd[curr_block as usize];
+    |                     ^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:427:21
+    |
+427 |                     rbEnd[rb_ctr as usize] = bEnd[curr_block as usize];
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:436:17
+    |
+436 |                 bStart[curr_block as usize] = bits_read;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:436:17
+    |
+436 |                 bStart[curr_block as usize] = bits_read;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:466:13
+    |
+466 |         b = bsGetBit(bs_in);
+    |             ^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:474:44
+    |
+474 |         if bits_read == 47u64.wrapping_add(rbStart[wr_block as usize]) {
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:478:91
+    |
+478 |         if !out_file.is_null() && bits_read >= rbStart[wr_block as usize] && bits_read <= rbEnd[wr_block as usize] {
+    |                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:478:48
+    |
+478 |         if !out_file.is_null() && bits_read >= rbStart[wr_block as usize] && bits_read <= rbEnd[wr_block as usize] {
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:479:13
+    |
+479 |             bsPutBit(bs_wr, b);
+    |             ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:484:25
+    |
+484 |         if bits_read == rbEnd[wr_block as usize].wrapping_add(1) {
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:486:17
+    |
+486 |                 bsPutUChar(bs_wr, 0x17);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:487:17
+    |
+487 |                 bsPutUChar(bs_wr, 0x72);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:488:17
+    |
+488 |                 bsPutUChar(bs_wr, 0x45);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:489:17
+    |
+489 |                 bsPutUChar(bs_wr, 0x38);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:490:17
+    |
+490 |                 bsPutUChar(bs_wr, 0x50);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:491:17
+    |
+491 |                 bsPutUChar(bs_wr, 0x90);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:492:17
+    |
+492 |                 bsPutUInt32(bs_wr, block_crc);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:502:32
+    |
+502 |         } else if bits_read == rbStart[wr_block as usize] {
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:509:17
+    |
+509 |                 outFileName[k as usize] = 0;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:509:17
+    |
+509 |                 outFileName[k as usize] = 0;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:513:13
+    |
+513 |             outFileName[..filename.len()].copy_from_slice(&filename.as_bytes().iter().map(|&b| b as i8).collect::<Vec<_>>());
+    |             ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:514:13
+    |
+514 |             outFileName[filename.len()] = 0;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:514:13
+    |
+514 |             outFileName[filename.len()] = 0;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:517:29
+    |
+517 |             split = strrchr(outFileName.as_mut_ptr(), '/' as i32);
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:517:21
+    |
+517 |             split = strrchr(outFileName.as_mut_ptr(), '/' as i32);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:520:25
+    |
+520 |                 split = outFileName.as_mut_ptr();
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:544:67
+    |
+544 |             let mut temp_out_file_name = String::from_utf8_lossy(&outFileName.iter().map(|&c| c as u8).collect::<Vec<_>>()).into_owned();
+    |                                                                   ^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:548:26
+    |
+548 |             if endsInBz2(outFileName.as_mut_ptr()) == 0 {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:548:16
+    |
+548 |             if endsInBz2(outFileName.as_mut_ptr()) == 0 {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:552:13
+    |
+552 |             outFileName.iter_mut().for_each(|c| *c = 0);
+    |             ^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:553:13
+    |
+553 | ...   outFileName[..out_file_name_with_ofs.len()].copy_from_slice(&out_file_name_with_ofs.as_bytes().iter().map(|&b| b as i8).collect::<V...
+    |       ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:554:13
+    |
+554 |             outFileName[out_file_name_with_ofs.len()] = 0;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:554:13
+    |
+554 |             outFileName[out_file_name_with_ofs.len()] = 0;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:566:13
+    |
+566 |             bsPutUChar(bs_wr, 0x42);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:567:13
+    |
+567 |             bsPutUChar(bs_wr, 0x5a);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:568:13
+    |
+568 |             bsPutUChar(bs_wr, 0x68);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:569:13
+    |
+569 |             bsPutUChar(bs_wr, 0x39);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:570:13
+    |
+570 |             bsPutUChar(bs_wr, 0x31);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:571:13
+    |
+571 |             bsPutUChar(bs_wr, 0x41);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:572:13
+    |
+572 |             bsPutUChar(bs_wr, 0x59);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:573:13
+    |
+573 |             bsPutUChar(bs_wr, 0x26);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:574:13
+    |
+574 |             bsPutUChar(bs_wr, 0x53);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzip2recover.rs:575:13
+    |
+575 |             bsPutUChar(bs_wr, 0x59);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0382.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 80 previous errors
+

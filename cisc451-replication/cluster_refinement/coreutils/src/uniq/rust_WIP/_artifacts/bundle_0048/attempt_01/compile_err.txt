@@ -1,0 +1,59 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+  --> src/xmalloc.rs:98:23
+   |
+98 |     let ptr = imalloc(s);
+   |               ------- ^ expected `i64`, found `usize`
+   |               |
+   |               arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/xmalloc.rs:79:4
+   |
+79 | fn imalloc(s: idx_t) -> *mut libc::c_void {
+   |    ^^^^^^^ --------
+help: you can convert a `usize` to an `i64` and panic if the converted value doesn't fit
+   |
+98 |     let ptr = imalloc(s.try_into().unwrap());
+   |                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:262:53
+    |
+262 |         memcpy(ximalloc(s) as *mut libc::c_void, p, s)
+    |         ------                                      ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:13:8
+    |
+13  |     fn memcpy(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+262 |         memcpy(ximalloc(s) as *mut libc::c_void, p, s.try_into().unwrap())
+    |                                                      ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:270:48
+    |
+270 |         memcpy(result as *mut libc::c_void, p, s) as *mut libc::c_char
+    |         ------                                 ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:13:8
+    |
+13  |     fn memcpy(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+270 |         memcpy(result as *mut libc::c_void, p, s.try_into().unwrap()) as *mut libc::c_char
+    |                                                 ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

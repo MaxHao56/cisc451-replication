@@ -1,0 +1,68 @@
+<FUNC 1>
+pub fn ti_trix(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let input = inputs[0];
+    let period = options[0] as i32;
+    let mut output = outputs[0];
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_trix_start(options) {
+        return 0;
+    }
+
+    let start = period * 3 - 2;
+    assert_eq!(start, ti_trix_start(options));
+
+    let per = 2.0 / (period as f64 + 1.0);
+    let mut ema1 = unsafe { *input.offset(0) };
+    let mut ema2 = 0.0;
+    let mut ema3 = 0.0;
+
+    for i in 1..start {
+        let input_val = unsafe { *input.offset(i as isize) };
+        ema1 = (input_val - ema1) * per + ema1;
+        if i == period - 1 {
+            ema2 = ema1;
+        } else if i > period - 1 {
+            ema2 = (ema1 - ema2) * per + ema2;
+            if i == period * 2 - 2 {
+                ema3 = ema2;
+            } else if i > period * 2 - 2 {
+                ema3 = (ema2 - ema3) * per + ema3;
+            }
+        }
+    }
+
+    for i in start..size {
+        let input_val = unsafe { *input.offset(i as isize) };
+        ema1 = (input_val - ema1) * per + ema1;
+        ema2 = (ema1 - ema2) * per + ema2;
+        let last = ema3;
+        ema3 = (ema2 - ema3) * per + ema3;
+        unsafe {
+            *output = (ema3 - last) / ema3 * 100.0;
+            output = output.offset(1);
+        }
+    }
+
+    let output_diff = unsafe { output.offset_from(outputs[0]) };
+    assert_eq!(output_diff, (size - ti_trix_start(options)) as isize);
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_mass_start(options: &[f64]) -> i32 {
+    let sum_p = options[0] as i32 - 1;
+    /* The ema uses a hard-coded period of 9.
+     * (9-1)*2 = 16 */
+    16 + sum_p
+}
+</FUNC 2>

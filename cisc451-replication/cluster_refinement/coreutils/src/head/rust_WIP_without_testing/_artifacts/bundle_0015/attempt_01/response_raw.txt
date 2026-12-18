@@ -1,0 +1,23 @@
+<FUNC 1>
+fn close_stream(stream: *mut FILE) -> i32 {
+    let some_pending: bool = unsafe { __fpending(stream) != 0 };
+    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };
+    let fclose_fail: bool = unsafe { rpl_fclose(stream) != 0 };
+    if prev_fail
+        || fclose_fail
+            && (some_pending || unsafe { *__errno_location() != 9 })
+    {
+        if !fclose_fail {
+            unsafe { *__errno_location() = 0 };
+        }
+        return -1;
+    }
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_style(s: quoting_style, arg: *const libc::c_char) -> *mut libc::c_char {
+    unsafe { quotearg_n_style(0, s, arg) }
+}
+</FUNC 2>

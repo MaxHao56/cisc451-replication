@@ -1,0 +1,17 @@
+{
+  "bundle": 97,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:54:00.177115",
+  "imports_block": "",
+  "spans": [
+    "src/bitrotate.rs:69:1: 71:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn rotr64(x: u64, n: i32) -> u64 {\n    (x >> n | x << (64 - n)) & u64::MAX\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

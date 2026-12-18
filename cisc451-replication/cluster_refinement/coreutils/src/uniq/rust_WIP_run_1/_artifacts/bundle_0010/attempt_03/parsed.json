@@ -1,0 +1,21 @@
+{
+  "bundle": 10,
+  "attempt": 3,
+  "timestamp": "2026-02-09T04:13:32.624556",
+  "imports_block": "",
+  "spans": [
+    "src/posixver.rs:11:1: 30:2 (#0)",
+    "src/xmalloc.rs:282:1: 291:2 (#0)",
+    "src/propername_lite.rs:8:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn posix2_version() -> i32 {\n    let mut v: i64 = 200809;\n    let s = unsafe {\n        let s = getenv(b\"_POSIX2_VERSION\\0\".as_ptr() as *const i8);\n        if !s.is_null() && *s != 0 {\n            let mut e: *mut i8 = std::ptr::null_mut();\n            let i = strtol(s, &mut e, 10);\n            if unsafe { *e == 0 } {\n                v = i;\n            }\n        }\n        v\n    };\n\n    if s < i32::MIN as i64 {\n        i32::MIN\n    } else if s < i32::MAX as i64 {\n        s as i32\n    } else {\n        i32::MAX\n    }\n}",
+    "pub fn ximemdup0(p: *const std::ffi::c_void, s: idx_t) -> *mut i8 {\n    let result = ximalloc(s + 1) as *mut i8;\n    unsafe {\n        *result.offset(s as isize) = 0;\n    }\n    unsafe {\n        memcpy(result as *mut std::ffi::c_void, p, s as libc::size_t);\n    }\n    result\n}",
+    "pub fn proper_name_lite(name_ascii: *const i8, name_utf8: *const i8) -> *const i8 {\n    let translation = unsafe { gettext(name_ascii) };\n    if translation != name_ascii {\n        translation\n    } else if unsafe { c_strcasecmp(locale_charset(), b\"UTF-8\\0\".as_ptr() as *const i8) } == 0 {\n        name_utf8\n    } else {\n        name_ascii\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

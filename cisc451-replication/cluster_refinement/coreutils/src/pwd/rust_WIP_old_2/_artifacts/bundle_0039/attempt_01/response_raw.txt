@@ -1,0 +1,24 @@
+<FUNC 1>
+unsafe extern "C" fn dot_or_dotdot(file_name: *const libc::c_char) -> bool {
+    if *file_name.offset(0) as libc::c_int == '.' as i32 {
+        let sep = *file_name.offset(if *file_name.offset(1) as libc::c_int == '.' as i32 {
+            2
+        } else {
+            1
+        });
+        sep == 0 || sep as libc::c_int == '/' as i32
+    } else {
+        false
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn mbszero(ps: *mut mbstate_t) {
+    memset(
+        ps as *mut libc::c_void,
+        0,
+        ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+    );
+}
+</FUNC 2>

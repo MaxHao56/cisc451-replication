@@ -1,0 +1,21 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0596]: cannot borrow `authors` as mutable, as it is not declared as mutable
+   --> src/version_etc.rs:277:26
+    |
+270 |     authors: ::core::ffi::VaList,
+    |     ------- help: consider changing this to be mutable: `mut authors`
+...
+277 |             let author = authors.arg::<*const libc::c_char>();
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `authors` as mutable, as it is not declared as mutable
+   --> src/version_etc.rs:306:60
+    |
+305 |     let authors = args.clone();
+    |         ------- help: consider changing this to be mutable: `mut authors`
+306 |     version_etc_va(stream, command_name, package, version, authors.as_va_list());
+    |                                                            ^^^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `rust` due to 2 previous errors
+

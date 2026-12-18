@@ -1,0 +1,47 @@
+<FUNC 1>
+fn ignore_fifo_and_pipe(f: &mut [File_spec]) -> usize {
+    let mut n_viable: usize = 0;
+    for i in 0..f.len() {
+        let is_a_fifo_or_pipe: bool = unsafe {
+            strcmp(
+                f[i].name,
+                b"-\0" as *const u8 as *const libc::c_char,
+            ) == 0
+        } && !f[i].ignore
+            && f[i].fd >= 0
+            && (f[i].mode & 0o170000 == 0o10000
+                || isapipe(f[i].fd) != 0);
+        if is_a_fifo_or_pipe {
+            f[i].fd = -1;
+            f[i].ignore = true;
+        } else {
+            n_viable = n_viable.wrapping_add(1);
+        }
+    }
+    n_viable
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn main() {
+    let args: Vec<String> = ::std::env::args().collect();
+    let c_args: Vec<::std::ffi::CString> = args
+        .iter()
+        .map(|arg| ::std::ffi::CString::new(arg.clone()).expect("Failed to convert argument into CString."))
+        .collect();
+    let mut arg_pointers: Vec<*mut libc::c_char> = c_args
+        .iter()
+        .map(|arg| arg.as_ptr() as *mut libc::c_char)
+        .collect();
+    arg_pointers.push(::core::ptr::null_mut());
+
+    unsafe {
+        ::std::process::exit(
+            main_0(
+                (args.len() - 1) as libc::c_int,
+                arg_pointers.as_mut_ptr() as *mut *mut libc::c_char,
+            ) as i32,
+        )
+    }
+}
+</FUNC 2>

@@ -1,0 +1,17 @@
+{
+  "bundle": 1,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:29:07.159774",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:268:1: 294:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_get_next(\n    table: *const Hash_table,\n    entry: *const libc::c_void,\n) -> *mut libc::c_void {\n    let mut bucket: *const hash_entry = safe_hasher(table, entry);\n    let mut cursor: *const hash_entry = std::ptr::null();\n\n    cursor = bucket;\n    loop {\n        if (*cursor).data == entry as *mut libc::c_void && !((*cursor).next).is_null() {\n            return (*(*cursor).next).data;\n        }\n        cursor = (*cursor).next;\n        if cursor.is_null() {\n            break;\n        }\n    }\n\n    loop {\n        bucket = bucket.offset(1);\n        if !(bucket < (*table).bucket_limit) {\n            break;\n        }\n        if !((*bucket).data).is_null() {\n            return (*bucket).data;\n        }\n    }\n\n    std::ptr::null_mut()\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,24 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_char}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4911:23
+     |
+4911 |                    Some(fnc_char as
+     |  _______________________^
+4912 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4913 | |                                                _: *mut lil_value_t)
+4914 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_charat}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4916:23
+     |
+4916 |                    Some(fnc_charat as
+     |  _______________________^
+4917 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4918 | |                                                _: *mut lil_value_t)
+4919 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

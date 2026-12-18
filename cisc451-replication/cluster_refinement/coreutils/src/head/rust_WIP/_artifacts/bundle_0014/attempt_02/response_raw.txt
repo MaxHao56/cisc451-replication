@@ -1,0 +1,250 @@
+```
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1242:11
+     |
+1242 |           | (if !size.is_null() {
+     |  ___________^
+1243 | |             0
+1244 | |         } else {
+1245 | |             QA_ELIDE_NULL_BYTES
+1246 | |         });
+     | |__________^ expected `i32`, found `u32`
+
+error[E0277]: no implementation for `i32 | u32`
+    --> src/quotearg.rs:1242:9
+     |
+1242 |         | (if !size.is_null() {
+     |         ^ no implementation for `i32 | u32`
+     |
+     = help: the trait `BitOr<u32>` is not implemented for `i32`
+     = help: the following other types implement trait `BitOr<Rhs>`:
+               <&'a i128 as BitOr<i128>>
+               <&'a i16 as BitOr<i16>>
+               <&'a i32 as BitOr<i32>>
+               <&'a i64 as BitOr<i64>>
+               <&'a i8 as BitOr<i8>>
+               <&'a isize as BitOr<isize>>
+               <&'a u128 as BitOr<u128>>
+               <&'a u16 as BitOr<u16>>
+             and 52 others
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1251:9
+     |
+1247 |     let bufsize: usize = (quotearg_buffer_restyled(
+     |                           ------------------------ arguments to this function are incorrect
+...
+1251 |         argsize,
+     |         ^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/quotearg.rs:294:22
+     |
+294  | unsafe extern "C" fn quotearg_buffer_restyled(
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^
+295  |     mut buffer: *mut libc::c_char,
+     |     -----------------------------
+296  |     mut buffersize: size_t,
+     |     ----------------------
+297  |     mut arg: *const libc::c_char,
+     |     ----------------------------
+298  |     mut argsize: size_t,
+     |     -------------------
+299  |     mut quoting_style: quoting_style,
+     |     --------------------------------
+300  |     mut flags: libc::c_int,
+     |     ----------------------
+301  |     mut quote_these_too: *const libc::c_uint,
+     |     ----------------------------------------
+302  |     mut left_quote: *const libc::c_char,
+     |     -----------------------------------
+303  |     mut right_quote: *const libc::c_char,
+     |     ------------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1251 |         argsize.try_into().unwrap(),
+     |                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1247:26
+     |
+1247 |       let bufsize: usize = (quotearg_buffer_restyled(
+     |  __________________-----___^
+     | |                  |
+     | |                  expected due to this
+1248 | |         std::ptr::null_mut(),
+1249 | |         0,
+1250 | |         arg,
+...    |
+1257 | |     ))
+1258 | |         .wrapping_add(1);
+     | |________________________^ expected `usize`, found `u64`
+     |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1258 |         .wrapping_add(1).try_into().unwrap();
+     |                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1259:45
+     |
+1259 |     let buf: *mut libc::c_char = xcharalloc(bufsize);
+     |                                  ---------- ^^^^^^^ expected `u64`, found `usize`
+     |                                  |
+     |                                  arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/quotearg.rs:14:8
+     |
+14   |     fn xcharalloc(n: size_t) -> *mut libc::c_char;
+     |        ^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1259 |     let buf: *mut libc::c_char = xcharalloc(bufsize.try_into().unwrap());
+     |                                                    ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> src/quotearg.rs:1260:5
+     |
+1260 |     quotearg_buffer_restyled(
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^
+1261 |         buf,
+1262 |         bufsize,
+     |         ------- expected `u64`, found `usize`
+1263 |         arg,
+1264 |         argsize,
+     |         ------- expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/quotearg.rs:294:22
+     |
+294  | unsafe extern "C" fn quotearg_buffer_restyled(
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^
+295  |     mut buffer: *mut libc::c_char,
+     |     -----------------------------
+296  |     mut buffersize: size_t,
+     |     ----------------------
+297  |     mut arg: *const libc::c_char,
+     |     ----------------------------
+298  |     mut argsize: size_t,
+     |     -------------------
+299  |     mut quoting_style: quoting_style,
+     |     --------------------------------
+300  |     mut flags: libc::c_int,
+     |     ----------------------
+301  |     mut quote_these_too: *const libc::c_uint,
+     |     ----------------------------------------
+302  |     mut left_quote: *const libc::c_char,
+     |     -----------------------------------
+303  |     mut right_quote: *const libc::c_char,
+     |     ------------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1262 |         bufsize.try_into().unwrap(),
+     |                ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1264 |         argsize.try_into().unwrap(),
+     |                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1540:28
+     |
+1540 |         set_custom_quoting(&mut o, left_quote, right_quote);
+     |         ------------------ ^^^^^^ expected enum `Option`, found `&mut quoting_options`
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut quoting_options>`
+             found mutable reference `&mut quoting_options`
+note: function defined here
+    --> src/quotearg.rs:228:4
+     |
+228  | fn set_custom_quoting(
+     |    ^^^^^^^^^^^^^^^^^^
+229  |     o: Option<&mut quoting_options>,
+     |     -------------------------------
+230  |     left_quote: *const libc::c_char,
+     |     -------------------------------
+231  |     right_quote: *const libc::c_char,
+     |     --------------------------------
+help: try wrapping the expression in `Some`
+     |
+1540 |         set_custom_quoting(Some(&mut o), left_quote, right_quote);
+     |                            +++++      +
+
+```
+
+<FUNC 1>
+fn quotearg_alloc_mem(
+    arg: *const libc::c_char,
+    argsize: usize,
+    size: *mut usize,
+    o: Option<&quoting_options>,
+) -> *mut libc::c_char {
+    let p: &quoting_options = o.unwrap_or(&default_quoting_options);
+    let e: libc::c_int = *__errno_location();
+    let flags: libc::c_int = p.flags
+        | (if !size.is_null() {
+            0
+        } else {
+            QA_ELIDE_NULL_BYTES as i32
+        });
+    let bufsize: usize = (quotearg_buffer_restyled(
+        std::ptr::null_mut(),
+        0,
+        arg,
+        argsize.try_into().unwrap(),
+        p.style,
+        flags,
+        p.quote_these_too.as_ptr(),
+        p.left_quote,
+        p.right_quote,
+    ))
+        .wrapping_add(1).try_into().unwrap();
+    let buf: *mut libc::c_char = xcharalloc(bufsize.try_into().unwrap());
+    quotearg_buffer_restyled(
+        buf,
+        bufsize.try_into().unwrap(),
+        arg,
+        argsize.try_into().unwrap(),
+        p.style,
+        flags,
+        p.quote_these_too.as_ptr(),
+        p.left_quote,
+        p.right_quote,
+    );
+    *__errno_location() = e;
+    if !size.is_null() {
+        unsafe { *size = bufsize.wrapping_sub(1) };
+    }
+    buf
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_alloc(
+    arg: *const libc::c_char,
+    argsize: usize,
+    o: Option<&quoting_options>,
+) -> *mut libc::c_char {
+    quotearg_alloc_mem(arg, argsize, std::ptr::null_mut(), o)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn set_custom_quoting(
+    o: Option<&mut quoting_options>,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+) {
+    let o = o.unwrap_or(&mut default_quoting_options);
+    o.style = custom_quoting_style;
+    if left_quote.is_null() || right_quote.is_null() {
+        abort();
+    }
+    o.left_quote = left_quote;
+    o.right_quote = right_quote;
+}
+</FUNC 3>
+```

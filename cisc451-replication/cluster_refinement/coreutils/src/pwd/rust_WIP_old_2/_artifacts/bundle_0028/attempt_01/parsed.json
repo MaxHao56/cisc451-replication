@@ -1,0 +1,19 @@
+{
+  "bundle": 28,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:00:09.022323",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:162:1: 167:2 (#0)",
+    "src/c_ctype.rs:65:1: 70:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn x2realloc(\n    p: *mut libc::c_void,\n    ps: *mut size_t,\n) -> *mut libc::c_void {\n    x2nrealloc(p, ps, 1)\n}",
+    "pub extern \"C\" fn c_isdigit(c: libc::c_int) -> bool {\n    match c {\n        48..=57 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

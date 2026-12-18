@@ -1,0 +1,21 @@
+{
+  "bundle": 76,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:49:20.758049",
+  "imports_block": "",
+  "spans": [
+    "indicators/wilders.rs:30:1: 34:2 (#0)",
+    "indicators/wilders.rs:36:1: 79:2 (#0)",
+    "indicators/crossany.rs:25:1: 28:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_wilders_start(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}",
+    "pub fn ti_wilders(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let input = inputs[0];\n    let period = options[0] as i32;\n    let output = &mut outputs[0];\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_wilders_start(options) {\n        return 0;\n    }\n\n    let per = 1.0 / period as f64;\n    let mut sum = 0.0;\n    for i in 0..period {\n        sum += input[i as usize];\n    }\n\n    let mut val = sum / period as f64;\n    output[0] = val;\n\n    for i in period..size {\n        val = (input[i as usize] - val) * per + val;\n        output[(i - period + 1) as usize] = val;\n    }\n\n    assert_eq!(\n        output.len() as i32,\n        (size - ti_wilders_start(options)) as i32,\n        \"output - outputs[0] == size - ti_wilders_start(options)\"\n    );\n\n    0\n}",
+    "pub fn ti_crossany_start(options: &[f64]) -> i32 {\n    1\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

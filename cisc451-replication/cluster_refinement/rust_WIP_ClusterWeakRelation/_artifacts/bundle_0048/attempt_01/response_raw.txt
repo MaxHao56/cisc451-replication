@@ -1,0 +1,18 @@
+<FUNC 1>
+pub unsafe extern "C" fn c_isgraph(c: libc::c_int) -> bool {
+    match c {
+        48..=57 | 97..=122 | 33..=47 | 58..=64 | 91..=96 | 123..=126 | 65..=90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn mbszero(ps: *mut mbstate_t) {
+    memset(
+        ps as *mut libc::c_void,
+        0,
+        ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+    );
+}
+</FUNC 2>

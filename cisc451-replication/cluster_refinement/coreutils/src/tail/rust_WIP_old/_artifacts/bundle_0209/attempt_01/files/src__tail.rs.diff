@@ -1,0 +1,392 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -5850,11 +5850,11 @@
+     mut argv: *mut *mut libc::c_char,
+ ) -> libc::c_int {
+     let mut header_mode: header_mode = multiple_files;
+-    let mut ok: bool = 1 as libc::c_int != 0;
++    let mut ok: bool = true;
+     let mut n_units: uintmax_t = 10 as libc::c_int as uintmax_t;
+     let mut n_files: size_t = 0;
+-    let mut file: *mut *mut libc::c_char = 0 as *mut *mut libc::c_char;
+-    let mut F: *mut File_spec = 0 as *mut File_spec;
++    let mut file: *mut *mut libc::c_char = std::ptr::null_mut();
++    let mut F: *mut File_spec = std::ptr::null_mut();
+     let mut i: size_t = 0;
+     let mut obsolete_option: bool = false;
+     let mut sleep_interval: libc::c_double = 1.0f64;
+@@ -5867,9 +5867,9 @@
+     textdomain(b"coreutils\0" as *const u8 as *const libc::c_char);
+     atexit(Some(close_stdout as unsafe extern "C" fn() -> ()));
+     page_size = getpagesize() as idx_t;
+-    have_read_stdin = 0 as libc::c_int != 0;
+-    count_lines = 1 as libc::c_int != 0;
+-    print_headers = 0 as libc::c_int != 0;
++    have_read_stdin = false;
++    count_lines = true;
++    print_headers = false;
+     from_start = print_headers;
+     forever = from_start;
+     line_end = '\n' as i32 as libc::c_char;
+@@ -5880,7 +5880,6 @@
+     if from_start {
+         if n_units != 0 {
+             n_units = n_units.wrapping_sub(1);
+-            n_units;
+         }
+     }
+     if optind < argc {
+@@ -5892,24 +5891,21 @@
+         n_files = 1 as libc::c_int as size_t;
+         file = &mut dummy_stdin;
+     }
+-    let mut found_hyphen: bool = 0 as libc::c_int != 0;
++    let mut found_hyphen: bool = false;
+     i = 0 as libc::c_int as size_t;
+     while i < n_files {
+         if strcmp(*file.offset(i as isize), b"-\0" as *const u8 as *const libc::c_char)
+             == 0 as libc::c_int
+         {
+-            found_hyphen = 1 as libc::c_int != 0;
++            found_hyphen = true;
+         }
+         i = i.wrapping_add(1);
+-        i;
+-    }
+-    if found_hyphen as libc::c_int != 0
+-        && follow_mode as libc::c_uint == Follow_name as libc::c_int as libc::c_uint
+-    {
+-        if 0 != 0 {
++    }
++    if found_hyphen {
++        if follow_mode as libc::c_uint == Follow_name as libc::c_int as libc::c_uint {
+             error(
+-                1 as libc::c_int,
+-                0 as libc::c_int,
++                1,
++                0,
+                 gettext(
+                     b"cannot follow %s by name\0" as *const u8 as *const libc::c_char,
+                 ),
+@@ -5918,49 +5914,10 @@
+                     b"-\0" as *const u8 as *const libc::c_char,
+                 ),
+             );
+-            if 1 as libc::c_int != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-        } else {
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"cannot follow %s by name\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                    quotearg_style(
+-                        shell_escape_always_quoting_style,
+-                        b"-\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"cannot follow %s by name\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                    quotearg_style(
+-                        shell_escape_always_quoting_style,
+-                        b"-\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-        };
+-    }
+-    if forever as libc::c_int != 0 && found_hyphen as libc::c_int != 0 {
++            std::process::exit(1);
++        }
++    }
++    if forever && found_hyphen {
+         let mut in_stat: stat = stat {
+             st_dev: 0,
+             st_ino: 0,
+@@ -5988,50 +5945,14 @@
+             && !(in_stat.st_mode & 0o170000 as libc::c_int as libc::c_uint
+                 == 0o100000 as libc::c_int as libc::c_uint);
+         if !blocking_stdin && isatty(0 as libc::c_int) != 0 {
+-            if 0 != 0 {
+-                error(
+-                    0 as libc::c_int,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"warning: following standard input indefinitely is ineffective\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if 0 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"warning: following standard input indefinitely is ineffective\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        0 as libc::c_int,
+-                        gettext(
+-                            b"warning: following standard input indefinitely is ineffective\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                0,
++                0,
++                gettext(
++                    b"warning: following standard input indefinitely is ineffective\0"
++                        as *const u8 as *const libc::c_char,
++                ),
++            );
+         }
+     }
+     if n_units == 0 && !forever && !from_start {
+@@ -6041,26 +5962,22 @@
+         as *mut File_spec;
+     i = 0 as libc::c_int as size_t;
+     while i < n_files {
+-        let ref mut fresh7 = (*F.offset(i as isize)).name;
+-        *fresh7 = *file.offset(i as isize);
++        (*F.offset(i as isize)).name = *file.offset(i as isize);
+         i = i.wrapping_add(1);
+-        i;
+     }
+     if header_mode as libc::c_uint == always as libc::c_int as libc::c_uint
+         || header_mode as libc::c_uint == multiple_files as libc::c_int as libc::c_uint
+             && n_files > 1 as libc::c_int as libc::c_ulong
+     {
+-        print_headers = 1 as libc::c_int != 0;
++        print_headers = true;
+     }
+     xset_binary_mode(1 as libc::c_int, 0 as libc::c_int);
+     i = 0 as libc::c_int as size_t;
+     while i < n_files {
+-        ok = (ok as libc::c_int
+-            & tail_file(&mut *F.offset(i as isize), n_units) as libc::c_int) != 0;
++        ok = ok && tail_file(&mut *F.offset(i as isize), n_units);
+         i = i.wrapping_add(1);
+-        i;
+-    }
+-    if forever as libc::c_int != 0 && ignore_fifo_and_pipe(F, n_files) != 0 {
++    }
++    if forever && ignore_fifo_and_pipe(F, n_files) != 0 {
+         let mut out_stat: stat = stat {
+             st_dev: 0,
+             st_ino: 0,
+@@ -6080,41 +5997,12 @@
+             __glibc_reserved: [0; 2],
+         };
+         if fstat(1 as libc::c_int, &mut out_stat) < 0 as libc::c_int {
+-            if 0 != 0 {
+-                error(
+-                    1 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(b"standard output\0" as *const u8 as *const libc::c_char),
+-                );
+-                if 1 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(b"standard output\0" as *const u8 as *const libc::c_char),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 1 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(b"standard output\0" as *const u8 as *const libc::c_char),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
++            error(
++                1,
++                *__errno_location(),
++                gettext(b"standard output\0" as *const u8 as *const libc::c_char),
++            );
++            std::process::exit(1);
+         }
+         monitor_output = out_stat.st_mode & 0o170000 as libc::c_int as libc::c_uint
+             == 0o10000 as libc::c_int as libc::c_uint
+@@ -6129,7 +6017,7 @@
+                     && follow_mode as libc::c_uint
+                         == Follow_descriptor as libc::c_int as libc::c_uint)
+         {
+-            disable_inotify = 1 as libc::c_int != 0;
++            disable_inotify = true;
+         }
+         if !disable_inotify {
+             let mut wd: libc::c_int = inotify_init();
+@@ -6137,99 +6025,33 @@
+                 if fflush_unlocked(stdout) != 0 as libc::c_int {
+                     write_error();
+                 }
+-                let mut ht: *mut Hash_table = 0 as *mut Hash_table;
++                let mut ht: *mut Hash_table = std::ptr::null_mut();
+                 tail_forever_inotify(wd, F, n_files, sleep_interval, &mut ht);
+                 hash_free(ht);
+                 close(wd);
+                 *__errno_location() = 0 as libc::c_int;
+             }
+-            if 0 != 0 {
+-                error(
+-                    0 as libc::c_int,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"inotify cannot be used, reverting to polling\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                );
+-                if 0 as libc::c_int != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-            } else {
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"inotify cannot be used, reverting to polling\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-                ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
+-                    error(
+-                        __errstatus,
+-                        *__errno_location(),
+-                        gettext(
+-                            b"inotify cannot be used, reverting to polling\0"
+-                                as *const u8 as *const libc::c_char,
+-                        ),
+-                    );
+-                    if __errstatus != 0 as libc::c_int {
+-                        unreachable!();
+-                    } else {};
+-                    
+-                });
+-            };
+-        }
+-        disable_inotify = 1 as libc::c_int != 0;
++            error(
++                0,
++                *__errno_location(),
++                gettext(
++                    b"inotify cannot be used, reverting to polling\0" as *const u8
++                        as *const libc::c_char,
++                ),
++            );
++        }
++        disable_inotify = true;
+         tail_forever(F, n_files, sleep_interval);
+     }
+-    if have_read_stdin as libc::c_int != 0 && close(0 as libc::c_int) < 0 as libc::c_int
+-    {
+-        if 0 != 0 {
+-            error(
+-                1 as libc::c_int,
+-                *__errno_location(),
+-                b"-\0" as *const u8 as *const libc::c_char,
+-            );
+-            if 1 as libc::c_int != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-        } else {
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    *__errno_location(),
+-                    b"-\0" as *const u8 as *const libc::c_char,
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    *__errno_location(),
+-                    b"-\0" as *const u8 as *const libc::c_char,
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-        };
+-    }
+-    exit(if ok as libc::c_int != 0 { 0 as libc::c_int } else { 1 as libc::c_int });
++    if have_read_stdin && close(0 as libc::c_int) < 0 as libc::c_int {
++        error(
++            1,
++            *__errno_location(),
++            b"-\0" as *const u8 as *const libc::c_char,
++        );
++        std::process::exit(1);
++    }
++    std::process::exit(if ok { 0 as libc::c_int } else { 1 as libc::c_int });
+ }
+ pub fn main() {
+     use std::ffi::CString;

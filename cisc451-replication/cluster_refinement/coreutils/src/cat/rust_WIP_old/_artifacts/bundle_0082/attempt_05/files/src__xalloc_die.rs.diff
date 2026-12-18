@@ -1,0 +1,58 @@
+--- src/xalloc_die.rs.old
++++ src/xalloc_die.rs
+@@ -11,44 +11,16 @@
+     fn gettext(__msgid: *const libc::c_char) -> *mut libc::c_char;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xalloc_die() {
+-    if 0 != 0 {
+-        error(
+-            exit_failure,
+-            0 as libc::c_int,
+-            b"%s\0" as *const u8 as *const libc::c_char,
+-            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+-        );
+-        if exit_failure != 0 as libc::c_int {
+-            unreachable!();
+-        } else {};
+-    } else {
+-        ({
+-            let __errstatus: libc::c_int = exit_failure;
+-            error(
+-                __errstatus,
+-                0 as libc::c_int,
+-                b"%s\0" as *const u8 as *const libc::c_char,
+-                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+-            );
+-            if __errstatus != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-            
+-        });
+-        ({
+-            let __errstatus: libc::c_int = exit_failure;
+-            error(
+-                __errstatus,
+-                0 as libc::c_int,
+-                b"%s\0" as *const u8 as *const libc::c_char,
+-                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+-            );
+-            if __errstatus != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-            
+-        });
+-    };
++pub fn xalloc_die() -> ! {
++    let errstatus = exit_failure;
++    error(
++        errstatus,
++        0,
++        "%s",
++        gettext("memory exhausted"),
++    );
++    if errstatus != 0 {
++        unreachable!();
++    }
+     abort();
+ }

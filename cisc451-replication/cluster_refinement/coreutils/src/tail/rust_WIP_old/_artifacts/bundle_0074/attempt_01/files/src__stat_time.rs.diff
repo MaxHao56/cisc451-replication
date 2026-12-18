@@ -1,0 +1,13 @@
+--- src/stat_time.rs.old
++++ src/stat_time.rs
+@@ -68,8 +68,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn get_stat_ctime(mut st: *const stat) -> timespec {
+-    return (*st).st_ctim;
++pub unsafe extern "C" fn get_stat_ctime(st: *const stat) -> timespec {
++    (*st).st_ctim
+ }
+ #[no_mangle]
+ #[inline]

@@ -1,0 +1,104 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzip2.rs:2090:33
+     |
+2090 |            containsDubiousChars(inName.as_mut_ptr()) as std::os::raw::c_int != 0 {
+     |            -------------------- ^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |            |
+     |            arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1995:5
+     |
+1995 |  fn containsDubiousChars(name: &str) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^ ----------
+
+error[E0308]: arguments to this function are incorrect
+    --> bzip2.rs:2110:12
+     |
+2110 |         if hasSuffix(inName.as_mut_ptr(), zSuffix[i as usize]) != 0 {
+     |            ^^^^^^^^^ -------------------  ------------------- expected `&str`, found *-ptr
+     |                      |
+     |                      expected `&mut String`, found *-ptr
+     |
+     = note: expected mutable reference `&mut String`
+                      found raw pointer `*mut i8`
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> bzip2.rs:2015:4
+     |
+2015 | fn hasSuffix(s: &mut String, suffix: &str) -> bool {
+     |    ^^^^^^^^^ --------------  ------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2110:67
+     |
+2110 |         if hasSuffix(inName.as_mut_ptr(), zSuffix[i as usize]) != 0 {
+     |                                                                   ^ expected `bool`, found integer
+
+error[E0308]: arguments to this function are incorrect
+    --> bzip2.rs:2322:20
+     |
+2322 |                 if mapSuffix(outName.as_mut_ptr(), zSuffix[i as usize],
+     |                    ^^^^^^^^^ --------------------  ------------------- expected `&str`, found *-ptr
+     |                              |
+     |                              expected `&mut String`, found *-ptr
+2323 |                              unzSuffix[i as usize]) != 0 {
+     |                              --------------------- expected `&str`, found *-ptr
+     |
+     = note: expected mutable reference `&mut String`
+                      found raw pointer `*mut i8`
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> bzip2.rs:2026:4
+     |
+2026 | fn mapSuffix(name: &mut String, old_suffix: &str, new_suffix: &str) -> bool {
+     |    ^^^^^^^^^ -----------------  ----------------  ----------------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2323:56
+     |
+2323 | ...                   unzSuffix[i as usize]) != 0 {
+     |                                                 ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2347:33
+     |
+2347 |            containsDubiousChars(inName.as_mut_ptr()) as std::os::raw::c_int != 0 {
+     |            -------------------- ^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |            |
+     |            arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1995:5
+     |
+1995 |  fn containsDubiousChars(name: &str) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^ ----------
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2578:33
+     |
+2578 |            containsDubiousChars(inName.as_mut_ptr()) as std::os::raw::c_int != 0 {
+     |            -------------------- ^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+     |            |
+     |            arguments to this function are incorrect
+     |
+     = note: expected reference `&str`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> bzip2.rs:1995:5
+     |
+1995 |  fn containsDubiousChars(name: &str) -> bool {
+     |     ^^^^^^^^^^^^^^^^^^^^ ----------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

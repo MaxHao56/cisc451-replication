@@ -1,0 +1,80 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0603]: function `BZ2_bzReadOpen` is private
+    --> bzip2.rs:120:23
+     |
+120  | pub use crate::bzlib::BZ2_bzReadOpen;
+     |                       ^^^^^^^^^^^^^^ private function
+     |
+note: the function `BZ2_bzReadOpen` is defined here
+    --> bzlib.rs:1910:1
+     |
+1910 | / fn BZ2_bzReadOpen(bzerror: &mut i32,
+1911 | |                                         f: *mut FILE,
+1912 | |                                         verbosity: i32,
+1913 | |                                         small: i32,
+...    |
+1976 | |     bzf as *mut std::ffi::c_void
+1977 | | }
+     | |_^
+
+error[E0605]: non-primitive cast: `fn(*mut c_void, i32, i32) -> *mut c_void {default_bzalloc}` as `unsafe extern "C" fn(*mut c_void, i32, i32) -> *mut c_void`
+   --> bzlib.rs:310:18
+    |
+310 |               Some(default_bzalloc as
+    |  __________________^
+311 | |                      unsafe extern "C" fn(_: *mut std::os::raw::c_void, _: Int32,
+312 | |                                           _: Int32) -> *mut std::os::raw::c_void)
+    | |________________________________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+   --> bzlib.rs:745:18
+    |
+745 |             Some(default_bzalloc)
+    |             ---- ^^^^^^^^^^^^^^^ expected "C" fn, found "Rust" fn
+    |             |
+    |             arguments to this enum variant are incorrect
+    |
+    = note: expected fn pointer `unsafe extern "C" fn(_, _, _) -> _`
+                  found fn item `fn(_, _, _) -> _ {default_bzalloc}`
+note: tuple variant defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:526:5
+    |
+526 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+   --> bzlib.rs:770:32
+    |
+770 |         (*s).smallDecompress = small != 0;
+    |         --------------------   ^^^^^^^^^^ expected `u8`, found `bool`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1947:32
+     |
+1947 |         (*bzf).initialisedOk = false;
+     |         --------------------   ^^^^^ expected `u8`, found `bool`
+     |         |
+     |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1950:26
+     |
+1950 |         (*bzf).writing = false;
+     |         --------------   ^^^^^ expected `u8`, found `bool`
+     |         |
+     |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1974:32
+     |
+1974 |         (*bzf).initialisedOk = true;
+     |         --------------------   ^^^^ expected `u8`, found `bool`
+     |         |
+     |         expected due to the type of this binding
+
+Some errors have detailed explanations: E0308, E0603, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

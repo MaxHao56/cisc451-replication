@@ -1,0 +1,21 @@
+{
+  "bundle": 37,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:30:29.550091",
+  "imports_block": "",
+  "spans": [
+    "indicators/ln.rs:29:1: 32:2 (#0)",
+    "indicators/ln.rs:34:1: 50:2 (#0)",
+    "indicators/log10.rs:47:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_ln_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub fn ti_ln(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    unsafe {\n        let in1: *const f64 = *inputs.offset(0);\n        let output: *mut f64 = *outputs.offset(0);\n        for i in 0..size {\n            *output.offset(i as isize) = log(*in1.offset(i as isize));\n        }\n    }\n    0\n}",
+    "pub fn ti_log10_start(options: *const f64) -> i32 {\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

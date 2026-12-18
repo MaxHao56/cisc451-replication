@@ -1,0 +1,10 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: only foreign or `unsafe extern "C"` functions may be C-variadic
+  --> src/open_safer.rs:20:66
+   |
+20 | pub fn open_safer(file: *const libc::c_char, flags: libc::c_int, args: ...) -> libc::c_int {
+   |                                                                  ^^^^^^^^^
+
+error: could not compile `rust` due to previous error
+

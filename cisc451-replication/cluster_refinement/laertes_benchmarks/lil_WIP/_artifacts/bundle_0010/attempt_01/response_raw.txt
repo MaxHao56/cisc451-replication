@@ -1,0 +1,76 @@
+<FUNC 1>
+fn lil_to_boolean(val: lil_value_t) -> i32 {
+    let s = lil_to_string(val);
+    let mut i: usize = 0;
+    let mut dots: usize = 0;
+    if unsafe { *s.offset(0) } == 0 {
+        return 0;
+    }
+    i = 0;
+    while unsafe { *s.offset(i as isize) } != 0 {
+        if unsafe { *s.offset(i as isize) as i32 != '0' as i32 && *s.offset(i as isize) as i32 != '.' as i32 } {
+            return 1;
+        }
+        if unsafe { *s.offset(i as isize) as i32 == '.' as i32 } {
+            if dots != 0 {
+                return 1;
+            }
+            dots = 1;
+        }
+        i = i.wrapping_add(1);
+    }
+    return 0;
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_watch(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 2 {
+        return 0 as lil_value_t;
+    }
+
+    let wcode = lil_to_string(unsafe { *argv.offset(argc.wrapping_sub(1) as isize) });
+
+    let mut i: usize = 0;
+    while i.wrapping_add(1) < argc {
+        let vname = lil_to_string(unsafe { *argv.offset(i as isize) });
+        let mut v: lil_var_t = 0 as *mut _lil_var_t;
+
+        if unsafe { *vname.offset(0) != 0 } {
+            v = lil_find_var(lil, unsafe { (*lil).env }, lil_to_string(unsafe { *argv.offset(i as isize) }));
+            if v.is_null() {
+                v = lil_set_var(lil, vname, 0 as lil_value_t, 2);
+            }
+            unsafe { free((*v).w as *mut std::os::raw::c_void) };
+            unsafe {
+                (*v).w = if *wcode.offset(0) as i32 != 0 {
+                    strclone(wcode)
+                } else {
+                    0 as *mut std::os::raw::c_char
+                };
+            }
+        }
+        i = i.wrapping_add(1);
+    }
+    0 as lil_value_t
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_catcher(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc == 0 {
+        unsafe { return lil_alloc_string((*lil).catcher); }
+    } else {
+        let catcher = lil_to_string(unsafe { *argv.offset(0) });
+        unsafe { free((*lil).catcher as *mut std::os::raw::c_void) };
+        unsafe {
+            (*lil).catcher = if *catcher.offset(0) as i32 != 0 {
+                strclone(catcher)
+            } else {
+                0 as *mut std::os::raw::c_char
+            };
+        }
+    }
+    0 as lil_value_t
+}
+</FUNC 3>

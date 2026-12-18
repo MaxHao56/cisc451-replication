@@ -1,0 +1,46 @@
+--- src/fclose.rs.old
++++ src/fclose.rs
+@@ -49,24 +49,29 @@
+ pub type _IO_lock_t = ();
+ pub type FILE = _IO_FILE;
+ #[no_mangle]
+-pub unsafe extern "C" fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+-    let mut saved_errno: libc::c_int = 0 as libc::c_int;
++pub fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
++    let mut saved_errno: libc::c_int = 0;
+     let mut fd: libc::c_int = 0;
+-    let mut result: libc::c_int = 0 as libc::c_int;
+-    fd = fileno(fp);
+-    if fd < 0 as libc::c_int {
+-        return fclose(fp);
++    let mut result: libc::c_int = 0;
++
++    fd = unsafe { fileno(fp) };
++    if fd < 0 {
++        return unsafe { fclose(fp) };
+     }
+-    if (!(__freading(fp) != 0 as libc::c_int)
+-        || lseek(fileno(fp), 0 as libc::c_int as __off_t, 1 as libc::c_int)
+-            != -(1 as libc::c_int) as libc::c_long) && rpl_fflush(fp) != 0
++
++    if unsafe { __freading(fp) != 0 }
++        && unsafe { lseek(fd, 0, 1) } == -1
++        && unsafe { rpl_fflush(fp) } != 0
+     {
+-        saved_errno = *__errno_location();
++        saved_errno = unsafe { *__errno_location() };
+     }
+-    result = fclose(fp);
+-    if saved_errno != 0 as libc::c_int {
+-        *__errno_location() = saved_errno;
+-        result = -(1 as libc::c_int);
++
++    result = unsafe { fclose(fp) };
++
++    if saved_errno != 0 {
++        unsafe { *__errno_location() = saved_errno };
++        result = -1;
+     }
++
+     return result;
+ }

@@ -1,0 +1,19 @@
+{
+  "bundle": 48,
+  "attempt": 4,
+  "timestamp": "2026-02-09T05:58:26.557556",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:5836:1: 5863:2 (#0)",
+    "src/tail.rs:6250:1: 6268:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn ignore_fifo_and_pipe(f: &mut [File_spec]) -> usize {\n    let mut n_viable: usize = 0;\n    for i in 0..f.len() {\n        let is_a_fifo_or_pipe: bool = unsafe { strcmp(\n            f[i].name,\n            b\"-\\0\" as *const u8 as *const libc::c_char,\n        ) == 0 } && !f[i].ignore\n            && f[i].fd >= 0\n            && (f[i].mode & 0o170000 == 0o10000\n                || isapipe(f[i].fd) != 0);\n        if is_a_fifo_or_pipe {\n            f[i].fd = -1;\n            f[i].ignore = true;\n        } else {\n            n_viable = n_viable.wrapping_add(1);\n        }\n    }\n    n_viable\n}",
+    "pub fn main() {\n    let args: Vec<String> = ::std::env::args().collect();\n    let c_args: Vec<::std::ffi::CString> = args\n        .iter()\n        .map(|arg| ::std::ffi::CString::new(arg.clone()).expect(\"Failed to convert argument into CString.\"))\n        .collect();\n    let mut arg_pointers: Vec<*mut libc::c_char> = c_args\n        .iter()\n        .map(|arg| arg.as_ptr() as *mut libc::c_char)\n        .collect();\n    arg_pointers.push(::core::ptr::null_mut());\n\n    unsafe {\n        ::std::process::exit(\n            main_0(\n                (args.len() - 1) as libc::c_int,\n                arg_pointers.as_mut_ptr() as *mut *mut libc::c_char,\n            ) as i32,\n        )\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

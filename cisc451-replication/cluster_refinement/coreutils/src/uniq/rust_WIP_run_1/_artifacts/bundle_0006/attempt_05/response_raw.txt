@@ -1,0 +1,22 @@
+<FUNC 1>
+fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xmalloc(s: usize) -> *mut libc::c_void {
+    let p = unsafe { malloc(s as libc::c_ulong) };
+    check_nonnull(p)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ximalloc(s: idx_t) -> *mut libc::c_void {
+    let p = unsafe { imalloc(s as i64) };
+    check_nonnull(p)
+}
+</FUNC 3>

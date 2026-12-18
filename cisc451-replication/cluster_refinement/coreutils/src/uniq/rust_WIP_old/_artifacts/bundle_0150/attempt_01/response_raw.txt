@@ -1,0 +1,10 @@
+<FUNC 1>
+pub fn mcel_err(err: u8) -> mcel_t {
+    assert!(MCEL_ERR_MIN as i32 <= err as i32);
+    mcel_t {
+        ch: 0,
+        err,
+        len: 1,
+    }
+}
+</FUNC 1>

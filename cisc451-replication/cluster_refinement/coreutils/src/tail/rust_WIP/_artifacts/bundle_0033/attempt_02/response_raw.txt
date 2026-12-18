@@ -1,0 +1,28 @@
+<FUNC 1>
+pub fn set_quoting_flags(mut o: Option<&mut quoting_options>, i: i32) -> i32 {
+    unsafe {
+        let mut o = o.map_or(&mut default_quoting_options, |x| x);
+        let r = o.flags;
+        o.flags = i;
+        r
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mbszero(ps: &mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut mbstate_t as *mut libc::c_void,
+            0,
+            std::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn c32isprint(wc: wint_t) -> i32 {
+    unsafe { iswprint(wc) }
+}
+</FUNC 3>

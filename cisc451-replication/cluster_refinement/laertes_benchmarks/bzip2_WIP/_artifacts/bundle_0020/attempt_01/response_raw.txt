@@ -1,0 +1,130 @@
+<FUNC 1>
+pub fn BZ2_bsInitWrite(s: &mut EState) {
+    s.bsLive = 0;
+    s.bsBuff = 0;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn BZ2_bzerror(b: *mut std::os::raw::c_void, errnum: &mut std::os::raw::c_int) -> *const std::os::raw::c_char {
+    let bzf = unsafe { &mut *(b as *mut bzFile) };
+    let mut err = bzf.lastErr;
+    if err > 0 {
+        err = 0;
+    }
+    *errnum = err;
+    bzerrorstrings[(err * -1) as usize]
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn BZ2_bzRead(
+    bzerror: Option<&mut std::os::raw::c_int>,
+    b: *mut std::os::raw::c_void,
+    buf: *mut std::os::raw::c_void,
+    len: std::os::raw::c_int,
+) -> std::os::raw::c_int {
+    let mut n: Int32 = 0;
+    let mut ret: Int32 = 0;
+    let bzf: &mut bzFile = unsafe { &mut *(b as *mut bzFile) };
+
+    if let Some(err) = bzerror.as_deref_mut() {
+        *err = 0;
+    }
+    bzf.lastErr = 0;
+
+    if b == std::ptr::null_mut() || buf == std::ptr::null_mut() || len < 0 {
+        if let Some(err) = bzerror.as_deref_mut() {
+            *err = -2;
+        }
+        bzf.lastErr = -2;
+        return 0;
+    }
+
+    if bzf.writing != 0 {
+        if let Some(err) = bzerror.as_deref_mut() {
+            *err = -1;
+        }
+        bzf.lastErr = -1;
+        return 0;
+    }
+
+    if len == 0 {
+        if let Some(err) = bzerror.as_deref_mut() {
+            *err = 0;
+        }
+        bzf.lastErr = 0;
+        return 0;
+    }
+
+    bzf.strm.avail_out = len as std::os::raw::c_uint;
+    bzf.strm.next_out = buf as *mut std::os::raw::c_char;
+
+    loop {
+        if unsafe { ferror(bzf.handle) } != 0 {
+            if let Some(err) = bzerror.as_deref_mut() {
+                *err = -6;
+            }
+            bzf.lastErr = -6;
+            return 0;
+        }
+
+        if bzf.strm.avail_in == 0 && unsafe { myfeof(bzf.handle) } == 0 {
+            n = unsafe {
+                fread(
+                    bzf.buf.as_mut_ptr() as *mut std::os::raw::c_void,
+                    std::mem::size_of::<UChar>() as std::os::raw::c_ulong,
+                    5000 as std::os::raw::c_int as std::os::raw::c_ulong,
+                    bzf.handle,
+                ) as Int32
+            };
+
+            if unsafe { ferror(bzf.handle) } != 0 {
+                if let Some(err) = bzerror.as_deref_mut() {
+                    *err = -6;
+                }
+                bzf.lastErr = -6;
+                return 0;
+            }
+
+            bzf.bufN = n;
+            bzf.strm.avail_in = bzf.bufN as std::os::raw::c_uint;
+            bzf.strm.next_in = bzf.buf.as_mut_ptr();
+        }
+
+        ret = BZ2_bzDecompress(&mut bzf.strm);
+
+        if ret != 0 && ret != 4 {
+            if let Some(err) = bzerror.as_deref_mut() {
+                *err = ret;
+            }
+            bzf.lastErr = ret;
+            return 0;
+        }
+
+        if ret == 0 && unsafe { myfeof(bzf.handle) } as std::os::raw::c_int != 0 && bzf.strm.avail_in == 0 && bzf.strm.avail_out > 0 {
+            if let Some(err) = bzerror.as_deref_mut() {
+                *err = -7;
+            }
+            bzf.lastErr = -7;
+            return 0;
+        }
+
+        if ret == 4 {
+            if let Some(err) = bzerror.as_deref_mut() {
+                *err = 4;
+            }
+            bzf.lastErr = 4;
+            return (len as std::os::raw::c_uint).wrapping_sub(bzf.strm.avail_out) as std::os::raw::c_int;
+        }
+
+        if bzf.strm.avail_out == 0 {
+            if let Some(err) = bzerror.as_deref_mut() {
+                *err = 0;
+            }
+            bzf.lastErr = 0;
+            return len;
+        }
+    }
+}
+</FUNC 3>

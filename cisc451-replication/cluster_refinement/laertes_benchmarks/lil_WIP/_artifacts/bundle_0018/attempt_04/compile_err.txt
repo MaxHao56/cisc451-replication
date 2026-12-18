@@ -1,0 +1,63 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error: expected expression, found `as`
+    --> lil.rs:2362:54
+     |
+2362 |         unsafe { *ee.code.offset(ee.head as isize) } as u8 as char == '&' && {
+     |                                                      ^^ expected expression
+     |
+help: parentheses are required to parse this as an expression
+     |
+2362 |         (unsafe { *ee.code.offset(ee.head as isize) }) as u8 as char == '&' && {
+     |         +                                            +
+
+error[E0308]: mismatched types
+    --> lil.rs:2402:15
+     |
+2402 |     ee_bitand(ee);
+     |     --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2419:27
+     |
+2419 |                 ee_bitand(ee);
+     |                 --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2432:27
+     |
+2432 |                 ee_bitand(ee);
+     |                 --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

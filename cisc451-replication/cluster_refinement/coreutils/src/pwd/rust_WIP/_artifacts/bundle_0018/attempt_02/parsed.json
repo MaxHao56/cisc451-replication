@@ -1,0 +1,21 @@
+{
+  "bundle": 18,
+  "attempt": 2,
+  "timestamp": "2026-02-13T04:44:10.030399",
+  "imports_block": "",
+  "spans": [
+    "src/propername_lite.rs:8:1: 24:2 (#0)",
+    "src/c_ctype.rs:101:1: 112:2 (#0)",
+    "src/c_ctype.rs:89:1: 97:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn proper_name_lite(name_ascii: *const libc::c_char, name_utf8: *const libc::c_char) -> *const libc::c_char {\n    let translation = unsafe { gettext(name_ascii) };\n    if translation != name_ascii as *mut libc::c_char {\n        translation\n    } else {\n        if unsafe { c_strcasecmp(locale_charset(), b\"UTF-8\\0\".as_ptr() as *const libc::c_char) == 0 } {\n            name_utf8\n        } else {\n            name_ascii\n        }\n    }\n}",
+    "pub fn c_isprint(c: libc::c_int) -> bool {\n    match c {\n        32 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 97 | 98 | 99 | 100 | 101\n        | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110 | 111 | 112 | 113 | 114\n        | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 33 | 34 | 35 | 36 | 37 | 38\n        | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58 | 59 | 60 | 61 | 62 | 63 | 64\n        | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125 | 126 | 65 | 66 | 67 | 68 | 69\n        | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80 | 81 | 82 | 83 | 84 | 85\n        | 86 | 87 | 88 | 89 | 90 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_islower(c: libc::c_int) -> bool {\n    match c {\n        97 | 98 | 99 | 100 | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110\n        | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 => {\n            true\n        }\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

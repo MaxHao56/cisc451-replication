@@ -1,0 +1,34 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/hard_locale.rs:14:8
+   |
+14 |       if setlocale_null_r(
+   |  ________^
+15 | |         category,
+16 | |         locale.as_mut_ptr(),
+17 | |         core::mem::size_of::<[libc::c_char; 257]>() as libc::c_ulong,
+18 | |     ) != 0
+   | |_____^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/hard_locale.rs:22:8
+   |
+22 |     if strcmp(locale.as_mut_ptr(), b"C\0" as *const u8 as *const libc::c_char) == 0
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/hard_locale.rs:23:12
+   |
+23 |         || strcmp(locale.as_mut_ptr(), b"POSIX\0" as *const u8 as *const libc::c_char) == 0
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 3 previous errors
+

@@ -1,0 +1,252 @@
+<FUNC 1>
+pub fn genann_init(
+    inputs: i32,
+    hidden_layers: i32,
+    hidden: i32,
+    outputs: i32,
+) -> *mut genann {
+    if hidden_layers < 0 {
+        return std::ptr::null_mut();
+    }
+    if inputs < 1 {
+        return std::ptr::null_mut();
+    }
+    if outputs < 1 {
+        return std::ptr::null_mut();
+    }
+    if hidden_layers > 0 && hidden < 1 {
+        return std::ptr::null_mut();
+    }
+
+    let hidden_weights: i32 = if hidden_layers != 0 {
+        ((inputs + 1) * hidden) + (hidden_layers - 1) * (hidden + 1) * hidden
+    } else {
+        0
+    };
+
+    let output_weights: i32 = if hidden_layers != 0 {
+        (hidden + 1) * outputs
+    } else {
+        (inputs + 1) * outputs
+    };
+
+    let total_weights: i32 = hidden_weights + output_weights;
+    let total_neurons: i32 = inputs + hidden * hidden_layers + outputs;
+
+    /* Allocate extra size for weights, outputs, and deltas. */
+    let size: usize = (std::mem::size_of::<genann>() as usize)
+        .wrapping_add(
+            (std::mem::size_of::<f64>() as usize)
+                .wrapping_mul((total_weights + total_neurons + (total_neurons - inputs)) as usize),
+        );
+
+    let ret: *mut genann = unsafe { malloc(size as u64) as *mut genann };
+    if ret.is_null() {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        (*ret).inputs = inputs;
+        (*ret).hidden_layers = hidden_layers;
+        (*ret).hidden = hidden;
+        (*ret).outputs = outputs;
+        (*ret).total_weights = total_weights;
+        (*ret).total_neurons = total_neurons;
+
+        /* Set pointers. */
+        (*ret).weight = (ret as *mut i8).offset(std::mem::size_of::<genann>() as isize) as *mut f64;
+        (*ret).output = (*ret).weight.offset((*ret).total_weights as isize);
+        (*ret).delta = (*ret).output.offset((*ret).total_neurons as isize);
+
+        genann_randomize(ret);
+
+        (*ret).activation_hidden = Some(genann_act_sigmoid_cached);
+        (*ret).activation_output = Some(genann_act_sigmoid_cached);
+    }
+
+    return ret;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn train_xor() {
+    let mut input: [[f64; 2]; 4] = [
+        [0.0, 0.0],
+        [0.0, 1.0],
+        [1.0, 0.0],
+        [1.0, 1.0],
+    ];
+    let mut output: [f64; 4] = [0.0, 1.0, 1.0, 0.0];
+
+    let ann: *mut genann = genann_init(2, 1, 2, 1);
+
+    for i in 0..500 {
+        for j in 0..4 {
+            unsafe {
+                genann_train(
+                    ann,
+                    input[j as usize].as_mut_ptr(),
+                    output.as_mut_ptr().offset(j as isize),
+                    3.0,
+                );
+            }
+        }
+    }
+
+    unsafe {
+        (*ann).activation_output = Some(genann_act_threshold);
+
+        ltests += 1;
+        if (output[0] - *genann_run(ann, input[0].as_mut_ptr())).abs() > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                186,
+                output[0],
+                *genann_run(ann, input[0].as_mut_ptr()),
+            );
+        }
+
+        ltests += 1;
+        if (output[1] - *genann_run(ann, input[1].as_mut_ptr())).abs() > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                187,
+                output[1],
+                *genann_run(ann, input[1].as_mut_ptr()),
+            );
+        }
+
+        ltests += 1;
+        if (output[2] - *genann_run(ann, input[2].as_mut_ptr())).abs() > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                188,
+                output[2],
+                *genann_run(ann, input[2].as_mut_ptr()),
+            );
+        }
+
+        ltests += 1;
+        if (output[3] - *genann_run(ann, input[3].as_mut_ptr())).abs() > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                189,
+                output[3],
+                *genann_run(ann, input[3].as_mut_ptr()),
+            );
+        }
+
+        genann_free(ann);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn persist() {
+    let first: *mut genann = genann_init(1000, 5, 50, 10);
+    let mut out: *mut FILE = unsafe {
+        fopen(
+            b"persist.txt\x00" as *const u8 as *const std::os::raw::c_char,
+            b"w\x00" as *const u8 as *const std::os::raw::c_char,
+        )
+    };
+    unsafe {
+        genann_write(first, out);
+        fclose(out);
+    }
+
+    let mut in_0: *mut FILE = unsafe {
+        fopen(
+            b"persist.txt\x00" as *const u8 as *const std::os::raw::c_char,
+            b"r\x00" as *const u8 as *const std::os::raw::c_char,
+        )
+    };
+    let second: *mut genann = unsafe { genann_read(in_0) };
+    unsafe {
+        fclose(out);
+
+        ltests += 1;
+        if (*first).inputs != (*second).inputs {
+            lfails += 1;
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                208,
+                (*first).inputs,
+                (*second).inputs,
+            );
+        }
+
+        ltests += 1;
+        if (*first).hidden_layers != (*second).hidden_layers {
+            lfails += 1;
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                209,
+                (*first).hidden_layers,
+                (*second).hidden_layers,
+            );
+        }
+
+        ltests += 1;
+        if (*first).hidden != (*second).hidden {
+            lfails += 1;
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                210,
+                (*first).hidden,
+                (*second).hidden,
+            );
+        }
+
+        ltests += 1;
+        if (*first).outputs != (*second).outputs {
+            lfails += 1;
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                211,
+                (*first).outputs,
+                (*second).outputs,
+            );
+        }
+
+        ltests += 1;
+        if (*first).total_weights != (*second).total_weights {
+            lfails += 1;
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                212,
+                (*first).total_weights,
+                (*second).total_weights,
+            );
+        }
+
+        for i in 0..(*first).total_weights {
+            ltests += 1;
+            if (*(*first).weight.offset(i as isize) != *(*second).weight.offset(i as isize)) {
+                lfails += 1;
+                printf(
+                    b"%s:%d error \n\x00" as *const u8 as *const std::os::raw::c_char,
+                    b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                    216,
+                );
+            }
+        }
+
+        genann_free(first);
+        genann_free(second);
+    }
+}
+</FUNC 3>

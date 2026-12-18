@@ -1,0 +1,58 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error: mismatched closing delimiter: `}`
+    --> src/head.rs:1671:16
+     |
+1666 | ) -> bool {
+     |           - closing delimiter possibly meant for this
+...
+1671 |             <= (if (0) < (*st).st_blksize
+     |                ^ unclosed delimiter
+...
+1688 | }
+     | ^ mismatched closing delimiter
+
+error: expected one of `)`, `,`, `.`, `?`, or an operator, found `{`
+    --> src/head.rs:1671:16
+     |
+1671 |             <= (if (0) < (*st).st_blksize
+     |                ^ unclosed delimiter
+...
+1675 |                         .wrapping_add(1 as libc::c_int as libc::c_ulong)
+     |                                                                         - help: `)` may belong here
+1676 |             {
+     |             ^
+
+error: expected expression, found `)`
+    --> src/head.rs:1688:1
+     |
+1688 | }
+     | ^ expected expression
+
+error[E0308]: mismatched types
+    --> src/head.rs:1668:30
+     |
+1668 |     if presume_input_pipe != 0
+     |                              ^ expected `bool`, found integer
+
+error[E0600]: cannot apply unary operator `-` to type `u64`
+    --> src/head.rs:1673:26
+     |
+1673 |                     <= ((-(1) as size_t)
+     |                          ^^^^
+     |                          |
+     |                          cannot apply unary operator `-`
+     |                          help: you may have meant the maximum value of `u64`: `u64::MAX`
+     |
+     = note: unsigned values cannot be negated
+
+error[E0308]: mismatched types
+    --> src/head.rs:1686:20
+     |
+1686 |                 != 0;
+     |                    ^ expected `bool`, found integer
+
+Some errors have detailed explanations: E0308, E0600.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

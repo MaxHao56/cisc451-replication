@@ -1,0 +1,331 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+                                    mut inputs: *const std::os::raw::c_double)
+ -> *const std::os::raw::c_double {
+    let mut w: *const std::os::raw::c_double = (*ann).weight;
+    let mut o: *mut std::os::raw::c_double =
+        (*ann).output.offset((*ann).inputs as isize);
+    let mut i: *const std::os::raw::c_double = (*ann).output;
+    /* Copy the inputs to the scratch area, where we also store each neuron's
+     * output, for consistency. This way the first layer isn't a special case. */
+    memcpy((*ann).output as *mut std::os::raw::c_void, inputs as *const std::os::raw::c_void,
+           (::std::mem::size_of::<std::os::raw::c_double>() as
+                std::os::raw::c_ulong).wrapping_mul((*ann).inputs as std::os::raw::c_ulong));
+    let mut h: std::os::raw::c_int = 0;
+    let mut j: std::os::raw::c_int = 0;
+    let mut k: std::os::raw::c_int = 0;
+    let act: genann_actfun = (*ann).activation_hidden;
+    let acto: genann_actfun = (*ann).activation_output;
+    /* Figure hidden layers, if any. */
+    h = 0 as std::os::raw::c_int;
+    while h < (*ann).hidden_layers {
+        j = 0 as std::os::raw::c_int;
+        while j < (*ann).hidden {
+            let fresh0 = w;
+            w = w.offset(1);
+            let mut sum: std::os::raw::c_double = *fresh0 * -1.0f64;
+            k = 0 as std::os::raw::c_int;
+            while k <
+                      (if h == 0 as std::os::raw::c_int {
+                           (*ann).inputs
+                       } else { (*ann).hidden }) {
+                let fresh1 = w;
+                w = w.offset(1);
+                sum += *fresh1 * *i.offset(k as isize);
+                k += 1
+            }
+            let fresh2 = o;
+            o = o.offset(1);
+            *fresh2 = act.expect("non-null function pointer")(sum);
+            j += 1
+        }
+        i =
+            i.offset(if h == 0 as std::os::raw::c_int {
+                         (*ann).inputs
+                     } else { (*ann).hidden } as isize);
+        h += 1
+    }
+    let mut ret: *const std::os::raw::c_double = o;
+    /* Figure output layer. */
+    j = 0 as std::os::raw::c_int;
+    while j < (*ann).outputs {
+        let fresh3 = w;
+        w = w.offset(1);
+        let mut sum_0: std::os::raw::c_double = *fresh3 * -1.0f64;
+        k = 0 as std::os::raw::c_int;
+        while k <
+                  (if (*ann).hidden_layers != 0 {
+                       (*ann).hidden
+                   } else { (*ann).inputs }) {
+            let fresh4 = w;
+            w = w.offset(1);
+            sum_0 += *fresh4 * *i.offset(k as isize);
+            k += 1
+        }
+        let fresh5 = o;
+        o = o.offset(1);
+        *fresh5 = acto.expect("non-null function pointer")(sum_0);
+        j += 1
+    }
+    /* Sanity check that we used all weights and wrote all outputs. */
+    if !(w.offset_from((*ann).weight) as std::os::raw::c_long ==
+             (*ann).total_weights as std::os::raw::c_long) as std::os::raw::c_int as
+           std::os::raw::c_long != 0 {
+        __assert_rtn((*::std::mem::transmute::<&[u8; 11],
+                                               &[std::os::raw::c_char; 11]>(b"genann_run\x00")).as_ptr(),
+                     b"genann.c\x00" as *const u8 as *const std::os::raw::c_char,
+                     225 as std::os::raw::c_int,
+                     b"w - ann->weight == ann->total_weights\x00" as *const u8
+                         as *const std::os::raw::c_char);
+    } else { };
+    if !(o.offset_from((*ann).output) as std::os::raw::c_long ==
+             (*ann).total_neurons as std::os::raw::c_long) as std::os::raw::c_int as
+           std::os::raw::c_long != 0 {
+        __assert_rtn((*::std::mem::transmute::<&[u8; 11],
+                                               &[std::os::raw::c_char; 11]>(b"genann_run\x00")).as_ptr(),
+                     b"genann.c\x00" as *const u8 as *const std::os::raw::c_char,
+                     226 as std::os::raw::c_int,
+                     b"o - ann->output == ann->total_neurons\x00" as *const u8
+                         as *const std::os::raw::c_char);
+    } else { };
+    return ret;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn genann_train(mut ann: *const genann,
+                                      mut inputs: *const std::os::raw::c_double,
+                                      mut desired_outputs:
+                                          *const std::os::raw::c_double,
+                                      mut learning_rate: std::os::raw::c_double) {
+    /* To begin with, we must run the network forward. */
+    genann_run(ann, inputs);
+    let mut h: std::os::raw::c_int = 0;
+    let mut j: std::os::raw::c_int = 0;
+    let mut k: std::os::raw::c_int = 0;
+    /* First set the output layer deltas. */
+    let mut o: *const std::os::raw::c_double =
+        (*ann).output.offset((*ann).inputs as
+                                 isize).offset(((*ann).hidden *
+                                                    (*ann).hidden_layers) as
+                                                   isize); /* First output. */
+    let mut d: *mut std::os::raw::c_double =
+        (*ann).delta.offset(((*ann).hidden * (*ann).hidden_layers) as
+                                isize); /* First delta. */
+    let mut t: *const std::os::raw::c_double =
+        desired_outputs; /* First desired output. */
+    if (*ann).activation_output ==
+           Some(genann_act_linear as
+                    unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double)
+       {
+        j = 0 as std::os::raw::c_int;
+        while j < (*ann).outputs {
+            let fresh6 = t;
+            t = t.offset(1);
+            let fresh7 = o;
+            o = o.offset(1);
+            let fresh8 = d;
+            d = d.offset(1);
+            *fresh8 = *fresh6 - *fresh7;
+            j += 1
+        }
+    } else {
+        j = 0 as std::os::raw::c_int;
+        while j < (*ann).outputs {
+            let fresh9 = d;
+            d = d.offset(1);
+            *fresh9 = (*t - *o) * *o * (1.0f64 - *o);
+            o = o.offset(1);
+            t = t.offset(1);
+            j += 1
+        }
+    }
+    /* Set output layer deltas. */
+    /* Set hidden layer deltas, start on last layer and work backwards. */
+    /* Note that loop is skipped in the case of hidden_layers == 0. */
+    h = (*ann).hidden_layers - 1 as std::os::raw::c_int;
+    while h >= 0 as std::os::raw::c_int {
+        /* Find first output and delta in this layer. */
+        let mut o_0: *const std::os::raw::c_double =
+            (*ann).output.offset((*ann).inputs as
+                                     isize).offset((h * (*ann).hidden) as
+                                                       isize);
+        let mut d_0: *mut std::os::raw::c_double =
+            (*ann).delta.offset((h * (*ann).hidden) as isize);
+        /* Find first delta in following layer (which may be hidden or output). */
+        let dd: *const std::os::raw::c_double =
+            (*ann).delta.offset(((h + 1 as std::os::raw::c_int) * (*ann).hidden) as
+                                    isize);
+        /* Find first weight in following layer (which may be hidden or output). */
+        let ww: *const std::os::raw::c_double =
+            (*ann).weight.offset((((*ann).inputs + 1 as std::os::raw::c_int) *
+                                      (*ann).hidden) as
+                                     isize).offset((((*ann).hidden +
+                                                         1 as std::os::raw::c_int) *
+                                                        (*ann).hidden * h) as
+                                                       isize);
+        j = 0 as std::os::raw::c_int;
+        while j < (*ann).hidden {
+            let mut delta: std::os::raw::c_double =
+                0 as std::os::raw::c_int as std::os::raw::c_double;
+            k = 0 as std::os::raw::c_int;
+            while k <
+                      (if h == (*ann).hidden_layers - 1 as std::os::raw::c_int {
+                           (*ann).outputs
+                       } else { (*ann).hidden }) {
+                let forward_delta: std::os::raw::c_double = *dd.offset(k as isize);
+                let windex: std::os::raw::c_int =
+                    k * ((*ann).hidden + 1 as std::os::raw::c_int) +
+                        (j + 1 as std::os::raw::c_int);
+                let forward_weight: std::os::raw::c_double =
+                    *ww.offset(windex as isize);
+                delta += forward_delta * forward_weight;
+                k += 1
+            }
+            *d_0 = *o_0 * (1.0f64 - *o_0) * delta;
+            d_0 = d_0.offset(1);
+            o_0 = o_0.offset(1);
+            j += 1
+        }
+        h -= 1
+    }
+    /* Train the outputs. */
+    /* Find first output delta. */
+    let mut d_1: *const std::os::raw::c_double =
+        (*ann).delta.offset(((*ann).hidden * (*ann).hidden_layers) as
+                                isize); /* First output delta. */
+    let mut w: *mut std::os::raw::c_double =
+        (*ann).weight.offset((if (*ann).hidden_layers != 0 {
+                                  (((*ann).inputs + 1 as std::os::raw::c_int) *
+                                       (*ann).hidden) +
+                                      ((*ann).hidden + 1 as std::os::raw::c_int) *
+                                          (*ann).hidden *
+                                          ((*ann).hidden_layers -
+                                               1 as std::os::raw::c_int)
+                              } else { 0 as std::os::raw::c_int }) as isize);
+    let i: *const std::os::raw::c_double =
+        (*ann).output.offset((if (*ann).hidden_layers != 0 {
+                                  ((*ann).inputs) +
+                                      (*ann).hidden *
+                                          ((*ann).hidden_layers -
+                                               1 as std::os::raw::c_int)
+                              } else { 0 as std::os::raw::c_int }) as isize);
+    j = 0 as std::os::raw::c_int;
+    while j < (*ann).outputs {
+        k = 0 as std::os::raw::c_int;
+        while k <
+                  (if (*ann).hidden_layers != 0 {
+                       (*ann).hidden
+                   } else { (*ann).inputs }) + 1 as std::os::raw::c_int {
+            if k == 0 as std::os::raw::c_int {
+                let fresh10 = w;
+                w = w.offset(1);
+                *fresh10 += *d_1 * learning_rate * -1.0f64
+            } else {
+                let fresh11 = w;
+                w = w.offset(1);
+                *fresh11 +=
+                    *d_1 * learning_rate *
+                        *i.offset((k - 1 as std::os::raw::c_int) as isize)
+            }
+            k += 1
+        }
+        d_1 = d_1.offset(1);
+        j += 1
+    }
+    if !(w.offset_from((*ann).weight) as std::os::raw::c_long ==
+             (*ann).total_weights as std::os::raw::c_long) as std::os::raw::c_int as
+           std::os::raw::c_long != 0 {
+        __assert_rtn((*::std::mem::transmute::<&[u8; 13],
+                                               &[std::os::raw::c_char; 13]>(b"genann_train\x00")).as_ptr(),
+                     b"genann.c\x00" as *const u8 as *const std::os::raw::c_char,
+                     318 as std::os::raw::c_int,
+                     b"w - ann->weight == ann->total_weights\x00" as *const u8
+                         as *const std::os::raw::c_char);
+    } else { };
+    /* Find first weight to first output delta. */
+    /* Find first output in previous layer. */
+    /* Set output layer weights. */
+    /* Train the hidden layers. */
+    h = (*ann).hidden_layers - 1 as std::os::raw::c_int;
+    while h >= 0 as std::os::raw::c_int {
+        /* Find first delta in this layer. */
+        let mut d_2: *const std::os::raw::c_double =
+            (*ann).delta.offset((h * (*ann).hidden) as isize);
+        /* Find first input to this layer. */
+        let mut i_0: *const std::os::raw::c_double =
+            (*ann).output.offset((if h != 0 {
+                                      ((*ann).inputs) +
+                                          (*ann).hidden *
+                                              (h - 1 as std::os::raw::c_int)
+                                  } else { 0 as std::os::raw::c_int }) as isize);
+        /* Find first weight to this layer. */
+        let mut w_0: *mut std::os::raw::c_double =
+            (*ann).weight.offset((if h != 0 {
+                                      (((*ann).inputs + 1 as std::os::raw::c_int) *
+                                           (*ann).hidden) +
+                                          ((*ann).hidden + 1 as std::os::raw::c_int) *
+                                              (*ann).hidden *
+                                              (h - 1 as std::os::raw::c_int)
+                                  } else { 0 as std::os::raw::c_int }) as isize);
+        j = 0 as std::os::raw::c_int;
+        while j < (*ann).hidden {
+            k = 0 as std::os::raw::c_int;
+            while k <
+                      (if h == 0 as std::os::raw::c_int {
+                           (*ann).inputs
+                       } else { (*ann).hidden }) + 1 as std::os::raw::c_int {
+                if k == 0 as std::os::raw::c_int {
+                    let fresh12 = w_0;
+                    w_0 = w_0.offset(1);
+                    *fresh12 += *d_2 * learning_rate * -1.0f64
+                } else {
+                    let fresh13 = w_0;
+                    w_0 = w_0.offset(1);
+                    *fresh13 +=
+                        *d_2 * learning_rate *
+                            *i_0.offset((k - 1 as std::os::raw::c_int) as isize)
+                }
+                k += 1
+            }
+            d_2 = d_2.offset(1);
+            j += 1
+        }
+        h -= 1
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn backprop() {
+    let mut ann: *mut genann =
+        genann_init(1 as std::os::raw::c_int, 0 as std::os::raw::c_int, 0 as std::os::raw::c_int,
+                    1 as std::os::raw::c_int);
+    let mut input: std::os::raw::c_double = 0.;
+    let mut output: std::os::raw::c_double = 0.;
+    input = 0.5f64;
+    output = 1 as std::os::raw::c_int as std::os::raw::c_double;
+    let mut first_try: std::os::raw::c_double = *genann_run(ann, &mut input);
+    genann_train(ann, &mut input, &mut output, 0.5f64);
+    let mut second_try: std::os::raw::c_double = *genann_run(ann, &mut input);
+    ltests += 1;
+    if !(fabs(first_try - output) > fabs(second_try - output)) {
+        lfails += 1;
+        printf(b"%s:%d error \n\x00" as *const u8 as *const std::os::raw::c_char,
+               b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+               114 as std::os::raw::c_int);
+    }
+    genann_free(ann);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

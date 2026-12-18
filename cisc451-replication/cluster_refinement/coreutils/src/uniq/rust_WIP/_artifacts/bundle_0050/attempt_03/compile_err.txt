@@ -1,0 +1,10 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0599]: no function or associated item named `from_raw` found for struct `VaListImpl` in the current scope
+   --> src/version_etc.rs:307:39
+    |
+307 |         va = ::core::ffi::VaListImpl::from_raw(authors as *mut ::core::ffi::VaListImpl);
+    |                                       ^^^^^^^^ function or associated item not found in `VaListImpl<'_>`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rust` due to previous error
+

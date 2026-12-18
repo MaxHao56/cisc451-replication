@@ -1,0 +1,17 @@
+{
+  "bundle": 57,
+  "attempt": 4,
+  "timestamp": "2026-01-28T05:04:34.094651",
+  "imports_block": "",
+  "spans": [
+    "src/copy_file_range.rs:31:1: 68:2 (#0)"
+  ],
+  "func_blocks": [
+    "use std::sync::OnceLock;\n\npub fn rpl_copy_file_range(\n    infd: libc::c_int,\n    pinoff: *mut off_t,\n    outfd: libc::c_int,\n    poutoff: *mut off_t,\n    length: size_t,\n    flags: libc::c_uint,\n) -> ssize_t {\n    static OK: OnceLock<libc::c_schar> = OnceLock::new();\n    let ok = OK.get_or_init(|| {\n        let mut name: utsname = utsname {\n            sysname: [0; 65],\n            nodename: [0; 65],\n            release: [0; 65],\n            version: [0; 65],\n            machine: [0; 65],\n            domainname: [0; 65],\n        };\n        unsafe { uname(&mut name) };\n        let p: *mut libc::c_char = (name.release).as_mut_ptr();\n        let result = unsafe {\n            if *p.offset(1 as libc::c_int as isize) as libc::c_int != '.' as i32\n                || ('5' as i32) < *p.offset(0 as libc::c_int as isize) as libc::c_int\n                || *p.offset(0 as libc::c_int as isize) as libc::c_int == '5' as i32\n                    && (*p.offset(3 as libc::c_int as isize) as libc::c_int != '.' as i32\n                        || ('2' as i32)\n                            < *p.offset(2 as libc::c_int as isize) as libc::c_int)\n            {\n                1 as libc::c_int\n            } else {\n                -(1 as libc::c_int)\n            }\n        } as libc::c_schar;\n        result\n    });\n\n    if (0 as libc::c_int) < *ok as libc::c_int {\n        unsafe { return copy_file_range(infd, pinoff, outfd, poutoff, length, flags) };\n    }\n    unsafe { *__errno_location() = 38 as libc::c_int };\n    return -(1 as libc::c_int) as ssize_t;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

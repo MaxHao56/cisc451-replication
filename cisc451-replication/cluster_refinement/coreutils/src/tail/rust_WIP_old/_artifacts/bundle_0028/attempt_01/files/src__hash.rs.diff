@@ -1,0 +1,22 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -182,13 +182,13 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn hash_print_statistics(
+-    mut table: *const Hash_table,
+-    mut stream: *mut FILE,
++    table: *const Hash_table,
++    stream: *mut FILE,
+ ) {
+-    let mut n_entries: size_t = hash_get_n_entries(table);
+-    let mut n_buckets: size_t = hash_get_n_buckets(table);
+-    let mut n_buckets_used: size_t = hash_get_n_buckets_used(table);
+-    let mut max_bucket_length: size_t = hash_get_max_bucket_length(table);
++    let n_entries: size_t = hash_get_n_entries(table);
++    let n_buckets: size_t = hash_get_n_buckets(table);
++    let n_buckets_used: size_t = hash_get_n_buckets_used(table);
++    let max_bucket_length: size_t = hash_get_max_bucket_length(table);
+     fprintf(
+         stream,
+         b"# entries:         %lu\n\0" as *const u8 as *const libc::c_char,

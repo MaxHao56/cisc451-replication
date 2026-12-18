@@ -1,0 +1,43 @@
+--- src/skipchars.rs.old
++++ src/skipchars.rs
+@@ -98,30 +98,31 @@
+ }
+ #[inline]
+ unsafe extern "C" fn mcel_scan(
+-    mut p: *const libc::c_char,
+-    mut lim: *const libc::c_char,
++    p: *const libc::c_char,
++    lim: *const libc::c_char,
+ ) -> mcel_t {
+-    let mut c: libc::c_char = *p;
++    let c = *p;
+     if mcel_isbasic(c) {
+-        return mcel_ch(c as char32_t, 1 as libc::c_int as size_t);
++        return mcel_ch(c as char32_t, 1);
+     }
++
+     let mut mbs: mbstate_t = mbstate_t {
+         __count: 0,
+         __value: C2RustUnnamed { __wch: 0 },
+     };
+-    mbs.__count = 0 as libc::c_int;
++    mbs.__count = 0;
+     let mut ch: char32_t = 0;
+-    let mut len: size_t = mbrtoc32(
++    let len = mbrtoc32(
+         &mut ch,
+         p,
+         lim.offset_from(p) as libc::c_long as size_t,
+         &mut mbs,
+     );
+-    if ((-(1 as libc::c_int) as size_t).wrapping_div(2 as libc::c_int as libc::c_ulong)
+-        < len) as libc::c_int as libc::c_long != 0
+-    {
++
++    if usize::MAX / 2 < len {
+         return mcel_err(c as libc::c_uchar);
+     }
++
+     return mcel_ch(ch, len);
+ }
+ #[inline]

@@ -1,0 +1,20 @@
+--- src/uniq.rs.old
++++ src/uniq.rs
+@@ -924,7 +924,7 @@
+     mut match_0: bool,
+     mut linecount: intmax_t,
+ ) {
+-    if if linecount == 0 as libc::c_int as libc::c_long {
++    if if linecount == 0 {
+         output_unique as libc::c_int
+     } else if !match_0 {
+         output_first_repeated as libc::c_int
+@@ -937,7 +937,7 @@
+     if count_occurrences {
+         printf(
+             b"%7jd \0" as *const u8 as *const libc::c_char,
+-            linecount + 1 as libc::c_int as libc::c_long,
++            linecount + 1,
+         );
+     }
+     if fwrite_unlocked(

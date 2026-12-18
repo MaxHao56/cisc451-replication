@@ -1,0 +1,8 @@
+<FUNC 1>
+fn myfeof(mut f: *mut FILE) -> bool {
+    let c = fgetc(f);
+    if c == -1 { return true }
+    ungetc(c, f);
+    return false;
+}
+</FUNC 1>

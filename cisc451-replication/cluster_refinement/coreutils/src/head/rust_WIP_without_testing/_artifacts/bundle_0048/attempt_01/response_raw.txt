@@ -1,0 +1,36 @@
+<FUNC 1>
+pub fn setlocale_null(category: i32) -> *const i8 {
+    setlocale_null_unlocked(category)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if u64::MAX < n as u64 {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        n = 0;
+    }
+    if u64::MAX < s as u64 {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        s = 0;
+    }
+    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if (s as u64) <= u64::MAX {
+        let size = if s == 0 { 1 } else { s };
+        unsafe {
+            realloc(p, size as libc::c_ulong)
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 3>

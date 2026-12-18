@@ -1,0 +1,19 @@
+{
+  "bundle": 39,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:31:10.760103",
+  "imports_block": "",
+  "spans": [
+    "indicators/log10.rs:29:1: 45:2 (#0)",
+    "indicators/adosc.rs:36:1: 107:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub extern \"C\" fn ti_log10(\n    mut size: i32,\n    mut inputs: *const *const f64,\n    mut options: *const f64,\n    mut outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let mut in1: *const f64 = *inputs.offset(0);\n        let mut output: *mut f64 = *outputs.offset(0);\n        let mut i: i32 = 0;\n        i = 0;\n        while i < size {\n            *output.offset(i as isize) = log10(*in1.offset(i as isize));\n            i += 1;\n        }\n        return 0;\n    }\n}",
+    "pub extern \"C\" fn ti_adosc(\n    mut size: i32,\n    mut inputs: *const *const f64,\n    mut options: *const f64,\n    mut outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let mut high: *const f64 = *inputs.offset(0);\n        let mut low: *const f64 = *inputs.offset(1);\n        let mut close: *const f64 = *inputs.offset(2);\n        let mut volume: *const f64 = *inputs.offset(3);\n        let short_period: i32 = *options.offset(0) as i32;\n        let long_period: i32 = *options.offset(1) as i32;\n        let start: i32 = long_period - 1;\n        if short_period < 1 {\n            return 1;\n        }\n        if long_period < short_period {\n            return 1;\n        }\n        if size <= ti_adosc_start(options) {\n            return 0;\n        }\n        let short_per: f64 = 2 as i32 as f64 / (short_period as f64 + 1 as i32 as f64);\n        let long_per: f64 = 2 as i32 as f64 / (long_period as f64 + 1 as i32 as f64);\n        let mut output: *mut f64 = *outputs.offset(0);\n        let mut sum: f64 = 0 as i32 as f64;\n        let mut short_ema: f64 = 0 as i32 as f64;\n        let mut long_ema: f64 = 0 as i32 as f64;\n        let mut i: i32 = 0;\n        i = 0;\n        while i < size {\n            let hl: f64 = *high.offset(i as isize) - *low.offset(i as isize);\n            if hl != 0.0f64 {\n                sum += (*close.offset(i as isize) - *low.offset(i as isize)\n                    - *high.offset(i as isize)\n                    + *close.offset(i as isize))\n                    / hl\n                    * *volume.offset(i as isize);\n            }\n            if i == 0 {\n                short_ema = sum;\n                long_ema = sum;\n            } else {\n                short_ema = (sum - short_ema) * short_per + short_ema;\n                long_ema = (sum - long_ema) * long_per + long_ema;\n            }\n            if i >= start {\n                let fresh0 = output;\n                output = output.offset(1);\n                *fresh0 = short_ema - long_ema;\n            }\n            i += 1;\n        }\n        if !(output.offset_from(*outputs.offset(0)) as i64\n            == (size - ti_adosc_start(options)) as i64) as i32 as i64\n            != 0\n        {\n            __assert_rtn(\n                (b\"ti_adosc\\x00\").as_ptr() as *const i8,\n                b\"indicators/adosc.c\\x00\" as *const u8 as *const i8,\n                73,\n                b\"output - outputs[0] == size - ti_adosc_start(options)\\x00\" as *const u8\n                    as *const i8,\n            );\n        }\n        return 0;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

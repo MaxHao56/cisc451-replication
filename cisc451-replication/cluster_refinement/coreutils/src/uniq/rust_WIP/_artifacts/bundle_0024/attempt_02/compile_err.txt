@@ -1,0 +1,161 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1241:9
+     |
+1241 |         &default_quoting_options
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1243:19
+     |
+1243 |     let e: i32 = *__errno_location();
+     |                   ^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1243:18
+     |
+1243 |     let e: i32 = *__errno_location();
+     |                  ^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1244:22
+     |
+1244 |     let flags: i32 = (*p).flags
+     |                      ^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1255:9
+     |
+1255 |         (*p).style,
+     |         ^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1257:9
+     |
+1257 |         ((*p).quote_these_too).as_ptr(),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1258:9
+     |
+1258 |         (*p).left_quote,
+     |         ^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1259:9
+     |
+1259 |         (*p).right_quote,
+     |         ^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1250:26
+     |
+1250 |       let bufsize: usize = (quotearg_buffer_restyled(
+     |  __________________________^
+1251 | |         0 as *mut i8,
+1252 | |         0,
+1253 | |         arg,
+...    |
+1259 | |         (*p).right_quote,
+1260 | |     ))
+     | |______^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1262:24
+     |
+1262 |     let buf: *mut i8 = xcharalloc(bufsize.try_into().unwrap());
+     |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1268:9
+     |
+1268 |         (*p).style,
+     |         ^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1270:9
+     |
+1270 |         ((*p).quote_these_too).as_ptr(),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1271:9
+     |
+1271 |         (*p).left_quote,
+     |         ^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1272:9
+     |
+1272 |         (*p).right_quote,
+     |         ^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1263:5
+     |
+1263 | /     quotearg_buffer_restyled(
+1264 | |         buf,
+1265 | |         bufsize.try_into().unwrap(),
+1266 | |         arg,
+...    |
+1272 | |         (*p).right_quote,
+1273 | |     );
+     | |_____^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1274:6
+     |
+1274 |     *__errno_location() = e;
+     |      ^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1274:5
+     |
+1274 |     *__errno_location() = e;
+     |     ^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+    --> src/quotearg.rs:1276:9
+     |
+1276 |         *size = bufsize.wrapping_sub(1);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+     |
+     = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 18 previous errors
+

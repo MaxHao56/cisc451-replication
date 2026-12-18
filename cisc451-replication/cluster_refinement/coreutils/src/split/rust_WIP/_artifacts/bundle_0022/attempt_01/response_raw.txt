@@ -1,0 +1,34 @@
+<FUNC 1>
+pub fn full_write(fd: libc::c_int, buf: *const libc::c_void, count: usize) -> usize {
+    let mut total: usize = 0;
+    let mut ptr = buf as *const libc::c_char;
+    let mut remaining = count;
+
+    while remaining > 0 {
+        let n_rw = safe_write(fd, ptr as *const libc::c_void, remaining);
+
+        if n_rw == usize::MAX {
+            break;
+        }
+
+        if n_rw == 0 {
+            unsafe {
+                *__errno_location() = 28;
+            }
+            break;
+        } else {
+            total = total.wrapping_add(n_rw);
+            ptr = unsafe { ptr.add(n_rw) };
+            remaining = remaining.wrapping_sub(n_rw);
+        }
+    }
+
+    total
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {
+    quote_n(0, arg)
+}
+</FUNC 2>

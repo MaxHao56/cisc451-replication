@@ -1,0 +1,17 @@
+{
+  "bundle": 2,
+  "attempt": 1,
+  "timestamp": "2026-01-28T04:53:30.358005",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1502:1: 1522:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_n_style_colon(\n    n: libc::c_int,\n    s: quoting_style,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    let mut options: quoting_options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: std::ptr::null(),\n        right_quote: std::ptr::null(),\n    };\n    options = quoting_options_from_style(s);\n    set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1 as libc::c_int);\n    quotearg_n_options(\n        n,\n        arg,\n        18446744073709551615,\n        &mut options,\n    )\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

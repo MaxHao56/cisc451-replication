@@ -1,0 +1,21 @@
+{
+  "bundle": 11,
+  "attempt": 3,
+  "timestamp": "2026-02-13T19:52:46.727033",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:920:1: 925:2 (#0)",
+    "src/c_ctype.rs:147:1: 155:2 (#0)",
+    "src/xmalloc.rs:945:1: 950:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xmemdup(p: *const u8, s: usize) -> *mut u8 {\n    unsafe {\n        let new_ptr = xmalloc(s.try_into().unwrap()) as *mut u8;\n        std::ptr::copy_nonoverlapping(p, new_ptr, s);\n        new_ptr\n    }\n}",
+    "pub fn c_toupper(c: i32) -> i32 {\n    match c {\n        97..=122 => c - 'a' as i32 + 'A' as i32,\n        _ => c,\n    }\n}",
+    "pub fn xstrdup(string: *const i8) -> *mut i8 {\n    let len = unsafe { strlen(string) };\n    unsafe {\n        xmemdup(\n            string as *const u8,\n            len.wrapping_add(1) as usize,\n        ) as *mut i8\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

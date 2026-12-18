@@ -1,0 +1,19 @@
+{
+  "bundle": 30,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:00:31.858437",
+  "imports_block": "",
+  "spans": [
+    "src/xgetcwd.rs:9:1: 18:2 (#0)",
+    "src/c_ctype.rs:138:1: 146:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xgetcwd() -> *mut libc::c_char {\n    let cwd = unsafe {\n        libc::getcwd(\n            std::ptr::null_mut(),\n            0,\n        )\n    };\n    if cwd.is_null() {\n        unsafe {\n            if *libc::__errno_location() == libc::ENOMEM as libc::c_int {\n                xalloc_die();\n            }\n        }\n    }\n    cwd\n}",
+    "pub fn c_tolower(c: libc::c_int) -> libc::c_int {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

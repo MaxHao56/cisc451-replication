@@ -1,0 +1,44 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_min_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:6140:45
+     |
+6140 |   ...                   Some(ti_min_start as
+     |  ____________________________^
+6141 | | ...                            unsafe extern "C" fn(_:
+6142 | | ...                                                     *const std::os::raw::c_double)
+6143 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_min}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:6145:45
+     |
+6145 |   ...                   Some(ti_min as
+     |  ____________________________^
+6146 | | ...                            unsafe extern "C" fn(_:
+6147 | | ...                                                     std::os::raw::c_int,
+6148 | | ...                                                 _:
+...    |
+6153 | | ...                                                     *const *mut std::os::raw::c_double)
+6154 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+   --> indicators/min.rs:87:51
+    |
+87  |     let output_diff = unsafe { output.offset_from(*outputs[0]) };
+    |                                       ----------- ^^^^^^^^^^^ expected *-ptr, found `f64`
+    |                                       |
+    |                                       arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                      found type `f64`
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:830:25
+    |
+830 |     pub const unsafe fn offset_from(self, origin: *const T) -> isize
+    |                         ^^^^^^^^^^^
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

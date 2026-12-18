@@ -1,0 +1,17 @@
+{
+  "bundle": 13,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:57:24.758059",
+  "imports_block": "",
+  "spans": [
+    "src/linebuffer.rs:133:1: 135:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn freebuffer(mut linebuffer: *mut linebuffer) {\n    libc::free((*linebuffer).buffer as *mut libc::c_void);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

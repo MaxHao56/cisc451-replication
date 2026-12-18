@@ -1,0 +1,97 @@
+<FUNC 1>
+pub fn c_isalnum(c: i32) -> bool {
+    match c {
+        48..=57 | 65..=90 | 97..=122 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn umaxtostr(i: u64, buf: &mut [libc::c_char]) -> *mut libc::c_char {
+    let mut p = &mut buf[(::core::mem::size_of::<u64>() as u64)
+        .wrapping_mul(8)
+        .wrapping_sub((i64::MIN == 0) as u64)
+        .wrapping_mul(146)
+        .wrapping_add(484)
+        .wrapping_div(485)
+        .wrapping_add((i64::MIN == 0) as u64) as usize] as *mut libc::c_char;
+    *p = 0;
+    let mut i = i;
+    if (i as i64) < 0 {
+        loop {
+            unsafe {
+                p = p.offset(-1);
+                *p = ('0' as i32 - (i % 10) as i32) as libc::c_char;
+                i /= 10;
+                if i == 0 {
+                    break;
+                }
+            }
+        }
+        unsafe {
+            p = p.offset(-1);
+            *p = '-' as i32 as libc::c_char;
+        }
+    } else {
+        loop {
+            unsafe {
+                p = p.offset(-1);
+                *p = ('0' as i32 + (i % 10) as i32) as libc::c_char;
+                i /= 10;
+                if i == 0 {
+                    break;
+                }
+            }
+        }
+    }
+    p
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn set_program_name(argv0: *const libc::c_char) {
+    if argv0.is_null() {
+        unsafe {
+            fputs(
+                b"A NULL argv[0] was passed through an exec system call.\n\0" as *const u8
+                    as *const libc::c_char,
+                stderr,
+            );
+            abort();
+        }
+    }
+    let slash = unsafe { strrchr(argv0, '/' as i32) };
+    let base = if !slash.is_null() {
+        unsafe { slash.offset(1) }
+    } else {
+        argv0
+    };
+
+    unsafe {
+        if base.offset_from(argv0) >= 7
+            && strncmp(
+                base.offset(-7),
+                b"/.libs/\0" as *const u8 as *const libc::c_char,
+                7,
+            ) == 0
+        {
+            let mut argv0_mut = base;
+            if strncmp(
+                base,
+                b"lt-\0" as *const u8 as *const libc::c_char,
+                3,
+            ) == 0
+            {
+                argv0_mut = base.offset(3);
+                program_invocation_short_name = argv0_mut as *mut libc::c_char;
+            }
+            program_name = argv0_mut;
+            program_invocation_name = argv0_mut as *mut libc::c_char;
+        } else {
+            program_name = argv0;
+            program_invocation_name = argv0 as *mut libc::c_char;
+        }
+    }
+}
+</FUNC 3>

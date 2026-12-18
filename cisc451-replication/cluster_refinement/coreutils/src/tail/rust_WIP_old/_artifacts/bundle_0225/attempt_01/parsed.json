@@ -1,0 +1,17 @@
+{
+  "bundle": 225,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:30:20.306801",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:400:1: 419:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn check_tuning(mut table: *mut Hash_table) -> bool {\n    let mut tuning: *const Hash_tuning = (*table).tuning;\n    let mut epsilon: libc::c_float = 0.0;\n    if tuning == &default_tuning as *const Hash_tuning {\n        return true;\n    }\n    epsilon = 0.1f32;\n    if epsilon < (*tuning).growth_threshold\n        && (*tuning).growth_threshold < 1.0f32 - epsilon\n        && 1.0f32 + epsilon < (*tuning).growth_factor\n        && 0.0f32 <= (*tuning).shrink_threshold\n        && (*tuning).shrink_threshold + epsilon < (*tuning).shrink_factor\n        && (*tuning).shrink_factor <= 1.0f32\n        && (*tuning).shrink_threshold + epsilon < (*tuning).growth_threshold\n    {\n        return true;\n    }\n    (*table).tuning = &default_tuning;\n    return false;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

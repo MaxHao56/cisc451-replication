@@ -1,0 +1,12 @@
+--- src/setlocale_null.rs.old
++++ src/setlocale_null.rs
+@@ -18,7 +18,7 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn setlocale_null(
+-    mut category: libc::c_int,
++    category: libc::c_int,
+ ) -> *const libc::c_char {
+-    return setlocale_null_unlocked(category);
++    setlocale_null_unlocked(category)
+ }

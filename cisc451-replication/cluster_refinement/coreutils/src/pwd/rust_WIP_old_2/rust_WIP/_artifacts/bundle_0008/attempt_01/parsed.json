@@ -1,0 +1,17 @@
+{
+  "bundle": 8,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:14:30.024882",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:89:1: 97:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_islower(c: libc::c_int) -> bool {\n    match c {\n        97..=122 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

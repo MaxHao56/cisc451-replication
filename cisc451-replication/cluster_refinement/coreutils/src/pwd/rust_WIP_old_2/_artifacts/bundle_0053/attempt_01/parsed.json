@@ -1,0 +1,19 @@
+{
+  "bundle": 53,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:05:43.619180",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:84:1: 90:2 (#0)",
+    "src/quotearg.rs:1579:1: 1585:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn imalloc(s: idx_t) -> *mut libc::c_void {\n    if s as u64 <= u64::MAX {\n        malloc(s as u64)\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "pub unsafe extern \"C\" fn quote_n_mem(\n    n: libc::c_int,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *const libc::c_char {\n    quotearg_n_options(n, arg, argsize, &mut quote_quoting_options)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

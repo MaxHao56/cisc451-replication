@@ -1,0 +1,17 @@
+{
+  "bundle": 160,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:11:41.129816",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:435:1: 440:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn timespec_cmp(a: timespec, b: timespec) -> libc::c_int {\n    2 * ((a.tv_sec > b.tv_sec) as libc::c_int - (a.tv_sec < b.tv_sec) as libc::c_int)\n        + ((a.tv_nsec > b.tv_nsec) as libc::c_int - (a.tv_nsec < b.tv_nsec) as libc::c_int)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,27 @@
+<FUNC 1>
+pub fn main() {
+    use std::ffi::CString;
+
+    let args: Vec<CString> = std::env::args()
+        .map(|arg| CString::new(arg).expect("Failed to convert argument into CString."))
+        .collect();
+
+    let mut c_args: Vec<*mut libc::c_char> = args
+        .into_iter()
+        .map(|arg| arg.into_raw())
+        .collect();
+
+    c_args.push(::core::ptr::null_mut());
+
+    let return_code = unsafe {
+        main_0(
+            (c_args.len() - 1) as libc::c_int,
+            c_args.as_mut_ptr() as *mut *mut libc::c_char,
+        ) as i32
+    };
+
+    unsafe {
+        ::std::process::exit(return_code);
+    }
+}
+</FUNC 1>

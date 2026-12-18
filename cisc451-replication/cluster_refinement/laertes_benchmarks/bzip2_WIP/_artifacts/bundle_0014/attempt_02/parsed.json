@@ -1,0 +1,21 @@
+{
+  "bundle": 14,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:31:16.465079",
+  "imports_block": "",
+  "spans": [
+    "bzip2recover.rs:259:1: 266:2 (#0)",
+    "bzip2recover.rs:248:1: 257:2 (#0)",
+    "bzip2recover.rs:268:1: 279:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn bsPutUInt32(bs: *mut BitStream, c: u32) {\n    for i in (0..32).rev() {\n        bsPutBit(bs, ((c >> i) & 1) as i32);\n    }\n}",
+    "fn bsPutUChar(bs: *mut BitStream, c: u8) {\n    for i in (0..8).rev() {\n        bsPutBit(bs, ((c as u32 >> i) & 1) as i32);\n    }\n}",
+    "fn endsInBz2(name: *mut i8) -> bool {\n    let n = strlen(name) as i32;\n    if n <= 4 {\n        return false;\n    }\n\n    unsafe {\n        let name_bytes = name as *mut u8;\n        (*name_bytes.offset((n - 4) as isize) == b'.') &&\n            (*name_bytes.offset((n - 3) as isize) == b'b') &&\n            (*name_bytes.offset((n - 2) as isize) == b'z') &&\n            (*name_bytes.offset((n - 1) as isize) == b'2')\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

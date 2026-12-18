@@ -1,0 +1,191 @@
+<FUNC 1>
+pub fn ti_buffer_free(buffer: *mut ti_buffer) {
+    unsafe {
+        free(buffer as *mut std::os::raw::c_void);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_buffer_new(size: i32) -> *mut ti_buffer {
+    let s = (::std::mem::size_of::<ti_buffer>() as i32) +
+        (size - 1) * (::std::mem::size_of::<f64>() as i32);
+    let ret: *mut ti_buffer = unsafe {
+        malloc(s as u32 as u64) as *mut ti_buffer
+    };
+    unsafe {
+        (*ret).size = size;
+        (*ret).pushes = 0;
+        (*ret).index = 0;
+        (*ret).sum = 0.0;
+    }
+    ret
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_stoch(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let high: *const f64 = *inputs.offset(0);
+        let low: *const f64 = *inputs.offset(1);
+        let close: *const f64 = *inputs.offset(2);
+        let kperiod: i32 = *options.offset(0) as i32;
+        let kslow: i32 = *options.offset(1) as i32;
+        let dperiod: i32 = *options.offset(2) as i32;
+        let kper: f64 = 1.0 / kslow as f64;
+        let dper: f64 = 1.0 / dperiod as f64;
+        let mut stoch: *mut f64 = *outputs.offset(0);
+        let mut stoch_ma: *mut f64 = *outputs.offset(1);
+
+        if kperiod < 1 {
+            return 1;
+        }
+        if kslow < 1 {
+            return 1;
+        }
+        if dperiod < 1 {
+            return 1;
+        }
+        if size <= ti_stoch_start(options) {
+            return 0;
+        }
+
+        let mut trail: i32 = 0;
+        let mut maxi: i32 = -1;
+        let mut mini: i32 = -1;
+        let mut max: f64 = *high.offset(0);
+        let mut min: f64 = *low.offset(0);
+        let mut bar: f64 = 0.0;
+        let mut k_sum: *mut ti_buffer = ti_buffer_new(kslow);
+        let mut d_sum: *mut ti_buffer = ti_buffer_new(dperiod);
+        let mut i: i32 = 0;
+        let mut j: i32 = 0;
+
+        i = 0;
+        while i < size {
+            if i >= kperiod {
+                trail += 1;
+            }
+
+            /* Maintain highest. */
+            bar = *high.offset(i as isize);
+            if maxi < trail {
+                maxi = trail;
+                max = *high.offset(maxi as isize);
+                j = trail;
+                loop {
+                    j += 1;
+                    if !(j <= i) {
+                        break;
+                    }
+                    bar = *high.offset(j as isize);
+                    if bar >= max {
+                        max = bar;
+                        maxi = j;
+                    }
+                }
+            } else if bar >= max {
+                maxi = i;
+                max = bar;
+            }
+
+            /* Maintain lowest. */
+            bar = *low.offset(i as isize);
+            if mini < trail {
+                mini = trail;
+                min = *low.offset(mini as isize);
+                j = trail;
+                loop {
+                    j += 1;
+                    if !(j <= i) {
+                        break;
+                    }
+                    bar = *low.offset(j as isize);
+                    if bar <= min {
+                        min = bar;
+                        mini = j;
+                    }
+                }
+            } else if bar <= min {
+                mini = i;
+                min = bar;
+            }
+
+            /* Calculate it. */
+            let kdiff: f64 = max - min;
+            let kfast: f64 = if kdiff == 0.0 {
+                0.0
+            } else {
+                (100.0) * ((*close.offset(i as isize) - min) / kdiff)
+            };
+
+            let k_sum_vals = (*k_sum).vals.as_mut_ptr();
+            if (*k_sum).pushes >= (*k_sum).size {
+                (*k_sum).sum -= *k_sum_vals.offset((*k_sum).index as isize);
+            }
+            (*k_sum).sum += kfast;
+            *k_sum_vals.offset((*k_sum).index as isize) = kfast;
+            (*k_sum).pushes += 1;
+            (*k_sum).index = (*k_sum).index + 1;
+            if (*k_sum).index >= (*k_sum).size {
+                (*k_sum).index = 0;
+            }
+
+            if i >= kperiod - 1 + kslow - 1 {
+                let k: f64 = (*k_sum).sum * kper;
+
+                let d_sum_vals = (*d_sum).vals.as_mut_ptr();
+                if (*d_sum).pushes >= (*d_sum).size {
+                    (*d_sum).sum -= *d_sum_vals.offset((*d_sum).index as isize);
+                }
+                (*d_sum).sum += k;
+                *d_sum_vals.offset((*d_sum).index as isize) = k;
+                (*d_sum).pushes += 1;
+                (*d_sum).index = (*d_sum).index + 1;
+                if (*d_sum).index >= (*d_sum).size {
+                    (*d_sum).index = 0;
+                }
+
+                if i >= kperiod - 1 + kslow - 1 + dperiod - 1 {
+                    *stoch = k;
+                    stoch = stoch.offset(1);
+                    *stoch_ma = (*d_sum).sum * dper;
+                    stoch_ma = stoch_ma.offset(1);
+                }
+            }
+            i += 1;
+        }
+
+        ti_buffer_free(k_sum);
+        ti_buffer_free(d_sum);
+
+        if stoch.offset_from(*outputs.offset(0)) as i64 != (size - ti_stoch_start(options)) as i64 {
+            __assert_rtn(
+                (*::std::mem::transmute::<&[u8; 9], &[std::os::raw::c_char; 9]>(b"ti_stoch\x00"))
+                    .as_ptr(),
+                b"indicators/stoch.c\x00" as *const u8 as *const std::os::raw::c_char,
+                125,
+                b"stoch - outputs[0] == size - ti_stoch_start(options)\x00" as *const u8
+                    as *const std::os::raw::c_char,
+            );
+        }
+        if stoch_ma.offset_from(*outputs.offset(1)) as i64 != (size - ti_stoch_start(options)) as i64 {
+            __assert_rtn(
+                (*::std::mem::transmute::<&[u8; 9], &[std::os::raw::c_char; 9]>(b"ti_stoch\x00"))
+                    .as_ptr(),
+                b"indicators/stoch.c\x00" as *const u8 as *const std::os::raw::c_char,
+                126,
+                b"stoch_ma - outputs[1] == size - ti_stoch_start(options)\x00" as *const u8
+                    as *const std::os::raw::c_char,
+            );
+        }
+
+        0
+    }
+}
+</FUNC 3>

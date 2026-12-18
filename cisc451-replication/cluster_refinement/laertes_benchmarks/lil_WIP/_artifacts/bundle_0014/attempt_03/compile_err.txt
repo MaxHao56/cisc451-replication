@@ -1,0 +1,112 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:564:89
+    |
+564 |         let new_ptr_slice = std::slice::from_raw_parts_mut(new_ptr as *mut i8, new_size.try_into().unwrap());
+    |                                                                                         ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:565:88
+    |
+565 |         let val_d_slice = std::slice::from_raw_parts(val_ref.d as *const i8, val_ref.l.try_into().unwrap());
+    |                                                                                        ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:566:35
+    |
+566 | ...   new_ptr_slice[..val_ref.l.try_into().unwrap()].copy_from_slice(std::slice::from_raw_parts(val_ref.d as *const i8, val_ref.l.try_int...
+    |                                 ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:566:133
+    |
+566 | ...:from_raw_parts(val_ref.d as *const i8, val_ref.l.try_into().unwrap()));
+    |                                                      ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:568:88
+    |
+568 |         let v_d_slice = std::slice::from_raw_parts(v_ref.d as *const i8, (v_ref.l + 1).try_into().unwrap());
+    |                                                                                        ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:569:33
+    |
+569 |         new_ptr_slice[val_ref.l.try_into().unwrap()..].copy_from_slice(v_d_slice);
+    |                                 ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

@@ -1,0 +1,19 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: this file contains an unclosed delimiter
+    --> src/split.rs:5844:3
+     |
+2922 | ) {
+     |   - unclosed delimiter
+...
+2938 |         if n != 0 && k <= n {} else {
+     |                                     - this delimiter might not be properly closed...
+...
+2951 |     };
+     |     - ...as it matches this but it has different indentation
+...
+5844 | }
+     |   ^
+
+error: could not compile `rust` due to previous error
+

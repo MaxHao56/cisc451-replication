@@ -1,0 +1,17 @@
+{
+  "bundle": 164,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:12:48.214406",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:93:1: 100:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn rotr_sz(x: usize, n: libc::c_int) -> usize {\n    x.rotate_right(n as u32)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

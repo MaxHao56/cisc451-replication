@@ -1,0 +1,13 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -150,8 +150,8 @@
+     return xreallocarray(0 as *mut libc::c_void, n, s);
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xinmalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+-    return xireallocarray(0 as *mut libc::c_void, n, s);
++pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
++    xireallocarray(std::ptr::null_mut(), n, s)
+ }
+ #[no_mangle]
+ pub fn x2realloc(mut p: *mut libc::c_void, mut ps: *mut size_t) -> *mut libc::c_void {

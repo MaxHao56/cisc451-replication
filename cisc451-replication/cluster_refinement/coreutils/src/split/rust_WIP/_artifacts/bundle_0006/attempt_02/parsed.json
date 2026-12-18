@@ -1,0 +1,21 @@
+{
+  "bundle": 6,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:15:45.835455",
+  "imports_block": "",
+  "spans": [
+    "src/xbinary_io.rs:13:1: 13:53 (#0)",
+    "src/xbinary_io.rs:5:1: 9:2 (#0)",
+    "src/xmalloc.rs:40:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xset_binary_mode_error() {}",
+    "pub fn xset_binary_mode(fd: i32, mode: i32) {\n    if set_binary_mode(fd, mode) < 0 {\n        xset_binary_mode_error();\n    }\n}",
+    "fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {\n    if u64::MAX < n as u64 {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        n = 0 as idx_t;\n    }\n    if u64::MAX < s as u64 {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        s = 0 as idx_t;\n    }\n    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "bundle": 38,
+  "attempt": 4,
+  "timestamp": "2026-03-06T06:30:50.581145",
+  "imports_block": "",
+  "spans": [
+    "indicators/wcprice.rs:30:1: 53:2 (#0)",
+    "indicators/wcprice.rs:25:1: 28:2 (#0)",
+    "indicators/adosc.rs:30:1: 34:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_wcprice(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {\n    let high = inputs[0];\n    let low = inputs[1];\n    let close = inputs[2];\n    let output = &mut outputs[0];\n\n    for i in 0..size {\n        output[i as usize] = (high[i as usize] + low[i as usize] + close[i as usize] + close[i as usize]) * 0.25;\n    }\n\n    0\n}",
+    "pub fn ti_wcprice_start(options: &[f64]) -> i32 {\n    0\n}",
+    "pub fn ti_adosc_start(options: &[f64]) -> i32 {\n    options[1] as i32 - 1\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

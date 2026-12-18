@@ -1,0 +1,30 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+   --> src/uniq.rs:790:28
+    |
+790 |     let opt_str = unsafe { CStr::from_ptr(opt).to_str().unwrap() };
+    |                            ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+3   | use core::ffi::CStr;
+    |
+3   | use std::ffi::CStr;
+    |
+
+error[E0605]: non-primitive cast: `fn(mcel_t) -> bool {newline_or_blank}` as `unsafe extern "C" fn(mcel_t) -> bool`
+   --> src/uniq.rs:847:18
+    |
+847 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(mcel_t) -> bool {newline_or_blank}` as `unsafe extern "C" fn(mcel_t) -> bool`
+   --> src/uniq.rs:853:18
+    |
+853 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+Some errors have detailed explanations: E0433, E0605.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `rust` due to 3 previous errors
+

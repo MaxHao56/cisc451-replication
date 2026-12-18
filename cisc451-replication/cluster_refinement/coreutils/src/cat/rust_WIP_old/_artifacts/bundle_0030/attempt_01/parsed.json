@@ -1,0 +1,17 @@
+{
+  "bundle": 30,
+  "attempt": 1,
+  "timestamp": "2026-01-28T04:59:07.534401",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:148:1: 162:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn clone_quoting_options(o: *mut quoting_options) -> *mut quoting_options {\n    let mut e: libc::c_int = unsafe { *__errno_location() };\n    let p: *mut quoting_options = unsafe {\n        xmemdup(\n            (if !o.is_null() {\n                o\n            } else {\n                &mut default_quoting_options as *mut quoting_options\n            }) as *const libc::c_void,\n            ::core::mem::size_of::<quoting_options>() as libc::c_ulong,\n        ) as *mut quoting_options\n    };\n    unsafe { *__errno_location() = e };\n    p\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

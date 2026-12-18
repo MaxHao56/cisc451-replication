@@ -1,0 +1,17 @@
+{
+  "bundle": 36,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:38:27.573655",
+  "imports_block": "",
+  "spans": [
+    "src/stat_time.rs:42:1: 47:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn stat_time_normalize(\n    mut result: libc::c_int,\n    mut _st: *mut stat,\n) -> libc::c_int {\n    result\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

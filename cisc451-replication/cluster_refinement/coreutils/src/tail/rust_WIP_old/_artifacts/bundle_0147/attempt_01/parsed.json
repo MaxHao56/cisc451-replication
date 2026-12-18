@@ -1,0 +1,17 @@
+{
+  "bundle": 147,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:07:30.568190",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:3572:1: 3578:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn wd_hasher(\n    entry: *const libc::c_void,\n    tabsize: size_t,\n) -> size_t {\n    let spec: *const File_spec = entry as *const File_spec;\n    ((*spec).wd as libc::c_ulong).wrapping_rem(tabsize)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

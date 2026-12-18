@@ -1,0 +1,17 @@
+{
+  "bundle": 40,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:03:23.019575",
+  "imports_block": "",
+  "spans": [
+    "src/argmatch.rs:271:1: 293:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn argmatch_to_argument(\n    value: *const libc::c_void,\n    arglist: *const *const libc::c_char,\n    vallist: *const libc::c_void,\n    valsize: size_t,\n) -> *const libc::c_char {\n    let mut i: size_t = 0;\n    while !(*arglist.offset(i as isize)).is_null() {\n        if memcmp(\n            value,\n            (vallist as *const libc::c_char).offset(valsize.wrapping_mul(i) as isize)\n                as *const libc::c_void,\n            valsize,\n        ) == 0\n        {\n            return *arglist.offset(i as isize);\n        }\n        i = i.wrapping_add(1);\n    }\n    std::ptr::null()\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

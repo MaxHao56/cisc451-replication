@@ -1,0 +1,31 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn hash_string(
+    mut string: *const libc::c_char,
+    mut n_buckets: size_t,
+) -> size_t {
+    let mut value: size_t = 0 as libc::c_int as size_t;
+    let mut ch: libc::c_uchar = 0;
+    loop {
+        ch = *string as libc::c_uchar;
+        if !(ch != 0) {
+            break;
+        }
+        value = value
+            .wrapping_mul(31 as libc::c_int as libc::c_ulong)
+            .wrapping_add(ch as libc::c_ulong)
+            .wrapping_rem(n_buckets);
+        string = string.offset(1);
+        string;
+    }
+    return value;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

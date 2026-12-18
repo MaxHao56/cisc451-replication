@@ -1,0 +1,21 @@
+{
+  "bundle": 18,
+  "attempt": 3,
+  "timestamp": "2026-03-01T21:35:52.605333",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:916:1: 921:2 (#0)",
+    "src/xmalloc.rs:930:1: 939:2 (#0)",
+    "src/xmalloc.rs:941:1: 946:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xmemdup(p: *const u8, s: usize) -> *mut u8 {\n    let new_ptr = unsafe { xmalloc(s.try_into().unwrap()) as *mut u8 };\n    unsafe {\n        std::ptr::copy_nonoverlapping(p, new_ptr, s);\n    }\n    new_ptr\n}",
+    "pub fn ximemdup0(p: *const u8, s: idx_t) -> *mut i8 {\n    let result = unsafe { ximalloc(((s as usize) + 1).try_into().unwrap()) as *mut i8 };\n    unsafe {\n        *result.add(s as usize) = 0;\n        std::ptr::copy_nonoverlapping(p, result as *mut u8, s as usize);\n    }\n    result\n}",
+    "pub fn xstrdup(string: *const i8) -> *mut i8 {\n    let len = unsafe { strlen(string) };\n    xmemdup(string as *const u8, (len + 1).try_into().unwrap()) as *mut i8\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

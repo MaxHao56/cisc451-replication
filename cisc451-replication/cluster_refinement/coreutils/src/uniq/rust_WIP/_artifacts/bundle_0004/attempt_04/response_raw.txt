@@ -1,0 +1,26 @@
+<FUNC 1>
+fn quotearg_char_mem(arg: *const i8, argsize: usize, ch: i8) -> *mut i8 {
+    let mut options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+    options = default_quoting_options;
+    set_char_quoting(&mut options, ch, 1);
+    quotearg_n_options(0, arg, argsize as u64, &mut options)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_char(arg: *const i8, ch: i8) -> *mut i8 {
+    quotearg_char_mem(arg, usize::MAX, ch)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn quotearg_colon(arg: *const i8) -> *mut i8 {
+    quotearg_char(arg, ':' as i8)
+}
+</FUNC 3>

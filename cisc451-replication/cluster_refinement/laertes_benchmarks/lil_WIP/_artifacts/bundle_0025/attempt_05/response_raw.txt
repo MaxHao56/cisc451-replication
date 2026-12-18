@@ -1,0 +1,41 @@
+```
+<FUNC 1>
+pub fn lil_register(lil: &mut lil_t, name: &std::ffi::CStr, proc_0: lil_func_proc_t) -> i32 {
+    unsafe {
+        let cmd = add_func(lil, name.as_ptr());
+        if cmd.is_null() {
+            return 0;
+        }
+        (*cmd).proc_0 = proc_0;
+    }
+    1
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_embed_write(lil: &mut lil_t, msg: &std::ffi::CStr) {
+    let msg_bytes = msg.to_bytes();
+    let len = msg_bytes.len().wrapping_add(1);
+    unsafe {
+        lil.embed = realloc(
+            lil.embed as *mut std::os::raw::c_void,
+            lil.embedlen.wrapping_add(len),
+        ) as *mut std::os::raw::c_char;
+        memcpy(
+            lil.embed.offset(lil.embedlen as isize) as *mut std::os::raw::c_void,
+            msg_bytes.as_ptr() as *const std::os::raw::c_void,
+            len as u64,
+        );
+        lil.embedlen =
+            (lil.embedlen as std::os::raw::c_ulong).wrapping_add(len.wrapping_sub(1))
+                as usize;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_get_data(lil: &mut lil_t) -> *mut std::os::raw::c_void {
+    unsafe { lil.data }
+}
+</FUNC 3>
+```

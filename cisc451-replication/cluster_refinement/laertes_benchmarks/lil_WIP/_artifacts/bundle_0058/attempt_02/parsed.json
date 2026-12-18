@@ -1,0 +1,21 @@
+{
+  "bundle": 58,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:04:48.794800",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3539:1: 3560:2 (#0)",
+    "lil.rs:3561:1: 3572:2 (#0)",
+    "lil.rs:3573:1: 3585:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_eval(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 1 {\n        unsafe {\n            return lil_parse_value(lil, *argv.offset(0), 0);\n        }\n    }\n    if argc > 1 {\n        let mut val: lil_value_t = alloc_value(std::ptr::null());\n        let mut r: lil_value_t = std::ptr::null_mut();\n        let mut i: u64 = 0;\n        while i < argc {\n            if i != 0 {\n                unsafe { lil_append_char(val, ' ' as i32 as std::os::raw::c_char) };\n            }\n            unsafe { lil_append_val(val, *argv.offset(i as isize)) };\n            i = i.wrapping_add(1);\n        }\n        unsafe {\n            r = lil_parse_value(lil, val, 0);\n            lil_free_value(val);\n        }\n        return r;\n    }\n    std::ptr::null_mut()\n}",
+    "fn fnc_topeval(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {\n    unsafe {\n        let thisenv: lil_env_t = (*lil).env;\n        let thisdownenv: lil_env_t = (*lil).downenv;\n        let mut r: lil_value_t = std::ptr::null_mut();\n        (*lil).env = (*lil).rootenv;\n        (*lil).downenv = thisenv;\n        r = fnc_eval(lil, argc, argv);\n        (*lil).downenv = thisdownenv;\n        (*lil).env = thisenv;\n        r\n    }\n}",
+    "fn fnc_upeval(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {\n    unsafe {\n        let thisenv: lil_env_t = (*lil).env;\n        let thisdownenv: lil_env_t = (*lil).downenv;\n        let mut r: lil_value_t = std::ptr::null_mut();\n        if (*lil).rootenv == thisenv {\n            return fnc_eval(lil, argc, argv);\n        }\n        (*lil).env = (*thisenv).parent;\n        (*lil).downenv = thisenv;\n        r = fnc_eval(lil, argc, argv);\n        (*lil).env = thisenv;\n        (*lil).downenv = thisdownenv;\n        r\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

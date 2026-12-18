@@ -1,0 +1,19 @@
+{
+  "bundle": 38,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:23:27.697729",
+  "imports_block": "",
+  "spans": [
+    "src/hard_locale.rs:12:1: 30:2 (#0)",
+    "src/c_ctype.rs:65:1: 70:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn hard_locale(category: libc::c_int) -> bool {\n    let mut locale = [0i8; 257];\n    unsafe {\n        if setlocale_null_r(\n            category,\n            locale.as_mut_ptr(),\n            locale.len() as libc::c_ulong,\n        ) != 0\n        {\n            return false;\n        }\n        let locale_str = locale.as_ptr() as *const libc::c_char;\n        if strcmp(locale_str, b\"C\\0\".as_ptr() as *const libc::c_char) == 0\n            || strcmp(locale_str, b\"POSIX\\0\".as_ptr() as *const libc::c_char) == 0\n        {\n            return false;\n        }\n    }\n    true\n}",
+    "pub fn c_isdigit(c: libc::c_int) -> bool {\n    match c {\n        48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

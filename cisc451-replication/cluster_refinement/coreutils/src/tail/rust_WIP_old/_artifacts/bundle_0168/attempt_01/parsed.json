@@ -1,0 +1,17 @@
+{
+  "bundle": 168,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:13:47.105907",
+  "imports_block": "",
+  "spans": [
+    "src/dtotimespec.rs:14:1: 19:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn make_timespec(s: time_t, ns: libc::c_long) -> timespec {\n    timespec { tv_sec: s, tv_nsec: ns }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

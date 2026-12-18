@@ -1,0 +1,33 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/mcel.rs:55:25
+    |
+55  |         if mcel_isbasic(c) {
+    |            ------------ ^ expected `char`, found `i8`
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/mcel.rs:104:4
+    |
+104 | fn mcel_isbasic(c: char) -> bool {
+    |    ^^^^^^^^^^^^ -------
+
+error[E0308]: mismatched types
+   --> src/mcel.rs:75:25
+    |
+75  |         if mcel_isbasic(c) {
+    |            ------------ ^ expected `char`, found `i8`
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/mcel.rs:104:4
+    |
+104 | fn mcel_isbasic(c: char) -> bool {
+    |    ^^^^^^^^^^^^ -------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

@@ -1,0 +1,53 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+  --> src/fflush.rs:57:24
+   |
+57 |         None => fflush(stream),
+   |                 ------ ^^^^^^ expected *-ptr, found enum `Option`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut fflush::_IO_FILE`
+                     found enum `Option<&mut fflush::_IO_FILE>`
+note: function defined here
+  --> src/fflush.rs:6:8
+   |
+6  |     fn fflush(__stream: *mut FILE) -> libc::c_int;
+   |        ^^^^^^
+
+error[E0308]: mismatched types
+  --> src/fflush.rs:60:31
+   |
+60 |                 return fflush(stream);
+   |                        ------ ^^^^^^ expected *-ptr, found enum `Option`
+   |                        |
+   |                        arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut fflush::_IO_FILE`
+                     found enum `Option<&mut fflush::_IO_FILE>`
+note: function defined here
+  --> src/fflush.rs:6:8
+   |
+6  |     fn fflush(__stream: *mut FILE) -> libc::c_int;
+   |        ^^^^^^
+
+error[E0308]: mismatched types
+  --> src/fflush.rs:63:20
+   |
+63 |             fflush(stream)
+   |             ------ ^^^^^^ expected *-ptr, found enum `Option`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut fflush::_IO_FILE`
+                     found enum `Option<&mut fflush::_IO_FILE>`
+note: function defined here
+  --> src/fflush.rs:6:8
+   |
+6  |     fn fflush(__stream: *mut FILE) -> libc::c_int;
+   |        ^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

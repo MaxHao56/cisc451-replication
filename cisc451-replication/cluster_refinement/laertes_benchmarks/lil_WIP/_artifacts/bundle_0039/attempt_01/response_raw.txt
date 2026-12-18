@@ -1,0 +1,90 @@
+<FUNC 1>
+fn fnc_writechar(mut lil: lil_t, mut argc: usize,
+                                   mut argv: *mut lil_value_t)
+ -> lil_value_t {
+    if argc == 0 { return 0 as lil_value_t }
+    let char_code = lil_to_integer(unsafe { *argv.offset(0) }) as i8 as u8;
+    print!("{}", char::from(char_code));
+    0 as lil_value_t
+}
+</FUNC 1>
+
+<FUNC 2>
+fn do_system(argc: usize, argv: *mut *mut i8) -> *mut i8 {
+    if argc == 0 {
+        return std::ptr::null_mut();
+    }
+
+    let mut cmd = Vec::new();
+    for i in 0..argc {
+        let arg = unsafe { CStr::from_ptr(*argv.offset(i as isize)).to_bytes() };
+        if i > 0 {
+            cmd.push(b' ');
+        }
+        cmd.extend_from_slice(arg);
+    }
+    cmd.push(0);
+
+    let cmd_ptr = cmd.as_ptr() as *const i8;
+
+    let p = unsafe { popen(cmd_ptr as *mut i8, b"r\x00" as *const u8 as *const i8) };
+
+    if p.is_null() {
+        return std::ptr::null_mut();
+    }
+
+    let mut retval = Vec::new();
+    let mut buff: [i8; 1024] = [0; 1024];
+
+    loop {
+        let bytes = unsafe {
+            fread(
+                buff.as_mut_ptr() as *mut std::ffi::c_void,
+                1,
+                1024,
+                p,
+            )
+        };
+
+        if bytes == 0 {
+            break;
+        }
+
+        retval.extend_from_slice(&buff[..bytes as usize]);
+    }
+
+    unsafe { pclose(p) };
+
+    retval.push(0);
+    let mut result = retval.into_boxed_slice();
+    let result_ptr = result.as_mut_ptr();
+    std::mem::forget(result);
+    result_ptr as *mut i8
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_system(mut lil: lil_t, mut argc: usize,
+                                mut argv: *mut lil_value_t) -> lil_value_t {
+    if argc == 0 { return 0 as lil_value_t }
+
+    let mut sargv: Vec<*mut i8> = Vec::with_capacity(argc + 1);
+    for i in 0..argc {
+        let arg = lil_to_string(unsafe { *argv.offset(i as isize) });
+        sargv.push(arg as *mut i8);
+    }
+    sargv.push(std::ptr::null_mut());
+
+    let rv = do_system(argc, sargv.as_mut_ptr());
+
+    let r = if !rv.is_null() {
+        let result = lil_alloc_string(rv);
+        unsafe { free(rv as *mut std::ffi::c_void) };
+        result
+    } else {
+        0 as lil_value_t
+    };
+
+    r
+}
+</FUNC 3>

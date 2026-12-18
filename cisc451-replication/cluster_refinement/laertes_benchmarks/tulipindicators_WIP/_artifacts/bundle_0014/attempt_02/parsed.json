@@ -1,0 +1,21 @@
+{
+  "bundle": 14,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:20:42.981610",
+  "imports_block": "",
+  "spans": [
+    "indicators/decay.rs:30:1: 59:2 (#0)",
+    "indicators/atan.rs:47:1: 50:2 (#0)",
+    "indicators/atan.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_decay(\n    size: i32,\n    inputs: &[*const f64],\n    options: &[f64],\n    outputs: &[*mut f64],\n) -> i32 {\n    let input = unsafe { *inputs.get_unchecked(0) };\n    let output = unsafe { *outputs.get_unchecked(0) };\n    let period = options[0] as i32;\n    let scale = 1.0 / period as f64;\n\n    unsafe {\n        *output = *input;\n    }\n\n    for i in 1..size {\n        let d = unsafe { *output.offset((i - 1) as isize) } - scale;\n        let current_input = unsafe { *input.offset(i as isize) };\n        let value = if current_input > d {\n            current_input\n        } else {\n            d\n        };\n        unsafe {\n            *output.offset(i as isize) = value;\n        }\n    }\n\n    0\n}",
+    "pub fn ti_atan_start(options: &[f64]) -> i32 {\n    0\n}",
+    "pub fn ti_atan(\n    size: i32,\n    inputs: &[*const f64],\n    options: &[f64],\n    outputs: &[*mut f64],\n) -> i32 {\n    let in1 = unsafe { *inputs.get_unchecked(0) };\n    let output = unsafe { *outputs.get_unchecked(0) };\n\n    for i in 0..size {\n        let value = unsafe { atan(*in1.offset(i as isize)) };\n        unsafe {\n            *output.offset(i as isize) = value;\n        }\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

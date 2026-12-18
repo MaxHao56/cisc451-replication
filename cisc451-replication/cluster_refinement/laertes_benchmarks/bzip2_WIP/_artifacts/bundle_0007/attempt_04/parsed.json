@@ -1,0 +1,21 @@
+{
+  "bundle": 7,
+  "attempt": 4,
+  "timestamp": "2026-03-06T05:22:45.170286",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:2015:1: 2025:2 (#0)",
+    "bzip2.rs:2026:1: 2034:2 (#0)",
+    "bzip2.rs:1995:2: 2002:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn hasSuffix(s: &mut String, suffix: &str) -> bool {\n    s.ends_with(suffix)\n}",
+    "fn mapSuffix(name: &mut String, old_suffix: &str, new_suffix: &str) -> bool {\n    if !name.ends_with(old_suffix) {\n        return false;\n    }\n    let len_name = name.len();\n    let len_old_suffix = old_suffix.len();\n    name.truncate(len_name - len_old_suffix);\n    name.push_str(new_suffix);\n    true\n}",
+    "fn containsDubiousChars(name: &str) -> bool {\n    /* On unix, files can contain any characters and the file expansion\n    * is performed by the shell.\n    */\n    false\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

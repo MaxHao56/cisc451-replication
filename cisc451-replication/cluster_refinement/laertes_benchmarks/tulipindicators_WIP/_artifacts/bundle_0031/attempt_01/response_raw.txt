@@ -1,0 +1,348 @@
+<FUNC 1>
+fn test_version() {
+    unsafe {
+        ltests += 1;
+        if strcmp(b"0.8.4\x00" as *const u8 as *const std::os::raw::c_char,
+                    ti_version()) != 0 {
+            lfails += 1;
+            printf(b"%s:%d error \n\x00" as *const u8 as *const std::os::raw::c_char,
+                   b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                   183);
+        }
+        ltests += 1;
+        if ti_build() as i64 != 1537377628 {
+            lfails += 1;
+            printf(b"%s:%d error \n\x00" as *const u8 as *const std::os::raw::c_char,
+                   b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                   184);
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn test_buffer() {
+    unsafe {
+        let mut b: *mut ti_buffer = ti_buffer_new(3);
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 5.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 5.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 5.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                190,
+                (*b).sum,
+                5.0,
+            );
+        }
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 5.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 5.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 10.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                191,
+                (*b).sum,
+                10.0,
+            );
+        }
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 1.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 1.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 11.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                192,
+                (*b).sum,
+                11.0,
+            );
+        }
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 1.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 1.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 7.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                193,
+                (*b).sum,
+                7.0,
+            );
+        }
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 3.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 3.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 5.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                194,
+                (*b).sum,
+                5.0,
+            );
+        }
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 1.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 1.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 5.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                195,
+                (*b).sum,
+                5.0,
+            );
+        }
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 2.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 2.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 6.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                196,
+                (*b).sum,
+                6.0,
+            );
+        }
+        if (*b).pushes >= (*b).size {
+            (*b).sum -= *(*b).vals.as_mut_ptr().offset((*b).index as isize);
+        }
+        (*b).sum += 3.0;
+        *(*b).vals.as_mut_ptr().offset((*b).index as isize) = 3.0;
+        (*b).pushes += 1;
+        (*b).index = (*b).index + 1;
+        if (*b).index >= (*b).size {
+            (*b).index = 0;
+        }
+        ltests += 1;
+        if f64::abs((*b).sum - 6.0) > 0.001 {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                197,
+                (*b).sum,
+                6.0,
+            );
+        }
+        ltests += 1;
+        if f64::abs(
+            *(*b).vals.as_mut_ptr().offset(
+                (((*b).index + (*b).size - 1 + 0) % (*b).size) as isize,
+            ) - 3.0,
+        ) > 0.001
+        {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                199,
+                *(*b).vals.as_mut_ptr().offset(
+                    (((*b).index + (*b).size - 1 + 0) % (*b).size) as isize,
+                ),
+                3.0,
+            );
+        }
+        ltests += 1;
+        if f64::abs(
+            *(*b).vals.as_mut_ptr().offset(
+                (((*b).index + (*b).size - 1 + -1) % (*b).size) as isize,
+            ) - 2.0,
+        ) > 0.001
+        {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                200,
+                *(*b).vals.as_mut_ptr().offset(
+                    (((*b).index + (*b).size - 1 + -1) % (*b).size) as isize,
+                ),
+                2.0,
+            );
+        }
+        ltests += 1;
+        if f64::abs(
+            *(*b).vals.as_mut_ptr().offset(
+                (((*b).index + (*b).size - 1 + -2) % (*b).size) as isize,
+            ) - 1.0,
+        ) > 0.001
+        {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                201,
+                *(*b).vals.as_mut_ptr().offset(
+                    (((*b).index + (*b).size - 1 + -2) % (*b).size) as isize,
+                ),
+                1.0,
+            );
+        }
+        ltests += 1;
+        if f64::abs(
+            *(*b).vals.as_mut_ptr().offset(
+                (((*b).index + (*b).size - 1 + -3) % (*b).size) as isize,
+            ) - 3.0,
+        ) > 0.001
+        {
+            lfails += 1;
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"smoke.c\x00" as *const u8 as *const std::os::raw::c_char,
+                202,
+                *(*b).vals.as_mut_ptr().offset(
+                    (((*b).index + (*b).size - 1 + -3) % (*b).size) as isize,
+                ),
+                3.0,
+            );
+        }
+        ti_buffer_free(b);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn main_0() -> i32 {
+    unsafe {
+        printf(b"TI TEST SUITE\n\x00" as *const u8 as *const std::os::raw::c_char);
+        let ts = ltests;
+        let fs = lfails;
+        let start = clock();
+        printf(
+            b"\t%-16s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"buffer\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+        test_buffer();
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as *const std::os::raw::c_char,
+            ltests - ts - (lfails - fs),
+            lfails - fs,
+            clock()
+                .wrapping_sub(start)
+                .wrapping_mul(1000)
+                .wrapping_div(1000000) as i32,
+        );
+        let ts_0 = ltests;
+        let fs_0 = lfails;
+        let start_0 = clock();
+        printf(
+            b"\t%-16s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"version\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+        test_version();
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as *const std::os::raw::c_char,
+            ltests - ts_0 - (lfails - fs_0),
+            lfails - fs_0,
+            clock()
+                .wrapping_sub(start_0)
+                .wrapping_mul(1000)
+                .wrapping_div(1000000) as i32,
+        );
+        test(
+            b"tests/untest.txt\x00" as *const u8 as *const std::os::raw::c_char,
+            0,
+        );
+        test(
+            b"tests/atoz.txt\x00" as *const u8 as *const std::os::raw::c_char,
+            1,
+        );
+        test(
+            b"tests/extra.txt\x00" as *const u8 as *const std::os::raw::c_char,
+            1,
+        );
+        let mut i = 0;
+        while i < 104 {
+            if tested[i as usize] == 0 {
+                printf(
+                    b"WARNING: no test for %s\n\x00" as *const u8 as *const std::os::raw::c_char,
+                    (*ti_indicators.as_mut_ptr().offset(i as isize)).name,
+                );
+            }
+            i += 1;
+        }
+        if lfails == 0 {
+            printf(
+                b"ALL TESTS PASSED (%d/%d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                ltests,
+                ltests,
+            );
+        } else {
+            printf(
+                b"%d TESTS FAILED (of %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                lfails,
+                ltests,
+            );
+        }
+        (lfails != 0) as i32
+    }
+}
+</FUNC 3>

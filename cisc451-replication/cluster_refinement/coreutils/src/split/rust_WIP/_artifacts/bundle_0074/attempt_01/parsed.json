@@ -1,0 +1,21 @@
+{
+  "bundle": 74,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:56:10.528544",
+  "imports_block": "",
+  "spans": [
+    "src/dup_safer_flag.rs:6:1: 19:2 (#0)",
+    "src/c_ctype.rs:143:1: 151:2 (#0)",
+    "src/c_ctype.rs:131:1: 139:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn dup_safer_flag(fd: libc::c_int, flag: libc::c_int) -> libc::c_int {\n    rpl_fcntl(\n        fd,\n        if flag & 0o2000000 != 0 {\n            1030\n        } else {\n            0\n        },\n        2 + 1,\n    )\n}",
+    "pub fn c_toupper(c: libc::c_int) -> libc::c_int {\n    match c {\n        97..=122 => c - 'a' as i32 + 'A' as i32,\n        _ => c,\n    }\n}",
+    "pub fn c_tolower(c: libc::c_int) -> libc::c_int {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

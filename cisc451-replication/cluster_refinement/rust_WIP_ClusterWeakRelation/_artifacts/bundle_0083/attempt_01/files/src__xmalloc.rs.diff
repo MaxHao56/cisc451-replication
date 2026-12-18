@@ -1,0 +1,30 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -79,12 +79,12 @@
+     return 0 as *mut libc::c_void;
+ }
+ #[inline]
+-unsafe extern "C" fn imalloc(mut s: idx_t) -> *mut libc::c_void {
+-    return if s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong {
+-        malloc(s as libc::c_ulong)
++pub unsafe fn imalloc(s: idx_t) -> *mut libc::c_void {
++    if s as u64 <= u64::MAX {
++        malloc(s as u64)
+     } else {
+         _gl_alloc_nomem()
+-    };
++    }
+ }
+ unsafe extern "C" fn check_nonnull(mut p: *mut libc::c_void) -> *mut libc::c_void {
+     if p.is_null() {
+@@ -93,8 +93,8 @@
+     return p;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xmalloc(mut s: size_t) -> *mut libc::c_void {
+-    return check_nonnull(malloc(s));
++pub unsafe fn xmalloc(s: size_t) -> *mut libc::c_void {
++    check_nonnull(malloc(s))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn ximalloc(s: idx_t) -> *mut libc::c_void {

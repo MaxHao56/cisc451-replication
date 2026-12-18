@@ -1,0 +1,18 @@
+--- src/iopoll.rs.old
++++ src/iopoll.rs
+@@ -224,11 +224,11 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn iopoll(
+-    mut fdin: libc::c_int,
+-    mut fdout: libc::c_int,
+-    mut block: bool,
++    fdin: libc::c_int,
++    fdout: libc::c_int,
++    block: bool,
+ ) -> libc::c_int {
+-    return iopoll_internal(fdin, fdout, block, 1 as libc::c_int != 0);
++    iopoll_internal(fdin, fdout, block, true)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn iopoll_input_ok(mut fdin: libc::c_int) -> bool {

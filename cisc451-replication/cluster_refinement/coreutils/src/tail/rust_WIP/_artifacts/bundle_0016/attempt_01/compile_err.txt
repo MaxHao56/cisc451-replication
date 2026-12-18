@@ -1,0 +1,62 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:123:5
+    |
+122 | pub fn hash_get_n_entries(table: &Hash_table) -> usize {
+    |                                                  ----- expected `usize` because of return type
+123 |     table.n_entries
+    |     ^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+123 |     table.n_entries.try_into().unwrap()
+    |                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:130:20
+    |
+130 |     while bucket < table.bucket_limit {
+    |                    ^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut hash_entry`
+               found raw pointer `*const hash_entry`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:131:20
+    |
+131 |         if !bucket.data.is_null() {
+    |             -------^^^^
+    |             |
+    |             help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).data`
+
+error[E0308]: mismatched types
+   --> src/hash.rs:184:28
+    |
+184 |     let n_buckets: usize = hash_get_n_buckets(table);
+    |                    -----   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                    |
+    |                    expected due to this
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+184 |     let n_buckets: usize = hash_get_n_buckets(table).try_into().unwrap();
+    |                                                     ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:185:33
+    |
+185 |     let n_buckets_used: usize = hash_get_n_buckets_used(table);
+    |                         -----   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                         |
+    |                         expected due to this
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+185 |     let n_buckets_used: usize = hash_get_n_buckets_used(table).try_into().unwrap();
+    |                                                               ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 5 previous errors
+

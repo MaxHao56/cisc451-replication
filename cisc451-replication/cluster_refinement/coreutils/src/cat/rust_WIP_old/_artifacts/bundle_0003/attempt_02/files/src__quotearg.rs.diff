@@ -1,0 +1,16 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1492,11 +1492,8 @@
+     return quotearg_char(arg, ':' as i32 as libc::c_char);
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn quotearg_colon_mem(
+-    mut arg: *const libc::c_char,
+-    mut argsize: size_t,
+-) -> *mut libc::c_char {
+-    return quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char);
++pub fn quotearg_colon_mem(arg: *const libc::c_char, argsize: size_t) -> *mut libc::c_char {
++    unsafe { quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char) }
+ }
+ #[no_mangle]
+ pub fn quotearg_n_style_colon(

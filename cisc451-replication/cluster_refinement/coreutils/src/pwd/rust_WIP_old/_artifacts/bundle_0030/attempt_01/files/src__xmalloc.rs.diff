@@ -1,0 +1,16 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -122,11 +122,8 @@
+     return r;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xirealloc(
+-    mut p: *mut libc::c_void,
+-    mut s: idx_t,
+-) -> *mut libc::c_void {
+-    return check_nonnull(irealloc(p, s));
++pub unsafe extern "C" fn xirealloc(mut p: *mut libc::c_void, mut s: idx_t) -> *mut libc::c_void {
++    check_nonnull(irealloc(p, s))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xreallocarray(

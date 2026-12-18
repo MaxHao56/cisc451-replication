@@ -1,0 +1,42 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn pad(mut s: *mut Char) {
+    let mut i: Int32 = 0;
+    if strlen(s) as Int32 >= longestFileName { return }
+    i = 1 as std::os::raw::c_int;
+    while i <= longestFileName - strlen(s) as Int32 {
+        fprintf(__stderrp, b" \x00" as *const u8 as *const std::os::raw::c_char);
+        i += 1
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn applySavedTimeInfoToOutputFile(mut dstName: *mut Char) {
+    let mut retVal: IntNative = 0;
+    let mut uTimBuf: utimbuf = utimbuf{actime: 0, modtime: 0,};
+    uTimBuf.actime = fileMetaInfo.st_atimespec.tv_sec;
+    uTimBuf.modtime = fileMetaInfo.st_mtimespec.tv_sec;
+    retVal = utime(dstName, &mut uTimBuf);
+    if retVal != 0 as std::os::raw::c_int { ioError(); };
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn saveInputFileMetaInfo(mut srcName: *mut Char) {
+    let mut retVal: IntNative = 0;
+    /* Note use of stat here, not lstat. */
+    retVal = stat(srcName, &mut fileMetaInfo);
+    if retVal != 0 as std::os::raw::c_int { ioError(); };
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

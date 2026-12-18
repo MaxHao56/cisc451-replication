@@ -1,0 +1,21 @@
+{
+  "bundle": 10,
+  "attempt": 2,
+  "timestamp": "2026-03-01T21:31:49.542905",
+  "imports_block": "",
+  "spans": [
+    "src/c_strcasecmp.rs:3:1: 11:2 (#0)",
+    "src/c_strcasecmp.rs:13:1: 46:2 (#0)",
+    "src/offtostr.rs:5:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub fn c_strcasecmp(s1: *const i8, s2: *const i8) -> i32 {\n    unsafe {\n        let mut p1 = s1 as *const u8;\n        let mut p2 = s2 as *const u8;\n        let mut c1: u8;\n        let mut c2: u8;\n\n        if p1 == p2 {\n            return 0;\n        }\n\n        loop {\n            c1 = c_tolower(*p1 as i32) as u8;\n            c2 = c_tolower(*p2 as i32) as u8;\n\n            if c1 == 0 {\n                break;\n            }\n\n            p1 = p1.offset(1);\n            p2 = p2.offset(1);\n\n            if c1 != c2 {\n                break;\n            }\n        }\n\n        c1 as i32 - c2 as i32\n    }\n}",
+    "pub fn offtostr(i: off_t, buf: *mut i8) -> *mut i8 {\n    unsafe {\n        let mut p = buf.offset({\n            let size_of_off_t = core::mem::size_of::<off_t>() as u64;\n            let term1 = size_of_off_t.wrapping_mul(8);\n            let term2 = if (0 as off_t) < -(1 as i32) as off_t { 1 } else { 0 } as u64;\n            let term3 = term1.wrapping_sub(term2);\n            let term4 = term3.wrapping_mul(146);\n            let term5 = term4.wrapping_add(484);\n            let term6 = term5.wrapping_div(485);\n            let term7 = term6.wrapping_add(if (0 as off_t) < -(1 as i32) as off_t { 1 } else { 0 } as u64);\n            term7 as isize\n        });\n\n        *p = 0;\n\n        let mut mut_i = i;\n        if mut_i < 0 {\n            loop {\n                p = p.offset(-1);\n                *p = ('0' as i32 as i64 - mut_i % 10) as i8;\n                mut_i /= 10;\n                if mut_i == 0 {\n                    break;\n                }\n            }\n            p = p.offset(-1);\n            *p = '-' as i8;\n        } else {\n            loop {\n                p = p.offset(-1);\n                *p = ('0' as i32 as i64 + mut_i % 10) as i8;\n                mut_i /= 10;\n                if mut_i == 0 {\n                    break;\n                }\n            }\n        }\n        p\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

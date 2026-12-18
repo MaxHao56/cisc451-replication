@@ -1,0 +1,105 @@
+<FUNC 1>
+pub fn set_program_name(argv0: *const libc::c_char) {
+    if argv0.is_null() {
+        unsafe {
+            fputs(
+                b"A NULL argv[0] was passed through an exec system call.\n\0" as *const u8
+                    as *const libc::c_char,
+                stderr,
+            );
+            abort();
+        }
+    }
+
+    unsafe {
+        let slash = strrchr(argv0, '/' as i32);
+        let base = if !slash.is_null() {
+            slash.offset(1)
+        } else {
+            argv0
+        };
+
+        let argv0_ptr = if base.offset_from(argv0) >= 7
+            && strncmp(
+                base.offset(-7),
+                b"/.libs/\0" as *const u8 as *const libc::c_char,
+                7,
+            ) == 0
+        {
+            let mut argv0_ptr = base;
+            if strncmp(
+                base,
+                b"lt-\0" as *const u8 as *const libc::c_char,
+                3,
+            ) == 0
+            {
+                argv0_ptr = base.offset(3);
+                program_invocation_short_name = argv0_ptr as *mut libc::c_char;
+            }
+            argv0_ptr
+        } else {
+            argv0
+        };
+
+        program_name = argv0_ptr;
+        program_invocation_name = argv0_ptr as *mut libc::c_char;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mbszero(ps: *mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_mbrtoc32(
+    pwc: *mut char32_t,
+    s: *const libc::c_char,
+    n: size_t,
+    ps: *mut mbstate_t,
+) -> size_t {
+    let mut pwc = pwc;
+    let mut s = s;
+    let mut n = n;
+    let mut ps = ps;
+
+    if s.is_null() {
+        pwc = 0 as *mut char32_t;
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1;
+    }
+
+    if ps.is_null() {
+        ps = unsafe { &mut internal_state };
+    }
+
+    unsafe {
+        let ret = mbrtoc32(pwc, s, n, ps);
+
+        if ret < (-(3 as i32) as size_t) && mbsinit(ps) == 0 {
+            mbszero(ps);
+        }
+
+        if ret == (-(3 as i32) as size_t) {
+            abort();
+        }
+
+        if (-(2 as i32) as size_t) <= ret && n != 0 && !hard_locale(0) {
+            if !pwc.is_null() {
+                *pwc = *s as libc::c_uchar as char32_t;
+            }
+            return 1;
+        }
+
+        return ret;
+    }
+}
+</FUNC 3>

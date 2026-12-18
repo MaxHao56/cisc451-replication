@@ -1,0 +1,37 @@
+<FUNC 1>
+unsafe extern "C" fn cwrite(
+    mut new_file_flag: bool,
+    mut bp: *const libc::c_char,
+    mut bytes: idx_t,
+) -> bool {
+    if new_file_flag {
+        if bp.is_null() && bytes == 0 && elide_empty_files != 0 {
+            return true;
+        }
+        closeout(0 as *mut FILE, output_desc, filter_pid, outfile);
+        next_file_name();
+        output_desc = create(outfile);
+        if output_desc < 0 {
+            error(
+                1,
+                *__errno_location(),
+                b"%s\0" as *const u8 as *const libc::c_char,
+                quotearg_n_style_colon(0, shell_escape_quoting_style, outfile),
+            );
+        }
+    }
+    if full_write(output_desc, bp as *const libc::c_void, bytes as size_t) == bytes as libc::c_ulong {
+        return true;
+    } else {
+        if !ignorable(*__errno_location()) {
+            error(
+                1,
+                *__errno_location(),
+                b"%s\0" as *const u8 as *const libc::c_char,
+                quotearg_n_style_colon(0, shell_escape_quoting_style, outfile),
+            );
+        }
+        return false;
+    }
+}
+</FUNC 1>

@@ -1,0 +1,11 @@
+--- src/timespec.rs.old
++++ src/timespec.rs
+@@ -37,6 +37,6 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn timespectod(mut a: timespec) -> libc::c_double {
+-    return a.tv_sec as libc::c_double + a.tv_nsec as libc::c_double / 1e9f64;
++pub fn timespectod(a: timespec) -> f64 {
++    a.tv_sec as f64 + a.tv_nsec as f64 / 1e9
+ }

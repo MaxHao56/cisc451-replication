@@ -1,0 +1,217 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:564:89
+    |
+564 |         let new_ptr_slice = std::slice::from_raw_parts_mut(new_ptr as *mut i8, new_size.try_into().unwrap());
+    |                                                                                         ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:565:88
+    |
+565 |         let val_d_slice = std::slice::from_raw_parts(val_ref.d as *const u8, val_ref.l.try_into().unwrap());
+    |                                                                                        ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:566:35
+    |
+566 |         new_ptr_slice[..val_ref.l.try_into().unwrap()].copy_from_slice(val_d_slice);
+    |                                   ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0308]: mismatched types
+    --> lil.rs:566:72
+     |
+566  |         new_ptr_slice[..val_ref.l.try_into().unwrap()].copy_from_slice(val_d_slice);
+     |                                                        --------------- ^^^^^^^^^^^ expected `i8`, found `u8`
+     |                                                        |
+     |                                                        arguments to this function are incorrect
+     |
+     = note: expected reference `&[i8]`
+                found reference `&[u8]`
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:3214:12
+     |
+3214 |     pub fn copy_from_slice(&mut self, src: &[T])
+     |            ^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:568:88
+    |
+568 |         let v_d_slice = std::slice::from_raw_parts(v_ref.d as *const u8, (v_ref.l + 1).try_into().unwrap());
+    |                                                                                        ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:569:33
+    |
+569 |         new_ptr_slice[val_ref.l.try_into().unwrap()..].copy_from_slice(v_d_slice);
+    |                                 ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0308]: mismatched types
+    --> lil.rs:569:72
+     |
+569  |         new_ptr_slice[val_ref.l.try_into().unwrap()..].copy_from_slice(v_d_slice);
+     |                                                        --------------- ^^^^^^^^^ expected `i8`, found `u8`
+     |                                                        |
+     |                                                        arguments to this function are incorrect
+     |
+     = note: expected reference `&[i8]`
+                found reference `&[u8]`
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/mod.rs:3214:12
+     |
+3214 |     pub fn copy_from_slice(&mut self, src: &[T])
+     |            ^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+   --> lil.rs:982:16
+    |
+982 |             if (*lil).code[(*lil).head] as i32 == '#' as i32 {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+   --> lil.rs:983:20
+    |
+983 |                 if (*lil).code[(*lil).head.wrapping_add(1)] as i32 == '#' as i32
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+   --> lil.rs:984:24
+    |
+984 |                     && (*lil).code[(*lil).head.wrapping_add(2)] as i32 != '#' as i32
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+   --> lil.rs:988:28
+    |
+988 |                         if (*lil).code[(*lil).head] as i32 == '#' as i32
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+   --> lil.rs:989:32
+    |
+989 | ...                   && (*lil).code[(*lil).head.wrapping_add(1)] as i32 == '#' as i32
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+   --> lil.rs:990:32
+    |
+990 | ...                   && (*lil).code[(*lil).head.wrapping_add(2)] as i32 != '#' as i32
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1003:23
+     |
+1003 |             } else if (*lil).code[(*lil).head] as i32 == '\\' as i32
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1004:21
+     |
+1004 |                 && ((*lil).code[(*lil).head.wrapping_add(1)] as i32 == '\r' as i32
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1005:24
+     |
+1005 |                     || (*lil).code[(*lil).head.wrapping_add(1)] as i32 == '\n' as i32)
+     |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1011:23
+     |
+1011 |             } else if (*lil).code[(*lil).head] as i32 == '\r' as i32 || (*lil).code[(*lil).head] as i32 == '\n' as i32 {
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1011:73
+     |
+1011 |             } else if (*lil).code[(*lil).head] as i32 == '\r' as i32 || (*lil).code[(*lil).head] as i32 == '\n' as i32 {
+     |                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1017:28
+     |
+1017 |                 if isspace((*lil).code[(*lil).head] as i32) == 0 {
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1032:16
+     |
+1032 |             if (*lil).code[(*lil).head] as i32 == '[' as i32 {
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1036:23
+     |
+1036 |             } else if (*lil).code[(*lil).head] as i32 == ']' as i32 {
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1046:38
+     |
+1046 |                 lil_append_char(cmd, (*lil).code[fresh16]);
+     |                                      ^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0308, E0599, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 22 previous errors
+

@@ -1,0 +1,195 @@
+<FUNC 1>
+pub fn ti_md(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let input: *const f64 = inputs[0];
+    let period: i32 = options[0] as i32;
+    let mut output: *mut f64 = outputs[0];
+    let scale: f64 = 1.0f64 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_md_start(options) {
+        return 0;
+    }
+
+    let mut sum: f64 = 0.0;
+    let mut i: i32 = 0;
+
+    while i < size {
+        let today: f64 = unsafe { *input.offset(i as isize) };
+        sum += today;
+        if i >= period {
+            sum -= unsafe { *input.offset((i - period) as isize) };
+        }
+        let avg: f64 = sum * scale;
+        if i >= period - 1 {
+            let mut acc: f64 = 0.0;
+            let mut j: i32 = 0;
+            while j < period {
+                acc += unsafe { fabs(avg - *input.offset((i - j) as isize)) };
+                j += 1;
+            }
+            unsafe {
+                *output = acc * scale;
+                output = output.offset(1);
+            }
+        }
+        i += 1;
+    }
+
+    assert!(unsafe { output.offset_from(outputs[0]) } == (size - ti_md_start(options)) as isize);
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_adx_start(options: &[f64]) -> i32 {
+    (options[0] as i32 - 1) * 2
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_adx(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let high: *const f64 = inputs[0];
+    let low: *const f64 = inputs[1];
+    let close: *const f64 = inputs[2];
+    let period: i32 = options[0] as i32;
+    let mut output: *mut f64 = outputs[0];
+
+    if period < 2 {
+        return 1;
+    }
+    if size <= ti_adx_start(options) {
+        return 0;
+    }
+
+    let per: f64 = (period as f64 - 1.0) / period as f64;
+    let invper: f64 = 1.0 / period as f64;
+    let mut atr: f64 = 0.0;
+    let mut dmup: f64 = 0.0;
+    let mut dmdown: f64 = 0.0;
+    let mut i: i32 = 1;
+
+    while i < period {
+        let mut truerange: f64 = 0.0;
+        let l: f64 = unsafe { *low.offset(i as isize) };
+        let h: f64 = unsafe { *high.offset(i as isize) };
+        let c: f64 = unsafe { *close.offset((i - 1) as isize) };
+        let ych: f64 = unsafe { fabs(h - c) };
+        let ycl: f64 = unsafe { fabs(l - c) };
+        let mut v: f64 = h - l;
+        if ych > v {
+            v = ych;
+        }
+        if ycl > v {
+            v = ycl;
+        }
+        truerange = v;
+        atr += truerange;
+
+        let mut dp: f64 = 0.0;
+        let mut dm: f64 = 0.0;
+        dp = unsafe { *high.offset(i as isize) - *high.offset((i - 1) as isize) };
+        dm = unsafe { *low.offset((i - 1) as isize) - *low.offset(i as isize) };
+
+        if dp < 0.0 {
+            dp = 0.0;
+        } else if dp > dm {
+            dm = 0.0;
+        }
+        if dm < 0.0 {
+            dm = 0.0;
+        } else if dm > dp {
+            dp = 0.0;
+        }
+
+        dmup += dp;
+        dmdown += dm;
+        i += 1;
+    }
+
+    let mut adx: f64 = 0.0;
+    let mut di_up: f64 = dmup / atr;
+    let mut di_down: f64 = dmdown / atr;
+    let mut dm_diff: f64 = unsafe { fabs(di_up - di_down) };
+    let mut dm_sum: f64 = di_up + di_down;
+    let mut dx: f64 = dm_diff / dm_sum * 100.0;
+    adx += dx;
+
+    i = period;
+    while i < size {
+        let mut truerange_0: f64 = 0.0;
+        let l_0: f64 = unsafe { *low.offset(i as isize) };
+        let h_0: f64 = unsafe { *high.offset(i as isize) };
+        let c_0: f64 = unsafe { *close.offset((i - 1) as isize) };
+        let ych_0: f64 = unsafe { fabs(h_0 - c_0) };
+        let ycl_0: f64 = unsafe { fabs(l_0 - c_0) };
+        let mut v_0: f64 = h_0 - l_0;
+        if ych_0 > v_0 {
+            v_0 = ych_0;
+        }
+        if ycl_0 > v_0 {
+            v_0 = ycl_0;
+        }
+        truerange_0 = v_0;
+        atr = atr * per + truerange_0;
+
+        let mut dp_0: f64 = 0.0;
+        let mut dm_0: f64 = 0.0;
+        dp_0 = unsafe { *high.offset(i as isize) - *high.offset((i - 1) as isize) };
+        dm_0 = unsafe { *low.offset((i - 1) as isize) - *low.offset(i as isize) };
+
+        if dp_0 < 0.0 {
+            dp_0 = 0.0;
+        } else if dp_0 > dm_0 {
+            dm_0 = 0.0;
+        }
+        if dm_0 < 0.0 {
+            dm_0 = 0.0;
+        } else if dm_0 > dp_0 {
+            dp_0 = 0.0;
+        }
+
+        dmup = dmup * per + dp_0;
+        dmdown = dmdown * per + dm_0;
+
+        let mut di_up_0: f64 = dmup / atr;
+        let mut di_down_0: f64 = dmdown / atr;
+        let mut dm_diff_0: f64 = unsafe { fabs(di_up_0 - di_down_0) };
+        let mut dm_sum_0: f64 = di_up_0 + di_down_0;
+        let mut dx_0: f64 = dm_diff_0 / dm_sum_0 * 100.0;
+
+        if i - period < period - 2 {
+            adx += dx_0;
+        } else if i - period == period - 2 {
+            adx += dx_0;
+            unsafe {
+                *output = adx * invper;
+                output = output.offset(1);
+            }
+        } else {
+            adx = adx * per + dx_0;
+            unsafe {
+                *output = adx * invper;
+                output = output.offset(1);
+            }
+        }
+        i += 1;
+    }
+
+    assert!(unsafe { output.offset_from(outputs[0]) } == (size - ti_adx_start(options)) as isize);
+
+    0
+}
+</FUNC 3>

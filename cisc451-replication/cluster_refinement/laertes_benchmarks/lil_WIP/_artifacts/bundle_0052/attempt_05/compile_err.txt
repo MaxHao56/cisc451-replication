@@ -1,0 +1,47 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0252]: the name `CStr` is defined multiple times
+    --> lil.rs:4248:5
+     |
+2830 | use std::ffi::CStr;
+     |     -------------- previous import of the type `CStr` here
+...
+4248 | use std::ffi::CStr;
+     |     ^^^^^^^^^^^^^^ `CStr` reimported here
+     |
+     = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `CStr` is defined multiple times
+    --> lil.rs:4260:5
+     |
+2830 | use std::ffi::CStr;
+     |     -------------- previous import of the type `CStr` here
+...
+4260 | use std::ffi::CStr;
+     |     ^^^^^^^^^^^^^^ `CStr` reimported here
+     |
+     = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_char}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4915:23
+     |
+4915 |                    Some(fnc_char as
+     |  _______________________^
+4916 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4917 | |                                                _: *mut lil_value_t)
+4918 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_charat}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4920:23
+     |
+4920 |                    Some(fnc_charat as
+     |  _______________________^
+4921 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4922 | |                                                _: *mut lil_value_t)
+4923 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0252, E0605.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

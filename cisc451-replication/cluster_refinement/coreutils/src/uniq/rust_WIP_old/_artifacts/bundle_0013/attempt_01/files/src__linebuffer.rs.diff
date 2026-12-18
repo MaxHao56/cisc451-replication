@@ -1,0 +1,9 @@
+--- src/linebuffer.rs.old
++++ src/linebuffer.rs
+@@ -131,5 +131,5 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn freebuffer(mut linebuffer: *mut linebuffer) {
+-    free((*linebuffer).buffer as *mut libc::c_void);
++    libc::free((*linebuffer).buffer as *mut libc::c_void);
+ }

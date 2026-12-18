@@ -1,0 +1,30 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn str2sig(
+    mut signame: *const libc::c_char,
+    mut signum: *mut libc::c_int,
+) -> libc::c_int {
+    *signum = str2signum(signame);
+    return if *signum < 0 as libc::c_int {
+        -(1 as libc::c_int)
+    } else {
+        0 as libc::c_int
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn setlocale_null(
+    mut category: libc::c_int,
+) -> *const libc::c_char {
+    return setlocale_null_unlocked(category);
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

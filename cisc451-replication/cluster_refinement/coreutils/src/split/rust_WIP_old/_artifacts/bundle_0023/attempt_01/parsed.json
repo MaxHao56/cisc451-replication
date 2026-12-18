@@ -1,0 +1,17 @@
+{
+  "bundle": 23,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:01:31.320625",
+  "imports_block": "",
+  "spans": [
+    "src/stdbit.rs:5:1: 12:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn __gl_stdbit_clz(n: libc::c_uint) -> libc::c_int {\n    if n != 0 {\n        n.leading_zeros() as i32\n    } else {\n        (8 * core::mem::size_of::<libc::c_uint>()) as libc::c_int\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

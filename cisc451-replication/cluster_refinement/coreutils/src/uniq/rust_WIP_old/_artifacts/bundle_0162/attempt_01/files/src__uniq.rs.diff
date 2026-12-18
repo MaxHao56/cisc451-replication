@@ -1,0 +1,16 @@
+--- src/uniq.rs.old
++++ src/uniq.rs
+@@ -520,10 +520,10 @@
+     return s as *mut libc::c_char;
+ }
+ unsafe extern "C" fn swap_lines(
+-    mut a: *mut *mut linebuffer,
+-    mut b: *mut *mut linebuffer,
++    a: *mut *mut linebuffer,
++    b: *mut *mut linebuffer,
+ ) {
+-    let mut tmp: *mut linebuffer = *a;
++    let tmp = *a;
+     *a = *b;
+     *b = tmp;
+ }

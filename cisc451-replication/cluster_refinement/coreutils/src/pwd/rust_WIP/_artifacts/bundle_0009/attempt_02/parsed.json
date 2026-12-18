@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 2,
+  "timestamp": "2026-02-13T04:41:46.478404",
+  "imports_block": "",
+  "spans": [
+    "src/closeout.rs:63:1: 65:2 (#0)",
+    "src/closeout.rs:68:1: 70:2 (#0)",
+    "src/closeout.rs:72:1: 167:2 (#0)"
+  ],
+  "func_blocks": [
+    "static mut file_name: *const libc::c_char = std::ptr::null();\n\nfn close_stdout_set_file_name(file: *const libc::c_char) {\n    unsafe {\n        file_name = file;\n    }\n}",
+    "static mut ignore_EPIPE: bool = false;\n\nfn close_stdout_set_ignore_EPIPE(ignore: bool) {\n    unsafe {\n        ignore_EPIPE = ignore;\n    }\n}",
+    "fn close_stdout() {\n    unsafe {\n        if close_stream(stdout) != 0\n            && !(ignore_EPIPE && *__errno_location() == 32)\n        {\n            let write_error = gettext(\n                b\"write error\\0\" as *const u8 as *const libc::c_char,\n            );\n            if !file_name.is_null() {\n                let __errstatus: libc::c_int = 0;\n                error(\n                    __errstatus,\n                    *__errno_location(),\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    quotearg_colon(file_name),\n                    write_error,\n                );\n                assert_eq!(__errstatus, 0);\n            } else {\n                let __errstatus: libc::c_int = 0;\n                error(\n                    __errstatus,\n                    *__errno_location(),\n                    b\"%s\\0\" as *const u8 as *const libc::c_char,\n                    write_error,\n                );\n                assert_eq!(__errstatus, 0);\n            }\n            _exit(exit_failure);\n        }\n        if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {\n            _exit(exit_failure);\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

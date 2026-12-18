@@ -1,0 +1,311 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0433]: failed to resolve: use of undeclared type `File`
+  --> example4.rs:83:29
+   |
+55 | pub type FILE = crate::example3::FILE;
+   | -------------------------------------- similarly named type alias `FILE` defined here
+...
+83 |     let mut in_file = match File::open(filename) {
+   |                             ^^^^
+   |
+help: a type alias with a similar name exists
+   |
+83 |     let mut in_file = match FILE::open(filename) {
+   |                             ~~~~
+help: consider importing this struct
+   |
+41 | use std::fs::File;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `BufReader`
+  --> example4.rs:93:22
+   |
+93 |     let mut reader = BufReader::new(&mut in_file);
+   |                      ^^^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+41 | use std::io::BufReader;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `SeekFrom`
+   --> example4.rs:101:18
+    |
+101 |     in_file.seek(SeekFrom::Start(0)).unwrap();
+    |                  ^^^^^^^^ not found in this scope
+    |
+help: consider importing this enum
+    |
+41  | use std::io::SeekFrom;
+    |
+
+error[E0425]: cannot find function `alloc` in this scope
+   --> example4.rs:107:17
+    |
+20  |     fn malloc(_: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |     ----------------------------------------------------------------- similarly named function `malloc` defined here
+...
+107 |         input = alloc(Layout::new::<f64>().repeat(samples * 4).unwrap().size()) as *mut f64;
+    |                 ^^^^^
+    |
+help: a function with a similar name exists
+    |
+107 |         input = malloc(Layout::new::<f64>().repeat(samples * 4).unwrap().size()) as *mut f64;
+    |                 ~~~~~~
+help: consider importing this function
+    |
+41  | use std::alloc::alloc;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `Layout`
+   --> example4.rs:107:23
+    |
+107 |         input = alloc(Layout::new::<f64>().repeat(samples * 4).unwrap().size()) as *mut f64;
+    |                       ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+41  | use core::alloc::Layout;
+    |
+41  | use std::alloc::Layout;
+    |
+
+error[E0425]: cannot find function `alloc` in this scope
+   --> example4.rs:108:17
+    |
+20  |     fn malloc(_: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |     ----------------------------------------------------------------- similarly named function `malloc` defined here
+...
+108 |         class = alloc(Layout::new::<f64>().repeat(samples * 3).unwrap().size()) as *mut f64;
+    |                 ^^^^^
+    |
+help: a function with a similar name exists
+    |
+108 |         class = malloc(Layout::new::<f64>().repeat(samples * 3).unwrap().size()) as *mut f64;
+    |                 ~~~~~~
+help: consider importing this function
+    |
+41  | use std::alloc::alloc;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `Layout`
+   --> example4.rs:108:23
+    |
+108 |         class = alloc(Layout::new::<f64>().repeat(samples * 3).unwrap().size()) as *mut f64;
+    |                       ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+41  | use core::alloc::Layout;
+    |
+41  | use std::alloc::Layout;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `BufReader`
+   --> example4.rs:112:26
+    |
+112 |         let mut reader = BufReader::new(&mut in_file);
+    |                          ^^^^^^^^^ not found in this scope
+    |
+help: consider importing this struct
+    |
+41  | use std::io::BufReader;
+    |
+
+error[E0277]: `*const i8` doesn't implement `std::fmt::Display`
+   --> example4.rs:104:61
+    |
+104 |         println!("Loading {} data points from {}", samples, iris_data);
+    |                                                             ^^^^^^^^^ `*const i8` cannot be formatted with the default formatter
+    |
+    = help: the trait `std::fmt::Display` is not implemented for `*const i8`
+    = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+    = help: the following other types implement trait `std::fmt::Display`:
+              f32
+              f64
+              i128
+              i16
+              i32
+              i64
+              i8
+              isize
+            and 6 others
+    = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `println` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> example4.rs:114:19
+    |
+114 |         while i < samples {
+    |                   ^^^^^^^ expected `usize`, found `i32`
+    |
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+114 |         while i < samples.try_into().unwrap() {
+    |                          ++++++++++++++++++++
+
+error[E0277]: can't compare `&str` with `*const i8`
+   --> example4.rs:136:27
+    |
+136 |             if class_name == class_names[0] {
+    |                           ^^ no implementation for `&str == *const i8`
+    |
+    = help: the trait `PartialEq<*const i8>` is not implemented for `&str`
+    = help: the following other types implement trait `PartialEq<Rhs>`:
+              <&'a str as PartialEq<OsString>>
+              <&'a str as PartialEq<String>>
+              <&'b str as PartialEq<Cow<'a, str>>>
+              <String as PartialEq<&'a str>>
+              <String as PartialEq<Cow<'a, str>>>
+              <String as PartialEq<str>>
+              <String as PartialEq>
+              <str as PartialEq<Cow<'a, str>>>
+            and 4 others
+
+error[E0277]: can't compare `&str` with `*const i8`
+   --> example4.rs:138:34
+    |
+138 |             } else if class_name == class_names[1] {
+    |                                  ^^ no implementation for `&str == *const i8`
+    |
+    = help: the trait `PartialEq<*const i8>` is not implemented for `&str`
+    = help: the following other types implement trait `PartialEq<Rhs>`:
+              <&'a str as PartialEq<OsString>>
+              <&'a str as PartialEq<String>>
+              <&'b str as PartialEq<Cow<'a, str>>>
+              <String as PartialEq<&'a str>>
+              <String as PartialEq<Cow<'a, str>>>
+              <String as PartialEq<str>>
+              <String as PartialEq>
+              <str as PartialEq<Cow<'a, str>>>
+            and 4 others
+
+error[E0277]: can't compare `&str` with `*const i8`
+   --> example4.rs:140:34
+    |
+140 |             } else if class_name == class_names[2] {
+    |                                  ^^ no implementation for `&str == *const i8`
+    |
+    = help: the trait `PartialEq<*const i8>` is not implemented for `&str`
+    = help: the following other types implement trait `PartialEq<Rhs>`:
+              <&'a str as PartialEq<OsString>>
+              <&'a str as PartialEq<String>>
+              <&'b str as PartialEq<Cow<'a, str>>>
+              <String as PartialEq<&'a str>>
+              <String as PartialEq<Cow<'a, str>>>
+              <String as PartialEq<str>>
+              <String as PartialEq>
+              <str as PartialEq<Cow<'a, str>>>
+            and 4 others
+
+error[E0308]: mismatched types
+   --> example4.rs:180:31
+    |
+180 |                     input.add(j * 4),
+    |                           --- ^^^^^ expected `usize`, found `i32`
+    |                           |
+    |                           arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+180 |                     input.add((j * 4).try_into().unwrap()),
+    |                               +     +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> example4.rs:181:31
+    |
+181 |                     class.add(j * 3),
+    |                           --- ^^^^^ expected `usize`, found `i32`
+    |                           |
+    |                           arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+181 |                     class.add((j * 3).try_into().unwrap()),
+    |                               +     +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> example4.rs:190:56
+    |
+190 |         let guess = unsafe { genann_run(ann, input.add(j * 4)) };
+    |                                                    --- ^^^^^ expected `usize`, found `i32`
+    |                                                    |
+    |                                                    arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+190 |         let guess = unsafe { genann_run(ann, input.add((j * 4).try_into().unwrap())) };
+    |                                                        +     +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> example4.rs:193:27
+    |
+193 |             if *class.add(j * 3 + 0) == 1.0 {
+    |                       --- ^^^^^^^^^ expected `usize`, found `i32`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+193 |             if *class.add((j * 3 + 0).try_into().unwrap()) == 1.0 {
+    |                           +         +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> example4.rs:197:34
+    |
+197 |             } else if *class.add(j * 3 + 1) == 1.0 {
+    |                              --- ^^^^^^^^^ expected `usize`, found `i32`
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+197 |             } else if *class.add((j * 3 + 1).try_into().unwrap()) == 1.0 {
+    |                                  +         +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> example4.rs:201:34
+    |
+201 |             } else if *class.add(j * 3 + 2) == 1.0 {
+    |                              --- ^^^^^^^^^ expected `usize`, found `i32`
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:985:25
+    |
+985 |     pub const unsafe fn add(self, count: usize) -> Self
+    |                         ^^^
+help: you can convert an `i32` to a `usize` and panic if the converted value doesn't fit
+    |
+201 |             } else if *class.add((j * 3 + 2).try_into().unwrap()) == 1.0 {
+    |                                  +         +++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 19 previous errors
+

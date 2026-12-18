@@ -1,0 +1,30 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: unexpected closing delimiter: `}`
+    --> src/split.rs:1366:1
+     |
+1363 |             _ => {}
+     |                  -- block is empty, you might have not meant to close it
+...
+1366 | }
+     | ^ unexpected closing delimiter
+
+error: mismatched closing delimiter: `]`
+    --> src/split.rs:1331:33
+     |
+1331 | ...                   (*::core::mem::transmute::<
+     |                       ^ unclosed delimiter
+...
+1334 | ...                   ]>(b"void next_file_name(void)\0"))
+     |                       ^ mismatched closing delimiter
+
+error: mismatched closing delimiter: `)`
+    --> src/split.rs:1326:32
+     |
+1326 |                         } else {
+     |                                ^ unclosed delimiter
+...
+1336 |                             );
+     |                             ^ mismatched closing delimiter
+
+error: could not compile `rust` due to 3 previous errors
+

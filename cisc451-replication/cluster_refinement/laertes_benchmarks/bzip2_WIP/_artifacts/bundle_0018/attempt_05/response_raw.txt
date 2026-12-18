@@ -1,0 +1,76 @@
+```rust
+<FUNC 1>
+pub fn BZ2_bzReadClose(mut bzerror: Option<&mut i32>, mut b: *mut bzFile) {
+    if let Some(err) = bzerror.as_mut() {
+        *err = 0;
+    }
+
+    if b.is_null() {
+        if let Some(err) = bzerror.as_mut() {
+            *err = 0;
+        }
+        return;
+    }
+
+    unsafe {
+        if (*b).writing != 0 {
+            if let Some(err) = bzerror.as_mut() {
+                *err = -1;
+            }
+            (*b).lastErr = -1;
+            return;
+        }
+
+        if (*b).initialisedOk != 0 {
+            BZ2_bzDecompressEnd(&mut (*b).strm);
+        }
+        free(b as *mut std::os::raw::c_void);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn BZ2_bzclose(mut b: *mut bzFile) {
+    if b.is_null() {
+        return;
+    }
+
+    unsafe {
+        let fp: *mut FILE = (*b).handle;
+        if (*b).writing != 0 {
+            let mut bzerr: i32 = 0;
+            BZ2_bzWriteClose(
+                &mut bzerr,
+                b as *mut std::os::raw::c_void,
+                0,
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+            );
+            if bzerr != 0 {
+                BZ2_bzWriteClose(
+                    std::ptr::null_mut(),
+                    b as *mut std::os::raw::c_void,
+                    1,
+                    std::ptr::null_mut(),
+                    std::ptr::null_mut(),
+                );
+            }
+        } else {
+            let mut bzerr: i32 = 0;
+            BZ2_bzReadClose(Some(&mut bzerr), b);
+        }
+
+        if fp != __stdinp && fp != __stdoutp {
+            fclose(fp);
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn BZ2_bzflush(mut b: *mut std::os::raw::c_void) -> i32 {
+    /* do nothing now... */
+    0
+}
+</FUNC 3>
+```

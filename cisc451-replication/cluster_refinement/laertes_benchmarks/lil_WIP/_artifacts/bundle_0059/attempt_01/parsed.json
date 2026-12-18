@@ -1,0 +1,17 @@
+{
+  "bundle": 59,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:05:00.332757",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3585:1: 3597:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_downeval(mut lil: lil_t, mut argc: usize,\n                                  mut argv: *mut lil_value_t) -> lil_value_t {\n    let mut r: lil_value_t = std::ptr::null_mut();\n    let mut upenv: lil_env_t = lil.env;\n    let mut downenv: lil_env_t = lil.downenv;\n    if downenv.is_null() { return fnc_eval(lil, argc, argv) }\n    lil.downenv = std::ptr::null_mut();\n    lil.env = downenv;\n    r = fnc_eval(lil, argc, argv);\n    lil.downenv = downenv;\n    lil.env = upenv;\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

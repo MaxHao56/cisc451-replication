@@ -1,0 +1,21 @@
+{
+  "bundle": 65,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:52:16.150343",
+  "imports_block": "",
+  "spans": [
+    "src/stdbit.rs:46:1: 53:2 (#0)",
+    "src/stdbit.rs:35:1: 42:2 (#0)",
+    "src/stdbit.rs:57:1: 64:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn __gl_stdbit_ctzl(n: libc::c_ulong) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * std::mem::size_of::<libc::c_ulong>()) as libc::c_int\n    }\n}",
+    "pub fn __gl_stdbit_ctz(n: libc::c_uint) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * std::mem::size_of::<libc::c_uint>()) as libc::c_int\n    }\n}",
+    "pub fn __gl_stdbit_ctzll(n: libc::c_ulonglong) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * std::mem::size_of::<libc::c_ulonglong>()) as libc::c_int\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

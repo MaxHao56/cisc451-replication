@@ -1,0 +1,130 @@
+```rust
+<FUNC 1>
+static mut file_name: *const libc::c_char = std::ptr::null();
+
+pub fn close_stdout_set_file_name(file: *const libc::c_char) {
+    unsafe {
+        file_name = file;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+extern "C" {
+    fn close_stream(stream: *mut FILE) -> libc::c_int;
+    fn gettext(msgid: *const libc::c_char) -> *const libc::c_char;
+    fn error(status: libc::c_int, errnum: libc::c_int, message: *const libc::c_char, ...) -> ();
+    fn quotearg_colon(arg: *const libc::c_char) -> *mut libc::c_char;
+    fn _exit(status: libc::c_int) -> !;
+    fn __errno_location() -> *mut libc::c_int;
+
+    static mut ignore_EPIPE: bool;
+    static mut stdout: *mut FILE;
+    static mut stderr: *mut FILE;
+    static mut exit_failure: libc::c_int;
+    static SANITIZE_ADDRESS: libc::c_int;
+}
+
+
+pub fn close_stdout() {
+    unsafe {
+        if close_stream(stdout) != 0
+            && !(ignore_EPIPE
+                && *__errno_location() == 32)
+        {
+            let write_error: *const libc::c_char = gettext(
+                b"write error\0" as *const u8 as *const libc::c_char,
+            );
+            if !file_name.is_null() {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+            } else {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    write_error,
+                );
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    write_error,
+                );
+            }
+            _exit(exit_failure);
+        }
+        if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {
+            _exit(exit_failure);
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+extern "C" {
+    fn fputs(s: *const libc::c_char, stream: *mut FILE) -> libc::c_int;
+    fn abort() -> !;
+    fn strrchr(s: *const libc::c_char, c: libc::c_int) -> *mut libc::c_char;
+    fn strncmp(s1: *const libc::c_char, s2: *const libc::c_char, n: libc::c_ulong) -> libc::c_int;
+
+    static mut program_name: *const libc::c_char;
+    static mut program_invocation_name: *mut libc::c_char;
+    static mut program_invocation_short_name: *mut libc::c_char;
+    static mut stderr: *mut FILE;
+}
+
+pub fn set_program_name(argv0: *const libc::c_char) {
+    unsafe {
+        let mut slash: *const libc::c_char = std::ptr::null();
+        let mut base: *const libc::c_char = std::ptr::null();
+        if argv0.is_null() {
+            fputs(
+                b"A NULL argv[0] was passed through an exec system call.\n\0" as *const u8
+                    as *const libc::c_char,
+                stderr,
+            );
+            abort();
+        }
+        slash = strrchr(argv0, '/' as i32);
+        base = if !slash.is_null() {
+            slash.offset(1)
+        } else {
+            argv0
+        };
+        if base.offset_from(argv0) as libc::c_long >= 7
+            && strncmp(
+                base.offset(-7),
+                b"/.libs/\0" as *const u8 as *const libc::c_char,
+                7,
+            ) == 0
+        {
+            argv0 = base;
+            if strncmp(
+                base,
+                b"lt-\0" as *const u8 as *const libc::c_char,
+                3,
+            ) == 0
+            {
+                argv0 = base.offset(3);
+                program_invocation_short_name = argv0 as *mut libc::c_char;
+            }
+        }
+        program_name = argv0;
+        program_invocation_name = argv0 as *mut libc::c_char;
+    }
+}
+</FUNC 3>
+```

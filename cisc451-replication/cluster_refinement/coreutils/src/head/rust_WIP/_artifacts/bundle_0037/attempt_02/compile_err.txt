@@ -1,0 +1,45 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+   --> src/localcharset.rs:398:28
+    |
+398 |     let codeset = unsafe { CStr::from_ptr(codeset_ptr).to_str().unwrap_or("") };
+    |                            ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+  --> src/setlocale_null_unlocked.rs:16:74
+   |
+16 | pub fn setlocale_null_unlocked(category: libc::c_int) -> Option<&'static CStr> {
+   |                                                                          ^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::ffi::CStr;
+   |
+1  | use std::ffi::CStr;
+   |
+
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+  --> src/setlocale_null_unlocked.rs:21:23
+   |
+21 |         unsafe { Some(CStr::from_ptr(result)) }
+   |                       ^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::ffi::CStr;
+   |
+1  | use std::ffi::CStr;
+   |
+
+Some errors have detailed explanations: E0412, E0433.
+For more information about an error, try `rustc --explain E0412`.
+error: could not compile `rust` due to 3 previous errors
+

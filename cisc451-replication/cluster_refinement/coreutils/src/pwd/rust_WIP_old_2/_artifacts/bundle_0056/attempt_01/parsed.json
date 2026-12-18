@@ -1,0 +1,19 @@
+{
+  "bundle": 56,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:06:42.675556",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:241:1: 259:2 (#0)",
+    "src/xmalloc.rs:56:1: 76:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn quoting_options_from_style(\n    mut style: quoting_style,\n) -> quoting_options {\n    let mut o: quoting_options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: std::ptr::null(),\n        right_quote: std::ptr::null(),\n    };\n\n    if style as u32 == custom_quoting_style as i32 as u32 {\n        abort();\n    }\n\n    o.style = style;\n    o\n}",
+    "unsafe extern \"C\" fn ireallocarray(\n    mut p: *mut libc::c_void,\n    mut n: idx_t,\n    mut s: idx_t,\n) -> *mut libc::c_void {\n    if n as libc::c_ulong <= 18446744073709551615 && s as libc::c_ulong <= 18446744073709551615 {\n        let mut nx: size_t = n as size_t;\n        let mut sx: size_t = s as size_t;\n        if n == 0 || s == 0 {\n            sx = 1;\n            nx = sx;\n        }\n        p = reallocarray(p, nx, sx);\n        p\n    } else {\n        _gl_alloc_nomem()\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

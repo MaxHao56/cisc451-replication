@@ -1,0 +1,21 @@
+{
+  "bundle": 52,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:31:18.007640",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null.rs:12:1: 18:2 (#0)",
+    "src/setlocale_null.rs:20:1: 24:2 (#0)",
+    "src/freopen_safer.rs:55:1: 68:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn setlocale_null_r(category: i32, buf: *mut i8, bufsize: usize) -> i32 {\n    unsafe { setlocale_null_r_unlocked(category, buf, bufsize.try_into().unwrap()) }\n}",
+    "fn setlocale_null(category: i32) -> *const i8 {\n    unsafe { setlocale_null_unlocked(category) }\n}",
+    "fn protect_fd(fd: i32) -> bool {\n    unsafe {\n        let value = open(\n            b\"/dev/null\\0\" as *const u8 as *const i8,\n            0,\n        );\n        if value != fd {\n            if 0 <= value {\n                close(value);\n                *__errno_location() = 9;\n            }\n            return false;\n        }\n        true\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

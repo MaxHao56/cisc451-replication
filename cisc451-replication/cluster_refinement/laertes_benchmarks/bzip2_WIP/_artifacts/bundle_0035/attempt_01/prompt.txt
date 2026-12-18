@@ -1,0 +1,58 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn mallocFail(mut n: Int32) {
+    fprintf(__stderrp,
+            b"%s: malloc failed on request for %d bytes.\n\x00" as *const u8
+                as *const std::os::raw::c_char, progName.as_mut_ptr(), n);
+    fprintf(__stderrp,
+            b"%s: warning: output file(s) may be incomplete.\n\x00" as
+                *const u8 as *const std::os::raw::c_char, progName.as_mut_ptr());
+    exit(1 as std::os::raw::c_int);
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn bsOpenReadStream(mut stream: *mut FILE)
+ -> *mut BitStream {
+    let mut bs: *mut BitStream =
+        malloc(::std::mem::size_of::<BitStream>() as std::os::raw::c_ulong) as
+            *mut BitStream;
+    if bs.is_null() {
+        mallocFail(::std::mem::size_of::<BitStream>() as std::os::raw::c_ulong as
+                       Int32);
+    }
+    (*bs).handle = stream;
+    (*bs).buffer = 0 as std::os::raw::c_int;
+    (*bs).buffLive = 0 as std::os::raw::c_int;
+    (*bs).mode = 'r' as i32 as Char;
+    return bs;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn bsOpenWriteStream(mut stream: *mut FILE)
+ -> *mut BitStream {
+    let mut bs: *mut BitStream =
+        malloc(::std::mem::size_of::<BitStream>() as std::os::raw::c_ulong) as
+            *mut BitStream;
+    if bs.is_null() {
+        mallocFail(::std::mem::size_of::<BitStream>() as std::os::raw::c_ulong as
+                       Int32);
+    }
+    (*bs).handle = stream;
+    (*bs).buffer = 0 as std::os::raw::c_int;
+    (*bs).buffLive = 0 as std::os::raw::c_int;
+    (*bs).mode = 'w' as i32 as Char;
+    return bs;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

@@ -1,0 +1,19 @@
+{
+  "bundle": 14,
+  "attempt": 2,
+  "timestamp": "2026-01-12T16:55:49.152486",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:166:1: 175:2 (#0)",
+    "src/c_ctype.rs:89:1: 97:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn get_quoting_style(\n    mut o: *const quoting_options,\n) -> quoting_style {\n    let options: &quoting_options = if o.is_null() {\n        &default_quoting_options\n    } else {\n        &*o\n    };\n    options.style\n}",
+    "pub unsafe extern \"C\" fn c_islower(mut c: libc::c_int) -> bool {\n    (97..=122).contains(&c)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

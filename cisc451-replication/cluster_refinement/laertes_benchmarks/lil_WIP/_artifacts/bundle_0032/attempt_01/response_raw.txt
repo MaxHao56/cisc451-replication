@@ -1,0 +1,84 @@
+<FUNC 1>
+fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {
+    hm_get(&mut lil.cmdmap, name) as lil_func_t
+}
+</FUNC 1>
+
+<FUNC 2>
+fn del_func(lil: &mut lil_t, cmd: lil_func_t) {
+    let mut i: usize = 0;
+    let mut index: usize = lil.cmds;
+    i = 0;
+    while i < lil.cmds {
+        if unsafe { *lil.cmd.offset(i as isize) } == cmd {
+            index = i;
+            break;
+        } else {
+            i = i.wrapping_add(1);
+        }
+    }
+    if index == lil.cmds {
+        return;
+    }
+    unsafe {
+        hm_put(&mut lil.cmdmap, (*cmd).name, 0 as *mut std::os::raw::c_void);
+        if !(*cmd).argnames.is_null() {
+            lil_free_list((*cmd).argnames);
+        }
+        lil_free_value((*cmd).code);
+        free((*cmd).name as *mut std::os::raw::c_void);
+        free(cmd as *mut std::os::raw::c_void);
+    }
+    lil.cmds = lil.cmds.wrapping_sub(1);
+    i = index;
+    while i < lil.cmds {
+        unsafe {
+            *lil.cmd.offset(i as isize) = *lil.cmd.offset(i.wrapping_add(1) as isize);
+        }
+        i = i.wrapping_add(1);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_rename(lil: &mut lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    let mut r: lil_value_t = 0 as *mut _lil_value_t;
+    let mut func: lil_func_t = 0 as *mut _lil_func_t;
+    let mut oldname: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+    let mut newname: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+    if argc < 2 {
+        return 0 as lil_value_t;
+    }
+    unsafe {
+        oldname = lil_to_string(*argv.offset(0));
+        newname = lil_to_string(*argv.offset(1));
+    }
+    func = find_cmd(lil, oldname);
+    if func.is_null() {
+        unsafe {
+            let mut msg: *mut std::os::raw::c_char =
+                malloc((24 as usize).wrapping_add(strlen(oldname))) as *mut std::os::raw::c_char;
+            sprintf(
+                msg,
+                b"unknown function \'%s\'\x00" as *const u8 as *const std::os::raw::c_char,
+                oldname,
+            );
+            lil_set_error_at(lil, lil.head, msg);
+            free(msg as *mut std::os::raw::c_void);
+        }
+        return 0 as lil_value_t;
+    }
+    unsafe {
+        r = lil_alloc_string((*func).name);
+        if *newname.offset(0) != 0 {
+            hm_put(&mut lil.cmdmap, oldname, 0 as *mut std::os::raw::c_void);
+            hm_put(&mut lil.cmdmap, newname, func as *mut std::os::raw::c_void);
+            free((*func).name as *mut std::os::raw::c_void);
+            (*func).name = strclone(newname);
+        } else {
+            del_func(lil, func);
+        }
+    }
+    return r;
+}
+</FUNC 3>

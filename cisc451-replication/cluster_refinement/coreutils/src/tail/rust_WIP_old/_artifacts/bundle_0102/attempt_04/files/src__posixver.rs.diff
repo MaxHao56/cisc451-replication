@@ -1,0 +1,32 @@
+--- src/posixver.rs.old
++++ src/posixver.rs
+@@ -9,22 +9,14 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn posix2_version() -> libc::c_int {
+-    let mut v: libc::c_long = 200809 as libc::c_long;
+-    let mut s: *const libc::c_char = getenv(
+-        b"_POSIX2_VERSION\0" as *const u8 as *const libc::c_char,
+-    );
+-    if !s.is_null() && *s as libc::c_int != 0 {
+-        let mut e: *mut libc::c_char = 0 as *mut libc::c_char;
+-        let mut i: libc::c_long = strtol(s, &mut e, 10 as libc::c_int);
+-        if *e == 0 {
++    let mut v: libc::c_long = 200809;
++    let s = getenv(b"_POSIX2_VERSION\0" as *const u8 as *const libc::c_char);
++    if !s.is_null() && *s != 0 {
++        let mut endptr: *mut libc::c_char = std::ptr::null_mut();
++        let i = strtol(s, &mut endptr, 10);
++        if !endptr.is_null() && *endptr == 0 {
+             v = i;
+         }
+     }
+-    return (if v < (-(2147483647 as libc::c_int) - 1 as libc::c_int) as libc::c_long {
+-        (-(2147483647 as libc::c_int) - 1 as libc::c_int) as libc::c_long
+-    } else if v < 2147483647 as libc::c_int as libc::c_long {
+-        v
+-    } else {
+-        2147483647 as libc::c_int as libc::c_long
+-    }) as libc::c_int;
++    v.clamp(libc::c_int::MIN as libc::c_long, libc::c_int::MAX as libc::c_long) as libc::c_int
+ }

@@ -1,0 +1,19 @@
+{
+  "bundle": 69,
+  "attempt": 4,
+  "timestamp": "2026-03-06T06:47:06.344755",
+  "imports_block": "",
+  "spans": [
+    "indicators/trix.rs:37:1: 105:2 (#0)",
+    "indicators/mass.rs:39:1: 47:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_trix(\n    size: i32,\n    inputs: &[*const f64],\n    options: &[f64],\n    outputs: &[*mut f64],\n) -> i32 {\n    let input = inputs[0];\n    let period = options[0] as i32;\n    let mut output = outputs[0];\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= unsafe { ti_trix_start(options.as_ptr()) } {\n        return 0;\n    }\n\n    let start = period * 3 - 2;\n    assert_eq!(start, unsafe { ti_trix_start(options.as_ptr()) });\n\n    let per = 2.0 / (period as f64 + 1.0);\n    let mut ema1 = unsafe { *input.offset(0) };\n    let mut ema2 = 0.0;\n    let mut ema3 = 0.0;\n\n    for i in 1..start {\n        let input_val = unsafe { *input.offset(i as isize) };\n        ema1 = (input_val - ema1) * per + ema1;\n        if i == period - 1 {\n            ema2 = ema1;\n        } else if i > period - 1 {\n            ema2 = (ema1 - ema2) * per + ema2;\n            if i == period * 2 - 2 {\n                ema3 = ema2;\n            } else if i > period * 2 - 2 {\n                ema3 = (ema2 - ema3) * per + ema3;\n            }\n        }\n    }\n\n    for i in start..size {\n        let input_val = unsafe { *input.offset(i as isize) };\n        ema1 = (input_val - ema1) * per + ema1;\n        ema2 = (ema1 - ema2) * per + ema2;\n        let last = ema3;\n        ema3 = (ema2 - ema3) * per + ema3;\n        unsafe {\n            *output = (ema3 - last) / ema3 * 100.0;\n            output = output.offset(1);\n        }\n    }\n\n    let output_diff = unsafe { output.offset_from(outputs[0]) };\n    assert_eq!(output_diff, (size - unsafe { ti_trix_start(options.as_ptr()) }) as isize);\n\n    0\n}",
+    "pub fn ti_mass_start(options: &[f64]) -> i32 {\n    let sum_p = options[0] as i32 - 1;\n    /* The ema uses a hard-coded period of 9.\n     * (9-1)*2 = 16 */\n    16 + sum_p\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

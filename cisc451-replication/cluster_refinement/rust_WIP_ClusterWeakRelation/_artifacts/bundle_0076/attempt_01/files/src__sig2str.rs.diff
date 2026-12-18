@@ -1,0 +1,10 @@
+--- src/sig2str.rs.old
++++ src/sig2str.rs
+@@ -402,7 +402,6 @@
+                 return numname_table[i as usize].num;
+             }
+             i = i.wrapping_add(1);
+-            i;
+         }
+         let mut endp_0: *mut libc::c_char = 0 as *mut libc::c_char;
+         let mut rtmin: libc::c_int = __libc_current_sigrtmin();

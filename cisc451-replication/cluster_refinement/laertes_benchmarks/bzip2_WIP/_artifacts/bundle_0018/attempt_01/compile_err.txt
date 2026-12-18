@@ -1,0 +1,187 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: arguments to this function are incorrect
+    --> bzip2.rs:779:21
+     |
+779  |                     BZ2_bzReadClose(&mut bzerr, bzf);
+     |                     ^^^^^^^^^^^^^^^ ----------  --- expected struct `bzFile`, found enum `c_void`
+     |                                     |
+     |                                     expected enum `Option`, found `&mut i32`
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+     = note: expected raw pointer `*mut bzFile`
+                found raw pointer `*mut c_void`
+note: function defined here
+    --> bzlib.rs:1972:8
+     |
+1972 | pub fn BZ2_bzReadClose(mut bzerror: Option<&mut i32>, mut b: *mut bzFile) {
+     |        ^^^^^^^^^^^^^^^ -----------------------------  ------------------
+help: try wrapping the expression in `Some`
+     |
+779  |                     BZ2_bzReadClose(Some(&mut bzerr), bzf);
+     |                                     +++++          +
+
+error[E0308]: arguments to this function are incorrect
+    --> bzip2.rs:840:37
+     |
+840  | ...                   BZ2_bzReadClose(&mut bzerr_dummy, bzf);
+     |                       ^^^^^^^^^^^^^^^ ----------------  --- expected struct `bzFile`, found enum `c_void`
+     |                                       |
+     |                                       expected enum `Option`, found `&mut i32`
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+     = note: expected raw pointer `*mut bzFile`
+                found raw pointer `*mut c_void`
+note: function defined here
+    --> bzlib.rs:1972:8
+     |
+1972 | pub fn BZ2_bzReadClose(mut bzerror: Option<&mut i32>, mut b: *mut bzFile) {
+     |        ^^^^^^^^^^^^^^^ -----------------------------  ------------------
+help: try wrapping the expression in `Some`
+     |
+840  |                                     BZ2_bzReadClose(Some(&mut bzerr_dummy), bzf);
+     |                                                     +++++                +
+
+error[E0308]: arguments to this function are incorrect
+    --> bzip2.rs:1312:17
+     |
+1312 |                 BZ2_bzReadClose(&mut bzerr, bzf);
+     |                 ^^^^^^^^^^^^^^^ ----------  --- expected struct `bzFile`, found enum `c_void`
+     |                                 |
+     |                                 expected enum `Option`, found `&mut i32`
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+     = note: expected raw pointer `*mut bzFile`
+                found raw pointer `*mut c_void`
+note: function defined here
+    --> bzlib.rs:1972:8
+     |
+1972 | pub fn BZ2_bzReadClose(mut bzerror: Option<&mut i32>, mut b: *mut bzFile) {
+     |        ^^^^^^^^^^^^^^^ -----------------------------  ------------------
+help: try wrapping the expression in `Some`
+     |
+1312 |                 BZ2_bzReadClose(Some(&mut bzerr), bzf);
+     |                                 +++++          +
+
+error[E0308]: arguments to this function are incorrect
+    --> bzip2.rs:1338:17
+     |
+1338 |                 BZ2_bzReadClose(&mut bzerr_dummy, bzf);
+     |                 ^^^^^^^^^^^^^^^ ----------------  --- expected struct `bzFile`, found enum `c_void`
+     |                                 |
+     |                                 expected enum `Option`, found `&mut i32`
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+     = note: expected raw pointer `*mut bzFile`
+                found raw pointer `*mut c_void`
+note: function defined here
+    --> bzlib.rs:1972:8
+     |
+1972 | pub fn BZ2_bzReadClose(mut bzerror: Option<&mut i32>, mut b: *mut bzFile) {
+     |        ^^^^^^^^^^^^^^^ -----------------------------  ------------------
+help: try wrapping the expression in `Some`
+     |
+1338 |                 BZ2_bzReadClose(Some(&mut bzerr_dummy), bzf);
+     |                                 +++++                +
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1974:16
+     |
+1974 |         *err = 0;
+     |         ----   ^ expected `&mut i32`, found integer
+     |         |
+     |         expected due to the type of this binding
+     |
+help: consider dereferencing here to assign to the mutably borrowed value
+     |
+1974 |         **err = 0;
+     |         +
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1979:20
+     |
+1979 |             *err = 0;
+     |             ----   ^ expected `&mut i32`, found integer
+     |             |
+     |             expected due to the type of this binding
+     |
+help: consider dereferencing here to assign to the mutably borrowed value
+     |
+1979 |             **err = 0;
+     |             +
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1987:24
+     |
+1987 |                 *err = -1;
+     |                 ----   ^^ expected `&mut i32`, found integer
+     |                 |
+     |                 expected due to the type of this binding
+     |
+help: consider dereferencing here to assign to the mutably borrowed value
+     |
+1987 |                 **err = -1;
+     |                 +
+
+error[E0308]: arguments to this function are incorrect
+    --> bzlib.rs:2377:13
+     |
+2377 |             BZ2_bzWriteClose(
+     |             ^^^^^^^^^^^^^^^^
+2378 |                 Some(&mut bzerr),
+     |                 ---------------- expected *-ptr, found enum `Option`
+2379 |                 b,
+     |                 - expected enum `c_void`, found struct `bzFile`
+     |
+     = note: expected raw pointer `*mut i32`
+                       found enum `Option<&mut i32>`
+     = note: expected raw pointer `*mut c_void`
+                found raw pointer `*mut bzFile`
+note: function defined here
+    --> bzlib.rs:1802:26
+     |
+1802 | pub unsafe extern "C" fn BZ2_bzWriteClose(mut bzerror: *mut std::os::raw::c_int,
+     |                          ^^^^^^^^^^^^^^^^ -------------------------------------
+1803 |                                           mut b: *mut std::os::raw::c_void,
+     |                                           --------------------------------
+1804 |                                           mut abandon: std::os::raw::c_int,
+     |                                           --------------------------------
+1805 |                                           mut nbytes_in: *mut std::os::raw::c_uint,
+     |                                           ----------------------------------------
+1806 |                                           mut nbytes_out: *mut std::os::raw::c_uint) {
+     |                                           -----------------------------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> bzlib.rs:2385:17
+     |
+2385 |                 BZ2_bzWriteClose(
+     |                 ^^^^^^^^^^^^^^^^
+2386 |                     None,
+     |                     ---- expected *-ptr, found enum `Option`
+2387 |                     b,
+     |                     - expected enum `c_void`, found struct `bzFile`
+     |
+     = note: expected raw pointer `*mut i32`
+                       found enum `Option<_>`
+     = note: expected raw pointer `*mut c_void`
+                found raw pointer `*mut bzFile`
+note: function defined here
+    --> bzlib.rs:1802:26
+     |
+1802 | pub unsafe extern "C" fn BZ2_bzWriteClose(mut bzerror: *mut std::os::raw::c_int,
+     |                          ^^^^^^^^^^^^^^^^ -------------------------------------
+1803 |                                           mut b: *mut std::os::raw::c_void,
+     |                                           --------------------------------
+1804 |                                           mut abandon: std::os::raw::c_int,
+     |                                           --------------------------------
+1805 |                                           mut nbytes_in: *mut std::os::raw::c_uint,
+     |                                           ----------------------------------------
+1806 |                                           mut nbytes_out: *mut std::os::raw::c_uint) {
+     |                                           -----------------------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

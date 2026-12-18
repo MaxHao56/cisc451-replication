@@ -1,0 +1,72 @@
+<FUNC 1>
+fn quotearg_alloc_mem(
+    arg: *const libc::c_char,
+    argsize: usize,
+    size: *mut usize,
+    o: Option<&quoting_options>,
+) -> *mut libc::c_char {
+    let p: &quoting_options = o.unwrap_or(&default_quoting_options);
+    let e: libc::c_int = *__errno_location();
+    let flags: libc::c_int = p.flags
+        | (if !size.is_null() {
+            0
+        } else {
+            QA_ELIDE_NULL_BYTES
+        });
+    let bufsize: usize = (quotearg_buffer_restyled(
+        std::ptr::null_mut(),
+        0,
+        arg,
+        argsize,
+        p.style,
+        flags,
+        p.quote_these_too.as_ptr(),
+        p.left_quote,
+        p.right_quote,
+    ))
+        .wrapping_add(1);
+    let buf: *mut libc::c_char = xcharalloc(bufsize);
+    quotearg_buffer_restyled(
+        buf,
+        bufsize,
+        arg,
+        argsize,
+        p.style,
+        flags,
+        p.quote_these_too.as_ptr(),
+        p.left_quote,
+        p.right_quote,
+    );
+    *__errno_location() = e;
+    if !size.is_null() {
+        unsafe { *size = bufsize.wrapping_sub(1) };
+    }
+    buf
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_alloc(
+    arg: *const libc::c_char,
+    argsize: usize,
+    o: Option<&quoting_options>,
+) -> *mut libc::c_char {
+    quotearg_alloc_mem(arg, argsize, std::ptr::null_mut(), o)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn set_custom_quoting(
+    o: Option<&mut quoting_options>,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+) {
+    let o = o.unwrap_or(&mut default_quoting_options);
+    o.style = custom_quoting_style;
+    if left_quote.is_null() || right_quote.is_null() {
+        abort();
+    }
+    o.left_quote = left_quote;
+    o.right_quote = right_quote;
+}
+</FUNC 3>

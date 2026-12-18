@@ -1,0 +1,98 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_callback` is private
+    --> main.rs:75:21
+     |
+75   | pub use crate::lil::lil_callback;
+     |                     ^^^^^^^^^^^^ private function
+     |
+note: the function `lil_callback` is defined here
+    --> lil.rs:1528:1
+     |
+1528 | fn lil_callback(lil: *mut lil_t, cb: i32, proc_0: lil_callback_proc_t) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0609]: no field `callback` on type `*mut _lil_t`
+    --> lil.rs:1533:16
+     |
+1533 |         (*lil).callback[cb as usize] = proc_0;
+     |         -------^^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).callback`
+
+error[E0308]: mismatched types
+    --> lil.rs:4308:23
+     |
+4308 |             if min >= strlen(hay) {
+     |                       ^^^^^^^^^^^ expected `usize`, found `u64`
+     |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+4308 |             if min >= strlen(hay).try_into().unwrap() {
+     |                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:4332:56
+     |
+4332 |             total += strlen(lil_to_string(*argv.offset(i)));
+     |                                                 ------ ^ expected `isize`, found `usize`
+     |                                                 |
+     |                                                 arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:465:25
+     |
+465  |     pub const unsafe fn offset(self, count: isize) -> *mut T
+     |                         ^^^^^^
+help: you can convert a `usize` to an `isize` and panic if the converted value doesn't fit
+     |
+4332 |             total += strlen(lil_to_string(*argv.offset(i.try_into().unwrap())));
+     |                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:4332:22
+     |
+4332 |             total += strlen(lil_to_string(*argv.offset(i)));
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+
+error[E0277]: cannot add-assign `u64` to `usize`
+    --> lil.rs:4332:19
+     |
+4332 |             total += strlen(lil_to_string(*argv.offset(i)));
+     |                   ^^ no implementation for `usize += u64`
+     |
+     = help: the trait `AddAssign<u64>` is not implemented for `usize`
+     = help: the following other types implement trait `AddAssign<Rhs>`:
+               <f32 as AddAssign<&f32>>
+               <f32 as AddAssign>
+               <f64 as AddAssign<&f64>>
+               <f64 as AddAssign>
+               <i128 as AddAssign<&i128>>
+               <i128 as AddAssign>
+               <i16 as AddAssign<&i16>>
+               <i16 as AddAssign>
+             and 20 others
+
+error[E0605]: non-primitive cast: `fn(*mut *mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_strpos}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4909:23
+     |
+4909 |                    Some(fnc_strpos as
+     |  _______________________^
+4910 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4911 | |                                                _: *mut lil_value_t)
+4912 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut *mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_length}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4914:23
+     |
+4914 |                    Some(fnc_length as
+     |  _______________________^
+4915 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4916 | |                                                _: *mut lil_value_t)
+4917 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0277, E0308, E0603, E0605, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 8 previous errors
+

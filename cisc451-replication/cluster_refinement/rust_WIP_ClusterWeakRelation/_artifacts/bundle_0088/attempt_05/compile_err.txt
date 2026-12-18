@@ -1,0 +1,16 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+    --> src/split.rs:3822:50
+     |
+3822 |                 if line_no == k && unbuffered != 0 {
+     |                                                  ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/split.rs:3850:34
+     |
+3850 |                 if unbuffered != 0 {
+     |                                  ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

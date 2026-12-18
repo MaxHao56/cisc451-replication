@@ -1,0 +1,17 @@
+{
+  "bundle": 139,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:04:40.663016",
+  "imports_block": "",
+  "spans": [
+    "src/iopoll.rs:293:1: 340:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn fwrite_wait(\n    mut buf: *const libc::c_char,\n    mut size: ssize_t,\n    mut f: *mut FILE,\n) -> bool {\n    loop {\n        let written: size_t = fwrite_unlocked(\n            buf as *const libc::c_void,\n            1 as libc::c_int as size_t,\n            size as size_t,\n            f,\n        );\n        size = (size as libc::c_ulong).wrapping_sub(written) as ssize_t as ssize_t;\n        if size < 0 {\n            panic!(\"size >= 0\");\n        }\n        if size <= 0 {\n            return true;\n        }\n        if !fwait_for_nonblocking_write(f) {\n            return false;\n        }\n        buf = buf.offset(written as isize);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

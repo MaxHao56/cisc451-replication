@@ -1,0 +1,13 @@
+<FUNC 1>
+fn mbszero(ps: &mut mbstate_t) {
+    unsafe {
+        (ps as *mut mbstate_t as *mut u8).write_bytes(0, ::core::mem::size_of::<mbstate_t>());
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn c32isprint(wc: wint_t) -> libc::c_int {
+    iswprint(wc)
+}
+</FUNC 2>

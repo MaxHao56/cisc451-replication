@@ -1,0 +1,17 @@
+{
+  "bundle": 88,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:30:59.981810",
+  "imports_block": "",
+  "spans": [
+    "src/xstrtoumax.rs:436:1: 454:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn bkm_scale_by_power(\n    mut x: *mut uintmax_t,\n    mut base: libc::c_int,\n    mut power: libc::c_int,\n) -> strtol_error {\n    let mut err: strtol_error = LONGINT_OK;\n    for _ in 0..power {\n        err = unsafe {\n            core::mem::transmute::<libc::c_uint, strtol_error>(\n                err as libc::c_uint | bkm_scale(x, base) as libc::c_uint,\n            )\n        };\n    }\n    err\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

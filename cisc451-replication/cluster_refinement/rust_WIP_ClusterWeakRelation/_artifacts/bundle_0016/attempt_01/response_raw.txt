@@ -1,0 +1,175 @@
+<FUNC 1>
+#[no_mangle]
+pub unsafe extern "C" fn xstrtoimax(
+    s: *const libc::c_char,
+    ptr: *mut *mut libc::c_char,
+    strtol_base: libc::c_int,
+    val: *mut intmax_t,
+    valid_suffixes: *const libc::c_char,
+) -> strtol_error {
+    let mut t_ptr: *mut libc::c_char = std::ptr::null_mut();
+    let mut p: *mut *mut libc::c_char = std::ptr::null_mut();
+    let mut tmp: intmax_t = 0;
+    let mut err: strtol_error = strtol_error::LONGINT_OK;
+
+    if !(0 <= strtol_base && strtol_base <= 36) {
+        eprintln!("Assertion failed: 0 <= strtol_base && strtol_base <= 36");
+        std::process::abort();
+    }
+
+    p = if !ptr.is_null() {
+        ptr
+    } else {
+        &mut t_ptr
+    };
+
+    *__errno_location() = 0;
+
+    if (0 as intmax_t) < -(1 as libc::c_int) as intmax_t {
+        let mut q: *const libc::c_char = s;
+        let mut ch: libc::c_uchar = *q as libc::c_uchar;
+
+        while *(*__ctype_b_loc()).offset(ch as i32 as isize) as i32 & _ISspace as i32 as libc::c_ushort as i32 != 0 {
+            q = q.offset(1);
+            ch = *q as libc::c_uchar;
+        }
+
+        if ch as i32 == '-' as i32 {
+            return strtol_error::LONGINT_INVALID;
+        }
+    }
+
+    tmp = strtoimax(s, p, strtol_base);
+
+    if *p == s as *mut libc::c_char {
+        if !valid_suffixes.is_null() && **p as i32 != 0 && strchr(valid_suffixes, **p as i32).is_null().not() {
+            tmp = 1;
+        } else {
+            return strtol_error::LONGINT_INVALID;
+        }
+    } else if *__errno_location() != 0 {
+        if *__errno_location() != 34 {
+            return strtol_error::LONGINT_INVALID;
+        }
+        err = strtol_error::LONGINT_OVERFLOW;
+    }
+
+    if valid_suffixes.is_null() {
+        *val = tmp;
+        return err;
+    }
+
+    if **p as i32 != '\0' as i32 {
+        let mut base: libc::c_int = 1024;
+        let mut suffixes: libc::c_int = 1;
+        let mut overflow: strtol_error = strtol_error::LONGINT_OK;
+
+        if strchr(valid_suffixes, **p as i32).is_null() {
+            *val = tmp;
+            return unsafe { std::mem::transmute((err as u32 | strtol_error::LONGINT_INVALID_SUFFIX_CHAR as i32 as u32) as u32) };
+        }
+
+        match **p as i32 {
+            69 | 71 | 103 | 107 | 75 | 77 | 109 | 80 | 81 | 82 | 84 | 116 | 89 | 90 => {
+                if strchr(valid_suffixes, '0' as i32).is_null().not() {
+                    match *(*p.offset(0 as isize)).offset(1 as isize) as i32 {
+                        105 => {
+                            if *(*p.offset(0 as isize)).offset(2 as isize) as i32 == 'B' as i32 {
+                                suffixes += 2;
+                            }
+                        }
+                        66 | 68 => {
+                            base = 1000;
+                            suffixes += 1;
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            _ => {}
+        }
+
+        match **p as i32 {
+            98 => {
+                overflow = bkm_scale(&mut tmp, 512);
+            }
+            66 => {
+                overflow = bkm_scale(&mut tmp, 1024);
+            }
+            99 => {
+                overflow = strtol_error::LONGINT_OK;
+            }
+            69 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 6);
+            }
+            71 | 103 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 3);
+            }
+            107 | 75 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 1);
+            }
+            77 | 109 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 2);
+            }
+            80 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 5);
+            }
+            81 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 10);
+            }
+            82 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 9);
+            }
+            84 | 116 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 4);
+            }
+            119 => {
+                overflow = bkm_scale(&mut tmp, 2);
+            }
+            89 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 8);
+            }
+            90 => {
+                overflow = bkm_scale_by_power(&mut tmp, base, 7);
+            }
+            _ => {
+                *val = tmp;
+                return unsafe { std::mem::transmute((err as u32 | strtol_error::LONGINT_INVALID_SUFFIX_CHAR as i32 as u32) as u32) };
+            }
+        }
+
+        err = unsafe { std::mem::transmute((err as u32 | overflow as u32) as u32) };
+        *p = (*p).offset(suffixes as isize);
+
+        if **p != 0 {
+            err = unsafe { std::mem::transmute((err as u32 | strtol_error::LONGINT_INVALID_SUFFIX_CHAR as i32 as u32) as u32) };
+        }
+    }
+
+    *val = tmp;
+    return err;
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub unsafe extern "C" fn rpl_fseeko(
+    fp: *mut FILE,
+    offset: off_t,
+    whence: libc::c_int,
+) -> libc::c_int {
+    if (*fp)._IO_read_end == (*fp)._IO_read_ptr
+        && (*fp)._IO_write_ptr == (*fp)._IO_write_base
+        && ((*fp)._IO_save_base).is_null()
+    {
+        let pos: off_t = lseek(fileno(fp), offset, whence);
+        if pos == -(1 as libc::c_int) as libc::c_long {
+            return -(1 as libc::c_int);
+        }
+        (*fp)._flags &= !(0x10 as libc::c_int);
+        (*fp)._offset = pos;
+        return 0 as libc::c_int;
+    }
+    fseeko(fp, offset, whence)
+}
+</FUNC 2>

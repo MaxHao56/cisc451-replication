@@ -1,0 +1,19 @@
+{
+  "bundle": 83,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:28:30.800176",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:82:1: 88:2 (#0)",
+    "src/xmalloc.rs:96:1: 98:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe fn imalloc(s: idx_t) -> *mut libc::c_void {\n    if s as u64 <= u64::MAX {\n        malloc(s as u64)\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "pub unsafe fn xmalloc(s: size_t) -> *mut libc::c_void {\n    check_nonnull(malloc(s))\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

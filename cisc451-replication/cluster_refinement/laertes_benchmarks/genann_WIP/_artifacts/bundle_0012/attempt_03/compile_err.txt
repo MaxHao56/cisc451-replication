@@ -1,0 +1,269 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:245:47
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+245 |     if (output[0] - unsafe { *genann_run(ann, &mut input[0][0]) }).abs() > 0.001f64 {
+    |                                               ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:253:34
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+253 |                 *genann_run(ann, &mut input[0][0]),
+    |                                  ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:258:47
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+258 |     if (output[1] - unsafe { *genann_run(ann, &mut input[1][0]) }).abs() > 0.001f64 {
+    |                                               ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:266:34
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+266 |                 *genann_run(ann, &mut input[1][0]),
+    |                                  ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:271:47
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+271 |     if (output[2] - unsafe { *genann_run(ann, &mut input[2][0]) }).abs() > 0.001f64 {
+    |                                               ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:279:34
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+279 |                 *genann_run(ann, &mut input[2][0]),
+    |                                  ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:284:47
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+284 |     if (output[3] - unsafe { *genann_run(ann, &mut input[3][0]) }).abs() > 0.001f64 {
+    |                                               ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0596]: cannot borrow `input[_][_]` as mutable, as `input` is not declared as mutable
+   --> test.rs:292:34
+    |
+232 |     let input: [[f64; 2]; 4] = [
+    |         ----- help: consider changing this to be mutable: `mut input`
+...
+292 |                 *genann_run(ann, &mut input[3][0]),
+    |                                  ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> test.rs:96:5
+   |
+96 |     ltests += 1;
+   |     ^^^^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> test.rs:98:9
+   |
+98 |         lfails += 1;
+   |         ^^^^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:113:5
+    |
+113 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:115:9
+    |
+115 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:127:5
+    |
+127 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:129:9
+    |
+129 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:141:5
+    |
+141 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:143:9
+    |
+143 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:157:5
+    |
+157 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:159:9
+    |
+159 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:173:5
+    |
+173 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:175:9
+    |
+175 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:187:5
+    |
+187 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:189:9
+    |
+189 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:207:5
+    |
+207 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:209:9
+    |
+209 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:244:5
+    |
+244 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:246:9
+    |
+246 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:257:5
+    |
+257 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:259:9
+    |
+259 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:270:5
+    |
+270 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:272:9
+    |
+272 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:283:5
+    |
+283 |     ltests += 1;
+    |     ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> test.rs:285:9
+    |
+285 |         lfails += 1;
+    |         ^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+Some errors have detailed explanations: E0133, E0596.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 32 previous errors
+

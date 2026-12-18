@@ -1,0 +1,21 @@
+{
+  "bundle": 34,
+  "attempt": 2,
+  "timestamp": "2026-03-01T21:42:13.270643",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null.rs:12:1: 18:2 (#0)",
+    "src/xmalloc.rs:910:1: 912:2 (#0)",
+    "src/setlocale_null.rs:20:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn setlocale_null_r(\n    category: libc::c_int,\n    buf: *mut libc::c_char,\n    bufsize: usize,\n) -> libc::c_int {\n    unsafe { setlocale_null_r_unlocked(category, buf, bufsize.try_into().unwrap()) }\n}",
+    "pub fn xicalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    unsafe { check_nonnull(icalloc(n, s)) }\n}",
+    "pub fn setlocale_null(\n    category: libc::c_int,\n) -> *const libc::c_char {\n    unsafe { setlocale_null_unlocked(category) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

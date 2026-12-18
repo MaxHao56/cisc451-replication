@@ -1,0 +1,170 @@
+<FUNC 1>
+pub unsafe extern "C" fn xpalloc(
+    mut pa: *mut libc::c_void,
+    mut pn: *mut idx_t,
+    mut n_incr_min: idx_t,
+    mut n_max: ptrdiff_t,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    let mut n0: idx_t = *pn;
+    let mut n: idx_t = 0;
+    (n, _) = n0.overflowing_add(n0 >> 1);
+    if n0.overflowing_add(n0 >> 1).1 {
+        n = i64::MAX as idx_t;
+    }
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes = if idx_t::MIN < -1
+        && (n - 1) < 0
+        && (s - 1) < 0
+        && (if s < 0 {
+            if n < 0 {
+                if (-(1 as idx_t) + s - 1) < 0 {
+                    (n < idx_t::MIN / s) as i32
+                } else {
+                    ((s - 1) < 0)
+                        .then(|| {
+                            (!((s + 1) << (::core::mem::size_of::<idx_t>() * 8 - 2) - 1) * 2 + 1)
+                        })
+                        .unwrap_or(s)
+                        < 0
+                }
+            } else {
+                if ((s + 0) - 1) < 0 {
+                    (((s + 0) - 1) < 0)
+                        .then(|| {
+                            (!(((s + 0) + 1) << (::core::mem::size_of::<idx_t>() * 8 - 2) - 1) * 2
+                                + 1)
+                        })
+                        .unwrap_or(s + 0)
+                        < 0
+                } else {
+                    (0 < s + 0) as i32
+                }
+            }
+        } else {
+            if s == 0 {
+                0
+            } else {
+                if n < 0 {
+                    if ((n + 0) - 1) < 0 {
+                        (((n + 0) - 1) < 0)
+                            .then(|| {
+                                (!(((n + 0) + 1) << (::core::mem::size_of::<idx_t>() * 8 - 2) - 1) * 2
+                                    + 1)
+                            })
+                            .unwrap_or(n + 0)
+                            < 0
+                    } else {
+                        (0 < n + 0) as i32
+                    }
+                } else {
+                    (idx_t::MIN / n < s) as i32
+                }
+            }
+        }) != 0
+    {
+        let (temp_nbytes, overflow) = n.overflowing_mul(s);
+        nbytes = temp_nbytes;
+    } else {
+        let (temp_nbytes, overflow) = n.overflowing_mul(s);
+        nbytes = temp_nbytes;
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        *pn = 0;
+    }
+
+    if n - n0 < n_incr_min
+        && {
+            let (new_n, overflow) = n0.overflowing_add(n_incr_min);
+            n = new_n;
+            overflow
+                || 0 <= n_max && n_max < n as ptrdiff_t
+                || (idx_t::MIN < -1
+                    && (n - 1) < 0
+                    && (s - 1) < 0
+                    && (if s < 0 {
+                        if n < 0 {
+                            if (-(1 as idx_t) + s - 1) < 0 {
+                                (n < idx_t::MIN / s) as i32
+                            } else {
+                                ((s - 1) < 0)
+                                    .then(|| {
+                                        (!((s + 1) << (::core::mem::size_of::<idx_t>() * 8 - 2) - 1)
+                                            * 2
+                                            + 1)
+                                    })
+                                    .unwrap_or(s)
+                                    < 0
+                            }
+                        } else {
+                            if ((s + 0) - 1) < 0 {
+                                (((s + 0) - 1) < 0)
+                                    .then(|| {
+                                        (!(((s + 0) + 1)
+                                            << (::core::mem::size_of::<idx_t>() * 8 - 2)
+                                            - 1)
+                                            * 2
+                                            + 1)
+                                    })
+                                    .unwrap_or(s + 0)
+                                    < 0
+                            } else {
+                                (0 < s + 0) as i32
+                            }
+                        }
+                    } else {
+                        if s == 0 {
+                            0
+                        } else {
+                            if n < 0 {
+                                if ((n + 0) - 1) < 0 {
+                                    (((n + 0) - 1) < 0)
+                                        .then(|| {
+                                            (!(((n + 0) + 1)
+                                                << (::core::mem::size_of::<idx_t>() * 8 - 2)
+                                                - 1)
+                                                * 2
+                                                + 1)
+                                        })
+                                        .unwrap_or(n + 0)
+                                        < 0
+                                } else {
+                                    (0 < n + 0) as i32
+                                }
+                            } else {
+                                (idx_t::MIN / n < s) as i32
+                            }
+                        }
+                    }) != 0)
+        }
+    {
+        xalloc_die();
+    }
+
+    pa = xrealloc(pa, nbytes as size_t);
+    *pn = n;
+    pa
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn stdc_leading_zeros_us(mut n: libc::c_ushort) -> libc::c_uint {
+    (stdc_leading_zeros_ui(n as libc::c_uint) as u64)
+        .wrapping_sub(
+            (8 as u64).wrapping_mul(
+                (::core::mem::size_of::<libc::c_uint>() as u64)
+                    .wrapping_sub(::core::mem::size_of::<libc::c_ushort>() as u64),
+            ),
+        ) as libc::c_uint
+}
+</FUNC 2>

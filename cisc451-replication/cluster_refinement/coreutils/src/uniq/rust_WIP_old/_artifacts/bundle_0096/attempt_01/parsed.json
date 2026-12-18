@@ -1,0 +1,17 @@
+{
+  "bundle": 96,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:25:53.706956",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:479:1: 483:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn mcel_isbasic(c: libc::c_char) -> bool {\n    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

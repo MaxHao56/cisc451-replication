@@ -1,0 +1,12 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_linear}` as `unsafe extern "C" fn(f64) -> f64`
+   --> genann.rs:356:17
+    |
+356 |              Some(genann_act_linear as
+    |  _________________^
+357 | |                     unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double)
+    | |_____________________________________________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to previous error
+

@@ -1,0 +1,19 @@
+<FUNC 1>
+unsafe extern "C" fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if s as u64 <= u64::MAX {
+        malloc(s as u64)
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quote_n_mem(
+    n: libc::c_int,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *const libc::c_char {
+    quotearg_n_options(n, arg, argsize, &mut quote_quoting_options)
+}
+</FUNC 2>

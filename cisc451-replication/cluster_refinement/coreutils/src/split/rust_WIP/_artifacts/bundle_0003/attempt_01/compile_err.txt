@@ -1,0 +1,61 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/split.rs:377:15
+    |
+377 |       let msg = gettext(
+    |  _______________^
+378 | |         b"\nWith no FILE, or when FILE is -, read standard input.\n\0".as_ptr()
+379 | |             as *const libc::c_char,
+380 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/split.rs:381:25
+    |
+381 |     fputs_unlocked(msg, stdout);
+    |                         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/split.rs:381:5
+    |
+381 |     fputs_unlocked(msg, stdout);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/split.rs:385:15
+    |
+385 |       let msg = gettext(
+    |  _______________^
+386 | |         b"\nMandatory arguments to long options are mandatory for short options too.\n\0"
+387 | |             .as_ptr() as *const libc::c_char,
+388 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/split.rs:389:25
+    |
+389 |     fputs_unlocked(msg, stdout);
+    |                         ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/split.rs:389:5
+    |
+389 |     fputs_unlocked(msg, stdout);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 6 previous errors
+

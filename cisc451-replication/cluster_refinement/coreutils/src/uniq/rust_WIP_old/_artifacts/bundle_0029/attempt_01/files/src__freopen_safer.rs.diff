@@ -1,0 +1,37 @@
+--- src/freopen_safer.rs.old
++++ src/freopen_safer.rs
+@@ -52,19 +52,24 @@
+ }
+ pub type _IO_lock_t = ();
+ pub type FILE = _IO_FILE;
+-unsafe extern "C" fn protect_fd(mut fd: libc::c_int) -> bool {
+-    let mut value: libc::c_int = open(
+-        b"/dev/null\0" as *const u8 as *const libc::c_char,
+-        0 as libc::c_int,
+-    );
++fn protect_fd(fd: libc::c_int) -> bool {
++    let value = unsafe {
++        open(
++            b"/dev/null\0".as_ptr() as *const libc::c_char,
++            0,
++        )
++    };
+     if value != fd {
+-        if 0 as libc::c_int <= value {
+-            close(value);
+-            *__errno_location() = 9 as libc::c_int;
++        if 0 <= value {
++            unsafe {
++                close(value);
++                *__errno_location() = 9;
++            }
+         }
+-        return 0 as libc::c_int != 0;
++        false
++    } else {
++        true
+     }
+-    return 1 as libc::c_int != 0;
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn freopen_safer(

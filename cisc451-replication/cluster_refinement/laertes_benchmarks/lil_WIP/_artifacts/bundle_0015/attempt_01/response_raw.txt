@@ -1,0 +1,25 @@
+<FUNC 1>
+fn fnc_quote(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+
+    let r = alloc_value(std::ptr::null());
+    let mut i = 0;
+    while i < argc {
+        if i != 0 {
+            lil_append_char(r, ' ' as i32 as std::os::raw::c_char);
+        }
+        lil_append_val(r, unsafe { *argv.offset(i as isize) });
+        i += 1;
+    }
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_rand(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    let rand_val = unsafe { rand() };
+    lil_alloc_double(rand_val as f64 / 0x7fffffff as f64)
+}
+</FUNC 2>

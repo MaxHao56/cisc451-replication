@@ -1,0 +1,21 @@
+{
+  "bundle": 69,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:54:20.387370",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:555:1: 562:2 (#0)",
+    "src/split.rs:564:1: 566:2 (#0)",
+    "src/split.rs:568:1: 635:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn __gl_stdbit_clzll(n: u64) -> i32 {\n    (if n != 0 {\n        n.leading_zeros() as i32\n    } else {\n        (8 * core::mem::size_of::<u64>()) as i32\n    })\n}",
+    "fn stdc_leading_zeros_ull(n: u64) -> u32 {\n    __gl_stdbit_clzll(n) as u32\n}",
+    "fn io_blksize(st: &stat) -> idx_t {\n    let mut blocksize: idx_t = (if (0 < st.st_blksize\n        && (st.st_blksize as u64)\n            <= (usize::MAX / 8 + 1) as u64\n    ) {\n        st.st_blksize\n    } else {\n        512\n    }) as idx_t;\n    blocksize += (IO_BUFSIZE - 1) - (IO_BUFSIZE - 1) % blocksize;\n    if st.st_mode & 0o170000 == 0o100000\n        && blocksize & (blocksize - 1) != 0\n    {\n        let mut leading_zeros: i32 = stdc_leading_zeros_ull(\n            blocksize as u64,\n        ) as i32;\n        if (i64::MAX as u64)\n            < (i64::MAX as u64)\n                .wrapping_mul(2)\n                .wrapping_add(1) || leading_zeros != 0\n        {\n            let mut power: u64 = (1 as u64)\n                << 64 - leading_zeros;\n            if power <= i64::MAX as u64 {\n                blocksize = power as idx_t;\n            }\n        }\n    }\n    (if (i64::MAX as u64) / 2 + 1 < blocksize as u64 {\n        (i64::MAX as u64) / 2 + 1\n    } else {\n        blocksize as u64\n    }) as idx_t\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

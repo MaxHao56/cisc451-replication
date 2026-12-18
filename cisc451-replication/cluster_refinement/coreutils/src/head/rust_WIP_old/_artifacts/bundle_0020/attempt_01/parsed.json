@@ -1,0 +1,17 @@
+{
+  "bundle": 20,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:18:54.208175",
+  "imports_block": "",
+  "spans": [
+    "src/full_read.rs:8:1: 30:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn full_read(\n    mut fd: libc::c_int,\n    mut buf: *mut libc::c_void,\n    mut count: size_t,\n) -> size_t {\n    let mut total: size_t = 0;\n    let mut ptr: *mut libc::c_char = buf as *mut libc::c_char;\n    while count > 0 {\n        let n_rw: size_t = safe_read(fd, ptr as *mut libc::c_void, count);\n        if n_rw == usize::MAX {\n            break;\n        }\n        if n_rw == 0 {\n            *__errno_location() = 0;\n            break;\n        } else {\n            total = total.wrapping_add(n_rw);\n            ptr = ptr.offset(n_rw as isize);\n            count = count.wrapping_sub(n_rw);\n        }\n    }\n    return total;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

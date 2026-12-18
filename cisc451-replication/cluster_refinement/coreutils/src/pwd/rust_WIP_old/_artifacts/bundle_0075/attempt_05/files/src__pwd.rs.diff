@@ -1,0 +1,41 @@
+--- src/pwd.rs.old
++++ src/pwd.rs
+@@ -1142,21 +1142,21 @@
+     return 0 as libc::c_int;
+ }
+ pub fn main() {
+-    let mut args: Vec::<*mut libc::c_char> = Vec::new();
+-    for arg in ::std::env::args() {
+-        args.push(
+-            (::std::ffi::CString::new(arg))
+-                .expect("Failed to convert argument into CString.")
+-                .into_raw(),
+-        );
+-    }
+-    args.push(::core::ptr::null_mut());
+-    unsafe {
+-        ::std::process::exit(
+-            main_0(
+-                (args.len() - 1) as libc::c_int,
+-                args.as_mut_ptr() as *mut *mut libc::c_char,
+-            ) as i32,
++    let args: Vec<String> = std::env::args().collect();
++    let c_args: Vec<std::ffi::CString> = args
++        .iter()
++        .map(|arg| std::ffi::CString::new(arg.as_str()).expect("Failed to convert argument into CString."))
++        .collect();
++    let arg_ptrs: Vec<*mut libc::c_char> = c_args
++        .iter()
++        .map(|arg| arg.as_ptr() as *mut libc::c_char)
++        .collect();
++
++    let exit_code = unsafe {
++        main_0(
++            c_args.len() as libc::c_int,
++            arg_ptrs.as_ptr() as *mut *mut libc::c_char,
+         )
+-    }
+-}
++    };
++    std::process::exit(exit_code as i32);
++}

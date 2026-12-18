@@ -1,0 +1,256 @@
+```rust
+use std::convert::TryInto;
+
+<FUNC 1>
+pub fn lil_parse(
+    lil: &mut lil_t,
+    code: *const std::os::raw::c_char,
+    codelen: usize,
+    funclevel: std::os::raw::c_int,
+) -> lil_value_t {
+    unsafe {
+        let save_code = (*lil).code;
+        let save_clen = (*lil).clen;
+        let save_head = (*lil).head;
+        let mut val: lil_value_t = 0 as lil_value_t;
+        let mut words: lil_list_t = 0 as lil_list_t;
+
+        if save_code.is_null() {
+            (*lil).rootcode = code;
+        }
+
+        (*lil).code = code;
+        (*lil).clen = if codelen != 0 {
+            codelen
+        } else {
+            strlen(code)
+        };
+        (*lil).head = 0;
+
+        skip_spaces(lil);
+        (*lil).parse_depth += 1;
+
+        if (*lil).parse_depth == 1 {
+            (*lil).error = 0;
+        }
+
+        if funclevel != 0 {
+            (*(*lil).env).breakrun = 0;
+        }
+
+        while (*lil).head < (*lil).clen && (*lil).error == 0 {
+            if !words.is_null() {
+                lil_free_list(words);
+            }
+            if !val.is_null() {
+                lil_free_value(val);
+            }
+
+            val = 0 as lil_value_t;
+            words = substitute(lil);
+
+            if words.is_null() || (*lil).error != 0 {
+                break;
+            }
+
+            if (*words).c != 0 {
+                let cmd = find_cmd(
+                    lil,
+                    lil_to_string(*(*words).v.offset(0)),
+                );
+
+                if cmd.is_null() {
+                    if (**(*words).v.offset(0)).l != 0 {
+                        if !(*lil).catcher.is_null() {
+                            if (*lil).in_catcher < 16384 {
+                                let mut args: lil_value_t = 0 as *mut _lil_value_t;
+                                (*lil).in_catcher += 1;
+                                lil_push_env(lil);
+                                (*(*lil).env).catcher_for = *(*words).v.offset(0);
+                                args = lil_list_to_value(words, 1);
+                                lil_set_var(lil, b"args\x00" as *const u8 as *const std::os::raw::c_char, args, 2);
+                                lil_free_value(args);
+                                val = lil_parse(lil, (*lil).catcher, 0, 1);
+                                lil_pop_env(lil);
+                                (*lil).in_catcher -= 1;
+                            } else {
+                                let mut msg: *mut std::os::raw::c_char =
+                                    malloc((**(*words).v.offset(0)).l.wrapping_add(64))
+                                        as *mut std::os::raw::c_char;
+                                sprintf(msg,
+                                        b"catcher limit reached while trying to call unknown function %s\x00"
+                                            as *const u8 as *const std::os::raw::c_char,
+                                        (**(*words).v.offset(0)).d);
+                                lil_set_error_at(lil, (*lil).head, msg);
+                                free(msg as *mut std::os::raw::c_void);
+                                break;
+                            }
+                        } else {
+                            let mut msg: *mut std::os::raw::c_char =
+                                malloc((**(*words).v.offset(0)).l.wrapping_add(32))
+                                    as *mut std::os::raw::c_char;
+                            sprintf(
+                                msg,
+                                b"unknown function %s\x00" as *const u8 as *const std::os::raw::c_char,
+                                (**(*words).v.offset(0)).d,
+                            );
+                            lil_set_error_at(lil, (*lil).head, msg);
+                            free(msg as *mut std::os::raw::c_void);
+                            break;
+                        }
+                    }
+                }
+
+                if !cmd.is_null() {
+                    if let Some(proc) = (*cmd).proc_0 {
+                        let shead = (*lil).head;
+                        val = proc(lil, 0, std::ptr::null_mut()); // Dummy values for argc and argv
+                        if (*lil).error == 2 {
+                            (*lil).error = 1;
+                            (*lil).err_head = shead;
+                        }
+                    } else {
+                        lil_push_env(lil);
+                        (*(*lil).env).func = cmd;
+
+                        if (*(*cmd).argnames).c == 1 && strcmp(lil_to_string(*(*(*cmd).argnames).v.offset(0)), b"args\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+                            let args_0 = lil_list_to_value(words, 1);
+                            lil_set_var(lil, b"args\x00" as *const u8 as *const std::os::raw::c_char, args_0, 2);
+                            lil_free_value(args_0);
+                        } else {
+                            for i in 0..((*(*cmd).argnames).c).try_into().unwrap() {
+                                lil_set_var(
+                                    lil,
+                                    lil_to_string(*(*(*cmd).argnames).v.offset(i as isize)),
+                                    if i < (*words).c - 1 {
+                                        *(*words).v.offset((i + 1) as isize)
+                                    } else {
+                                        (*lil).empty
+                                    },
+                                    2,
+                                );
+                            }
+                        }
+                        val = lil_parse_value(lil, (*cmd).code, 1);
+                        lil_pop_env(lil);
+                    }
+                }
+            }
+
+            if (*(*lil).env).breakrun != 0 {
+                break;
+            }
+
+            skip_spaces(lil);
+            while ateol(lil) != 0 {
+                (*lil).head += 1;
+            }
+            skip_spaces(lil);
+        }
+
+        if (*lil).error != 0 && (*lil).callback[5].is_some() && (*lil).parse_depth == 1 {
+            let proc_0: lil_error_callback_proc_t =
+                ::std::mem::transmute((*lil).callback[5]);
+            proc_0.expect("non-null function pointer")(lil, (*lil).err_head, (*lil).err_msg);
+        }
+
+        if !words.is_null() {
+            lil_free_list(words);
+        }
+
+        (*lil).code = save_code;
+        (*lil).clen = save_clen;
+        (*lil).head = save_head;
+
+        if funclevel != 0 && (*(*lil).env).retval_set != 0 {
+            if !val.is_null() {
+                lil_free_value(val);
+            }
+            val = (*(*lil).env).retval;
+            (*(*lil).env).retval = 0 as lil_value_t;
+            (*(*lil).env).retval_set = 0;
+            (*(*lil).env).breakrun = 0;
+        }
+
+        (*lil).parse_depth -= 1;
+
+        if !val.is_null() {
+            val
+        } else {
+            alloc_value(0 as *const std::os::raw::c_char)
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+    unsafe {
+        if val.is_null() || (*val).d.is_null() || (*val).l == 0 {
+            return alloc_value(0 as *const std::os::raw::c_char);
+        }
+        lil_parse(lil, (*val).d, (*val).l.try_into().unwrap(), funclevel)
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_call(
+    lil: &mut lil_t,
+    funcname: *const std::os::raw::c_char,
+    argc: usize,
+    argv: *mut lil_value_t,
+) -> lil_value_t {
+    unsafe {
+        let cmd = find_cmd(lil, funcname);
+        let mut r: lil_value_t = 0 as lil_value_t;
+
+        if !cmd.is_null() {
+            if let Some(proc) = (*cmd).proc_0 {
+                r = proc(lil, argc.try_into().unwrap(), argv);
+            } else {
+                let mut i: usize = 0;
+                lil_push_env(lil);
+                (*(*lil).env).func = cmd;
+
+                if (*(*cmd).argnames).c == 1 && strcmp(lil_to_string(*(*(*cmd).argnames).v.offset(0)), b"args\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+                    let mut args: lil_list_t = lil_alloc_list();
+                    let mut argsval: lil_value_t = 0 as *mut _lil_value_t;
+
+                    i = 0;
+                    while i < argc {
+                        lil_list_append(args, lil_clone_value(*argv.offset(i as isize)));
+                        i += 1;
+                    }
+
+                    argsval = lil_list_to_value(args, 0);
+                    lil_set_var(lil, b"args\x00" as *const u8 as *const std::os::raw::c_char, argsval, 2);
+                    lil_free_value(argsval);
+                    lil_free_list(args);
+                } else {
+                    i = 0;
+                    while i < ((*(*cmd).argnames).c).try_into().unwrap() {
+                        lil_set_var(
+                            lil,
+                            lil_to_string(*(*(*cmd).argnames).v.offset(i as isize)),
+                            if i < argc {
+                                *argv.offset(i as isize)
+                            } else {
+                                0 as lil_value_t
+                            },
+                            2,
+                        );
+                        i += 1;
+                    }
+                }
+
+                r = lil_parse_value(lil, (*cmd).code, 1);
+                lil_pop_env(lil);
+            }
+        }
+
+        r
+    }
+}
+</FUNC 3>
+```

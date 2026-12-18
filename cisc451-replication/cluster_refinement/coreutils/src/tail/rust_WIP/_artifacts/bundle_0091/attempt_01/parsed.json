@@ -1,0 +1,19 @@
+{
+  "bundle": 91,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:22:29.415856",
+  "imports_block": "",
+  "spans": [
+    "src/cl_strtod.rs:11:1: 32:2 (#0)",
+    "src/dup_safer.rs:6:1: 8:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn cl_strtod(nptr: *const i8, endptr: *mut *mut i8) -> f64 {\n    let mut end: *mut i8 = std::ptr::null_mut();\n    let mut d: f64 = unsafe { strtod(nptr, &mut end) };\n    if !end.is_null() {\n        let strtod_errno: i32 = unsafe { *__errno_location() };\n        let mut c_end: *mut i8 = std::ptr::null_mut();\n        let mut c: f64 = unsafe { c_strtod(nptr, &mut c_end) };\n        if end < c_end {\n            d = c;\n            end = c_end;\n        } else {\n            unsafe { *__errno_location() = strtod_errno };\n        }\n    }\n    if !endptr.is_null() {\n        unsafe { *endptr = end };\n    }\n    return d;\n}",
+    "pub fn dup_safer(fd: i32) -> i32 {\n    rpl_fcntl(fd, 0, 3)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

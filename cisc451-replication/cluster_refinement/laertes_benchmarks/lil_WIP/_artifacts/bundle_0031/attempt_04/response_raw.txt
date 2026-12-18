@@ -1,0 +1,55 @@
+<FUNC 1>
+fn hm_hash(key: *const i8) -> u64 {
+    let mut hash: u64 = 5381;
+    let mut ptr = key;
+    loop {
+        let c = unsafe { *ptr };
+        if c == 0 {
+            break;
+        }
+        hash = hash.wrapping_shl(5).wrapping_add(hash).wrapping_add(c as u64);
+        ptr = unsafe { ptr.offset(1) };
+    }
+    hash
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::convert::TryInto;
+
+fn hm_get(hm: *mut hashmap_t, key: *const i8) -> *mut std::ffi::c_void {
+    let hm = unsafe { &mut *hm };
+    let index = (hm_hash(key) & 0xff) as isize;
+    let cell = unsafe { hm.cell.as_mut_ptr().offset(index) };
+    let cell = unsafe { &mut *cell };
+
+    let mut i: usize = 0;
+    while i < cell.c.try_into().unwrap() {
+        let element = unsafe { &mut *cell.e.offset(i as isize) };
+        if unsafe { strcmp(key, element.k) == 0 } {
+            return element.v;
+        }
+        i = i.wrapping_add(1);
+    }
+    std::ptr::null_mut()
+}
+</FUNC 2>
+
+<FUNC 3>
+fn hm_has(hm: *mut hashmap_t, key: *const i8) -> i32 {
+    let hm = unsafe { &mut *hm };
+    let index = (hm_hash(key) & 0xff) as isize;
+    let cell = unsafe { hm.cell.as_mut_ptr().offset(index) };
+    let cell = unsafe { &mut *cell };
+
+    let mut i: usize = 0;
+    while i < cell.c.try_into().unwrap() {
+        let element = unsafe { &mut *cell.e.offset(i as isize) };
+        if unsafe { strcmp(key, element.k) == 0 } {
+            return 1;
+        }
+        i = i.wrapping_add(1);
+    }
+    0
+}
+</FUNC 3>

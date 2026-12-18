@@ -1,0 +1,105 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0412]: cannot find type `umaxdiv_t` in this scope
+    --> src/head.rs:1648:25
+     |
+1648 |     mut lines_to_write: umaxdiv_t,
+     |                         ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `umaxdiv_t` in this scope
+    --> src/head.rs:1719:14
+     |
+1719 |     n_units: umaxdiv_t,
+     |              ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `umaxdiv_t` in this scope
+    --> src/head.rs:1780:14
+     |
+1780 |     n_units: umaxdiv_t,
+     |              ^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+    --> src/head.rs:1657:13
+     |
+1652 |           let bytes_read = match safe_read(
+     |  ________________________________-
+1653 | |             fd,
+1654 | |             buffer.as_mut_ptr() as *mut libc::c_void,
+1655 | |             8192 as libc::c_int as size_t,
+1656 | |         ) {
+     | |_________- this expression has type `u64`
+1657 |               Ok(bytes) => bytes,
+     |               ^^^^^^^^^ expected `u64`, found enum `Result`
+     |
+     = note: expected type `u64`
+                found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1658:13
+     |
+1652 |           let bytes_read = match safe_read(
+     |  ________________________________-
+1653 | |             fd,
+1654 | |             buffer.as_mut_ptr() as *mut libc::c_void,
+1655 | |             8192 as libc::c_int as size_t,
+1656 | |         ) {
+     | |_________- this expression has type `u64`
+1657 |               Ok(bytes) => bytes,
+1658 |               Err(e) => {
+     |               ^^^^^^ expected `u64`, found enum `Result`
+     |
+     = note: expected type `u64`
+                found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1678:38
+     |
+1673 |         let mut bytes_to_write: size_t = 0;
+     |                                 ------ expected due to this type
+...
+1678 |                     bytes_to_write = i + 1;
+     |                                      ^^^^^ expected `u64`, found `usize`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1679:58
+     |
+1679 |                     let n_bytes_past_eol = (bytes_read - bytes_to_write) as off_t;
+     |                                                          ^^^^^^^^^^^^^^ expected `usize`, found `u64`
+
+error[E0277]: cannot subtract `u64` from `usize`
+    --> src/head.rs:1679:56
+     |
+1679 |                     let n_bytes_past_eol = (bytes_read - bytes_to_write) as off_t;
+     |                                                        ^ no implementation for `usize - u64`
+     |
+     = help: the trait `Sub<u64>` is not implemented for `usize`
+     = help: the following other types implement trait `Sub<Rhs>`:
+               <&'a f32 as Sub<f32>>
+               <&'a f64 as Sub<f64>>
+               <&'a i128 as Sub<i128>>
+               <&'a i16 as Sub<i16>>
+               <&'a i32 as Sub<i32>>
+               <&'a i64 as Sub<i64>>
+               <&'a i8 as Sub<i8>>
+               <&'a isize as Sub<isize>>
+             and 48 others
+
+error[E0308]: mismatched types
+    --> src/head.rs:1710:30
+     |
+1673 |         let mut bytes_to_write: size_t = 0;
+     |                                 ------ expected due to this type
+...
+1710 |             bytes_to_write = i + 1;
+     |                              ^^^^^ expected `u64`, found `usize`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1758:62
+     |
+1758 |         if !presume_input_pipe && usable_st_size(&mut st) != 0 {
+     |                                                              ^ expected `bool`, found integer
+
+Some errors have detailed explanations: E0277, E0308, E0412.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rust` due to 10 previous errors
+

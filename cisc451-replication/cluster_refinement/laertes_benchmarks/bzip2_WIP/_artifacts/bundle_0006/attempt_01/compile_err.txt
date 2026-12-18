@@ -1,0 +1,303 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0412]: cannot find type `CStr` in this scope
+    --> bzlib.rs:2236:19
+     |
+2236 |     path: Option<&CStr>,
+     |                   ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::CStr;
+     |
+54   | use std::ffi::CStr;
+     |
+
+error[E0412]: cannot find type `CStr` in this scope
+    --> bzlib.rs:2238:19
+     |
+2238 |     mode: Option<&CStr>,
+     |                   ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::CStr;
+     |
+54   | use std::ffi::CStr;
+     |
+
+error[E0412]: cannot find type `c_void` in this scope
+    --> bzlib.rs:2240:11
+     |
+2240 | ) -> *mut c_void {
+     |           ^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_void;
+     |
+54   | use std::ffi::c_void;
+     |
+54   | use std::os::raw::c_void;
+     |
+
+error[E0412]: cannot find type `c_char` in this scope
+    --> bzlib.rs:2242:22
+     |
+2242 |     let mut unused: [c_char; 5000] = [0; 5000];
+     |                      ^^^^^^
+     |
+help: a builtin type with a similar name exists
+     |
+2242 |     let mut unused: [char; 5000] = [0; 5000];
+     |                      ~~~~
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_char;
+     |
+54   | use std::ffi::c_char;
+     |
+54   | use std::os::raw::c_char;
+     |
+
+error[E0412]: cannot find type `c_char` in this scope
+    --> bzlib.rs:2245:21
+     |
+2245 |     let mut mode2: [c_char; 10] = [0; 10];
+     |                     ^^^^^^
+     |
+help: a builtin type with a similar name exists
+     |
+2245 |     let mut mode2: [char; 10] = [0; 10];
+     |                     ~~~~
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_char;
+     |
+54   | use std::ffi::c_char;
+     |
+54   | use std::os::raw::c_char;
+     |
+
+error[E0425]: cannot find function `null_mut` in this scope
+    --> bzlib.rs:2246:29
+     |
+2246 |     let mut fp: *mut FILE = null_mut();
+     |                             ^^^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ptr::null_mut;
+     |
+54   | use std::ptr::null_mut;
+     |
+
+error[E0412]: cannot find type `c_void` in this scope
+    --> bzlib.rs:2247:24
+     |
+2247 |     let mut bzfp: *mut c_void = null_mut();
+     |                        ^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_void;
+     |
+54   | use std::ffi::c_void;
+     |
+54   | use std::os::raw::c_void;
+     |
+
+error[E0425]: cannot find function `null_mut` in this scope
+    --> bzlib.rs:2247:33
+     |
+2247 |     let mut bzfp: *mut c_void = null_mut();
+     |                                 ^^^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ptr::null_mut;
+     |
+54   | use std::ptr::null_mut;
+     |
+
+error[E0425]: cannot find function `null_mut` in this scope
+    --> bzlib.rs:2255:24
+     |
+2255 |         None => return null_mut(),
+     |                        ^^^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ptr::null_mut;
+     |
+54   | use std::ptr::null_mut;
+     |
+
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+    --> bzlib.rs:2279:22
+     |
+2279 |     let mode2_cstr = CStr::from_bytes_with_nul(mode_str.as_bytes()).unwrap();
+     |                      ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::CStr;
+     |
+54   | use std::ffi::CStr;
+     |
+
+error[E0425]: cannot find function `strcpy` in this scope
+    --> bzlib.rs:2280:5
+     |
+41   | /     fn strcat(_: *mut std::os::raw::c_char, _: *const std::os::raw::c_char)
+42   | |      -> *mut std::os::raw::c_char;
+     | |__________________________________- similarly named function `strcat` defined here
+...
+2280 |       strcpy(mode2.as_mut_ptr(), mode2_cstr.as_ptr());
+     |       ^^^^^^ help: a function with a similar name exists: `strcat`
+     |
+note: these functions exist but are inaccessible
+    --> bzip2.rs:55:5
+     |
+55   | /     fn strcpy(_: *mut std::os::raw::c_char, _: *const std::os::raw::c_char)
+56   | |      -> *mut std::os::raw::c_char;
+     | |__________________________________^ `crate::bzip2::strcpy`: not accessible
+     |
+    ::: bzip2recover.rs:35:5
+     |
+35   | /     fn strcpy(_: *mut std::os::raw::c_char, _: *const std::os::raw::c_char)
+36   | |      -> *mut std::os::raw::c_char;
+     | |__________________________________^ `crate::bzip2recover::strcpy`: not accessible
+
+error[E0412]: cannot find type `c_char` in this scope
+    --> bzlib.rs:2285:73
+     |
+2285 |                 if strcmp(path.as_ptr(), b"\x00" as *const u8 as *const c_char) == 0 {
+     |                                                                         ^^^^^^
+     |
+help: a builtin type with a similar name exists
+     |
+2285 |                 if strcmp(path.as_ptr(), b"\x00" as *const u8 as *const char) == 0 {
+     |                                                                         ~~~~
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_char;
+     |
+54   | use std::ffi::c_char;
+     |
+54   | use std::os::raw::c_char;
+     |
+
+error[E0425]: cannot find function `null_mut` in this scope
+    --> bzlib.rs:2308:16
+     |
+2308 |         return null_mut();
+     |                ^^^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ptr::null_mut;
+     |
+54   | use std::ptr::null_mut;
+     |
+
+error[E0412]: cannot find type `c_void` in this scope
+    --> bzlib.rs:2321:41
+     |
+2321 |             unused.as_mut_ptr() as *mut c_void,
+     |                                         ^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_void;
+     |
+54   | use std::ffi::c_void;
+     |
+54   | use std::os::raw::c_void;
+     |
+
+error[E0425]: cannot find function `null_mut` in this scope
+    --> bzlib.rs:2330:16
+     |
+2330 |         return null_mut();
+     |                ^^^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ptr::null_mut;
+     |
+54   | use std::ptr::null_mut;
+     |
+
+error[E0412]: cannot find type `CStr` in this scope
+    --> bzlib.rs:2342:33
+     |
+2342 | pub fn BZ2_bzopen(path: Option<&CStr>, mode: Option<&CStr>) -> *mut c_void {
+     |                                 ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::CStr;
+     |
+54   | use std::ffi::CStr;
+     |
+
+error[E0412]: cannot find type `CStr` in this scope
+    --> bzlib.rs:2342:54
+     |
+2342 | pub fn BZ2_bzopen(path: Option<&CStr>, mode: Option<&CStr>) -> *mut c_void {
+     |                                                      ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::CStr;
+     |
+54   | use std::ffi::CStr;
+     |
+
+error[E0412]: cannot find type `c_void` in this scope
+    --> bzlib.rs:2342:69
+     |
+2342 | pub fn BZ2_bzopen(path: Option<&CStr>, mode: Option<&CStr>) -> *mut c_void {
+     |                                                                     ^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_void;
+     |
+54   | use std::ffi::c_void;
+     |
+54   | use std::os::raw::c_void;
+     |
+
+error[E0412]: cannot find type `CStr` in this scope
+    --> bzlib.rs:2347:43
+     |
+2347 | pub fn BZ2_bzdopen(fd: i32, mode: Option<&CStr>) -> *mut c_void {
+     |                                           ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::CStr;
+     |
+54   | use std::ffi::CStr;
+     |
+
+error[E0412]: cannot find type `c_void` in this scope
+    --> bzlib.rs:2347:58
+     |
+2347 | pub fn BZ2_bzdopen(fd: i32, mode: Option<&CStr>) -> *mut c_void {
+     |                                                          ^^^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+54   | use core::ffi::c_void;
+     |
+54   | use std::ffi::c_void;
+     |
+54   | use std::os::raw::c_void;
+     |
+
+Some errors have detailed explanations: E0412, E0425, E0433.
+For more information about an error, try `rustc --explain E0412`.
+error: could not compile `c2rust_out` due to 20 previous errors
+

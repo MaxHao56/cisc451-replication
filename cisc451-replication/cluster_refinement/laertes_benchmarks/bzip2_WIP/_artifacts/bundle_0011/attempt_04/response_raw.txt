@@ -1,0 +1,579 @@
+<FUNC 1>
+fn unRLE_obuf_to_output_SMALL(s: &mut DState) -> Bool {
+    let mut k1: UChar = 0;
+    if s.blockRandomised != 0 {
+        loop {
+            /* try to finish existing run */
+            loop {
+                if unsafe { (*s.strm).avail_out } == 0 {
+                    return false;
+                }
+                if s.state_out_len == 0 {
+                    break;
+                }
+                unsafe {
+                    *(*s.strm).next_out.cast::<UChar>() = s.state_out_ch;
+                }
+                s.calculatedBlockCRC =
+                    s.calculatedBlockCRC << 8 ^
+                        BZ2_crc32Table[(s.calculatedBlockCRC >> 24 ^ s.state_out_ch as u32) as usize];
+                s.state_out_len -= 1;
+                unsafe { (*s.strm).next_out = (*s.strm).next_out.offset(1) };
+                unsafe { (*s.strm).avail_out = (*s.strm).avail_out.wrapping_sub(1) };
+                unsafe { (*s.strm).total_out_lo32 = (*s.strm).total_out_lo32.wrapping_add(1) };
+                if unsafe { (*s.strm).total_out_lo32 } == 0 {
+                    unsafe { (*s.strm).total_out_hi32 = (*s.strm).total_out_hi32.wrapping_add(1) };
+                }
+            }
+            /* can a new run be started? */
+            if s.nblock_used == s.save_nblock + 1 {
+                return false;
+            }
+            /* Only caused by corrupt data stream? */
+            if s.nblock_used > s.save_nblock + 1 {
+                return true;
+            }
+            s.state_out_len = 1;
+            s.state_out_ch = s.k0 as UChar;
+            if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                return true;
+            }
+            k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+            s.tPos = unsafe {
+                *s.ll16.offset(s.tPos as isize) as UInt32 |
+                    (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                         (s.tPos << 2 & 0x4) & 0xf) << 16
+            };
+            if s.rNToGo == 0 {
+                s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                s.rTPos += 1;
+                if s.rTPos == 512 {
+                    s.rTPos = 0;
+                }
+            }
+            s.rNToGo -= 1;
+            k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+            s.nblock_used += 1;
+            if s.nblock_used == s.save_nblock + 1 {
+                continue;
+            }
+            if k1 as i32 != s.k0 {
+                s.k0 = k1 as Int32;
+            } else {
+                s.state_out_len = 2;
+                if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                    return true;
+                }
+                k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+                s.tPos = unsafe {
+                    *s.ll16.offset(s.tPos as isize) as UInt32 |
+                        (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                             (s.tPos << 2 & 0x4) & 0xf) << 16
+                };
+                if s.rNToGo == 0 {
+                    s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                    s.rTPos += 1;
+                    if s.rTPos == 512 {
+                        s.rTPos = 0;
+                    }
+                }
+                s.rNToGo -= 1;
+                k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+                s.nblock_used += 1;
+                if s.nblock_used == s.save_nblock + 1 {
+                    continue;
+                }
+                if k1 as i32 != s.k0 {
+                    s.k0 = k1 as Int32;
+                } else {
+                    s.state_out_len = 3;
+                    if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                        return true;
+                    }
+                    k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+                    s.tPos = unsafe {
+                        *s.ll16.offset(s.tPos as isize) as UInt32 |
+                            (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                                 (s.tPos << 2 & 0x4) & 0xf) << 16
+                    };
+                    if s.rNToGo == 0 {
+                        s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                        s.rTPos += 1;
+                        if s.rTPos == 512 {
+                            s.rTPos = 0;
+                        }
+                    }
+                    s.rNToGo -= 1;
+                    k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+                    s.nblock_used += 1;
+                    if s.nblock_used == s.save_nblock + 1 {
+                        continue;
+                    }
+                    if k1 as i32 != s.k0 {
+                        s.k0 = k1 as Int32;
+                    } else {
+                        if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                            return true;
+                        }
+                        k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+                        s.tPos = unsafe {
+                            *s.ll16.offset(s.tPos as isize) as UInt32 |
+                                (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                                     (s.tPos << 2 & 0x4) & 0xf) << 16
+                        };
+                        if s.rNToGo == 0 {
+                            s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                            s.rTPos += 1;
+                            if s.rTPos == 512 {
+                                s.rTPos = 0;
+                            }
+                        }
+                        s.rNToGo -= 1;
+                        k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+                        s.nblock_used += 1;
+                        s.state_out_len = k1 as Int32 + 4;
+                        if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                            return true;
+                        }
+                        s.k0 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr());
+                        s.tPos = unsafe {
+                            *s.ll16.offset(s.tPos as isize) as UInt32 |
+                                (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                                     (s.tPos << 2 & 0x4) & 0xf) << 16
+                        };
+                        if s.rNToGo == 0 {
+                            s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                            s.rTPos += 1;
+                            if s.rTPos == 512 {
+                                s.rTPos = 0;
+                            }
+                        }
+                        s.rNToGo -= 1;
+                        s.k0 ^= if s.rNToGo == 1 { 1 } else { 0 };
+                        s.nblock_used += 1;
+                    }
+                }
+            }
+        }
+    } else {
+        loop {
+            /* try to finish existing run */
+            loop {
+                if unsafe { (*s.strm).avail_out } == 0 {
+                    return false;
+                }
+                if s.state_out_len == 0 {
+                    break;
+                }
+                unsafe {
+                    *(*s.strm).next_out.cast::<UChar>() = s.state_out_ch;
+                }
+                s.calculatedBlockCRC =
+                    s.calculatedBlockCRC << 8 ^
+                        BZ2_crc32Table[(s.calculatedBlockCRC >> 24 ^ s.state_out_ch as u32) as usize];
+                s.state_out_len -= 1;
+                unsafe { (*s.strm).next_out = (*s.strm).next_out.offset(1) };
+                unsafe { (*s.strm).avail_out = (*s.strm).avail_out.wrapping_sub(1) };
+                unsafe { (*s.strm).total_out_lo32 = (*s.strm).total_out_lo32.wrapping_add(1) };
+                if unsafe { (*s.strm).total_out_lo32 } == 0 {
+                    unsafe { (*s.strm).total_out_hi32 = (*s.strm).total_out_hi32.wrapping_add(1) };
+                }
+            }
+            /* can a new run be started? */
+            if s.nblock_used == s.save_nblock + 1 {
+                return false;
+            }
+            /* Only caused by corrupt data stream? */
+            if s.nblock_used > s.save_nblock + 1 {
+                return true;
+            }
+            s.state_out_len = 1;
+            s.state_out_ch = s.k0 as UChar;
+            if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                return true;
+            }
+            k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+            s.tPos = unsafe {
+                *s.ll16.offset(s.tPos as isize) as UInt32 |
+                    (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                         (s.tPos << 2 & 0x4) & 0xf) << 16
+            };
+            s.nblock_used += 1;
+            if s.nblock_used == s.save_nblock + 1 {
+                continue;
+            }
+            if k1 as i32 != s.k0 {
+                s.k0 = k1 as Int32;
+            } else {
+                s.state_out_len = 2;
+                if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                    return true;
+                }
+                k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+                s.tPos = unsafe {
+                    *s.ll16.offset(s.tPos as isize) as UInt32 |
+                        (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                             (s.tPos << 2 & 0x4) & 0xf) << 16
+                };
+                s.nblock_used += 1;
+                if s.nblock_used == s.save_nblock + 1 {
+                    continue;
+                }
+                if k1 as i32 != s.k0 {
+                    s.k0 = k1 as Int32;
+                } else {
+                    s.state_out_len = 3;
+                    if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                        return true;
+                    }
+                    k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+                    s.tPos = unsafe {
+                        *s.ll16.offset(s.tPos as isize) as UInt32 |
+                            (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                                 (s.tPos << 2 & 0x4) & 0xf) << 16
+                    };
+                    s.nblock_used += 1;
+                    if s.nblock_used == s.save_nblock + 1 {
+                        continue;
+                    }
+                    if k1 as i32 != s.k0 {
+                        s.k0 = k1 as Int32;
+                    } else {
+                        if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                            return true;
+                        }
+                        k1 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr()) as UChar;
+                        s.tPos = unsafe {
+                            *s.ll16.offset(s.tPos as isize) as UInt32 |
+                                (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                                     (s.tPos << 2 & 0x4) & 0xf) << 16
+                        };
+                        s.nblock_used += 1;
+                        s.state_out_len = k1 as Int32 + 4;
+                        if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                            return true;
+                        }
+                        s.k0 = BZ2_indexIntoF(s.tPos as Int32, s.cftab.as_mut_ptr());
+                        s.tPos = unsafe {
+                            *s.ll16.offset(s.tPos as isize) as UInt32 |
+                                (*s.ll4.offset((s.tPos >> 1) as isize) as UInt32 >>
+                                     (s.tPos << 2 & 0x4) & 0xf) << 16
+                        };
+                        s.nblock_used += 1;
+                    }
+                }
+            }
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn unRLE_obuf_to_output_FAST(s: &mut DState) -> Bool {
+    let mut current_block: u64;
+    let mut k1: UChar = 0;
+    if s.blockRandomised != 0 {
+        loop {
+            /* try to finish existing run */
+            loop {
+                if unsafe { (*s.strm).avail_out } == 0 {
+                    return false;
+                }
+                if s.state_out_len == 0 {
+                    break;
+                }
+                unsafe {
+                    *(*s.strm).next_out.cast::<UChar>() = s.state_out_ch;
+                }
+                s.calculatedBlockCRC =
+                    s.calculatedBlockCRC << 8 ^
+                        BZ2_crc32Table[(s.calculatedBlockCRC >> 24 ^ s.state_out_ch as u32) as usize];
+                s.state_out_len -= 1;
+                unsafe { (*s.strm).next_out = (*s.strm).next_out.offset(1) };
+                unsafe { (*s.strm).avail_out = (*s.strm).avail_out.wrapping_sub(1) };
+                unsafe { (*s.strm).total_out_lo32 = (*s.strm).total_out_lo32.wrapping_add(1) };
+                if unsafe { (*s.strm).total_out_lo32 } == 0 {
+                    unsafe { (*s.strm).total_out_hi32 = (*s.strm).total_out_hi32.wrapping_add(1) };
+                }
+            }
+            /* can a new run be started? */
+            if s.nblock_used == s.save_nblock + 1 {
+                return false;
+            }
+            /* Only caused by corrupt data stream? */
+            if s.nblock_used > s.save_nblock + 1 {
+                return true;
+            }
+            s.state_out_len = 1;
+            s.state_out_ch = s.k0 as UChar;
+            if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                return true;
+            }
+            s.tPos = unsafe { *s.tt.offset(s.tPos as isize) };
+            k1 = (s.tPos & 0xff) as UChar;
+            s.tPos >>= 8;
+            if s.rNToGo == 0 {
+                s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                s.rTPos += 1;
+                if s.rTPos == 512 {
+                    s.rTPos = 0;
+                }
+            }
+            s.rNToGo -= 1;
+            k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+            s.nblock_used += 1;
+            if s.nblock_used == s.save_nblock + 1 {
+                continue;
+            }
+            if k1 as i32 != s.k0 {
+                s.k0 = k1 as Int32;
+            } else {
+                s.state_out_len = 2;
+                if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                    return true;
+                }
+                s.tPos = unsafe { *s.tt.offset(s.tPos as isize) };
+                k1 = (s.tPos & 0xff) as UChar;
+                s.tPos >>= 8;
+                if s.rNToGo == 0 {
+                    s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                    s.rTPos += 1;
+                    if s.rTPos == 512 {
+                        s.rTPos = 0;
+                    }
+                }
+                s.rNToGo -= 1;
+                k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+                s.nblock_used += 1;
+                if s.nblock_used == s.save_nblock + 1 {
+                    continue;
+                }
+                if k1 as i32 != s.k0 {
+                    s.k0 = k1 as Int32;
+                } else {
+                    s.state_out_len = 3;
+                    if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                        return true;
+                    }
+                    s.tPos = unsafe { *s.tt.offset(s.tPos as isize) };
+                    k1 = (s.tPos & 0xff) as UChar;
+                    s.tPos >>= 8;
+                    if s.rNToGo == 0 {
+                        s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                        s.rTPos += 1;
+                        if s.rTPos == 512 {
+                            s.rTPos = 0;
+                        }
+                    }
+                    s.rNToGo -= 1;
+                    k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+                    s.nblock_used += 1;
+                    if s.nblock_used == s.save_nblock + 1 {
+                        continue;
+                    }
+                    if k1 as i32 != s.k0 {
+                        s.k0 = k1 as Int32;
+                    } else {
+                        if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                            return true;
+                        }
+                        s.tPos = unsafe { *s.tt.offset(s.tPos as isize) };
+                        k1 = (s.tPos & 0xff) as UChar;
+                        s.tPos >>= 8;
+                        if s.rNToGo == 0 {
+                            s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                            s.rTPos += 1;
+                            if s.rTPos == 512 {
+                                s.rTPos = 0;
+                            }
+                        }
+                        s.rNToGo -= 1;
+                        k1 = (k1 as i32 ^ if s.rNToGo == 1 { 1 } else { 0 }) as UChar;
+                        s.nblock_used += 1;
+                        s.state_out_len = k1 as Int32 + 4;
+                        if s.tPos >= (100000 as u32).wrapping_mul(s.blockSize100k as u32) {
+                            return true;
+                        }
+                        s.tPos = unsafe { *s.tt.offset(s.tPos as isize) };
+                        s.k0 = (s.tPos & 0xff) as UChar as Int32;
+                        s.tPos >>= 8;
+                        if s.rNToGo == 0 {
+                            s.rNToGo = BZ2_rNums[s.rTPos as usize];
+                            s.rTPos += 1;
+                            if s.rTPos == 512 {
+                                s.rTPos = 0;
+                            }
+                        }
+                        s.rNToGo -= 1;
+                        s.k0 ^= if s.rNToGo == 1 { 1 } else { 0 };
+                        s.nblock_used += 1;
+                    }
+                }
+            }
+        }
+    } else {
+        /* restore */
+        let mut c_calculatedBlockCRC: UInt32 = s.calculatedBlockCRC;
+        let mut c_state_out_ch: UChar = s.state_out_ch;
+        let mut c_state_out_len: Int32 = s.state_out_len;
+        let mut c_nblock_used: Int32 = s.nblock_used;
+        let mut c_k0: Int32 = s.k0;
+        let mut c_tt: *mut UInt32 = s.tt;
+        let mut c_tPos: UInt32 = s.tPos;
+        let mut cs_next_out: *mut std::os::raw::c_char = unsafe { (*s.strm).next_out };
+        let mut cs_avail_out: std::os::raw::c_uint = unsafe { (*s.strm).avail_out };
+        let ro_blockSize100k: Int32 = s.blockSize100k;
+        /* end restore */
+        let avail_out_INIT: UInt32 = cs_avail_out;
+        let s_save_nblockPP: Int32 = s.save_nblock + 1;
+        let mut total_out_lo32_old: std::os::raw::c_uint = 0;
+        's_569:
+            loop {
+                /* try to finish existing run */
+                if c_state_out_len > 0 {
+                    loop {
+                        if cs_avail_out == 0 {
+                            break 's_569;
+                        }
+                        if c_state_out_len == 1 {
+                            break;
+                        }
+                        unsafe {
+                            *(cs_next_out as *mut UChar) = c_state_out_ch;
+                        }
+                        c_calculatedBlockCRC =
+                            c_calculatedBlockCRC << 8 ^
+                                BZ2_crc32Table[(c_calculatedBlockCRC >> 24 ^ c_state_out_ch as u32) as usize];
+                        c_state_out_len -= 1;
+                        cs_next_out = unsafe { cs_next_out.offset(1) };
+                        cs_avail_out = cs_avail_out.wrapping_sub(1);
+                    }
+                    current_block = 16910810822589621899;
+                } else {
+                    current_block = 3024573345131975588;
+                }
+                loop {
+                    match current_block {
+                        16910810822589621899 => {
+                            if cs_avail_out == 0 {
+                                c_state_out_len = 1;
+                                break 's_569;
+                            } else {
+                                unsafe {
+                                    *(cs_next_out as *mut UChar) = c_state_out_ch;
+                                }
+                                c_calculatedBlockCRC =
+                                    c_calculatedBlockCRC << 8 ^
+                                        BZ2_crc32Table[(c_calculatedBlockCRC >> 24 ^ c_state_out_ch as u32) as usize];
+                                cs_next_out = unsafe { cs_next_out.offset(1) };
+                                cs_avail_out = cs_avail_out.wrapping_sub(1);
+                                current_block = 3024573345131975588;
+                            }
+                        }
+                        _ => {
+                            /* Only caused by corrupt data stream? */
+                            if c_nblock_used > s_save_nblockPP {
+                                return true;
+                            }
+                            /* can a new run be started? */
+                            if c_nblock_used == s_save_nblockPP {
+                                c_state_out_len = 0;
+                                break 's_569;
+                            } else {
+                                c_state_out_ch = c_k0 as UChar;
+                                if c_tPos >= (100000 as u32).wrapping_mul(ro_blockSize100k as u32) {
+                                    return true;
+                                }
+                                c_tPos = unsafe { *c_tt.offset(c_tPos as isize) };
+                                k1 = (c_tPos & 0xff) as UChar;
+                                c_tPos >>= 8;
+                                c_nblock_used += 1;
+                                if k1 as i32 != c_k0 {
+                                    c_k0 = k1 as Int32;
+                                    current_block = 16910810822589621899;
+                                } else {
+                                    if c_nblock_used == s_save_nblockPP {
+                                        current_block = 16910810822589621899;
+                                        continue;
+                                    }
+                                    c_state_out_len = 2;
+                                    if c_tPos >= (100000 as u32).wrapping_mul(ro_blockSize100k as u32) {
+                                        return true;
+                                    }
+                                    c_tPos = unsafe { *c_tt.offset(c_tPos as isize) };
+                                    k1 = (c_tPos & 0xff) as UChar;
+                                    c_tPos >>= 8;
+                                    c_nblock_used += 1;
+                                    if c_nblock_used == s_save_nblockPP {
+                                        continue 's_569;
+                                    }
+                                    if k1 as i32 != c_k0 {
+                                        current_block = 18139099716546303047;
+                                        break;
+                                    } else {
+                                        current_block = 919396821984190499;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                match current_block {
+                    18139099716546303047 => {
+                        c_k0 = k1 as Int32;
+                    }
+                    _ => {
+                        c_state_out_len = 3;
+                        if c_tPos >= (100000 as u32).wrapping_mul(ro_blockSize100k as u32) {
+                            return true;
+                        }
+                        c_tPos = unsafe { *c_tt.offset(c_tPos as isize) };
+                        k1 = (c_tPos & 0xff) as UChar;
+                        c_tPos >>= 8;
+                        c_nblock_used += 1;
+                        if c_nblock_used == s_save_nblockPP {
+                            continue;
+                        }
+                        if k1 as i32 != c_k0 {
+                            c_k0 = k1 as Int32;
+                        } else {
+                            if c_tPos >= (100000 as u32).wrapping_mul(ro_blockSize100k as u32) {
+                                return true;
+                            }
+                            c_tPos = unsafe { *c_tt.offset(c_tPos as isize) };
+                            k1 = (c_tPos & 0xff) as UChar;
+                            c_tPos >>= 8;
+                            c_nblock_used += 1;
+                            c_state_out_len = k1 as Int32 + 4;
+                            if c_tPos >= (100000 as u32).wrapping_mul(ro_blockSize100k as u32) {
+                                return true;
+                            }
+                            c_tPos = unsafe { *c_tt.offset(c_tPos as isize) };
+                            c_k0 = (c_tPos & 0xff) as UChar as Int32;
+                            c_tPos >>= 8;
+                            c_nblock_used += 1;
+                        }
+                    }
+                }
+            }
+        total_out_lo32_old = unsafe { (*s.strm).total_out_lo32 };
+        unsafe { (*s.strm).total_out_lo32 = (*s.strm).total_out_lo32.wrapping_add(avail_out_INIT.wrapping_sub(cs_avail_out)) };
+        if unsafe { (*s.strm).total_out_lo32 } < total_out_lo32_old {
+            unsafe { (*s.strm).total_out_hi32 = (*s.strm).total_out_hi32.wrapping_add(1) };
+        }
+        /* save */
+        s.calculatedBlockCRC = c_calculatedBlockCRC;
+        s.state_out_ch = c_state_out_ch;
+        s.state_out_len = c_state_out_len;
+        s.nblock_used = c_nblock_used;
+        s.k0 = c_k0;
+        s.tt = c_tt;
+        s.tPos = c_tPos;
+        unsafe { (*s.strm).next_out = cs_next_out };
+        unsafe { (*s.strm).avail_out = cs_avail_out };
+        /* end save */
+    }
+    false
+}
+</FUNC 2>

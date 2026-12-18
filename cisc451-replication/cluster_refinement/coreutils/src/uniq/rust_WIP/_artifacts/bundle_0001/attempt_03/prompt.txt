@@ -1,0 +1,85 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn mcel_ch(mut ch: char32_t, mut len: size_t) -> mcel_t {
+    if (0 as libc::c_int as libc::c_ulong) < len {} else {
+        unreachable!();
+    };
+    if len <= MCEL_LEN_MAX as libc::c_int as libc::c_ulong {} else {
+        unreachable!();
+    };
+    if ch <= MCEL_CHAR_MAX as libc::c_int as libc::c_uint {} else {
+        unreachable!();
+    };
+    return {
+        let mut init = mcel_t {
+            ch: ch,
+            err: 0,
+            len: len as libc::c_uchar,
+        };
+        init
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn mcel_scan(
+    mut p: *const libc::c_char,
+    mut lim: *const libc::c_char,
+) -> mcel_t {
+    let mut c: libc::c_char = *p;
+    if mcel_isbasic(c) {
+        return mcel_ch(c as char32_t, 1 as libc::c_int as size_t);
+    }
+    let mut mbs: mbstate_t = mbstate_t {
+        __count: 0,
+        __value: C2RustUnnamed { __wch: 0 },
+    };
+    mbs.__count = 0 as libc::c_int;
+    let mut ch: char32_t = 0;
+    let mut len: size_t = mbrtoc32(
+        &mut ch,
+        p,
+        lim.offset_from(p) as libc::c_long as size_t,
+        &mut mbs,
+    );
+    if ((-(1 as libc::c_int) as size_t).wrapping_div(2 as libc::c_int as libc::c_ulong)
+        < len) as libc::c_int as libc::c_long != 0
+    {
+        return mcel_err(c as libc::c_uchar);
+    }
+    return mcel_ch(ch, len);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn mcel_scant(
+    mut p: *const libc::c_char,
+    mut terminator: libc::c_char,
+) -> mcel_t {
+    if mcel_isbasic(*p) {
+        return mcel_ch(*p as char32_t, 1 as libc::c_int as size_t);
+    }
+    let mut lim: *const libc::c_char = p.offset(1 as libc::c_int as isize);
+    let mut i: libc::c_int = 0 as libc::c_int;
+    while i < MCEL_LEN_MAX as libc::c_int - 1 as libc::c_int {
+        lim = lim
+            .offset(
+                (*lim as libc::c_int != terminator as libc::c_int) as libc::c_int
+                    as isize,
+            );
+        i += 1;
+        i;
+    }
+    return mcel_scan(p, lim);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

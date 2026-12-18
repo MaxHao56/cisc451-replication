@@ -1,0 +1,250 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn emit_mandatory_arg_note() {
+    fputs_unlocked(
+        gettext(
+            b"\nMandatory arguments to long options are mandatory for short options too.\n\0"
+                as *const u8 as *const libc::c_char,
+        ),
+        stdout,
+    );
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn emit_ancillary_info(mut program: *const libc::c_char) {
+    let infomap_0: [infomap; 7] = [
+        {
+            let mut init = infomap {
+                program: b"[\0" as *const u8 as *const libc::c_char,
+                node: b"test invocation\0" as *const u8 as *const libc::c_char,
+            };
+            init
+        },
+        {
+            let mut init = infomap {
+                program: b"coreutils\0" as *const u8 as *const libc::c_char,
+                node: b"Multi-call invocation\0" as *const u8 as *const libc::c_char,
+            };
+            init
+        },
+        {
+            let mut init = infomap {
+                program: b"sha224sum\0" as *const u8 as *const libc::c_char,
+                node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+            };
+            init
+        },
+        {
+            let mut init = infomap {
+                program: b"sha256sum\0" as *const u8 as *const libc::c_char,
+                node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+            };
+            init
+        },
+        {
+            let mut init = infomap {
+                program: b"sha384sum\0" as *const u8 as *const libc::c_char,
+                node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+            };
+            init
+        },
+        {
+            let mut init = infomap {
+                program: b"sha512sum\0" as *const u8 as *const libc::c_char,
+                node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+            };
+            init
+        },
+        {
+            let mut init = infomap {
+                program: 0 as *const libc::c_char,
+                node: 0 as *const libc::c_char,
+            };
+            init
+        },
+    ];
+    let mut node: *const libc::c_char = program;
+    let mut map_prog: *const infomap = infomap_0.as_ptr();
+    while !((*map_prog).program).is_null()
+        && !(strcmp(program, (*map_prog).program) == 0 as libc::c_int)
+    {
+        map_prog = map_prog.offset(1);
+        map_prog;
+    }
+    if !((*map_prog).node).is_null() {
+        node = (*map_prog).node;
+    }
+    printf(
+        gettext(b"\n%s online help: <%s>\n\0" as *const u8 as *const libc::c_char),
+        b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+        b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+    );
+    let mut lc_messages: *const libc::c_char = setlocale(
+        5 as libc::c_int,
+        0 as *const libc::c_char,
+    );
+    if !lc_messages.is_null()
+        && strncmp(
+            lc_messages,
+            b"en_\0" as *const u8 as *const libc::c_char,
+            (::core::mem::size_of::<[libc::c_char; 4]>() as libc::c_ulong)
+                .wrapping_sub(1 as libc::c_int as libc::c_ulong),
+        ) != 0
+    {
+        fputs_unlocked(
+            gettext(
+                b"Report any translation bugs to <https://translationproject.org/team/>\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+    }
+    let mut url_program: *const libc::c_char = if strcmp(
+        program,
+        b"[\0" as *const u8 as *const libc::c_char,
+    ) == 0 as libc::c_int
+    {
+        b"test\0" as *const u8 as *const libc::c_char
+    } else {
+        program
+    };
+    printf(
+        gettext(b"Full documentation <%s%s>\n\0" as *const u8 as *const libc::c_char),
+        b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+        url_program,
+    );
+    printf(
+        gettext(
+            b"or available locally via: info '(coreutils) %s%s'\n\0" as *const u8
+                as *const libc::c_char,
+        ),
+        node,
+        if node == program {
+            b" invocation\0" as *const u8 as *const libc::c_char
+        } else {
+            b"\0" as *const u8 as *const libc::c_char
+        },
+    );
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn usage(mut status: libc::c_int) {
+    if status != 0 as libc::c_int {
+        fprintf(
+            stderr,
+            gettext(
+                b"Try '%s --help' for more information.\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            program_name,
+        );
+    } else {
+        printf(
+            gettext(
+                b"Usage: %s [OPTION]... [INPUT [OUTPUT]]\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            program_name,
+        );
+        fputs_unlocked(
+            gettext(
+                b"Filter adjacent matching lines from INPUT (or standard input),\nwriting to OUTPUT (or standard output).\n\nWith no options, matching lines are merged to the first occurrence.\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        emit_mandatory_arg_note();
+        fputs_unlocked(
+            gettext(
+                b"  -c, --count           prefix lines by the number of occurrences\n  -d, --repeated        only print duplicate lines, one for each group\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"  -D                    print all duplicate lines\n      --all-repeated[=METHOD]  like -D, but allow separating groups\n                                 with an empty line;\n                                 METHOD={none(default),prepend,separate}\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"  -f, --skip-fields=N   avoid comparing the first N fields\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"      --group[=METHOD]  show all items, separating groups with an empty line;\n                          METHOD={separate(default),prepend,append,both}\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"  -i, --ignore-case     ignore differences in case when comparing\n  -s, --skip-chars=N    avoid comparing the first N characters\n  -u, --unique          only print unique lines\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"  -z, --zero-terminated     line delimiter is NUL, not newline\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"  -w, --check-chars=N   compare no more than N characters in lines\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"      --help        display this help and exit\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"      --version     output version information and exit\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"\nA field is a run of blanks (usually spaces and/or TABs), then non-blank\ncharacters.  Fields are skipped before chars.\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        fputs_unlocked(
+            gettext(
+                b"\n'uniq' does not detect repeated lines unless they are adjacent.\nYou may want to sort the input first, or use 'sort -u' without 'uniq'.\n\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+            stdout,
+        );
+        emit_ancillary_info(b"uniq\0" as *const u8 as *const libc::c_char);
+    }
+    exit(status);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

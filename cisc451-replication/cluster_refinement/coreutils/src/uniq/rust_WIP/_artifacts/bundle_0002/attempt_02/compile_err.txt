@@ -1,0 +1,19 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0382]: use of moved value
+   --> src/mbrtoc32.rs:100:29
+    |
+75  |         Some(p) => p as *mut char32_t,
+    |              - value moved here
+...
+100 |                 if let Some(pwc_mut) = pwc {
+    |                             ^^^^^^^ value used here after move
+    |
+    = note: move occurs because value has type `&mut u32`, which does not implement the `Copy` trait
+help: borrow this field in the pattern to avoid moving `pwc.0`
+    |
+75  |         Some(ref p) => p as *mut char32_t,
+    |              +++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `rust` due to previous error
+

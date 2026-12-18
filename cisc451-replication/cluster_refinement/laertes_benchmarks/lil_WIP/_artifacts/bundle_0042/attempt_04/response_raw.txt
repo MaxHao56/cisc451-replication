@@ -1,0 +1,76 @@
+<FUNC 1>
+unsafe fn lil_free_list(list: lil_list_t) {
+    if list.is_null() {
+        return;
+    }
+
+    let mut i: size_t = 0;
+    i = 0;
+    while i < (*list).c {
+        lil_free_value(*(*list).v.offset(i as isize));
+        i = i.wrapping_add(1);
+    }
+    free((*list).v as *mut std::os::raw::c_void);
+    free(list as *mut std::os::raw::c_void);
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn fnc_list(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    let list: lil_list_t = lil_alloc_list();
+    let mut r: lil_value_t = std::ptr::null_mut();
+    let mut i: size_t = 0;
+
+    i = 0;
+    while i < argc {
+        lil_list_append(list, lil_clone_value(*argv.offset(i as isize)));
+        i = i.wrapping_add(1);
+    }
+    r = lil_list_to_value(list, 1);
+    lil_free_list(list);
+    return r;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn fnc_filter(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    let mut list: lil_list_t = std::ptr::null_mut();
+    let mut filtered: lil_list_t = std::ptr::null_mut();
+    let mut i: size_t = 0;
+    let mut r: lil_value_t = std::ptr::null_mut();
+    let mut varname: *const std::os::raw::c_char =
+        b"x\x00" as *const u8 as *const std::os::raw::c_char;
+    let mut base: std::os::raw::c_int = 0;
+
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+    if argc < 2 {
+        return lil_clone_value(*argv.offset(0));
+    }
+    if argc > 2 {
+        base = 1;
+        varname = lil_to_string(*argv.offset(0));
+    }
+    list = lil_subst_to_list(lil, *argv.offset(base as isize));
+    filtered = lil_alloc_list();
+    i = 0;
+    while i < (*list).c && (*(*lil).env).breakrun == 0 {
+        lil_set_var(lil, varname, *(*list).v.offset(i as isize),
+                    3);
+        r =
+            lil_eval_expr(lil,
+                          *argv.offset((base + 1) as isize));
+        if lil_to_boolean(r) != 0 {
+            lil_list_append(filtered,
+                            lil_clone_value(*(*list).v.offset(i as isize)));
+        }
+        lil_free_value(r);
+        i = i.wrapping_add(1);
+    }
+    lil_free_list(list);
+    r = lil_list_to_value(filtered, 1);
+    lil_free_list(filtered);
+    return r;
+}
+</FUNC 3>

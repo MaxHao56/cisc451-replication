@@ -1,0 +1,15 @@
+--- src/setlocale_null_unlocked.rs.old
++++ src/setlocale_null_unlocked.rs
+@@ -14,10 +14,9 @@
+ pub type size_t = libc::c_ulong;
+ #[no_mangle]
+ pub unsafe extern "C" fn setlocale_null_unlocked(
+-    mut category: libc::c_int,
++    category: libc::c_int,
+ ) -> *const libc::c_char {
+-    let mut result: *const libc::c_char = setlocale(category, 0 as *const libc::c_char);
+-    return result;
++    setlocale(category, std::ptr::null())
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn setlocale_null_r_unlocked(

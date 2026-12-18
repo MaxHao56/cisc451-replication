@@ -1,0 +1,21 @@
+{
+  "bundle": 56,
+  "attempt": 4,
+  "timestamp": "2026-03-06T06:38:46.317730",
+  "imports_block": "",
+  "spans": [
+    "indicators/natr.rs:38:1: 115:2 (#0)",
+    "indicators/typprice.rs:25:1: 28:2 (#0)",
+    "indicators/typprice.rs:30:1: 52:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_natr(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let inputs = unsafe { std::slice::from_raw_parts(inputs, 3) };\n    let options = unsafe { std::slice::from_raw_parts(options, 1) };\n    let outputs = unsafe { std::slice::from_raw_parts(outputs, 1) };\n\n    let high = unsafe { *inputs.get_unchecked(0) };\n    let low = unsafe { *inputs.get_unchecked(1) };\n    let close = unsafe { *inputs.get_unchecked(2) };\n    let period = options[0] as i32;\n    let output = unsafe { *outputs.get_unchecked(0) };\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_natr_start(options.as_ptr()) {\n        return 0;\n    }\n\n    let per = 1.0 / period as f64;\n    let mut sum = 0.0;\n    let mut truerange = 0.0;\n\n    unsafe {\n        sum += *high.offset(0) - *low.offset(0);\n    }\n\n    let mut i = 1;\n    while i < period {\n        unsafe {\n            let l = *low.offset(i as isize);\n            let h = *high.offset(i as isize);\n            let c = *close.offset((i - 1) as isize);\n            let ych = f64::abs(h - c);\n            let ycl = f64::abs(l - c);\n            let mut v = h - l;\n            if ych > v {\n                v = ych;\n            }\n            if ycl > v {\n                v = ycl;\n            }\n            truerange = v;\n            sum += truerange;\n        }\n        i += 1;\n    }\n\n    let mut val = sum / period as f64;\n\n    unsafe {\n        *output.offset(0) = 100.0 * val / *close.offset((period - 1) as isize);\n    }\n\n    let mut i = period;\n    while i < size {\n        unsafe {\n            let l = *low.offset(i as isize);\n            let h = *high.offset(i as isize);\n            let c = *close.offset((i - 1) as isize);\n            let ych = f64::abs(h - c);\n            let ycl = f64::abs(l - c);\n            let mut v = h - l;\n            if ych > v {\n                v = ych;\n            }\n            if ycl > v {\n                v = ycl;\n            }\n            truerange = v;\n            val = (truerange - val) * per + val;\n            *output.offset((i - ti_natr_start(options.as_ptr())) as isize) = 100.0 * val / *close.offset(i as isize);\n        }\n        i += 1;\n    }\n\n    if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_natr_start(options.as_ptr())) as isize {\n        assert!(false, \"output - outputs[0] == size - ti_natr_start(options)\");\n    }\n\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_typprice_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_typprice(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let inputs = unsafe { std::slice::from_raw_parts(inputs, 3) };\n    let outputs = unsafe { std::slice::from_raw_parts(outputs, 1) };\n\n    let high = unsafe { *inputs.get_unchecked(0) };\n    let low = unsafe { *inputs.get_unchecked(1) };\n    let close = unsafe { *inputs.get_unchecked(2) };\n    let output = unsafe { *outputs.get_unchecked(0) };\n\n    let mut i = 0;\n    while i < size {\n        unsafe {\n            *output.offset(i as isize) =\n                (*high.offset(i as isize) + *low.offset(i as isize) + *close.offset(i as isize)) * (1.0 / 3.0);\n        }\n        i += 1;\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

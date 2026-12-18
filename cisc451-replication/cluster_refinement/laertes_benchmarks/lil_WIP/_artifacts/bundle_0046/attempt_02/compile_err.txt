@@ -1,0 +1,34 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_subst}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4820:23
+     |
+4820 |                    Some(fnc_subst as
+     |  _______________________^
+4821 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4822 | |                                                _: *mut lil_value_t)
+4823 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_foreach}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4830:23
+     |
+4830 |                    Some(fnc_foreach as
+     |  _______________________^
+4831 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4832 | |                                                _: *mut lil_value_t)
+4833 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_lmap}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4970:23
+     |
+4970 |                    Some(fnc_lmap as
+     |  _______________________^
+4971 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4972 | |                                                _: *mut lil_value_t)
+4973 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

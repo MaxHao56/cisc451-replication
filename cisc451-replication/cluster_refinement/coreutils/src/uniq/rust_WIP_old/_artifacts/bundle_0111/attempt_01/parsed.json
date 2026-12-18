@@ -1,0 +1,17 @@
+{
+  "bundle": 111,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:39:12.317356",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1515:1: 1528:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_n_custom(\n    mut n: libc::c_int,\n    mut left_quote: *const libc::c_char,\n    mut right_quote: *const libc::c_char,\n    mut arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    quotearg_n_custom_mem(\n        n,\n        left_quote,\n        right_quote,\n        arg,\n        u64::MAX,\n    )\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

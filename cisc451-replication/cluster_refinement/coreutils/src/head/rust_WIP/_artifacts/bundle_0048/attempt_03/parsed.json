@@ -1,0 +1,21 @@
+{
+  "bundle": 48,
+  "attempt": 3,
+  "timestamp": "2026-03-01T21:50:07.770829",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:605:1: 742:2 (#0)",
+    "src/head.rs:819:1: 846:2 (#0)",
+    "src/head.rs:847:1: 935:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[no_mangle]\npub extern \"C\" fn diagnose_copy_fd_failure(\n    err: Copy_fd_status,\n    filename: *const libc::c_char,\n) {\n    match err {\n        1 => {\n            error(\n                0,\n                unsafe { *__errno_location() },\n                unsafe { gettext(b\"error reading %s\\0\" as *const u8 as *const libc::c_char) },\n                unsafe { quotearg_style(shell_escape_always_quoting_style, filename) },\n            );\n        }\n        2 => {\n            error(\n                0,\n                unsafe { *__errno_location() },\n                unsafe {\n                    gettext(\n                        b\"%s: file has shrunk too much\\0\" as *const u8 as *const libc::c_char,\n                    )\n                },\n                unsafe {\n                    quotearg_n_style_colon(\n                        0,\n                        shell_escape_quoting_style,\n                        filename,\n                    )\n                },\n            );\n        }\n        _ => {\n            unsafe {\n                __assert_fail(\n                    b\"0\\0\" as *const u8 as *const libc::c_char,\n                    b\"head.c\\0\" as *const u8 as *const libc::c_char,\n                    162,\n                    (b\"void diagnose_copy_fd_failure(enum Copy_fd_status, const char *)\\0\")\n                        .as_ptr() as *const libc::c_char,\n                );\n            };\n        }\n    };\n}",
+    "#[no_mangle]\npub extern \"C\" fn copy_fd(\n    src_fd: libc::c_int,\n    mut n_bytes: uintmax_t,\n) -> Copy_fd_status {\n    let mut buf: [libc::c_char; 8192] = [0; 8192];\n    let buf_size = buf.len() as size_t;\n\n    while n_bytes > 0 {\n        let n_to_read = std::cmp::min(buf_size, n_bytes as size_t);\n        let n_read = unsafe {\n            safe_read(\n                src_fd,\n                buf.as_mut_ptr() as *mut libc::c_void,\n                n_to_read,\n            )\n        };\n\n        if n_read == usize::MAX {\n            return 1;\n        }\n\n        n_bytes -= n_read as uintmax_t;\n\n        if n_read == 0 && n_bytes != 0 {\n            return 2;\n        }\n\n        unsafe { xwrite_stdout(buf.as_mut_ptr(), n_read) };\n    }\n\n    0\n}",
+    "#[no_mangle]\npub extern \"C\" fn elseek(\n    fd: libc::c_int,\n    offset: off_t,\n    whence: libc::c_int,\n    filename: *const libc::c_char,\n) -> off_t {\n    let new_offset = unsafe { lseek(fd, offset, whence) };\n    let mut buf: [libc::c_char; 21] = [0; 21];\n\n    if new_offset < 0 {\n        let message = if whence == libc::SEEK_SET {\n            unsafe { b\"%s: cannot seek to offset %s\\0\" as *const u8 as *const libc::c_char }\n        } else {\n            unsafe { b\"%s: cannot seek to relative offset %s\\0\" as *const u8 as *const libc::c_char }\n        };\n\n        error(\n            0,\n            unsafe { *__errno_location() },\n            unsafe { gettext(message) },\n            unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, filename) },\n            unsafe { offtostr(offset, buf.as_mut_ptr()) },\n        );\n    }\n\n    new_offset\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

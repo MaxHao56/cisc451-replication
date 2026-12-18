@@ -1,0 +1,23 @@
+The errors indicate that accessing the `exit_failure` static variable and calling the `abort` function require an `unsafe` block. The previous response included an `unsafe` block for the `error` and `gettext` calls, but not for accessing `exit_failure` or calling `abort`. The corrected code includes a single `unsafe` block encompassing all operations that require it.
+
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus;
+    unsafe {
+        errstatus = exit_failure;
+        error(
+            errstatus,
+            0,
+            b"%s\0".as_ptr() as *const i8,
+            gettext(b"memory exhausted\0".as_ptr() as *const i8),
+        );
+    }
+    if errstatus != 0 {
+        unreachable!();
+    }
+
+    unsafe {
+        abort();
+    }
+}
+</FUNC 1>

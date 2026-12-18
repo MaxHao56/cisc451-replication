@@ -1,0 +1,71 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+    --> lil.rs:3598:49
+     |
+3598 |     if downenv.is_null() { return fnc_eval(lil, argc, argv) }
+     |                                   --------      ^^^^ expected `usize`, found `u64`
+     |                                   |
+     |                                   arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:3539:4
+     |
+3539 | fn fnc_eval(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+     |    ^^^^^^^^ ----------  -----------  ----------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3598 |     if downenv.is_null() { return fnc_eval(lil, argc.try_into().unwrap(), argv) }
+     |                                                     ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:3601:23
+     |
+3601 |     r = fnc_eval(lil, argc, argv);
+     |         --------      ^^^^ expected `usize`, found `u64`
+     |         |
+     |         arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:3539:4
+     |
+3539 | fn fnc_eval(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+     |    ^^^^^^^^ ----------  -----------  ----------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3601 |     r = fnc_eval(lil, argc.try_into().unwrap(), argv);
+     |                           ++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_eval}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4789:23
+     |
+4789 |                    Some(fnc_eval as
+     |  _______________________^
+4790 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4791 | |                                                _: *mut lil_value_t)
+4792 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_topeval}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4794:23
+     |
+4794 |                    Some(fnc_topeval as
+     |  _______________________^
+4795 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4796 | |                                                _: *mut lil_value_t)
+4797 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_upeval}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4799:23
+     |
+4799 |                    Some(fnc_upeval as
+     |  _______________________^
+4800 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4801 | |                                                _: *mut lil_value_t)
+4802 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

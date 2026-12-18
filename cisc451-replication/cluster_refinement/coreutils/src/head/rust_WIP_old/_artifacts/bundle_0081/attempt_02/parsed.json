@@ -1,0 +1,17 @@
+{
+  "bundle": 81,
+  "attempt": 2,
+  "timestamp": "2026-01-15T04:29:41.597100",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:1988:1: 2099:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn head_file(\n    mut filename: *const libc::c_char,\n    mut n_units: uintmax_t,\n    mut count_lines: bool,\n    mut elide_from_end: bool,\n) -> bool {\n    let mut fd: libc::c_int = 0;\n    let mut ok: bool = false;\n    let mut is_stdin: bool = strcmp(filename, b\"-\\0\" as *const u8 as *const libc::c_char)\n        == 0 as libc::c_int;\n    if is_stdin {\n        have_read_stdin = 1 as libc::c_int != 0;\n        fd = 0 as libc::c_int;\n        filename = gettext(b\"standard input\\0\" as *const u8 as *const libc::c_char);\n        xset_binary_mode(0 as libc::c_int, 0 as libc::c_int);\n    } else {\n        fd = open(filename, 0 as libc::c_int | 0 as libc::c_int);\n        if fd < 0 as libc::c_int {\n            if 0 != 0 {\n                error(\n                    0 as libc::c_int,\n                    *__errno_location(),\n                    gettext(\n                        b\"cannot open %s for reading\\0\" as *const u8\n                            as *const libc::c_char,\n                    ),\n                    quotearg_style(shell_escape_always_quoting_style, filename),\n                );\n                if 0 as libc::c_int != 0 as libc::c_int {\n                    unreachable!();\n                } else {};\n            } else {\n                let __errstatus: libc::c_int = 0 as libc::c_int;\n                error(\n                    __errstatus,\n                    *__errno_location(),\n                    gettext(\n                        b\"cannot open %s for reading\\0\" as *const u8\n                            as *const libc::c_char,\n                    ),\n                    quotearg_style(shell_escape_always_quoting_style, filename),\n                );\n                if __errstatus != 0 as libc::c_int {\n                    unreachable!();\n                }\n            };\n            return false;\n        }\n    }\n    ok = head(filename, fd, n_units, count_lines, elide_from_end);\n    if !is_stdin && close(fd) != 0 as libc::c_int {\n        if 0 != 0 {\n            error(\n                0 as libc::c_int,\n                *__errno_location(),\n                gettext(b\"failed to close %s\\0\" as *const u8 as *const libc::c_char),\n                quotearg_style(shell_escape_always_quoting_style, filename),\n            );\n            if 0 as libc::c_int != 0 as libc::c_int {\n                unreachable!();\n            } else {};\n        } else {\n            let __errstatus: libc::c_int = 0 as libc::c_int;\n            error(\n                __errstatus,\n                *__errno_location(),\n                gettext(b\"failed to close %s\\0\" as *const u8 as *const libc::c_char),\n                quotearg_style(shell_escape_always_quoting_style, filename),\n            );\n            if __errstatus != 0 as libc::c_int {\n                unreachable!();\n            }\n        };\n        return false;\n    }\n    ok\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

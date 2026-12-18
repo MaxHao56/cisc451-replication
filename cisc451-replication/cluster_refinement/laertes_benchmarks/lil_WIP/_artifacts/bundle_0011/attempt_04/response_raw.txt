@@ -1,0 +1,74 @@
+I apologize for the repeated errors. I missed the instruction to assume that required imports are already present. I will remove the `use` statement and correct the type conversion.
+
+<FUNC 1>
+fn fnc_repstr(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+    if argc < 3 {
+        return lil_clone_value(unsafe { *argv.offset(0) });
+    }
+
+    let from_val = unsafe { *argv.offset(1) };
+    let to_val = unsafe { *argv.offset(2) };
+    let src_val = unsafe { *argv.offset(0) };
+
+    let from = lil_to_string(from_val);
+    let to = lil_to_string(to_val);
+
+    if unsafe { *from } == 0 {
+        return std::ptr::null_mut();
+    }
+
+    let mut src = strclone(lil_to_string(src_val));
+    let mut srclen = strlen(src);
+    let fromlen = strlen(from);
+    let tolen = strlen(to);
+
+    loop {
+        let sub = strstr(src, from);
+        if sub.is_null() {
+            break;
+        }
+
+        let newsrc_len = srclen.wrapping_sub(fromlen).wrapping_add(tolen).wrapping_add(1);
+        let mut newsrc = unsafe { malloc(newsrc_len) as *mut std::os::raw::c_char };
+
+        let idx = unsafe { sub.offset_from(src) as isize as usize };
+
+        if idx != 0 {
+            unsafe {
+                memcpy(
+                    newsrc as *mut std::os::raw::c_void,
+                    src as *const std::os::raw::c_void,
+                    idx as u64,
+                );
+            }
+        }
+
+        unsafe {
+            memcpy(
+                newsrc.offset(idx as isize) as *mut std::os::raw::c_void,
+                to as *const std::os::raw::c_void,
+                tolen as u64,
+            );
+            memcpy(
+                newsrc.offset(idx as isize).offset(tolen as isize) as *mut std::os::raw::c_void,
+                src.offset(idx as isize).offset(fromlen as isize) as *const std::os::raw::c_void,
+                srclen.wrapping_sub(idx).wrapping_sub(fromlen) as u64,
+            );
+        }
+
+        srclen = srclen.wrapping_sub(fromlen);
+        srclen = srclen.wrapping_add(tolen);
+        unsafe { free(src as *mut std::os::raw::c_void) };
+        src = newsrc;
+        unsafe { *src.offset(srclen as isize) = 0 };
+    }
+
+    let r = lil_alloc_string(src);
+    unsafe { free(src as *mut std::os::raw::c_void) };
+    r
+}
+</FUNC 1>
+```

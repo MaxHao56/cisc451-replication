@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let c_args: Vec<CString> = args.iter().map(|arg| CString::new(arg.as_str()).expect("Failed to convert argument into CString")).collect();
+    let arg_pointers: Vec<*mut libc::c_char> = c_args.iter().map(|arg| arg.as_ptr() as *mut libc::c_char).collect();
+    let mut arg_pointers_mut = arg_pointers;
+    arg_pointers_mut.push(std::ptr::null_mut());
+
+    let exit_code = unsafe {
+        main_0(
+            (arg_pointers_mut.len() - 1) as libc::c_int,
+            arg_pointers_mut.as_mut_ptr() as *mut *mut libc::c_char,
+        )
+    };
+    std::process::exit(exit_code as i32);
+}
+</FUNC 1>

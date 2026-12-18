@@ -1,0 +1,94 @@
+<FUNC 1>
+pub fn ti_log10(
+    size: i32,
+    inputs: *const *const f64,
+    _options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let in1 = unsafe { *inputs.offset(0) };
+    let output = unsafe { *outputs.offset(0) };
+
+    for i in 0..size {
+        unsafe {
+            *output.offset(i as isize) = log10(*in1.offset(i as isize));
+        }
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_adosc(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let high = *inputs.offset(0);
+        let low = *inputs.offset(1);
+        let close = *inputs.offset(2);
+        let volume = *inputs.offset(3);
+
+        let short_period = *options.offset(0) as i32;
+        let long_period = *options.offset(1) as i32;
+
+        let start = long_period - 1;
+
+        if short_period < 1 {
+            return 1;
+        }
+        if long_period < short_period {
+            return 1;
+        }
+        if size <= ti_adosc_start(options) {
+            return 0;
+        }
+
+        let short_per = 2.0 / (short_period as f64 + 1.0);
+        let long_per = 2.0 / (long_period as f64 + 1.0);
+
+        let mut output = *outputs.offset(0);
+        let mut sum = 0.0;
+        let mut short_ema = 0.0;
+        let mut long_ema = 0.0;
+
+        for i in 0..size {
+            let hl = *high.offset(i as isize) - *low.offset(i as isize);
+            if hl != 0.0 {
+                sum += (*close.offset(i as isize) - *low.offset(i as isize)
+                    - *high.offset(i as isize)
+                    + *close.offset(i as isize))
+                    / hl
+                    * *volume.offset(i as isize);
+            }
+
+            if i == 0 {
+                short_ema = sum;
+                long_ema = sum;
+            } else {
+                short_ema = (sum - short_ema) * short_per + short_ema;
+                long_ema = (sum - long_ema) * long_per + long_ema;
+            }
+
+            if i >= start {
+                *output = short_ema - long_ema;
+                output = output.offset(1);
+            }
+        }
+
+        if output.offset_from(*outputs.offset(0)) != (size - ti_adosc_start(options)) as isize {
+            __assert_rtn(
+                (b"ti_adosc\x00").as_ptr() as *const i8,
+                b"indicators/adosc.c\x00" as *const u8 as *const i8,
+                73,
+                b"output - outputs[0] == size - ti_adosc_start(options)\x00" as *const u8
+                    as *const i8,
+            );
+        }
+
+        0
+    }
+}
+</FUNC 2>

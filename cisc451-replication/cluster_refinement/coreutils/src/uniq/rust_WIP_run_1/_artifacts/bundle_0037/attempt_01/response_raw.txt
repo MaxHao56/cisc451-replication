@@ -1,0 +1,26 @@
+<FUNC 1>
+pub fn c_toupper(c: i32) -> i32 {
+    match c {
+        97..=122 => c - 'a' as i32 + 'A' as i32,
+        _ => c,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_ispunct(c: i32) -> bool {
+    match c {
+        33..=47 | 58..=64 | 91..=96 | 123..=126 => true,
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isspace(c: i32) -> bool {
+    match c {
+        32 | 9..=13 => true,
+        _ => false,
+    }
+}
+</FUNC 3>

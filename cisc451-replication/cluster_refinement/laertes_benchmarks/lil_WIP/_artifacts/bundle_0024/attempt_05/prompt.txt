@@ -1,0 +1,67 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn lil_callback(mut lil: lil_t, mut cb: std::os::raw::c_int,
+                                      mut proc_0: lil_callback_proc_t) {
+    if cb < 0 as std::os::raw::c_int || cb > 8 as std::os::raw::c_int { return }
+    (*lil).callback[cb as usize] = proc_0;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn fnc_strpos(mut lil: lil_t, mut argc: size_t,
+                                mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut hay: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+    let mut str: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;
+    let mut min: size_t = 0 as std::os::raw::c_int as size_t;
+    if argc < 2 as std::os::raw::c_int as std::os::raw::c_ulong {
+        return lil_alloc_integer(-(1 as std::os::raw::c_int) as lilint_t)
+    }
+    hay = lil_to_string(*argv.offset(0 as std::os::raw::c_int as isize));
+    if argc > 2 as std::os::raw::c_int as std::os::raw::c_ulong {
+        min =
+            atoll(lil_to_string(*argv.offset(2 as std::os::raw::c_int as isize))) as
+                size_t;
+        if min >= strlen(hay) {
+            return lil_alloc_integer(-(1 as std::os::raw::c_int) as lilint_t)
+        }
+    }
+    str =
+        strstr(hay.offset(min as isize),
+               lil_to_string(*argv.offset(1 as std::os::raw::c_int as isize)));
+    if str.is_null() {
+        return lil_alloc_integer(-(1 as std::os::raw::c_int) as lilint_t)
+    }
+    return lil_alloc_integer(str.offset_from(hay) as std::os::raw::c_long as
+                                 lilint_t);
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn fnc_length(mut lil: lil_t, mut argc: size_t,
+                                mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut i: size_t = 0;
+    let mut total: size_t = 0 as std::os::raw::c_int as size_t;
+    i = 0 as std::os::raw::c_int as size_t;
+    while i < argc {
+        if i != 0 { total = total.wrapping_add(1) }
+        total =
+            (total as
+                 std::os::raw::c_ulong).wrapping_add(strlen(lil_to_string(*argv.offset(i
+                                                                                   as
+                                                                                   isize))))
+                as size_t as size_t;
+        i = i.wrapping_add(1)
+    }
+    return lil_alloc_integer(total as lilint_t);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

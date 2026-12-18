@@ -1,0 +1,21 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/temp_stream.rs:98:8
+   |
+98 |     if TEMPFILE.is_null() {
+   |        ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> src/temp_stream.rs:288:20
+    |
+288 |                 if TMP_FP.is_null() {
+    |                    ^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 2 previous errors
+

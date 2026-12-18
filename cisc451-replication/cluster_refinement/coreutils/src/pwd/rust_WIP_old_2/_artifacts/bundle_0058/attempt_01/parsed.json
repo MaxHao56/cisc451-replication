@@ -1,0 +1,19 @@
+{
+  "bundle": 58,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:07:18.381596",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:1022:1: 1089:2 (#0)",
+    "src/pwd.rs:478:1: 481:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn logical_getcwd() -> *mut libc::c_char {\n    let mut st1: stat = stat {\n        st_dev: 0,\n        st_ino: 0,\n        st_mode: 0,\n        st_nlink: 0,\n        st_uid: 0,\n        st_gid: 0,\n        st_rdev: 0,\n        __pad1: 0,\n        st_size: 0,\n        st_blksize: 0,\n        __pad2: 0,\n        st_blocks: 0,\n        st_atim: timespec { tv_sec: 0, tv_nsec: 0 },\n        st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },\n        st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },\n        __glibc_reserved: [0; 2],\n    };\n    let mut st2: stat = stat {\n        st_dev: 0,\n        st_ino: 0,\n        st_mode: 0,\n        st_nlink: 0,\n        st_uid: 0,\n        st_gid: 0,\n        st_rdev: 0,\n        __pad1: 0,\n        st_size: 0,\n        st_blksize: 0,\n        __pad2: 0,\n        st_blocks: 0,\n        st_atim: timespec { tv_sec: 0, tv_nsec: 0 },\n        st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },\n        st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },\n        __glibc_reserved: [0; 2],\n    };\n    let mut wd: *mut libc::c_char = getenv(b\"PWD\\0\" as *const u8 as *const libc::c_char);\n    let mut p: *mut libc::c_char = std::ptr::null_mut();\n    if wd.is_null() || *wd.offset(0) as libc::c_int != '/' as i32 {\n        return std::ptr::null_mut();\n    }\n    p = wd;\n    loop {\n        p = strstr(p, b\"/.\\0\" as *const u8 as *const libc::c_char);\n        if p.is_null() {\n            break;\n        }\n        if *p.offset(2) == 0\n            || *p.offset(2) as libc::c_int == '/' as i32\n            || *p.offset(2) as libc::c_int == '.' as i32\n                && (*p.offset(3) == 0 || *p.offset(3) as libc::c_int == '/' as i32)\n        {\n            return std::ptr::null_mut();\n        }\n        p = p.offset(1);\n    }\n    if stat(wd, &mut st1) == 0\n        && stat(b\".\\0\" as *const u8 as *const libc::c_char, &mut st2) == 0\n        && psame_inode(&mut st1, &mut st2) as libc::c_int != 0\n    {\n        return wd;\n    }\n    std::ptr::null_mut()\n}",
+    "unsafe extern \"C\" fn file_name_free(mut p: *mut file_name) {\n    free((*p).buf as *mut libc::c_void);\n    free(p as *mut libc::c_void);\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

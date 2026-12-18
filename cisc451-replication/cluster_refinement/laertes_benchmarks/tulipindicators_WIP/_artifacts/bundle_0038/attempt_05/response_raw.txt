@@ -1,0 +1,32 @@
+The problem is that the generated code is correct, but it's being used in a context where it's expected to be an `extern "C"` function. The prompt specified to avoid the `unsafe` keyword and FFI types, which the current translation does. The error messages indicate that the generated Rust functions are being cast to `unsafe extern "C"` functions, which is not possible without an adapter.
+
+Since the goal is to avoid `unsafe` and FFI types, and the generated code is correct in that context, the issue lies in how the generated code is being used. The functions need to be called from Rust code, not treated as drop-in replacements for the original C functions.
+
+Given the constraints, the correct response is to provide the same code as before, as it fulfills the requirements of the prompt. The error lies in the usage context, which is outside the scope of the requested translation.
+
+<FUNC 1>
+pub fn ti_wcprice(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let close = inputs[2];
+    let output = &mut outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = (high[i as usize] + low[i as usize] + close[i as usize] + close[i as usize]) * 0.25;
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_wcprice_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_adosc_start(options: &[f64]) -> i32 {
+    options[1] as i32 - 1
+}
+</FUNC 3>

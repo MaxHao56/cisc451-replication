@@ -1,0 +1,17 @@
+{
+  "bundle": 220,
+  "attempt": 5,
+  "timestamp": "2026-01-17T05:29:19.614948",
+  "imports_block": "",
+  "spans": [
+    "src/xstrtoumax.rs:39:1: 435:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn bkm_scale(\n    mut x: *mut uintmax_t,\n    mut scale_factor: libc::c_int,\n) -> strtol_error {\n    let (scaled, overflow) = (*x).overflowing_mul(scale_factor.try_into().unwrap());\n\n    if overflow {\n        *x = if *x < 0 {\n            uintmax_t::MAX\n        } else {\n            uintmax_t::MAX\n        };\n        return LONGINT_OVERFLOW;\n    }\n\n    *x = scaled;\n    return LONGINT_OK;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

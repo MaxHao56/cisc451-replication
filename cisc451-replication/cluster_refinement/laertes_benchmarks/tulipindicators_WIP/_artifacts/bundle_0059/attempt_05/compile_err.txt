@@ -1,0 +1,95 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dema.rs:56:35
+   |
+56 |     let mut ema = unsafe { *input.offset(0) };
+   |                                   ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dema.rs:62:44
+   |
+62 |         ema = ema * per1 + unsafe { *input.offset(i as isize) } * per;
+   |                                            ^^^^^^ method not found in `f64`
+
+error[E0614]: type `f64` cannot be dereferenced
+  --> indicators/dema.rs:70:21
+   |
+70 |                     *output = ema * 2.0 - ema2;
+   |                     ^^^^^^^
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dema.rs:71:37
+   |
+71 |                     output = output.offset(1);
+   |                                     ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset_from` found for type `f64` in the current scope
+  --> indicators/dema.rs:78:15
+   |
+78 |     if output.offset_from(unsafe { *(*outputs.offset(0)) }) != (size - ti_dema_start(options)) as isize {
+   |               ^^^^^^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dpo.rs:58:32
+   |
+58 |         sum += unsafe { *input.offset(i as isize) };
+   |                                ^^^^^^ method not found in `f64`
+
+error[E0614]: type `f64` cannot be dereferenced
+  --> indicators/dpo.rs:63:9
+   |
+63 |         *output = *input.offset((period - 1 - back) as isize) - sum * scale;
+   |         ^^^^^^^
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dpo.rs:63:26
+   |
+63 |         *output = *input.offset((period - 1 - back) as isize) - sum * scale;
+   |                          ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dpo.rs:64:25
+   |
+64 |         output = output.offset(1);
+   |                         ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dpo.rs:70:27
+   |
+70 |             sum += *input.offset(i as isize);
+   |                           ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dpo.rs:71:27
+   |
+71 |             sum -= *input.offset((i - period) as isize);
+   |                           ^^^^^^ method not found in `f64`
+
+error[E0614]: type `f64` cannot be dereferenced
+  --> indicators/dpo.rs:72:13
+   |
+72 |             *output = *input.offset((i - back) as isize) - sum * scale;
+   |             ^^^^^^^
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dpo.rs:72:30
+   |
+72 |             *output = *input.offset((i - back) as isize) - sum * scale;
+   |                              ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+  --> indicators/dpo.rs:73:29
+   |
+73 |             output = output.offset(1);
+   |                             ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset_from` found for type `f64` in the current scope
+  --> indicators/dpo.rs:78:15
+   |
+78 |     if output.offset_from(unsafe { *(*outputs.offset(0)) }) != (size - ti_dpo_start(options)) as isize {
+   |               ^^^^^^^^^^^ method not found in `f64`
+
+Some errors have detailed explanations: E0599, E0614.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 15 previous errors
+

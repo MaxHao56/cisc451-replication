@@ -1,0 +1,203 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error: cast cannot be followed by a method call
+   --> lil.rs:749:25
+    |
+749 |         cmd = calloc(1, std::mem::size_of::<_lil_func_t>() as usize.try_into().unwrap()) as lil_func_t;
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: try surrounding the expression in parentheses
+    |
+749 |         cmd = calloc(1, (std::mem::size_of::<_lil_func_t>() as usize).try_into().unwrap()) as lil_func_t;
+    |                         +                                           +
+
+error[E0252]: the name `c_char` is defined multiple times
+   --> lil.rs:384:20
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                    ------ previous import of the type `c_char` here
+...
+384 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                    ^^^^^^--
+    |                    |
+    |                    `c_char` reimported here
+    |                    help: remove unnecessary import
+    |
+    = note: `c_char` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+   --> lil.rs:384:28
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                            ------ previous import of the type `c_void` here
+...
+384 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                            ^^^^^^--
+    |                            |
+    |                            `c_void` reimported here
+    |                            help: remove unnecessary import
+    |
+    = note: `c_void` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_char` is defined multiple times
+   --> lil.rs:732:20
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                    ------ previous import of the type `c_char` here
+...
+732 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                    ^^^^^^--
+    |                    |
+    |                    `c_char` reimported here
+    |                    help: remove unnecessary import
+    |
+    = note: `c_char` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+   --> lil.rs:732:28
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                            ------ previous import of the type `c_void` here
+...
+732 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                            ^^^^^^--
+    |                            |
+    |                            `c_void` reimported here
+    |                            help: remove unnecessary import
+    |
+    = note: `c_void` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_ulong` is defined multiple times
+   --> lil.rs:732:36
+    |
+384 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                                    ------- previous import of the type `c_ulong` here
+...
+732 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                                    ^^^^^^^ `c_ulong` reimported here
+    |
+    = note: `c_ulong` must be defined only once in the type namespace of this module
+
+error[E0599]: no method named `try_into` found for type `u64` in the current scope
+   --> lil.rs:390:29
+    |
+390 |         while i < (*cell).c.try_into().unwrap() {
+    |                             ^^^^^^^^ method not found in `u64`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `u64` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0308]: mismatched types
+   --> lil.rs:399:72
+    |
+399 |             (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1)).try_into().unwrap(),
+    |                                                           ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                           |
+    |                                                           arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+399 |             (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1).try_into().unwrap()).try_into().unwrap(),
+    |                                                                                                 ++++++++++++++++++++
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:399:99
+    |
+399 |             (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1)).try_into().unwrap(),
+    |                                                                                                   ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:749:69
+    |
+749 |         cmd = calloc(1, std::mem::size_of::<_lil_func_t>() as usize.try_into().unwrap()) as lil_func_t;
+    |                                                                     ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0308]: mismatched types
+   --> lil.rs:754:71
+    |
+754 |             (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1)).try_into().unwrap(),
+    |                                                          ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                          |
+    |                                                          arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+754 |             (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1).try_into().unwrap()).try_into().unwrap(),
+    |                                                                                                  ++++++++++++++++++++
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:754:100
+    |
+754 |             (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1)).try_into().unwrap(),
+    |                                                                                                    ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+Some errors have detailed explanations: E0252, E0308, E0599.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `c2rust_out` due to 12 previous errors
+

@@ -1,0 +1,64 @@
+<FUNC 1>
+fn mcel_err(err: u8) -> mcel_t {
+    if err as i32 >= MCEL_ERR_MIN as i32 {
+    } else {
+        unreachable!();
+    }
+    mcel_t {
+        ch: 0,
+        err,
+        len: 1,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mcel_ch(ch: char32_t, len: usize) -> mcel_t {
+    if len > 0 {
+    } else {
+        unreachable!();
+    }
+    if len <= MCEL_LEN_MAX as usize {
+    } else {
+        unreachable!();
+    }
+    if ch <= MCEL_CHAR_MAX as u32 {
+    } else {
+        unreachable!();
+    }
+    mcel_t {
+        ch,
+        err: 0,
+        len: len as u8,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn mcel_scan(p: *const i8, lim: *const i8) -> mcel_t {
+    let c = unsafe { *p };
+    unsafe {
+        if mcel_isbasic(c) {
+            return mcel_ch(c as char32_t, 1);
+        }
+    }
+    let mut mbs: mbstate_t = mbstate_t {
+        __count: 0,
+        __value: C2RustUnnamed { __wch: 0 },
+    };
+    mbs.__count = 0;
+    let mut ch: char32_t = 0;
+    let len = unsafe {
+        mbrtoc32(
+            &mut ch,
+            p,
+            (lim.offset_from(p) as libc::c_long as usize).try_into().unwrap(),
+            &mut mbs,
+        )
+    };
+    if (usize::MAX / 2 < len.try_into().unwrap()) as i32 as i64 != 0 {
+        return mcel_err(c as u8);
+    }
+    mcel_ch(ch, len.try_into().unwrap())
+}
+</FUNC 3>

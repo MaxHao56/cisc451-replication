@@ -1,0 +1,13 @@
+--- src/iopoll.rs.old
++++ src/iopoll.rs
+@@ -258,8 +258,8 @@
+     return !always_ready;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn iopoll_output_ok(mut fdout: libc::c_int) -> bool {
+-    return isapipe(fdout) > 0 as libc::c_int;
++pub unsafe extern "C" fn iopoll_output_ok(fdout: libc::c_int) -> bool {
++    (isapipe(fdout) > 0)
+ }
+ unsafe extern "C" fn fwait_for_nonblocking_write(mut f: *mut FILE) -> bool {
+     if !(*__errno_location() == 11 as libc::c_int

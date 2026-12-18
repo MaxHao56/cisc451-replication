@@ -1,0 +1,35 @@
+--- src/xstrtoimax.rs.old
++++ src/xstrtoimax.rs
+@@ -464,12 +464,12 @@
+     }
+     tmp = strtoimax(s, p, strtol_base);
+     if *p == s as *mut libc::c_char {
+-        if !valid_suffixes.is_null() && **p as libc::c_int != 0
++        if !valid_suffixes.is_null() && (**p as libc::c_int != 0)
+             && !(strchr(valid_suffixes, **p as libc::c_int)).is_null()
+         {
+             tmp = 1 as libc::c_int as intmax_t;
+         } else {
+-            return LONGINT_INVALID
++            return LONGINT_INVALID;
+         }
+     } else if *__errno_location() != 0 as libc::c_int {
+         if *__errno_location() != 34 as libc::c_int {
+@@ -481,7 +481,7 @@
+         *val = tmp;
+         return err;
+     }
+-    if **p as libc::c_int != '\0' as i32 {
++    if (**p as libc::c_int) != '\0' as i32 {
+         let mut base: libc::c_int = 1024 as libc::c_int;
+         let mut suffixes: libc::c_int = 1 as libc::c_int;
+         let mut overflow: strtol_error = LONGINT_OK;
+@@ -571,7 +571,7 @@
+             strtol_error,
+         >(err as libc::c_uint | overflow as libc::c_uint);
+         *p = (*p).offset(suffixes as isize);
+-        if **p != 0 {
++        if (**p) != 0 {
+             err = ::core::mem::transmute::<
+                 libc::c_uint,
+                 strtol_error,

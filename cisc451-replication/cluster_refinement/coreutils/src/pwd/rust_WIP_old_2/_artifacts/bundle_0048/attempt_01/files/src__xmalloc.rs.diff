@@ -1,0 +1,11 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -914,7 +914,7 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xicalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+-    return check_nonnull(icalloc(n, s));
++    check_nonnull(icalloc(n, s))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xmemdup(

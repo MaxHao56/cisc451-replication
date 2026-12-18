@@ -1,0 +1,16 @@
+--- src/xbinary_io.rs.old
++++ src/xbinary_io.rs
+@@ -12,11 +12,8 @@
+ #[linkage = "external"]
+ pub unsafe extern "C" fn xset_binary_mode_error() {}
+ #[inline]
+-unsafe extern "C" fn set_binary_mode(
+-    mut fd: libc::c_int,
+-    mut mode: libc::c_int,
+-) -> libc::c_int {
+-    return __gl_setmode(fd, mode);
++pub unsafe extern "C" fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {
++    __gl_setmode(fd, mode)
+ }
+ #[inline]
+ unsafe extern "C" fn __gl_setmode(

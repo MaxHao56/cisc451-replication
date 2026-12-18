@@ -1,0 +1,19 @@
+{
+  "bundle": 14,
+  "attempt": 2,
+  "timestamp": "2026-01-18T22:05:09.807181",
+  "imports_block": "",
+  "spans": [
+    "src/fflush.rs:55:1: 61:2 (#0)",
+    "src/propername_lite.rs:8:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn rpl_fflush(mut stream: *mut FILE) -> libc::c_int {\n    if stream.is_null() || __freading(stream) == 0 {\n        return fflush(stream);\n    }\n    clear_ungetc_buffer_preserving_position(stream);\n    fflush(stream)\n}",
+    "pub unsafe extern \"C\" fn proper_name_lite(\n    name_ascii: *const libc::c_char,\n    name_utf8: *const libc::c_char,\n) -> *const libc::c_char {\n    let translation = gettext(name_ascii);\n    if translation != name_ascii as *mut libc::c_char {\n        translation\n    } else if c_strcasecmp(\n        locale_charset(),\n        b\"UTF-8\\0\" as *const u8 as *const libc::c_char,\n    ) == 0\n    {\n        name_utf8\n    } else {\n        name_ascii\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

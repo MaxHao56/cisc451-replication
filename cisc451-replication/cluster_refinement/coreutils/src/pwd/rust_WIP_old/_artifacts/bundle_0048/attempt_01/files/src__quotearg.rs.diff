@@ -1,0 +1,12 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1598,6 +1598,6 @@
+     return quote_n_mem(n, arg, 18446744073709551615 as libc::c_ulong);
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn quote(mut arg: *const libc::c_char) -> *const libc::c_char {
+-    return quote_n(0 as libc::c_int, arg);
+-}
++pub unsafe extern "C" fn quote(arg: *const libc::c_char) -> *const libc::c_char {
++    quote_n(0, arg)
++}

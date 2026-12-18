@@ -1,0 +1,19 @@
+{
+  "bundle": 91,
+  "attempt": 2,
+  "timestamp": "2026-01-18T22:35:14.521739",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:1085:1: 1155:2 (#0)",
+    "src/split.rs:580:1: 647:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn input_file_size(\n    mut fd: libc::c_int,\n    mut st: *const stat,\n    mut buf: *mut libc::c_char,\n    mut bufsize: idx_t,\n) -> off_t {\n    let mut size: off_t = 0;\n    loop {\n        let mut n_read: ssize_t = read(\n            fd,\n            buf.offset(size as isize) as *mut libc::c_void,\n            (bufsize - size) as size_t,\n        );\n        if n_read <= 0 {\n            return if n_read < 0 { n_read } else { size };\n        }\n        size += n_read;\n        if !(size < bufsize) {\n            break;\n        }\n    }\n    let mut cur: off_t = 0;\n    let mut end: off_t = 0;\n    if usable_st_size(st) as libc::c_int != 0 && (*st).st_size < size\n        || {\n            cur = lseek(fd, 0, 1);\n            cur < 0\n        } || cur < size\n        || {\n            end = lseek(fd, 0, 2);\n            end < 0\n        }\n    {\n        let mut tmpbuf: *mut libc::c_char = xmalloc(bufsize as size_t)\n            as *mut libc::c_char;\n        end = copy_to_tmpfile(fd, tmpbuf, bufsize);\n        free(tmpbuf as *mut libc::c_void);\n        if end < 0 {\n            return end;\n        }\n        cur = 0;\n    }\n    if end == off_t::MAX || cur < end\n        && {\n            let (fresh4, fresh5) = size.overflowing_add(end - cur);\n            *(&mut size as *mut off_t) = fresh4;\n            fresh5 as libc::c_int != 0\n        }\n    {\n        *__errno_location() = 75;\n        return -1;\n    }\n    if cur < end {\n        let mut r: off_t = lseek(fd, cur, 0);\n        if r < 0 {\n            return r;\n        }\n    }\n    return size;\n}",
+    "unsafe extern \"C\" fn io_blksize(mut st: *const stat) -> idx_t {\n    let mut blocksize: idx_t = (if ((*st).st_blksize > 0\n        && (*st).st_blksize as libc::c_ulong <= size_t::MAX / 8 + 1)\n    {\n        (*st).st_blksize\n    } else {\n        512\n    }) as idx_t;\n    blocksize = (blocksize as i64 + (IO_BUFSIZE as i64 - 1) - (IO_BUFSIZE as i64 - 1) % blocksize as i64) as idx_t;\n    if (*st).st_mode & 0o170000 == 0o100000\n        && blocksize & blocksize - 1 != 0\n    {\n        let mut leading_zeros: libc::c_int = stdc_leading_zeros_ull(\n            blocksize as libc::c_ulonglong,\n        ) as libc::c_int;\n        if u64::MAX < u64::MAX.wrapping_mul(2).wrapping_add(1) || leading_zeros != 0\n        {\n            let mut power: libc::c_ulonglong = (1 as libc::c_ulonglong)\n                << 64 - leading_zeros;\n            if power <= i64::MAX as libc::c_ulonglong {\n                blocksize = power as idx_t;\n            }\n        }\n    }\n    return (if u64::MAX / 2 + 1 < blocksize as libc::c_ulong {\n        u64::MAX / 2 + 1\n    } else {\n        blocksize as libc::c_ulong\n    }) as idx_t;\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,52 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0308]: mismatched types
+  --> indicators/natr.rs:57:30
+   |
+57 |     if size <= ti_natr_start(options) {
+   |                ------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/natr.rs:32:26
+   |
+32 | pub unsafe extern "C" fn ti_natr_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+   --> indicators/natr.rs:113:47
+    |
+113 |             *output.offset((i - ti_natr_start(options)) as isize) = 100.0 * val / *close.offset(i as isize);
+    |                                 ------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                                 |
+    |                                 arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/natr.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_natr_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+   --> indicators/natr.rs:118:90
+    |
+118 |     if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_natr_start(options)) as isize {
+    |                                                                            ------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                                                                            |
+    |                                                                            arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/natr.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_natr_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^^^ ------------------------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

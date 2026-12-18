@@ -1,0 +1,21 @@
+{
+  "bundle": 15,
+  "attempt": 2,
+  "timestamp": "2026-02-09T05:38:15.100142",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1583:1: 1589:2 (#0)",
+    "src/quotearg.rs:1598:1: 1603:2 (#0)",
+    "src/quotearg.rs:1591:1: 1596:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quote_n_mem(\n    n: i32,\n    arg: *const libc::c_char,\n    argsize: usize,\n) -> *const libc::c_char {\n    unsafe { quotearg_n_options(n, arg, argsize as u64, &mut quote_quoting_options) }\n}",
+    "pub fn quote_n(\n    n: i32,\n    arg: *const libc::c_char,\n) -> *const libc::c_char {\n    quote_n_mem(n, arg, usize::MAX)\n}",
+    "pub fn quote_mem(\n    arg: *const libc::c_char,\n    argsize: usize,\n) -> *const libc::c_char {\n    quote_n_mem(0, arg, argsize)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

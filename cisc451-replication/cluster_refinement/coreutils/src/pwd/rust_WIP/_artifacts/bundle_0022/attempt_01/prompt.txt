@@ -1,0 +1,95 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn set_program_name(mut argv0: *const libc::c_char) {
+    let mut slash: *const libc::c_char = 0 as *const libc::c_char;
+    let mut base: *const libc::c_char = 0 as *const libc::c_char;
+    if argv0.is_null() {
+        fputs(
+            b"A NULL argv[0] was passed through an exec system call.\n\0" as *const u8
+                as *const libc::c_char,
+            stderr,
+        );
+        abort();
+    }
+    slash = strrchr(argv0, '/' as i32);
+    base = if !slash.is_null() {
+        slash.offset(1 as libc::c_int as isize)
+    } else {
+        argv0
+    };
+    if base.offset_from(argv0) as libc::c_long >= 7 as libc::c_int as libc::c_long
+        && strncmp(
+            base.offset(-(7 as libc::c_int as isize)),
+            b"/.libs/\0" as *const u8 as *const libc::c_char,
+            7 as libc::c_int as libc::c_ulong,
+        ) == 0 as libc::c_int
+    {
+        argv0 = base;
+        if strncmp(
+            base,
+            b"lt-\0" as *const u8 as *const libc::c_char,
+            3 as libc::c_int as libc::c_ulong,
+        ) == 0 as libc::c_int
+        {
+            argv0 = base.offset(3 as libc::c_int as isize);
+            program_invocation_short_name = argv0 as *mut libc::c_char;
+        }
+    }
+    program_name = argv0;
+    program_invocation_name = argv0 as *mut libc::c_char;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn mbszero(mut ps: *mut mbstate_t) {
+    memset(
+        ps as *mut libc::c_void,
+        0 as libc::c_int,
+        ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+    );
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn rpl_mbrtoc32(
+    mut pwc: *mut char32_t,
+    mut s: *const libc::c_char,
+    mut n: size_t,
+    mut ps: *mut mbstate_t,
+) -> size_t {
+    if s.is_null() {
+        pwc = 0 as *mut char32_t;
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1 as libc::c_int as size_t;
+    }
+    if ps.is_null() {
+        ps = &mut internal_state;
+    }
+    let mut ret: size_t = mbrtoc32(pwc, s, n, ps);
+    if ret < -(3 as libc::c_int) as size_t && mbsinit(ps) == 0 {
+        mbszero(ps);
+    }
+    if ret == -(3 as libc::c_int) as size_t {
+        abort();
+    }
+    if -(2 as libc::c_int) as size_t <= ret && n != 0 as libc::c_int as libc::c_ulong
+        && !hard_locale(0 as libc::c_int)
+    {
+        if !pwc.is_null() {
+            *pwc = *s as libc::c_uchar as char32_t;
+        }
+        return 1 as libc::c_int as size_t;
+    }
+    return ret;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

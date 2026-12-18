@@ -1,0 +1,37 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -241,23 +241,22 @@
+     (*o).right_quote = right_quote;
+ }
+ unsafe extern "C" fn quoting_options_from_style(
+-    mut style: quoting_style,
++    style: quoting_style,
+ ) -> quoting_options {
+-    let mut o: quoting_options = {
+-        let mut init = quoting_options {
+-            style: literal_quoting_style,
+-            flags: 0 as libc::c_int,
+-            quote_these_too: [0 as libc::c_int as libc::c_uint, 0, 0, 0, 0, 0, 0, 0],
+-            left_quote: 0 as *const libc::c_char,
+-            right_quote: 0 as *const libc::c_char,
+-        };
+-        init
++    let mut o: quoting_options = quoting_options {
++        style: literal_quoting_style,
++        flags: 0,
++        quote_these_too: [0; 8],
++        left_quote: std::ptr::null(),
++        right_quote: std::ptr::null(),
+     };
+-    if style as libc::c_uint == custom_quoting_style as libc::c_int as libc::c_uint {
++
++    if style as u32 == custom_quoting_style as i32 as u32 {
+         abort();
+     }
++
+     o.style = style;
+-    return o;
++    o
+ }
+ unsafe extern "C" fn gettext_quote(
+     mut msgid: *const libc::c_char,

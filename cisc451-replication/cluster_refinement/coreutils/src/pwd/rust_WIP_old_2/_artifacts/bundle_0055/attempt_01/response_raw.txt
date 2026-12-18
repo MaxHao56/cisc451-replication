@@ -1,0 +1,31 @@
+<FUNC 1>
+unsafe extern "C" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+    if usize::MAX < n as usize {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        n = 0;
+    }
+    if usize::MAX < s as usize {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        s = 0;
+    }
+    calloc(n as libc::c_ulong, s as libc::c_ulong)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xreallocarray(
+    mut p: *mut libc::c_void,
+    mut n: size_t,
+    mut s: size_t,
+) -> *mut libc::c_void {
+    let mut r: *mut libc::c_void = reallocarray(p, n, s);
+    if r.is_null() && (p.is_null() || n != 0 && s != 0) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 2>

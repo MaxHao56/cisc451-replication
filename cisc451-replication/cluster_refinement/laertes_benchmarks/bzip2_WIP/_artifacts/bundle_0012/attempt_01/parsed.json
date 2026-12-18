@@ -1,0 +1,21 @@
+{
+  "bundle": 12,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:27:46.856364",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:2680:1: 2685:2 (#0)",
+    "bzip2.rs:2687:1: 2695:2 (#0)",
+    "bzip2.rs:2697:1: 2713:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn myMalloc(n: i32) -> *mut std::ffi::c_void {\n    let p = unsafe { malloc(n as size_t) };\n    if p.is_null() {\n        outOfMemory();\n    }\n    p\n}",
+    "fn mkCell() -> *mut Cell {\n    let c = myMalloc(std::mem::size_of::<Cell>() as i32) as *mut Cell;\n    unsafe {\n        (*c).name = std::ptr::null_mut();\n        (*c).link = std::ptr::null_mut();\n    }\n    c\n}",
+    "fn snocString(root: *mut Cell, name: *mut Char) -> *mut Cell {\n    if root.is_null() {\n        let tmp = mkCell();\n        unsafe {\n            (*tmp).name = myMalloc((5 as usize + strlen(name)) as i32) as *mut Char;\n            strcpy((*tmp).name, name);\n        }\n        tmp\n    } else {\n        let mut tmp_0 = root;\n        unsafe {\n            while !(*tmp_0).link.is_null() {\n                tmp_0 = (*tmp_0).link;\n            }\n            (*tmp_0).link = snocString((*tmp_0).link, name);\n        }\n        root\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

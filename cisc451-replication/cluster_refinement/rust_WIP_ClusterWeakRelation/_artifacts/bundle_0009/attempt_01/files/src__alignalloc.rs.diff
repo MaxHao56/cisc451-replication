@@ -1,0 +1,31 @@
+--- src/alignalloc.rs.old
++++ src/alignalloc.rs
+@@ -13,13 +13,21 @@
+     mut alignment: idx_t,
+     mut size: idx_t,
+ ) -> *mut libc::c_void {
+-    if (-(1 as libc::c_int) as size_t) < alignment as libc::c_ulong {
+-        alignment = -(1 as libc::c_int) as size_t as idx_t;
+-    }
+-    if (-(1 as libc::c_int) as size_t) < size as libc::c_ulong {
+-        size = -(1 as libc::c_int) as size_t as idx_t;
+-    }
+-    return aligned_alloc(alignment as libc::c_ulong, size as libc::c_ulong);
++    let max_size_t = usize::max_value() as idx_t;
++
++    let alignment = if (usize::max_value() as idx_t) < alignment {
++        max_size_t
++    } else {
++        alignment
++    };
++
++    let size = if (usize::max_value() as idx_t) < size {
++        max_size_t
++    } else {
++        size
++    };
++
++    aligned_alloc(alignment as usize, size as usize)
+ }
+ #[no_mangle]
+ #[inline]

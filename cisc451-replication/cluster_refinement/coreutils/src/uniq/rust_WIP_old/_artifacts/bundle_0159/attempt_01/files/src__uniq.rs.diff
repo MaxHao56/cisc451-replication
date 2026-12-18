@@ -1,0 +1,55 @@
+--- src/uniq.rs.old
++++ src/uniq.rs
+@@ -281,6 +281,11 @@
+ }
+ #[inline]
+ unsafe extern "C" fn emit_ancillary_info(mut program: *const libc::c_char) {
++    #[derive(Copy, Clone)]
++    struct infomap {
++        program: *const libc::c_char,
++        node: *const libc::c_char,
++    }
+     let infomap_0: [infomap; 7] = [
+         {
+             let mut init = infomap {
+@@ -326,8 +331,8 @@
+         },
+         {
+             let mut init = infomap {
+-                program: 0 as *const libc::c_char,
+-                node: 0 as *const libc::c_char,
++                program: std::ptr::null(),
++                node: std::ptr::null(),
+             };
+             init
+         },
+@@ -335,10 +340,9 @@
+     let mut node: *const libc::c_char = program;
+     let mut map_prog: *const infomap = infomap_0.as_ptr();
+     while !((*map_prog).program).is_null()
+-        && !(strcmp(program, (*map_prog).program) == 0 as libc::c_int)
++        && strcmp(program, (*map_prog).program) != 0
+     {
+         map_prog = map_prog.offset(1);
+-        map_prog;
+     }
+     if !((*map_prog).node).is_null() {
+         node = (*map_prog).node;
+@@ -350,7 +354,7 @@
+     );
+     let mut lc_messages: *const libc::c_char = setlocale(
+         5 as libc::c_int,
+-        0 as *const libc::c_char,
++        std::ptr::null(),
+     );
+     if !lc_messages.is_null()
+         && strncmp(
+@@ -371,7 +375,7 @@
+     let mut url_program: *const libc::c_char = if strcmp(
+         program,
+         b"[\0" as *const u8 as *const libc::c_char,
+-    ) == 0 as libc::c_int
++    ) == 0
+     {
+         b"test\0" as *const u8 as *const libc::c_char
+     } else {

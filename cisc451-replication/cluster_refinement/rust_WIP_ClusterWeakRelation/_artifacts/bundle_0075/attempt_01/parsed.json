@@ -1,0 +1,19 @@
+{
+  "bundle": 75,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:24:07.662932",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1237:1: 1284:2 (#0)",
+    "src/setlocale_null_unlocked.rs:16:1: 21:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_alloc_mem(\n    mut arg: *const libc::c_char,\n    mut argsize: size_t,\n    mut size: *mut size_t,\n    mut o: *const quoting_options,\n) -> *mut libc::c_char {\n    let p: *const quoting_options = if !o.is_null() {\n        o\n    } else {\n        &default_quoting_options\n    };\n    let e: libc::c_int = *__errno_location();\n    let flags: libc::c_int = (*p).flags\n        | if !size.is_null() {\n            0\n        } else {\n            QA_ELIDE_NULL_BYTES as libc::c_int\n        };\n    let bufsize: size_t = (quotearg_buffer_restyled(\n        0 as *mut libc::c_char,\n        0,\n        arg,\n        argsize,\n        (*p).style,\n        flags,\n        ((*p).quote_these_too).as_ptr(),\n        (*p).left_quote,\n        (*p).right_quote,\n    ))\n        .wrapping_add(1);\n    let buf: *mut libc::c_char = xcharalloc(bufsize);\n    quotearg_buffer_restyled(\n        buf,\n        bufsize,\n        arg,\n        argsize,\n        (*p).style,\n        flags,\n        ((*p).quote_these_too).as_ptr(),\n        (*p).left_quote,\n        (*p).right_quote,\n    );\n    *__errno_location() = e;\n    if !size.is_null() {\n        *size = bufsize.wrapping_sub(1);\n    }\n    buf\n}",
+    "pub unsafe extern \"C\" fn setlocale_null_unlocked(\n    mut category: libc::c_int,\n) -> *const libc::c_char {\n    let result: *const libc::c_char = setlocale(category, 0 as *const libc::c_char);\n    result\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

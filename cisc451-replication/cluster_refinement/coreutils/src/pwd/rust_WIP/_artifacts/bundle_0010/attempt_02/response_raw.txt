@@ -1,0 +1,52 @@
+<FUNC 1>
+pub fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if n <= i64::MAX as idx_t && s <= i64::MAX as idx_t {
+        let mut nx = n as usize;
+        let mut sx = s as usize;
+        if n == 0 || s == 0 {
+            sx = 1;
+            nx = sx;
+        }
+        let p = unsafe { reallocarray(p, nx as u64, sx as u64) };
+        return p;
+    } else {
+        unsafe { _gl_alloc_nomem() }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn locale_charset() -> *const libc::c_char {
+    let mut codeset: *const libc::c_char = std::ptr::null();
+    unsafe {
+        codeset = nl_langinfo(CODESET as i32);
+    }
+    if codeset.is_null() {
+        codeset = b"\0" as *const u8 as *const libc::c_char;
+    }
+    unsafe {
+        if *codeset.offset(0) as i32 == '\0' as i32 {
+            codeset = b"ASCII\0" as *const u8 as *const libc::c_char;
+        }
+    }
+    return codeset;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if n > i64::MAX as idx_t {
+        if s != 0 {
+            return unsafe { _gl_alloc_nomem() };
+        }
+        let n = 0;
+    }
+    if s > i64::MAX as idx_t {
+        if n != 0 {
+            return unsafe { _gl_alloc_nomem() };
+        }
+        let s = 0;
+    }
+    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }
+}
+</FUNC 3>

@@ -1,0 +1,29 @@
+<FUNC 1>
+fn psame_inode(a: &stat, b: &stat) -> bool {
+    a.st_dev ^ b.st_dev | a.st_ino ^ b.st_ino == 0
+}
+</FUNC 1>
+
+<FUNC 2>
+fn emit_mandatory_arg_note() {
+    unsafe {
+        let msg = gettext(
+            b"\nMandatory arguments to long options are mandatory for short options too.\n\0"
+                .as_ptr() as *const libc::c_char,
+        );
+        fputs_unlocked(msg, stdout);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn emit_stdin_note() {
+    unsafe {
+        let msg = gettext(
+            b"\nWith no FILE, or when FILE is -, read standard input.\n\0".as_ptr()
+                as *const libc::c_char,
+        );
+        fputs_unlocked(msg, stdout);
+    }
+}
+</FUNC 3>

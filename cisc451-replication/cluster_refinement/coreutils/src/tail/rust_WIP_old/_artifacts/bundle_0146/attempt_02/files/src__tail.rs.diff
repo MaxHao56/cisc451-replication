@@ -1,0 +1,325 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -4897,38 +4897,36 @@
+         b"-\0" as *const u8 as *const libc::c_char,
+     ) == 0 as libc::c_int;
+     if is_stdin {
+-        have_read_stdin = 1 as libc::c_int != 0;
+-        fd = 0 as libc::c_int;
+-        xset_binary_mode(0 as libc::c_int, 0 as libc::c_int);
++        have_read_stdin = 1 != 0;
++        fd = 0;
++        xset_binary_mode(0, 0);
+     } else {
+-        fd = open_safer((*f).name, 0 as libc::c_int | 0 as libc::c_int);
+-    }
+-    (*f)
+-        .tailable = !(reopen_inaccessible_files as libc::c_int != 0
+-        && fd == -(1 as libc::c_int));
+-    if fd == -(1 as libc::c_int) {
++        fd = open_safer((*f).name, 0 | 0);
++    }
++    (*f).tailable = !(reopen_inaccessible_files != 0 && fd == -1) as bool;
++    if fd == -1 {
+         if forever {
+-            (*f).fd = -(1 as libc::c_int);
++            (*f).fd = -1;
+             (*f).errnum = *__errno_location();
+             (*f).ignore = !reopen_inaccessible_files;
+             (*f).ino = 0 as libc::c_int as ino_t;
+             (*f).dev = 0 as libc::c_int as dev_t;
+         }
+-        if 0 != 0 {
++        if false {
+             error(
+-                0 as libc::c_int,
++                0,
+                 *__errno_location(),
+                 gettext(
+                     b"cannot open %s for reading\0" as *const u8 as *const libc::c_char,
+                 ),
+                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+             );
+-            if 0 as libc::c_int != 0 as libc::c_int {
++            if false {
+                 unreachable!();
+-            } else {};
++            }
+         } else {
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+                     *__errno_location(),
+@@ -4938,13 +4936,12 @@
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+             ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
++                let __errstatus: libc::c_int = 0;
+                 error(
+                     __errstatus,
+                     *__errno_location(),
+@@ -4954,13 +4951,12 @@
+                     ),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if __errstatus != 0 as libc::c_int {
++                if __errstatus != 0 {
+                     unreachable!();
+-                } else {};
+-                
++                }
+             });
+         };
+-        ok = 0 as libc::c_int != 0;
++        ok = false;
+     } else {
+         let mut read_pos: uintmax_t = 0;
+         if print_headers {
+@@ -4986,25 +4982,25 @@
+                 st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+                 __glibc_reserved: [0; 2],
+             };
+-            (*f).errnum = ok as libc::c_int - 1 as libc::c_int;
+-            if fstat(fd, &mut stats) < 0 as libc::c_int {
+-                ok = 0 as libc::c_int != 0;
++            (*f).errnum = ok as libc::c_int - 1;
++            if fstat(fd, &mut stats) < 0 {
++                ok = false;
+                 (*f).errnum = *__errno_location();
+-                if 0 != 0 {
++                if false {
+                     error(
+-                        0 as libc::c_int,
++                        0,
+                         *__errno_location(),
+                         gettext(
+                             b"error reading %s\0" as *const u8 as *const libc::c_char,
+                         ),
+                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                     );
+-                    if 0 as libc::c_int != 0 as libc::c_int {
++                    if false {
+                         unreachable!();
+-                    } else {};
++                    }
+                 } else {
+                     ({
+-                        let __errstatus: libc::c_int = 0 as libc::c_int;
++                        let __errstatus: libc::c_int = 0;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+@@ -5016,13 +5012,12 @@
+                                 pretty_name(f),
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                     ({
+-                        let __errstatus: libc::c_int = 0 as libc::c_int;
++                        let __errstatus: libc::c_int = 0;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+@@ -5034,10 +5029,9 @@
+                                 pretty_name(f),
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                 };
+             } else if !(stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+@@ -5049,20 +5043,20 @@
+                 || stats.st_mode & 0o170000 as libc::c_int as libc::c_uint
+                     == 0o20000 as libc::c_int as libc::c_uint)
+             {
+-                ok = 0 as libc::c_int != 0;
+-                (*f).errnum = -(1 as libc::c_int);
+-                (*f).tailable = 0 as libc::c_int != 0;
++                ok = false;
++                (*f).errnum = -1;
++                (*f).tailable = false;
+                 (*f).ignore = !reopen_inaccessible_files;
+-                if 0 != 0 {
++                if false {
+                     error(
+-                        0 as libc::c_int,
+-                        0 as libc::c_int,
++                        0,
++                        0,
+                         gettext(
+                             b"%s: cannot follow end of this type of file%s\0"
+                                 as *const u8 as *const libc::c_char,
+                         ),
+                         quotearg_n_style_colon(
+-                            0 as libc::c_int,
++                            0,
+                             shell_escape_quoting_style,
+                             pretty_name(f),
+                         ),
+@@ -5075,21 +5069,21 @@
+                             b"\0" as *const u8 as *const libc::c_char
+                         },
+                     );
+-                    if 0 as libc::c_int != 0 as libc::c_int {
++                    if false {
+                         unreachable!();
+-                    } else {};
++                    }
+                 } else {
+                     ({
+-                        let __errstatus: libc::c_int = 0 as libc::c_int;
++                        let __errstatus: libc::c_int = 0;
+                         error(
+                             __errstatus,
+-                            0 as libc::c_int,
++                            0,
+                             gettext(
+                                 b"%s: cannot follow end of this type of file%s\0"
+                                     as *const u8 as *const libc::c_char,
+                             ),
+                             quotearg_n_style_colon(
+-                                0 as libc::c_int,
++                                0,
+                                 shell_escape_quoting_style,
+                                 pretty_name(f),
+                             ),
+@@ -5102,22 +5096,21 @@
+                                 b"\0" as *const u8 as *const libc::c_char
+                             },
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                     ({
+-                        let __errstatus: libc::c_int = 0 as libc::c_int;
++                        let __errstatus: libc::c_int = 0;
+                         error(
+                             __errstatus,
+-                            0 as libc::c_int,
++                            0,
+                             gettext(
+                                 b"%s: cannot follow end of this type of file%s\0"
+                                     as *const u8 as *const libc::c_char,
+                             ),
+                             quotearg_n_style_colon(
+-                                0 as libc::c_int,
++                                0,
+                                 shell_escape_quoting_style,
+                                 pretty_name(f),
+                             ),
+@@ -5130,17 +5123,16 @@
+                                 b"\0" as *const u8 as *const libc::c_char
+                             },
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                 };
+             }
+             if !ok {
+                 (*f).ignore = !reopen_inaccessible_files;
+                 close_fd(fd, pretty_name(f));
+-                (*f).fd = -(1 as libc::c_int);
++                (*f).fd = -1;
+             } else {
+                 record_open_fd(
+                     f,
+@@ -5148,27 +5140,27 @@
+                     read_pos as off_t,
+                     &mut stats,
+                     if is_stdin as libc::c_int != 0 {
+-                        -(1 as libc::c_int)
++                        -1
+                     } else {
+-                        1 as libc::c_int
++                        1
+                     },
+                 );
+                 (*f).remote = fremote(fd, pretty_name(f));
+             }
+         } else if !is_stdin && close(fd) != 0 {
+-            if 0 != 0 {
++            if false {
+                 error(
+-                    0 as libc::c_int,
++                    0,
+                     *__errno_location(),
+                     gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                 );
+-                if 0 as libc::c_int != 0 as libc::c_int {
++                if false {
+                     unreachable!();
+-                } else {};
++                }
+             } else {
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+@@ -5177,13 +5169,12 @@
+                         ),
+                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+                 ({
+-                    let __errstatus: libc::c_int = 0 as libc::c_int;
++                    let __errstatus: libc::c_int = 0;
+                     error(
+                         __errstatus,
+                         *__errno_location(),
+@@ -5192,13 +5183,12 @@
+                         ),
+                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+                     );
+-                    if __errstatus != 0 as libc::c_int {
++                    if __errstatus != 0 {
+                         unreachable!();
+-                    } else {};
+-                    
++                    }
+                 });
+             };
+-            ok = 0 as libc::c_int != 0;
++            ok = false;
+         }
+     }
+     return ok;

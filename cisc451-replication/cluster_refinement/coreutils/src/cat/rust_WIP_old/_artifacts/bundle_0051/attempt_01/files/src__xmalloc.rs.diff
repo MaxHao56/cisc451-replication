@@ -1,0 +1,23 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -916,11 +916,15 @@
+     return memcpy(xmalloc(s), p, s);
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn ximemdup(
+-    mut p: *const libc::c_void,
+-    mut s: idx_t,
+-) -> *mut libc::c_void {
+-    return memcpy(ximalloc(s), p, s as libc::c_ulong);
++pub fn ximemdup(p: *const libc::c_void, s: idx_t) -> *mut libc::c_void {
++    let ptr = ximalloc(s);
++    if ptr.is_null() {
++        return ptr;
++    }
++    unsafe {
++        std::ptr::copy_nonoverlapping(p as *const u8, ptr as *mut u8, s as usize);
++    }
++    ptr
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn ximemdup0(

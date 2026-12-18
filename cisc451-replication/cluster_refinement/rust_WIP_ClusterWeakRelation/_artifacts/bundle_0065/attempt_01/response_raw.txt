@@ -1,0 +1,17 @@
+<FUNC 1>
+pub unsafe fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) {
+    posix_fadvise(fd, offset, len, advice as libc::c_int);
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if s as libc::c_ulong <= 18446744073709551615 {
+        let size = if s == 0 { 1 } else { s };
+        let ptr = realloc(p, size as libc::c_ulong);
+        return ptr;
+    } else {
+        return _gl_alloc_nomem();
+    }
+}
+</FUNC 2>

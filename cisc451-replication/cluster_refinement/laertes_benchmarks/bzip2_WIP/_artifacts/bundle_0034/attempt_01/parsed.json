@@ -1,0 +1,21 @@
+{
+  "bundle": 34,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:45:13.215777",
+  "imports_block": "",
+  "spans": [
+    "bzip2recover.rs:112:1: 122:2 (#0)",
+    "bzip2recover.rs:124:1: 134:2 (#0)",
+    "bzip2recover.rs:226:1: 246:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn readError() {\n    unsafe {\n        fprintf(\n            __stderrp,\n            b\"%s: I/O error reading `%s\\', possible reason follows.\\n\\x00\" as *const u8\n                as *const i8,\n            progName.as_mut_ptr(),\n            inFileName.as_mut_ptr(),\n        );\n        perror(progName.as_mut_ptr());\n        fprintf(\n            __stderrp,\n            b\"%s: warning: output file(s) may be incomplete.\\n\\x00\" as *const u8\n                as *const i8,\n            progName.as_mut_ptr(),\n        );\n        exit(1);\n    }\n}",
+    "fn writeError() {\n    unsafe {\n        fprintf(\n            __stderrp,\n            b\"%s: I/O error reading `%s\\', possible reason follows.\\n\\x00\" as *const u8\n                as *const i8,\n            progName.as_mut_ptr(),\n            inFileName.as_mut_ptr(),\n        );\n        perror(progName.as_mut_ptr());\n        fprintf(\n            __stderrp,\n            b\"%s: warning: output file(s) may be incomplete.\\n\\x00\" as *const u8\n                as *const i8,\n            progName.as_mut_ptr(),\n        );\n        exit(1);\n    }\n}",
+    "fn bsClose(mut bs: *mut BitStream) {\n    unsafe {\n        let mut retVal: i32 = 0;\n        if (*bs).mode as i32 == 'w' as i32 {\n            while (*bs).buffLive < 8 {\n                (*bs).buffLive += 1;\n                (*bs).buffer <<= 1;\n            }\n            retVal = putc((*bs).buffer as u8 as i32, (*bs).handle);\n            if retVal == -1 {\n                writeError();\n            }\n            bytesOut = bytesOut.wrapping_add(1);\n            retVal = fflush((*bs).handle);\n            if retVal == -1 {\n                writeError();\n            }\n        }\n        retVal = fclose((*bs).handle);\n        if retVal == -1 {\n            if (*bs).mode as i32 == 'w' as i32 {\n                writeError();\n            } else {\n                readError();\n            }\n        }\n        free(bs as *mut std::ffi::c_void);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,30 @@
+The error message "mismatched types: expected `u64`, found `usize`" indicates that the `read` and `quotearg_char_mem` functions expect a `size_t` (which is a `u64` on some platforms) but are receiving a `usize`. The `usize` type is platform-dependent and represents the size of a pointer, while `size_t` is often a fixed-size unsigned integer type.
+
+To fix this, we need to convert the `usize` values to `size_t` (which is `u64` in this case). We can use `count.try_into().unwrap()` to perform this conversion. `try_into()` attempts to convert the `usize` to a `u64`, and `unwrap()` panics if the conversion fails (which should not happen in most cases, but it's good to be aware of).
+
+<FUNC 1>
+pub fn safe_read(fd: i32, buf: *mut libc::c_void, mut count: usize) -> usize {
+    loop {
+        let result = unsafe { read(fd, buf, count.try_into().unwrap()) };
+        if result >= 0 {
+            return result as usize;
+        } else {
+            let errno = unsafe { *__errno_location() };
+            if errno == 4 {
+                continue;
+            }
+            if errno == 22 && (SYS_BUFSIZE_MAX as usize) < count {
+                count = SYS_BUFSIZE_MAX as usize;
+            } else {
+                return result as usize;
+            }
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg_colon_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {
+    quotearg_char_mem(arg, argsize.try_into().unwrap(), ':' as i32 as libc::c_char)
+}
+</FUNC 2>

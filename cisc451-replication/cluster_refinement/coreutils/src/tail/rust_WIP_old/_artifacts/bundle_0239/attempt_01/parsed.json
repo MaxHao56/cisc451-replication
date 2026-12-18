@@ -1,0 +1,17 @@
+{
+  "bundle": 239,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:35:41.616866",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:207:1: 217:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn safe_hasher(\n    table: *const Hash_table,\n    key: *const libc::c_void,\n) -> *mut hash_entry {\n    let table_ref = &*table;\n    let n: size_t = (table_ref.hasher)\n        .expect(\"non-null function pointer\")(key, table_ref.n_buckets);\n    if !(n < table_ref.n_buckets) {\n        abort();\n    }\n    return table_ref.bucket.offset(n as isize);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

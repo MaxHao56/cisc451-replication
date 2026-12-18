@@ -1,0 +1,20 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/mbrtoc32.rs:83:31
+     |
+83   |                 pwc_ptr.write(*s_ptr as libc::c_uchar as char32_t);
+     |                         ----- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected union `MaybeUninit`, found `u32`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected union `MaybeUninit<u32>`
+                 found type `u32`
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/mut_ptr.rs:1422:25
+     |
+1422 |     pub const unsafe fn write(self, val: T)
+     |                         ^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

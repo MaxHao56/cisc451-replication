@@ -1,0 +1,17 @@
+{
+  "bundle": 68,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:16:15.230621",
+  "imports_block": "",
+  "spans": [
+    "src/sig2str.rs:449:1: 459:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn str2sig(\n    signame: *const libc::c_char,\n    signum: *mut libc::c_int,\n) -> libc::c_int {\n    *signum = str2signum(signame);\n    if *signum < 0 {\n        -1\n    } else {\n        0\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

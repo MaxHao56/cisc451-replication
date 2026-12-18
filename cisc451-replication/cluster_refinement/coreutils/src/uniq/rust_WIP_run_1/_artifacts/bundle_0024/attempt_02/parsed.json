@@ -1,0 +1,21 @@
+{
+  "bundle": 24,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:20:08.495863",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:795:1: 856:2 (#0)",
+    "src/uniq.rs:441:1: 443:2 (#0)",
+    "src/uniq.rs:857:1: 859:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn size_opt(opt: *const libc::c_char, msgid: *const libc::c_char) -> idx_t {\n    let mut size: intmax_t = 0;\n    if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)\n        < xstrtoimax(\n            opt,\n            0 as *mut *mut libc::c_char,\n            10 as libc::c_int,\n            &mut size,\n            b\"\\0\" as *const u8 as *const libc::c_char,\n        ) as libc::c_uint || size < 0\n    {\n        if 0 != 0 {\n            error(\n                1 as libc::c_int,\n                0 as libc::c_int,\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                opt,\n                gettext(msgid),\n            );\n            if 1 != 0 {\n                unreachable!();\n            }\n        } else {\n            ({\n                let __errstatus: libc::c_int = 1 as libc::c_int;\n                error(\n                    __errstatus,\n                    0 as libc::c_int,\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    opt,\n                    gettext(msgid),\n                );\n                if __errstatus != 0 {\n                    unreachable!();\n                }\n            });\n            ({\n                let __errstatus: libc::c_int = 1 as libc::c_int;\n                error(\n                    __errstatus,\n                    0 as libc::c_int,\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    opt,\n                    gettext(msgid),\n                );\n                if __errstatus != 0 {\n                    unreachable!();\n                }\n            });\n        };\n    }\n    if size < i64::MAX {\n        size\n    } else {\n        i64::MAX\n    }\n}",
+    "fn c32isblank(wc: wint_t) -> libc::c_int {\n    iswblank(wc)\n}",
+    "fn newline_or_blank(g: mcel_t) -> bool {\n    g.ch == '\\n' as i32 as libc::c_uint || c32isblank(g.ch) != 0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

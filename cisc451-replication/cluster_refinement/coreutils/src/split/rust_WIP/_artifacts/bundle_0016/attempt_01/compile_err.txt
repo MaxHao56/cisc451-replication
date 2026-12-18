@@ -1,0 +1,89 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:4073:9
+     |
+4073 | /         error(
+4074 | |             1,
+4075 | |             if unsafe { *__errno_location() } == 22 {
+4076 | |                 0
+...    |
+4082 | |             unsafe { quote(arg) },
+4083 | |         );
+     | |_________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:4089:9
+     |
+4089 | /         error(
+4090 | |             __errstatus,
+4091 | |             if unsafe { *__errno_location() } == 22 {
+4092 | |                 0
+...    |
+4098 | |             unsafe { quote(arg) },
+4099 | |         );
+     | |_________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:4105:9
+     |
+4105 | /         error(
+4106 | |             __errstatus,
+4107 | |             if unsafe { *__errno_location() } == 22 {
+4108 | |                 0
+...    |
+4114 | |             unsafe { quote(arg) },
+4115 | |         );
+     | |_________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:4156:17
+     |
+4156 | /                 error(
+4157 | |                     1 as libc::c_int,
+4158 | |                     0 as libc::c_int,
+4159 | |                     b"%s: %s\0" as *const u8 as *const libc::c_char,
+...    |
+4163 | |                     unsafe { quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t) },
+4164 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:4170:17
+     |
+4170 | /                 error(
+4171 | |                     __errstatus,
+4172 | |                     0 as libc::c_int,
+4173 | |                     b"%s: %s\0" as *const u8 as *const libc::c_char,
+...    |
+4177 | |                     unsafe { quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t) },
+4178 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/split.rs:4184:17
+     |
+4184 | /                 error(
+4185 | |                     __errstatus,
+4186 | |                     0 as libc::c_int,
+4187 | |                     b"%s: %s\0" as *const u8 as *const libc::c_char,
+...    |
+4191 | |                     unsafe { quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t) },
+4192 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 6 previous errors
+

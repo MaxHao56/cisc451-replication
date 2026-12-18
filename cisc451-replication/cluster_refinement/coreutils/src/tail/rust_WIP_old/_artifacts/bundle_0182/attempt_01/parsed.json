@@ -1,0 +1,17 @@
+{
+  "bundle": 182,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:17:40.090448",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:141:1: 147:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xireallocarray(\n    p: *mut libc::c_void,\n    n: idx_t,\n    s: idx_t,\n) -> *mut libc::c_void {\n    check_nonnull(ireallocarray(p, n, s))\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

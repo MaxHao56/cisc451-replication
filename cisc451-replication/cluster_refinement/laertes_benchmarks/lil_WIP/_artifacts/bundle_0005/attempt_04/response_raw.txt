@@ -1,0 +1,286 @@
+```rust
+<FUNC 1>
+use std::convert::TryInto;
+
+pub fn lil_set_var(
+    lil: *mut lil_t,
+    name: *const std::os::raw::c_char,
+    val: lil_value_t,
+    local: std::os::raw::c_int,
+) -> lil_var_t {
+    if name.is_null() {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        let mut nvar: lil_var_t = std::ptr::null_mut();
+        let env: lil_env_t = if local == 0 {
+            (*(*lil)).rootenv
+        } else {
+            (*(*lil)).env
+        };
+        let mut freeval: std::os::raw::c_int = 0;
+
+        if *name.offset(0) == 0 {
+            return std::ptr::null_mut();
+        }
+
+        if local != 2 {
+            let mut var: lil_var_t = lil_find_var(lil, env, name);
+
+            if local == 3 && !var.is_null() && (*var).env == (*(*lil)).rootenv && (*var).env != env {
+                var = std::ptr::null_mut();
+            }
+
+            if (var.is_null() && env == (*(*lil)).rootenv || !var.is_null() && (*var).env == (*(*lil)).rootenv)
+                && (*(*lil)).callback[6].is_some()
+            {
+                let proc_0: lil_setvar_callback_proc_t =
+                    std::mem::transmute((*(*lil)).callback[6]);
+                let mut newval: lil_value_t = val;
+                let r: std::os::raw::c_int = proc_0.expect("non-null function pointer")(lil, name, &mut newval);
+
+                if r < 0 {
+                    return std::ptr::null_mut();
+                }
+
+                if r != 0 {
+                    val = newval;
+                    freeval = 1;
+                }
+            }
+
+            if !var.is_null() {
+                lil_free_value((*var).v);
+                (*var).v = if freeval != 0 { val } else { lil_clone_value(val) };
+
+                if !(*var).w.is_null() {
+                    let save_env: lil_env_t = (*(*lil)).env;
+                    (*(*lil)).env = (*var).env;
+                    lil_free_value(lil_parse(
+                        lil,
+                        (*var).w,
+                        0,
+                        1,
+                    ));
+                    (*(*lil)).env = save_env;
+                }
+
+                return var;
+            }
+        }
+
+        let new_size = ((*env).vars as usize + 1) * std::mem::size_of::<lil_var_t>();
+        let nvar = realloc((*env).var as *mut std::os::raw::c_void, new_size.try_into().unwrap()) as lil_var_t;
+
+        if nvar.is_null() {
+            /* TODO: report memory error */
+            return std::ptr::null_mut();
+        }
+
+        (*env).var = nvar as *mut *mut _lil_var_t;
+        let var_ptr = ((*env).var as *mut lil_var_t).add((*env).vars as usize);
+        *var_ptr = calloc(1, std::mem::size_of::<_lil_var_t>().try_into().unwrap()) as *mut _lil_var_t;
+
+        (*(*var_ptr)).n = strclone(name);
+        (*(*var_ptr)).w = std::ptr::null_mut();
+        (*(*var_ptr)).env = env;
+        (*(*var_ptr)).v = if freeval != 0 { val } else { lil_clone_value(val) };
+
+        hm_put(
+            &mut (*env).varmap,
+            name,
+            *var_ptr as *mut std::os::raw::c_void,
+        );
+
+        let result = *var_ptr;
+        (*env).vars += 1;
+        result
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::{convert::TryInto, mem::transmute};
+
+pub fn lil_embedded(
+    lil: *mut lil_t,
+    code: *const std::os::raw::c_char,
+    flags: std::os::raw::c_uint,
+) -> *mut std::os::raw::c_char {
+    unsafe {
+        let prev_embed: *mut std::os::raw::c_char = (*(*lil)).embed;
+        let prev_embedlen: size_t = (*(*lil)).embedlen;
+        let prev_write: lil_callback_proc_t = (*(*lil)).callback[1];
+        let mut lilcode: *mut std::os::raw::c_char = std::ptr::null_mut();
+        let mut lilcodelen: size_t = 0;
+        let mut cont: *mut std::os::raw::c_char = std::ptr::null_mut();
+        let mut contlen: size_t = 0;
+        let mut head: size_t = 0;
+        let codelen: size_t = strlen(code);
+        let mut result: *mut std::os::raw::c_char = std::ptr::null_mut();
+
+        (*(*lil)).callback[1] = Some(transmute(fnc_embed_write as unsafe extern "C" fn(_: lil_t, _: *const std::os::raw::c_char) -> ()));
+        (*(*lil)).embed = std::ptr::null_mut();
+        (*(*lil)).embedlen = 0;
+
+        while head < codelen {
+            if head < codelen.wrapping_sub(4)
+                && *code.offset(head as isize) as i32 == '<' as i32
+                && *code.offset(head.wrapping_add(1) as isize) as i32 == '?' as i32
+                && *code.offset(head.wrapping_add(2) as isize) as i32 == 'l' as i32
+                && *code.offset(head.wrapping_add(3) as isize) as i32 == 'i' as i32
+                && *code.offset(head.wrapping_add(4) as isize) as i32 == 'l' as i32
+            {
+                head = head.wrapping_add(5);
+
+                if contlen != 0 {
+                    lilcode = realloc(
+                        lilcode as *mut std::os::raw::c_void,
+                        lilcodelen.wrapping_add(contlen).wrapping_add(10),
+                    ) as *mut std::os::raw::c_char;
+
+                    memcpy(
+                        lilcode.offset(lilcodelen as isize) as *mut std::os::raw::c_void,
+                        b"\nwrite {\x00" as *const u8 as *const std::os::raw::c_char
+                            as *const std::os::raw::c_void,
+                        8,
+                    );
+                    memcpy(
+                        lilcode.offset(lilcodelen as isize).offset(8) as *mut std::os::raw::c_void,
+                        cont as *const std::os::raw::c_void,
+                        contlen,
+                    );
+                    *lilcode.offset(lilcodelen.wrapping_add(contlen).wrapping_add(8) as isize) =
+                        '}' as i32 as std::os::raw::c_char;
+                    *lilcode.offset(lilcodelen.wrapping_add(contlen).wrapping_add(9) as isize) =
+                        '\n' as i32 as std::os::raw::c_char;
+
+                    lilcodelen = lilcodelen.wrapping_add(contlen).wrapping_add(10);
+                    free(cont as *mut std::os::raw::c_void);
+                    cont = std::ptr::null_mut();
+                    contlen = 0;
+                }
+
+                while head < codelen {
+                    if head < codelen.wrapping_sub(1)
+                        && *code.offset(head as isize) as i32 == '?' as i32
+                        && *code.offset(head.wrapping_add(1) as isize) as i32 == '>' as i32
+                    {
+                        head = head.wrapping_add(2);
+                        break;
+                    } else {
+                        lilcode = realloc(
+                            lilcode as *mut std::os::raw::c_void,
+                            lilcodelen.wrapping_add(1),
+                        ) as *mut std::os::raw::c_char;
+                        *lilcode.offset(lilcodelen as isize) = *code.offset(head as isize);
+                        head = head.wrapping_add(1);
+                        lilcodelen = lilcodelen.wrapping_add(1);
+                    }
+                }
+
+                lilcode = realloc(
+                    lilcode as *mut std::os::raw::c_void,
+                    lilcodelen.wrapping_add(1),
+                ) as *mut std::os::raw::c_char;
+                *lilcode.offset(lilcodelen as isize) = '\n' as i32 as std::os::raw::c_char;
+                lilcodelen = lilcodelen.wrapping_add(1);
+            } else if *code.offset(head as isize) as i32 == '{' as i32
+                || *code.offset(head as isize) as i32 == '}' as i32
+            {
+                cont = realloc(
+                    cont as *mut std::os::raw::c_void,
+                    contlen.wrapping_add(6),
+                ) as *mut std::os::raw::c_char;
+
+                *cont.offset(contlen as isize) = '}' as i32 as std::os::raw::c_char;
+                contlen = contlen.wrapping_add(1);
+                *cont.offset(contlen as isize) = '"' as i32 as std::os::raw::c_char;
+                contlen = contlen.wrapping_add(1);
+                *cont.offset(contlen as isize) = '\\' as i32 as std::os::raw::c_char;
+                contlen = contlen.wrapping_add(1);
+
+                if *code.offset(head as isize) as i32 == '{' as i32 {
+                    *cont.offset(contlen as isize) = 'o' as i32 as std::os::raw::c_char;
+                } else {
+                    *cont.offset(contlen as isize) = 'c' as i32 as std::os::raw::c_char;
+                }
+                contlen = contlen.wrapping_add(1);
+                *cont.offset(contlen as isize) = '"' as i32 as std::os::raw::c_char;
+                contlen = contlen.wrapping_add(1);
+                *cont.offset(contlen as isize) = '{' as i32 as std::os::raw::c_char;
+                contlen = contlen.wrapping_add(1);
+
+                head = head.wrapping_add(1);
+            } else {
+                cont = realloc(
+                    cont as *mut std::os::raw::c_void,
+                    contlen.wrapping_add(1),
+                ) as *mut std::os::raw::c_char;
+                *cont.offset(contlen as isize) = *code.offset(head as isize);
+                head = head.wrapping_add(1);
+                contlen = contlen.wrapping_add(1);
+            }
+        }
+
+        if contlen != 0 {
+            lilcode = realloc(
+                lilcode as *mut std::os::raw::c_void,
+                lilcodelen.wrapping_add(contlen).wrapping_add(10),
+            ) as *mut std::os::raw::c_char;
+
+            memcpy(
+                lilcode.offset(lilcodelen as isize) as *mut std::os::raw::c_void,
+                b"\nwrite {\x00" as *const u8 as *const std::os::raw::c_char
+                    as *const std::os::raw::c_void,
+                8,
+            );
+            memcpy(
+                lilcode.offset(lilcodelen as isize).offset(8) as *mut std::os::raw::c_void,
+                cont as *const std::os::raw::c_void,
+                contlen,
+            );
+            *lilcode.offset(lilcodelen.wrapping_add(contlen).wrapping_add(8) as isize) =
+                '}' as i32 as std::os::raw::c_char;
+            *lilcode.offset(lilcodelen.wrapping_add(contlen).wrapping_add(9) as isize) =
+                '\n' as i32 as std::os::raw::c_char;
+
+            lilcodelen = lilcodelen.wrapping_add(contlen).wrapping_add(10);
+            free(cont as *mut std::os::raw::c_void);
+        }
+
+        lilcode = realloc(
+            lilcode as *mut std::os::raw::c_void,
+            lilcodelen.wrapping_add(1),
+        ) as *mut std::os::raw::c_char;
+        *lilcode.offset(lilcodelen as isize) = 0 as std::os::raw::c_char;
+
+        lil_free_value(lil_parse(lil, lilcode, 0, 1));
+        free(lilcode as *mut std::os::raw::c_void);
+
+        result = if !(*(*lil)).embed.is_null() {
+            (*(*lil)).embed
+        } else {
+            strclone(b"\x00" as *const u8 as *const std::os::raw::c_char)
+        };
+
+        (*(*lil)).embed = prev_embed;
+        (*(*lil)).embedlen = prev_embedlen;
+        (*(*lil)).callback[1] = prev_write;
+
+        result
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_push_env(lil: *mut lil_t) -> lil_env_t {
+    unsafe {
+        let env: lil_env_t = lil_alloc_env((*(*lil)).env);
+        (*(*lil)).env = env;
+        return env;
+    }
+}
+</FUNC 3>
+```

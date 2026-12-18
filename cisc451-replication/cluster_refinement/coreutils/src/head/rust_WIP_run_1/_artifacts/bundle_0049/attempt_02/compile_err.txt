@@ -1,0 +1,26 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:111:13
+    |
+111 |             xnmalloc(n, core::mem::size_of::<libc::c_char>() as libc::c_ulong) as *mut libc::c_char
+    |             ^^^^^^^^ -  ----------------------------------------------------- expected `usize`, found `u64`
+    |                      |
+    |                      expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:147:8
+    |
+147 | pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^ --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+111 |             xnmalloc(n.try_into().unwrap(), core::mem::size_of::<libc::c_char>() as libc::c_ulong) as *mut libc::c_char
+    |                       ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+111 |             xnmalloc(n, (core::mem::size_of::<libc::c_char>() as libc::c_ulong).try_into().unwrap()) as *mut libc::c_char
+    |                         +                                                     +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

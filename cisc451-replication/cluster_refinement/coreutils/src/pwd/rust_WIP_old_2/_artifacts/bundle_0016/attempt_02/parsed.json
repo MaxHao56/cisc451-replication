@@ -1,0 +1,19 @@
+{
+  "bundle": 16,
+  "attempt": 2,
+  "timestamp": "2026-01-12T16:56:14.863998",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1418:1: 1420:2 (#0)",
+    "src/propername_lite.rs:8:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg(arg: *const libc::c_char) -> *mut libc::c_char {\n    quotearg_n(0, arg)\n}",
+    "pub unsafe extern \"C\" fn proper_name_lite(\n    name_ascii: *const libc::c_char,\n    name_utf8: *const libc::c_char,\n) -> *const libc::c_char {\n    let translation = gettext(name_ascii);\n    if translation != name_ascii as *mut libc::c_char {\n        translation\n    } else if c_strcasecmp(\n        locale_charset(),\n        b\"UTF-8\\0\" as *const u8 as *const libc::c_char,\n    ) == 0\n    {\n        name_utf8\n    } else {\n        name_ascii\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

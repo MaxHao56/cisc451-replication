@@ -1,0 +1,11 @@
+<FUNC 1>
+unsafe extern "C" fn c32isprint(wc: wint_t) -> libc::c_int {
+    iswprint(wc)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn c_isxdigit(c: libc::c_int) -> bool {
+    matches!(c, 48..=57 | 97..=102 | 65..=70)
+}
+</FUNC 2>

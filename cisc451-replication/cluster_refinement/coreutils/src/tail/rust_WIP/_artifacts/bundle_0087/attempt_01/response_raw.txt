@@ -1,0 +1,58 @@
+<FUNC 1>
+#[no_mangle]
+pub fn fpurge(fp: *mut FILE) -> libc::c_int {
+    unsafe {
+        __fpurge(fp);
+    }
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub fn xalloc_die() {
+    if 0 != 0 {
+        unsafe {
+            error(
+                exit_failure,
+                0,
+                b"%s\0".as_ptr() as *const libc::c_char,
+                gettext(b"memory exhausted\0".as_ptr() as *const libc::c_char),
+            );
+            if exit_failure != 0 {
+                unreachable!();
+            }
+        }
+    } else {
+        unsafe {
+            let __errstatus: libc::c_int = exit_failure;
+            error(
+                __errstatus,
+                0,
+                b"%s\0".as_ptr() as *const libc::c_char,
+                gettext(b"memory exhausted\0".as_ptr() as *const libc::c_char),
+            );
+            if __errstatus != 0 {
+                unreachable!();
+            }
+
+        };
+        unsafe {
+            let __errstatus: libc::c_int = exit_failure;
+            error(
+                __errstatus,
+                0,
+                b"%s\0".as_ptr() as *const libc::c_char,
+                gettext(b"memory exhausted\0".as_ptr() as *const libc::c_char),
+            );
+            if __errstatus != 0 {
+                unreachable!();
+            }
+
+        };
+    };
+    unsafe {
+        abort();
+    }
+}
+</FUNC 2>

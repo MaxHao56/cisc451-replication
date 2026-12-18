@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:31:15.395912",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:265:1: 292:2 (#0)",
+    "src/version_etc.rs:306:1: 324:2 (#0)",
+    "src/version_etc.rs:294:1: 304:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn version_etc_va(\n    stream: *mut FILE,\n    command_name: *const libc::c_char,\n    package: *const libc::c_char,\n    version: *const libc::c_char,\n    authors: ::core::ffi::VaList,\n) {\n    let mut authtab: [*const libc::c_char; 10] = [std::ptr::null(); 10];\n    let mut n_authors: usize = 0;\n\n    while n_authors < 10 {\n        let author = authors.arg::<*const libc::c_char>();\n        if author.is_null() {\n            break;\n        }\n        authtab[n_authors] = author;\n        n_authors += 1;\n    }\n\n    version_etc_arn(\n        stream,\n        command_name,\n        package,\n        version,\n        authtab.as_mut_ptr(),\n        n_authors,\n    );\n}",
+    "pub fn emit_bug_reporting_address() {\n    unsafe {\n        fputs_unlocked(b\"\\n\\0\" as *const u8 as *const libc::c_char, stdout);\n        printf(\n            gettext(b\"Report bugs to: %s\\n\\0\" as *const u8 as *const libc::c_char),\n            b\"bug-coreutils@gnu.org\\0\" as *const u8 as *const libc::c_char,\n        );\n        printf(\n            gettext(b\"%s home page: <%s>\\n\\0\" as *const u8 as *const libc::c_char),\n            b\"GNU coreutils\\0\" as *const u8 as *const libc::c_char,\n            b\"https://www.gnu.org/software/coreutils/\\0\" as *const u8 as *const libc::c_char,\n        );\n        printf(\n            gettext(\n                b\"General help using GNU software: <%s>\\n\\0\" as *const u8\n                    as *const libc::c_char,\n            ),\n            b\"https://www.gnu.org/gethelp/\\0\" as *const u8 as *const libc::c_char,\n        );\n    }\n}",
+    "pub fn version_etc(\n    stream: *mut FILE,\n    command_name: *const libc::c_char,\n    package: *const libc::c_char,\n    version: *const libc::c_char,\n    args: ...\n) {\n    unsafe {\n        let authors = args.clone();\n        version_etc_va(stream, command_name, package, version, authors.as_va_list());\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

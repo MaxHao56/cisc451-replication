@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:41:55.647331",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:4536:1: 4559:2 (#0)",
+    "lil.rs:4560:1: 4616:2 (#0)",
+    "lil.rs:4528:1: 4535:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_exit(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if (*lil).callback[0].is_some() {\n        let proc_0: lil_exit_callback_proc_t =\n            unsafe { std::mem::transmute((*lil).callback[0]) };\n        if let Some(callback) = unsafe { proc_0 } {\n            let arg = if argc > 0 {\n                unsafe { *argv.offset(0) }\n            } else {\n                0 as lil_value_t\n            };\n            callback(lil, arg);\n        }\n    }\n    0 as lil_value_t\n}",
+    "fn fnc_source(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 1 {\n        return 0 as lil_value_t;\n    }\n\n    let buffer: *mut std::os::raw::c_char = unsafe {\n        if (*lil).callback[4].is_some() {\n            let proc_0: lil_source_callback_proc_t =\n                std::mem::transmute((*lil).callback[4]);\n            if let Some(callback) = proc_0 {\n                callback(lil, lil_to_string(*argv.offset(0)))\n            } else {\n                std::ptr::null_mut()\n            }\n        } else if (*lil).callback[2].is_some() {\n            let proc_1: lil_read_callback_proc_t =\n                std::mem::transmute((*lil).callback[2]);\n            if let Some(callback) = proc_1 {\n                callback(lil, lil_to_string(unsafe { *argv.offset(0) }))\n            } else {\n                std::ptr::null_mut()\n            }\n        } else {\n            let filename = lil_to_string(unsafe { *argv.offset(0) });\n            let f = fopen(filename, b\"rb\\x00\" as *const u8 as *const std::os::raw::c_char);\n            if f.is_null() {\n                return 0 as lil_value_t;\n            }\n\n            fseek(f, 0, 2);\n            let size = ftell(f) as usize;\n            fseek(f, 0, 0);\n\n            let buffer = malloc((size + 1).try_into().unwrap()) as *mut std::os::raw::c_char;\n            fread(buffer as *mut std::os::raw::c_void, 1, size.try_into().unwrap(), f);\n            *buffer.offset(size as isize) = 0;\n            fclose(f);\n            buffer\n        }\n    };\n\n    let r = unsafe { lil_parse(lil, buffer, 0, 0) };\n    free(buffer as *mut std::os::raw::c_void);\n    r\n}",
+    "fn fnc_error(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let error_message = if argc > 0 {\n        unsafe { lil_to_string(*argv.offset(0)) }\n    } else {\n        std::ptr::null()\n    };\n    lil_set_error(lil, error_message);\n    0 as lil_value_t\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

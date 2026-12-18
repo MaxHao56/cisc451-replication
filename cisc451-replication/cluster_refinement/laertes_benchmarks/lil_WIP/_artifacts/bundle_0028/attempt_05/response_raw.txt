@@ -1,0 +1,37 @@
+<FUNC 1>
+pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {
+    unsafe {
+        if index >= (*list).c as usize {
+            0 as lil_value_t
+        } else {
+            *(*list).v.offset(index as isize)
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ee_invalidpunct(ch: i32) -> i32 {
+    unsafe {
+        if ispunct(ch) != 0 && ch != '!' as i32 && ch != '~' as i32 &&
+            ch != '(' as i32 && ch != ')' as i32 && ch != '-' as i32 &&
+            ch != '+' as i32 {
+            1
+        } else {
+            0
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_error(lil: *mut lil_t, msg: &mut *const std::os::raw::c_char, pos: &mut usize) -> i32 {
+    unsafe {
+        if (*lil).error == 0 { return 0; }
+        *msg = (*lil).err_msg;
+        *pos = (*lil).err_head as usize;
+        (*lil).error = 0;
+        1
+    }
+}
+</FUNC 3>

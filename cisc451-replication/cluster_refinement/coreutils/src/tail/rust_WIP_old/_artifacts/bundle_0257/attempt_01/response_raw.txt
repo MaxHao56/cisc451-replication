@@ -1,0 +1,13 @@
+<FUNC 1>
+unsafe extern "C" fn close_fd(mut fd: libc::c_int, mut filename: *const libc::c_char) {
+    if fd != -1 && fd != 0 && close(fd) != 0 {
+        error(
+            0,
+            *__errno_location(),
+            gettext(b"closing %s (fd=%d)\0" as *const u8 as *const libc::c_char),
+            quotearg_style(shell_escape_always_quoting_style, filename),
+            fd,
+        );
+    }
+}
+</FUNC 1>

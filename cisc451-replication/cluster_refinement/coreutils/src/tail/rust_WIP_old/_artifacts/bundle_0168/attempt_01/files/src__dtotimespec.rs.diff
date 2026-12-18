@@ -1,0 +1,16 @@
+--- src/dtotimespec.rs.old
++++ src/dtotimespec.rs
+@@ -11,11 +11,8 @@
+ pub type C2RustUnnamed = libc::c_uint;
+ pub const TIMESPEC_HZ: C2RustUnnamed = 1000000000;
+ #[inline]
+-unsafe extern "C" fn make_timespec(mut s: time_t, mut ns: libc::c_long) -> timespec {
+-    return {
+-        let mut init = timespec { tv_sec: s, tv_nsec: ns };
+-        init
+-    };
++unsafe extern "C" fn make_timespec(s: time_t, ns: libc::c_long) -> timespec {
++    timespec { tv_sec: s, tv_nsec: ns }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn dtotimespec(mut sec: libc::c_double) -> timespec {

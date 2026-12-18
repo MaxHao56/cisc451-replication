@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:5551:44
+     |
+5551 |                 || any_non_regular_fifo(F, n_files) as libc::c_int != 0
+     |                    --------------------    ^^^^^^^ expected `usize`, found `u64`
+     |                    |
+     |                    arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/tail.rs:3098:4
+     |
+3098 | fn any_non_regular_fifo(f: *const File_spec, n_files: usize) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^ -------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+5551 |                 || any_non_regular_fifo(F, n_files.try_into().unwrap()) as libc::c_int != 0
+     |                                                   ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

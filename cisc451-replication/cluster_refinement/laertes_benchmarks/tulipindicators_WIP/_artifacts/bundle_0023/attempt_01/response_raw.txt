@@ -1,0 +1,46 @@
+<FUNC 1>
+pub fn ti_pvi_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_pvi(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let close: *const f64 = *inputs.offset(0);
+        let volume: *const f64 = *inputs.offset(1);
+        let mut output: *mut f64 = *outputs.offset(0);
+
+        if size <= ti_pvi_start(options) {
+            return 0;
+        }
+
+        let mut pvi: f64 = 1000.0;
+        *output = pvi;
+        output = output.offset(1);
+
+        for i in 1..size {
+            if *volume.offset(i as isize) > *volume.offset((i - 1) as isize) {
+                pvi += (*close.offset(i as isize) - *close.offset((i - 1) as isize))
+                    / *close.offset((i - 1) as isize)
+                    * pvi;
+            }
+            *output = pvi;
+            output = output.offset(1);
+        }
+
+        assert_eq!(
+            output.offset_from(*outputs.offset(0)) as i64,
+            (size - ti_pvi_start(options)) as i64,
+            "output - outputs[0] == size - ti_pvi_start(options)"
+        );
+
+        0
+    }
+}
+</FUNC 2>

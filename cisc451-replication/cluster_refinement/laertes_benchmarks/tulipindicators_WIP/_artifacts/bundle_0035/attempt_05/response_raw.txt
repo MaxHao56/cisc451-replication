@@ -1,0 +1,74 @@
+```rust
+<FUNC 1>
+pub fn ti_qstick_start(options: &[f64]) -> i32 {
+    options[0] as i32 - 1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_tema_start(options: &[f64]) -> i32 {
+    let period = options[0] as i32;
+    (period - 1) * 3
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_tema(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut f64],
+) -> i32 {
+    let input = inputs[0];
+    let period = options[0] as i32;
+    let mut output_index = 0;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_tema_start(options) {
+        return 0;
+    }
+
+    let per = 2.0 / (period as f64 + 1.0);
+    let per1 = 1.0 - per;
+
+    /*Calculate EMA(input)*/
+    let mut ema = input[0];
+    /*Calculate EMA(EMA(input))*/
+    let mut ema2 = 0.0;
+    /*Calculate EMA(EMA(EMA(input)))*/
+    let mut ema3 = 0.0;
+
+    let mut i = 0;
+    while i < size {
+        ema = ema * per1 + input[i as usize] * per;
+        if i == period - 1 {
+            ema2 = ema;
+        }
+        if i >= period - 1 {
+            ema2 = ema2 * per1 + ema * per;
+            if i == (period - 1) * 2 {
+                ema3 = ema2;
+            }
+            if i >= (period - 1) * 2 {
+                ema3 = ema3 * per1 + ema2 * per;
+                if i >= (period - 1) * 3 {
+                    outputs[0][output_index] = 3.0 * ema - 3.0 * ema2 + ema3;
+                    output_index += 1;
+                }
+            }
+        }
+        i += 1;
+    }
+
+    assert_eq!(
+        output_index,
+        (size - ti_tema_start(options)) as usize,
+        "output - outputs[0] == size - ti_tema_start(options)"
+    );
+
+    0
+}
+</FUNC 3>
+```

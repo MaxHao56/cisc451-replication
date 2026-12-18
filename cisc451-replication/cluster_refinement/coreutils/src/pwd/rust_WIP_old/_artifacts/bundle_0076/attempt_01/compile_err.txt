@@ -1,0 +1,16 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error: expected `{`, found `)`
+   --> src/pwd.rs:348:102
+    |
+348 |         let sep = *file_name.offset(if (*file_name.offset(1) as libc::c_int == '.' as i32) as i32 + 1) as libc::c_char;
+    |                                                                                                      ^ expected `{`
+    |
+note: the `if` expression is missing a block after this condition
+   --> src/pwd.rs:348:40
+    |
+348 |         let sep = *file_name.offset(if (*file_name.offset(1) as libc::c_int == '.' as i32) as i32 + 1) as libc::c_char;
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `rust` due to previous error
+

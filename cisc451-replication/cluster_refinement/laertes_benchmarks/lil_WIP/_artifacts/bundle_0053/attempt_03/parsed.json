@@ -1,0 +1,21 @@
+{
+  "bundle": 53,
+  "attempt": 3,
+  "timestamp": "2026-03-06T05:03:28.861652",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:4268:1: 4277:2 (#0)",
+    "lil.rs:310:1: 319:2 (#0)",
+    "lil.rs:323:1: 325:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn fnc_codeat(mut lil: lil_t, mut argc: size_t,\n                                mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 {\n        return 0 as lil_value_t;\n    }\n\n    let str_ptr = lil_to_string(unsafe { *argv.offset(0) });\n    let index = lil_to_integer(unsafe { *argv.offset(1) }) as usize;\n\n    if str_ptr.is_null() {\n        return 0 as lil_value_t;\n    }\n\n    let len = strlen(str_ptr) as usize;\n\n    if index >= len {\n        return 0 as lil_value_t;\n    }\n\n    lil_alloc_integer(unsafe { *str_ptr.offset(index as isize) } as lilint_t)\n}",
+    "unsafe extern \"C\" fn __isctype(mut _c: __darwin_ct_rune_t,\n                               mut _f: std::os::raw::c_ulong) -> __darwin_ct_rune_t {\n    if _c < 0 || _c >= (1 << 8) {\n        0\n    } else {\n        (_DefaultRuneLocale.__runetype[_c as usize] as std::os::raw::c_ulong & _f != 0) as i32\n    }\n}",
+    "pub unsafe extern \"C\" fn isdigit(mut _c: std::os::raw::c_int) -> std::os::raw::c_int {\n    __isctype(_c, 0x400)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

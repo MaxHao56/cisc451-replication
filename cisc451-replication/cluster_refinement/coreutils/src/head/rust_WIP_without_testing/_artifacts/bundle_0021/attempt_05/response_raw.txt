@@ -1,0 +1,74 @@
+<FUNC 1>
+fn mbszero(ps: &mut mbstate_t) {
+    unsafe { std::ptr::write_bytes(ps, 0, std::mem::size_of::<mbstate_t>()) };
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_isxdigit(c: i32) -> bool {
+    match c {
+        48..=57 | 97..=102 | 65..=70 => true,
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_mbrtoc32(
+    pwc: Option<&mut char32_t>,
+    s: *const libc::c_char,
+    n: usize,
+    ps: Option<&mut mbstate_t>,
+) -> usize {
+    let mut s = s;
+    let mut n = n;
+    let mut pwc_ptr: *mut char32_t = match pwc {
+        Some(pwc_ref) => pwc_ref as *mut char32_t,
+        None => std::ptr::null_mut(),
+    };
+
+    if s.is_null() {
+        pwc_ptr = std::ptr::null_mut();
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1;
+    }
+
+    let mut internal_state_val: mbstate_t;
+    let ps_ref = match ps {
+        Some(ps_mut) => ps_mut,
+        None => {
+            internal_state_val = unsafe { std::mem::zeroed() };
+            &mut internal_state_val
+        }
+    };
+
+    let ret = unsafe { mbrtoc32(pwc_ptr, s, n.try_into().unwrap(), ps_ref) };
+
+    if ret < ((-(3 as i32) as usize)).try_into().unwrap() {
+        unsafe {
+            if mbsinit(ps_ref) == 0 {
+                mbszero(ps_ref);
+            }
+        }
+    }
+
+    if ret == ((-(3 as i32) as usize)).try_into().unwrap() {
+        unsafe { abort() };
+    }
+
+    if (-(2 as i32) as usize) <= ret.try_into().unwrap() && n != 0 {
+        unsafe {
+            if !hard_locale(0) {
+                if let Some(mut pwc_ref) = pwc {
+                    if let Some(s_val) = unsafe { s.as_ref() } {
+                        *pwc_ref = *s_val as libc::c_uchar as char32_t;
+                    }
+                }
+                return 1;
+            }
+        }
+    }
+
+    ret.try_into().unwrap()
+}
+</FUNC 3>

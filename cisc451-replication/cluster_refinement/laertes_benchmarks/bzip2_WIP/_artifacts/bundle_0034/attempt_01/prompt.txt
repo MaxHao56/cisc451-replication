@@ -1,0 +1,62 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn readError() {
+    fprintf(__stderrp,
+            b"%s: I/O error reading `%s\', possible reason follows.\n\x00" as
+                *const u8 as *const std::os::raw::c_char, progName.as_mut_ptr(),
+            inFileName.as_mut_ptr());
+    perror(progName.as_mut_ptr());
+    fprintf(__stderrp,
+            b"%s: warning: output file(s) may be incomplete.\n\x00" as
+                *const u8 as *const std::os::raw::c_char, progName.as_mut_ptr());
+    exit(1 as std::os::raw::c_int);
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn writeError() {
+    fprintf(__stderrp,
+            b"%s: I/O error reading `%s\', possible reason follows.\n\x00" as
+                *const u8 as *const std::os::raw::c_char, progName.as_mut_ptr(),
+            inFileName.as_mut_ptr());
+    perror(progName.as_mut_ptr());
+    fprintf(__stderrp,
+            b"%s: warning: output file(s) may be incomplete.\n\x00" as
+                *const u8 as *const std::os::raw::c_char, progName.as_mut_ptr());
+    exit(1 as std::os::raw::c_int);
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn bsClose(mut bs: *mut BitStream) {
+    let mut retVal: Int32 = 0;
+    if (*bs).mode as std::os::raw::c_int == 'w' as i32 {
+        while (*bs).buffLive < 8 as std::os::raw::c_int {
+            (*bs).buffLive += 1;
+            (*bs).buffer <<= 1 as std::os::raw::c_int
+        }
+        retVal = putc((*bs).buffer as UChar as std::os::raw::c_int, (*bs).handle);
+        if retVal == -(1 as std::os::raw::c_int) { writeError(); }
+        bytesOut = bytesOut.wrapping_add(1);
+        retVal = fflush((*bs).handle);
+        if retVal == -(1 as std::os::raw::c_int) { writeError(); }
+    }
+    retVal = fclose((*bs).handle);
+    if retVal == -(1 as std::os::raw::c_int) {
+        if (*bs).mode as std::os::raw::c_int == 'w' as i32 {
+            writeError();
+        } else { readError(); }
+    }
+    free(bs as *mut std::os::raw::c_void);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

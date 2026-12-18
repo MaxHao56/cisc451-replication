@@ -1,0 +1,66 @@
+<FUNC 1>
+pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if (u64::MAX) < n as u64 {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        let n = 0 as idx_t;
+        return calloc(n as u64, s as u64);
+    }
+    if (u64::MAX) < s as u64 {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        let s = 0 as idx_t;
+        return calloc(n as u64, s as u64);
+    }
+    calloc(n as u64, s as u64)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {
+    let p1 = s1 as *const u8;
+    let p2 = s2 as *const u8;
+    if p1 == p2 {
+        return 0;
+    }
+
+    let mut p1_offset = p1;
+    let mut p2_offset = p2;
+
+    loop {
+        let c1 = c_tolower(unsafe { *p1_offset } as i32) as u8;
+        let c2 = c_tolower(unsafe { *p2_offset } as i32) as u8;
+
+        if c1 as i32 == '\0' as i32 {
+            break;
+        }
+
+        p1_offset = unsafe { p1_offset.offset(1) };
+        p2_offset = unsafe { p2_offset.offset(1) };
+
+        if c1 as i32 != c2 as i32 {
+            break;
+        }
+    }
+
+    let c1 = c_tolower(unsafe { *p1_offset } as i32) as u8;
+    let c2 = c_tolower(unsafe { *p2_offset } as i32) as u8;
+
+    if 127 * 2 + 1 <= i32::MAX {
+        c1 as i32 - c2 as i32
+    } else {
+        (c1 > c2) as i32 - (c1 < c2) as i32
+    }
+}
+</FUNC 3>

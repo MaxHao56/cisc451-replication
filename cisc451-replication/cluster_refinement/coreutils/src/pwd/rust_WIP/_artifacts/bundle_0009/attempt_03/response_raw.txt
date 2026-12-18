@@ -1,0 +1,58 @@
+<FUNC 1>
+fn close_stdout_set_file_name(file: *const libc::c_char) {
+    unsafe {
+        static mut file_name: *const libc::c_char = std::ptr::null();
+        file_name = file;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn close_stdout_set_ignore_EPIPE(ignore: bool) {
+    unsafe {
+        static mut ignore_EPIPE: bool = false;
+        ignore_EPIPE = ignore;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn close_stdout() {
+    unsafe {
+        static mut file_name: *const libc::c_char = std::ptr::null();
+        static mut ignore_EPIPE: bool = false;
+
+        if close_stream(stdout) != 0
+            && !(ignore_EPIPE && *__errno_location() == 32)
+        {
+            let write_error = gettext(
+                b"write error\0" as *const u8 as *const libc::c_char,
+            );
+            if !file_name.is_null() {
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+                assert_eq!(__errstatus, 0);
+            } else {
+                let __errstatus: libc::c_int = 0;
+                error(
+                    __errstatus,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    write_error,
+                );
+                assert_eq!(__errstatus, 0);
+            }
+            _exit(exit_failure);
+        }
+        if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {
+            _exit(exit_failure);
+        }
+    }
+}
+</FUNC 3>

@@ -1,0 +1,19 @@
+{
+  "bundle": 96,
+  "attempt": 4,
+  "timestamp": "2026-01-18T22:37:23.571564",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:74:1: 77:2 (#0)",
+    "src/split.rs:2329:1: 2455:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn _gl_alloc_nomem() -> *mut libc::c_void {\n    *__errno_location() = libc::ENOMEM;\n    std::ptr::null_mut()\n}",
+    "unsafe fn cwrite(\n    mut new_file_flag: bool,\n    mut bp: *const libc::c_char,\n    mut bytes: idx_t,\n) -> bool {\n    if new_file_flag {\n        if bp.is_null() && bytes == 0 && elide_empty_files != 0 {\n            return true;\n        }\n        closeout(std::ptr::null_mut(), output_desc, filter_pid, outfile);\n        next_file_name();\n        output_desc = create(outfile);\n        if output_desc < 0 {\n            if false {\n                error(\n                    1,\n                    *__errno_location(),\n                    b\"%s\\0\" as *const u8 as *const libc::c_char,\n                    quotearg_n_style_colon(\n                        0,\n                        shell_escape_quoting_style,\n                        outfile,\n                    ),\n                );\n                if 1 != 0 {\n                    unreachable!();\n                }\n            } else {\n                let __errstatus: libc::c_int = 1;\n                error(\n                    __errstatus,\n                    *__errno_location(),\n                    b\"%s\\0\" as *const u8 as *const libc::c_char,\n                    quotearg_n_style_colon(\n                        0,\n                        shell_escape_quoting_style,\n                        outfile,\n                    ),\n                );\n                if __errstatus != 0 {\n                    unreachable!();\n                }\n            };\n        }\n    }\n    if full_write(output_desc, bp as *const libc::c_void, bytes as size_t)\n        == bytes as libc::c_ulong\n    {\n        return true;\n    } else {\n        if !ignorable(*__errno_location()) {\n            if false {\n                error(\n                    1,\n                    *__errno_location(),\n                    b\"%s\\0\" as *const u8 as *const libc::c_char,\n                    quotearg_n_style_colon(\n                        0,\n                        shell_escape_quoting_style,\n                        outfile,\n                    ),\n                );\n                if 1 != 0 {\n                    unreachable!();\n                }\n            } else {\n                let __errstatus: libc::c_int = 1;\n                error(\n                    __errstatus,\n                    *__errno_location(),\n                    b\"%s\\0\" as *const u8 as *const libc::c_char,\n                    quotearg_n_style_colon(\n                        0,\n                        shell_escape_quoting_style,\n                        outfile,\n                    ),\n                );\n                if __errstatus != 0 {\n                    unreachable!();\n                }\n            };\n        }\n        return false;\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

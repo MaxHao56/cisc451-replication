@@ -1,0 +1,11 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -451,7 +451,7 @@
+     fputs_unlocked(
+         gettext(
+             b"\nMandatory arguments to long options are mandatory for short options too.\n\0"
+-                as *const u8 as *const libc::c_char,
++                .as_ptr() as *const libc::c_char,
+         ),
+         stdout,
+     );

@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 2,
+  "timestamp": "2026-02-09T05:36:29.907650",
+  "imports_block": "",
+  "spans": [
+    "src/open_safer.rs:20:1: 32:2 (#0)",
+    "src/xmalloc.rs:127:1: 132:2 (#0)",
+    "src/xmalloc.rs:106:1: 114:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn open_safer(\n    mut file: *const libc::c_char,\n    mut flags: libc::c_int,\n    mut args: ...\n) -> libc::c_int {\n    let mut mode: mode_t = 0 as libc::c_int as mode_t;\n    if flags & 0o100 as libc::c_int != 0 {\n        let mut ap: ::core::ffi::VaListImpl;\n        ap = args.clone();\n        mode = ap.arg::<mode_t>();\n    }\n    return fd_safer(open(file, flags, mode));\n}",
+    "pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    unsafe {\n        check_nonnull(irealloc(p, s))\n    }\n}",
+    "pub fn xcharalloc(n: size_t) -> *mut libc::c_char {\n    unsafe {\n        (if ::core::mem::size_of::<libc::c_char>() as libc::c_ulong\n            == 1 as libc::c_int as libc::c_ulong\n        {\n            xmalloc(n)\n        } else {\n            xnmalloc(n, ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)\n        }) as *mut libc::c_char\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

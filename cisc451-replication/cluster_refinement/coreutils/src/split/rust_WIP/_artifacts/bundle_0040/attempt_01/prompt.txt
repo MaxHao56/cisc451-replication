@@ -1,0 +1,42 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn _gl_alloc_nomem() -> *mut libc::c_void {
+    *__errno_location() = 12 as libc::c_int;
+    return 0 as *mut libc::c_void;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn imalloc(mut s: idx_t) -> *mut libc::c_void {
+    return if s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong {
+        malloc(s as libc::c_ulong)
+    } else {
+        _gl_alloc_nomem()
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn irealloc(
+    mut p: *mut libc::c_void,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    if s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong {
+        p = realloc(p, (s | (s == 0) as libc::c_int as libc::c_long) as libc::c_ulong);
+        return p;
+    } else {
+        return _gl_alloc_nomem()
+    };
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+make sure to use other the function blocks to have the correct types.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

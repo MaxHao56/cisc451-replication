@@ -1,0 +1,195 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0428]: the name `Copy_fd_status` is defined multiple times
+   --> src/head.rs:607:1
+    |
+230 | pub type Copy_fd_status = libc::c_uint;
+    | --------------------------------------- previous definition of the type `Copy_fd_status` here
+...
+607 | pub enum Copy_fd_status {
+    | ^^^^^^^^^^^^^^^^^^^^^^^ `Copy_fd_status` redefined here
+    |
+    = note: `Copy_fd_status` must be defined only once in the type namespace of this module
+
+error[E0428]: the name `Copy_fd_status` is defined multiple times
+   --> src/head.rs:736:1
+    |
+230 | pub type Copy_fd_status = libc::c_uint;
+    | --------------------------------------- previous definition of the type `Copy_fd_status` here
+...
+736 | pub enum Copy_fd_status {
+    | ^^^^^^^^^^^^^^^^^^^^^^^ `Copy_fd_status` redefined here
+    |
+    = note: `Copy_fd_status` must be defined only once in the type namespace of this module
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:606:32
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                                ^^^^
+    |                                |
+    |                                impl doesn't use only types from inside the current crate
+    |                                `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Copy` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:735:32
+    |
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                                ^^^^
+    |                                |
+    |                                impl doesn't use only types from inside the current crate
+    |                                `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Copy` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:606:25
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                         ^^^^^
+    |                         |
+    |                         impl doesn't use only types from inside the current crate
+    |                         `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Clone` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:735:25
+    |
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                         ^^^^^
+    |                         |
+    |                         impl doesn't use only types from inside the current crate
+    |                         `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Clone` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0119]: conflicting implementations of trait `std::marker::StructuralPartialEq` for type `u32`
+   --> src/head.rs:735:10
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |          --------- first implementation here
+...
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |          ^^^^^^^^^ conflicting implementation for `u32`
+    |
+    = note: this error originates in the derive macro `PartialEq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:606:10
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |          ^^^^^^^^^
+    |          |
+    |          impl doesn't use only types from inside the current crate
+    |          `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `PartialEq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:735:10
+    |
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |          ^^^^^^^^^
+    |          |
+    |          impl doesn't use only types from inside the current crate
+    |          `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `PartialEq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:606:10
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |          ^^^^^^^^^
+    |          |
+    |          impl doesn't use only types from inside the current crate
+    |          `u32` is not defined in the current crate
+    |          `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `PartialEq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:735:10
+    |
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |          ^^^^^^^^^
+    |          |
+    |          impl doesn't use only types from inside the current crate
+    |          `u32` is not defined in the current crate
+    |          `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `PartialEq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0119]: conflicting implementations of trait `std::marker::StructuralEq` for type `u32`
+   --> src/head.rs:735:21
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                     -- first implementation here
+...
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                     ^^ conflicting implementation for `u32`
+    |
+    = note: this error originates in the derive macro `Eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:606:21
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                     ^^
+    |                     |
+    |                     impl doesn't use only types from inside the current crate
+    |                     `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:735:21
+    |
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                     ^^
+    |                     |
+    |                     impl doesn't use only types from inside the current crate
+    |                     `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Eq` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:606:38
+    |
+606 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                                      ^^^^^
+    |                                      |
+    |                                      impl doesn't use only types from inside the current crate
+    |                                      `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Debug` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0117]: only traits defined in the current crate can be implemented for primitive types
+   --> src/head.rs:735:38
+    |
+735 | #[derive(PartialEq, Eq, Clone, Copy, Debug)]
+    |                                      ^^^^^
+    |                                      |
+    |                                      impl doesn't use only types from inside the current crate
+    |                                      `u32` is not defined in the current crate
+    |
+    = note: define and implement a trait or new type instead
+    = note: this error originates in the derive macro `Debug` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0117, E0119, E0428.
+For more information about an error, try `rustc --explain E0117`.
+error: could not compile `rust` due to 16 previous errors
+

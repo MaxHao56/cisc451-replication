@@ -1,0 +1,28 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0614]: type `u8` cannot be dereferenced
+  --> src/c_strcasecmp.rs:21:37
+   |
+21 |         let c1 = c_tolower(unsafe { *p1_offset.read() } as i32) as u8;
+   |                                     ^^^^^^^^^^^^^^^^^
+
+error[E0614]: type `u8` cannot be dereferenced
+  --> src/c_strcasecmp.rs:22:37
+   |
+22 |         let c2 = c_tolower(unsafe { *p2_offset.read() } as i32) as u8;
+   |                                     ^^^^^^^^^^^^^^^^^
+
+error[E0614]: type `u8` cannot be dereferenced
+  --> src/c_strcasecmp.rs:36:33
+   |
+36 |     let c1 = c_tolower(unsafe { *p1_offset.read() } as i32) as u8;
+   |                                 ^^^^^^^^^^^^^^^^^
+
+error[E0614]: type `u8` cannot be dereferenced
+  --> src/c_strcasecmp.rs:37:33
+   |
+37 |     let c2 = c_tolower(unsafe { *p2_offset.read() } as i32) as u8;
+   |                                 ^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0614`.
+error: could not compile `rust` due to 4 previous errors
+

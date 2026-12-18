@@ -1,0 +1,52 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `ptr`
+   --> src/xmalloc.rs:152:20
+    |
+152 |     xireallocarray(ptr::null_mut(), n, s)
+    |                    ^^^ use of undeclared crate or module `ptr`
+
+error[E0308]: mismatched types
+  --> src/xmalloc.rs:32:32
+   |
+32 |             let p = realloc(p, size);
+   |                     -------    ^^^^ expected `u64`, found `usize`
+   |                     |
+   |                     arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/xmalloc.rs:5:8
+   |
+5  |     fn realloc(_: *mut libc::c_void, _: libc::c_ulong) -> *mut libc::c_void;
+   |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+32 |             let p = realloc(p, size.try_into().unwrap());
+   |                                    ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:152:5
+    |
+152 |     xireallocarray(ptr::null_mut(), n, s)
+    |     ^^^^^^^^^^^^^^                  -  - expected `i64`, found `usize`
+    |                                     |
+    |                                     expected `i64`, found `usize`
+    |
+note: function defined here
+   --> src/xmalloc.rs:142:8
+    |
+142 | pub fn xireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    |        ^^^^^^^^^^^^^^ --------------------  --------  --------
+help: you can convert a `usize` to an `i64` and panic if the converted value doesn't fit
+    |
+152 |     xireallocarray(ptr::null_mut(), n.try_into().unwrap(), s)
+    |                                      ++++++++++++++++++++
+help: you can convert a `usize` to an `i64` and panic if the converted value doesn't fit
+    |
+152 |     xireallocarray(ptr::null_mut(), n, s.try_into().unwrap())
+    |                                         ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

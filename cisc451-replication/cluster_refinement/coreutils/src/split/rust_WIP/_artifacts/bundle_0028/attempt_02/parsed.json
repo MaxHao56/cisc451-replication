@@ -1,0 +1,21 @@
+{
+  "bundle": 28,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:30:15.922160",
+  "imports_block": "",
+  "spans": [
+    "src/xdectoumax.rs:39:1: 134:2 (#0)",
+    "src/xdectoumax.rs:28:1: 37:2 (#0)",
+    "src/version_etc.rs:296:1: 306:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xnumtoumax(\n    n_str: *const libc::c_char,\n    base: libc::c_int,\n    min: uintmax_t,\n    max: uintmax_t,\n    suffixes: *const libc::c_char,\n    err: *const libc::c_char,\n    err_exit: libc::c_int,\n) -> uintmax_t {\n    let mut s_err: strtol_error = LONGINT_OK;\n    let mut tnum: uintmax_t = 0;\n    unsafe {\n        s_err = xstrtoumax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);\n    }\n    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {\n        if tnum < min || max < tnum {\n            s_err = LONGINT_OVERFLOW;\n            if tnum > (2147483647 / 2) as libc::c_ulong {\n                unsafe { *__errno_location() = 75 };\n            } else {\n                unsafe { *__errno_location() = 34 };\n            }\n        }\n    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {\n        unsafe { *__errno_location() = 75 };\n    } else if s_err as libc::c_uint\n        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint\n    {\n        unsafe { *__errno_location() = 0 };\n    }\n    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {\n        if 0 != 0 {\n            unsafe {\n                error(\n                    if err_exit != 0 { err_exit } else { 1 },\n                    if *__errno_location() == 22 {\n                        0\n                    } else {\n                        *__errno_location()\n                    },\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    err,\n                    quote(n_str),\n                );\n            }\n            if (if err_exit != 0 { err_exit } else { 1 }) != 0 {\n                unreachable!();\n            }\n        } else {\n            let __errstatus: libc::c_int = if err_exit != 0 {\n                err_exit\n            } else {\n                1\n            };\n            unsafe {\n                error(\n                    __errstatus,\n                    if *__errno_location() == 22 {\n                        0\n                    } else {\n                        *__errno_location()\n                    },\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    err,\n                    quote(n_str),\n                );\n            }\n            if __errstatus != 0 {\n                unreachable!();\n            }\n            let __errstatus: libc::c_int = if err_exit != 0 {\n                err_exit\n            } else {\n                1\n            };\n            unsafe {\n                error(\n                    __errstatus,\n                    if *__errno_location() == 22 {\n                        0\n                    } else {\n                        *__errno_location()\n                    },\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    err,\n                    quote(n_str),\n                );\n            }\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        };\n        unreachable!();\n    }\n    tnum\n}",
+    "pub fn xdectoumax(\n    n_str: *const libc::c_char,\n    min: uintmax_t,\n    max: uintmax_t,\n    suffixes: *const libc::c_char,\n    err: *const libc::c_char,\n    err_exit: libc::c_int,\n) -> uintmax_t {\n    xnumtoumax(n_str, 10, min, max, suffixes, err, err_exit)\n}",
+    "use core::ffi::VaList;\n\npub unsafe extern \"C\" fn version_etc(\n    stream: *mut FILE,\n    command_name: *const libc::c_char,\n    package: *const libc::c_char,\n    version: *const libc::c_char,\n    mut args: ...\n) {\n    let authors: VaList = args.as_va_list();\n    version_etc_va(stream, command_name, package, version, authors);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

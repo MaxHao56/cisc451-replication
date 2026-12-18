@@ -1,0 +1,116 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+  --> src/xmalloc.rs:84:25
+   |
+84 |         unsafe { malloc(s) }
+   |                  ------ ^ expected `u64`, found `usize`
+   |                  |
+   |                  arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/xmalloc.rs:3:8
+   |
+3  |     fn malloc(_: libc::c_ulong) -> *mut libc::c_void;
+   |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+84 |         unsafe { malloc(s.try_into().unwrap()) }
+   |                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:101:34
+    |
+101 |     return check_nonnull(imalloc(s));
+    |                          ------- ^ expected `usize`, found `i64`
+    |                          |
+    |                          arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:82:4
+    |
+82  | fn imalloc(s: usize) -> *mut libc::c_void {
+    |    ^^^^^^^ --------
+help: you can convert an `i64` to a `usize` and panic if the converted value doesn't fit
+    |
+101 |     return check_nonnull(imalloc(s.try_into().unwrap()));
+    |                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:106:26
+    |
+106 |         unsafe { xmalloc(n) as *mut libc::c_char }
+    |                  ------- ^ expected `u64`, found `usize`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:96:26
+    |
+96  | pub unsafe extern "C" fn xmalloc(mut s: size_t) -> *mut libc::c_void {
+    |                          ^^^^^^^ -------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+106 |         unsafe { xmalloc(n.try_into().unwrap()) as *mut libc::c_char }
+    |                           ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:108:18
+    |
+108 |         unsafe { xnmalloc(n, core::mem::size_of::<libc::c_char>()) as *mut libc::c_char }
+    |                  ^^^^^^^^ -  ------------------------------------ expected `u64`, found `usize`
+    |                           |
+    |                           expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/xmalloc.rs:147:8
+    |
+147 | pub fn xnmalloc(n: u64, s: u64) -> *mut libc::c_void {
+    |        ^^^^^^^^ ------  ------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+108 |         unsafe { xnmalloc(n.try_into().unwrap(), core::mem::size_of::<libc::c_char>()) as *mut libc::c_char }
+    |                            ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+108 |         unsafe { xnmalloc(n, core::mem::size_of::<libc::c_char>().try_into().unwrap()) as *mut libc::c_char }
+    |                                                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:924:25
+    |
+924 |         memcpy(ximalloc(s), p, s)
+    |                -------- ^ expected `i64`, found `usize`
+    |                |
+    |                arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:100:26
+    |
+100 | pub unsafe extern "C" fn ximalloc(mut s: idx_t) -> *mut libc::c_void {
+    |                          ^^^^^^^^ ------------
+help: you can convert a `usize` to an `i64` and panic if the converted value doesn't fit
+    |
+924 |         memcpy(ximalloc(s.try_into().unwrap()), p, s)
+    |                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:924:32
+    |
+924 |         memcpy(ximalloc(s), p, s)
+    |         ------                 ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:13:8
+    |
+13  |     fn memcpy(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+924 |         memcpy(ximalloc(s), p, s.try_into().unwrap())
+    |                                 ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

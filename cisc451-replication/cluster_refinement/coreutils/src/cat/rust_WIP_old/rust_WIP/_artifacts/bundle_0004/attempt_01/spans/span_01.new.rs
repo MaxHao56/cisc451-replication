@@ -1,0 +1,6 @@
+pub fn quotearg_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {
+    quotearg_n_mem(0, arg, argsize)
+}
+#[no_mangle]
+pub unsafe extern "C" fn quotearg_n_style(
+ 

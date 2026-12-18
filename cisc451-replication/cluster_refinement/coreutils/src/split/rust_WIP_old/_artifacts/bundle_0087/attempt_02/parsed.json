@@ -1,0 +1,17 @@
+{
+  "bundle": 87,
+  "attempt": 2,
+  "timestamp": "2026-01-15T05:22:01.180791",
+  "imports_block": "",
+  "spans": [
+    "src/stdbit.rs:56:1: 63:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn __gl_stdbit_ctzll(n: libc::c_ulonglong) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * core::mem::size_of::<libc::c_ulonglong>()) as libc::c_int\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

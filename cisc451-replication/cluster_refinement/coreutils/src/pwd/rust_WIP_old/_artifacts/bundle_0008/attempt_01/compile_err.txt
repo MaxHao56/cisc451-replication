@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+  --> src/ialloc.rs:77:16
+   |
+77 |         malloc(s as usize)
+   |         ------ ^^^^^^^^^^ expected `u64`, found `usize`
+   |         |
+   |         arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/ialloc.rs:4:8
+   |
+4  |     fn malloc(_: libc::c_ulong) -> *mut libc::c_void;
+   |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+77 |         malloc((s as usize).try_into().unwrap())
+   |                +          +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

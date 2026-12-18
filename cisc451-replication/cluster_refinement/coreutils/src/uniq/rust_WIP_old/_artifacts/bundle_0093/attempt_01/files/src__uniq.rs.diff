@@ -1,0 +1,11 @@
+--- src/uniq.rs.old
++++ src/uniq.rs
+@@ -862,7 +862,7 @@
+     };
+ }
+ unsafe extern "C" fn newline_or_blank(mut g: mcel_t) -> bool {
+-    return g.ch == '\n' as i32 as libc::c_uint || c32isblank(g.ch) != 0;
++    g.ch == '\n' as i32 as libc::c_uint || c32isblank(g.ch) != 0
+ }
+ unsafe extern "C" fn find_field(
+     mut line: *const linebuffer,

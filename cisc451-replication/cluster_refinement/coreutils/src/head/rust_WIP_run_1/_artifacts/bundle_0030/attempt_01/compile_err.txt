@@ -1,0 +1,36 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+  --> src/full_read.rs:14:67
+   |
+14 |         let n_rw: usize = safe_read(fd, ptr as *mut libc::c_void, remaining);
+   |                           ---------                               ^^^^^^^^^ expected `u64`, found `usize`
+   |                           |
+   |                           arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/full_read.rs:3:8
+   |
+3  |     fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, count: size_t) -> size_t;
+   |        ^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+14 |         let n_rw: usize = safe_read(fd, ptr as *mut libc::c_void, remaining.try_into().unwrap());
+   |                                                                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/full_read.rs:14:27
+   |
+14 |         let n_rw: usize = safe_read(fd, ptr as *mut libc::c_void, remaining);
+   |                   -----   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+   |                   |
+   |                   expected due to this
+   |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |
+14 |         let n_rw: usize = safe_read(fd, ptr as *mut libc::c_void, remaining).try_into().unwrap();
+   |                                                                             ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

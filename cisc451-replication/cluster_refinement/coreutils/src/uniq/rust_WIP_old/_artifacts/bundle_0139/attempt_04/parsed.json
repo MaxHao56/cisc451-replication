@@ -1,0 +1,17 @@
+{
+  "bundle": 139,
+  "attempt": 4,
+  "timestamp": "2026-01-17T06:58:40.731163",
+  "imports_block": "",
+  "spans": [
+    "src/xstrtoimax.rs:39:1: 386:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn bkm_scale(\n    mut x: *mut intmax_t,\n    mut scale_factor: libc::c_int,\n) -> strtol_error {\n    let scaled: intmax_t;\n\n    match (*x).checked_mul(scale_factor as intmax_t) {\n        Some(result) => {\n            scaled = result;\n            *x = scaled;\n            LONGINT_OK\n        }\n        None => {\n            *x = if *x < 0 {\n                intmax_t::MIN\n            } else {\n                intmax_t::MAX\n            };\n            LONGINT_OVERFLOW\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

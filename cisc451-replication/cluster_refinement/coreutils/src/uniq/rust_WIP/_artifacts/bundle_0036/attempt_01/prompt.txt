@@ -1,0 +1,34 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn xinmalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+    return xireallocarray(0 as *mut libc::c_void, n, s);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xmemdup(
+    mut p: *const libc::c_void,
+    mut s: size_t,
+) -> *mut libc::c_void {
+    return memcpy(xmalloc(s), p, s);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn xstrdup(mut string: *const libc::c_char) -> *mut libc::c_char {
+    return xmemdup(
+        string as *const libc::c_void,
+        (strlen(string)).wrapping_add(1 as libc::c_int as libc::c_ulong),
+    ) as *mut libc::c_char;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

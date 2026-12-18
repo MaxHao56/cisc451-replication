@@ -1,0 +1,38 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+    --> lil.rs:4476:37
+     |
+4476 |                 srclen.wrapping_sub(idx).wrapping_sub(fromlen) as u64,
+     |                        ------------ ^^^ expected `u64`, found `usize`
+     |                        |
+     |                        arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:852:5
+     |
+852  | /     uint_impl! { u64, u64, i64, NonZeroU64, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+853  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+854  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+855  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+856  | |     "", "", ""}
+     | |_______________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+4476 |                 srclen.wrapping_sub(idx.try_into().unwrap()).wrapping_sub(fromlen) as u64,
+     |                                        ++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_repstr}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4936:23
+     |
+4936 |                    Some(fnc_repstr as
+     |  _______________________^
+4937 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4938 | |                                                _: *mut lil_value_t)
+4939 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

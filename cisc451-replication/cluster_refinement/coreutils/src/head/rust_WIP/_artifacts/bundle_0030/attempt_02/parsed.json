@@ -1,0 +1,21 @@
+{
+  "bundle": 30,
+  "attempt": 2,
+  "timestamp": "2026-03-01T21:41:12.882618",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1442:1: 1447:2 (#0)",
+    "src/quotearg.rs:169:1: 198:2 (#0)",
+    "src/quotearg.rs:1494:1: 1514:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[no_mangle]\npub fn quotearg_style(s: quoting_style, arg: *const libc::c_char) -> *mut libc::c_char {\n    quotearg_n_style(0, s, arg)\n}",
+    "#[no_mangle]\npub fn set_char_quoting(\n    o: *mut quoting_options,\n    c: libc::c_char,\n    i: libc::c_int,\n) -> libc::c_int {\n    let uc = c as libc::c_uchar;\n    let options = if o.is_null() {\n        unsafe { &mut default_quoting_options }\n    } else {\n        unsafe { &mut *o }\n    };\n\n    let p = unsafe {\n        options\n            .quote_these_too\n            .as_mut_ptr()\n            .add((uc as usize) / (std::mem::size_of::<libc::c_uint>() * 8))\n    };\n    let shift: usize = (uc as usize) % (std::mem::size_of::<libc::c_uint>() * 8);\n    let r = unsafe { (*p >> shift & 1) as libc::c_int };\n    unsafe {\n        *p ^= ((i & 1 ^ r) << shift) as libc::c_uint;\n    }\n    r\n}",
+    "#[no_mangle]\npub fn quotearg_n_style_colon(\n    n: libc::c_int,\n    s: quoting_style,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    let mut options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: std::ptr::null(),\n        right_quote: std::ptr::null(),\n    };\n    options = quoting_options_from_style(s);\n    set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1);\n    quotearg_n_options(\n        n,\n        arg,\n        u64::MAX,\n        &mut options,\n    )\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

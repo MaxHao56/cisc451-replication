@@ -1,0 +1,40 @@
+<FUNC 1>
+pub unsafe extern "C" fn c_isdigit(c: libc::c_int) -> bool {
+    match c {
+        48..=57 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn close_stdout() {
+    if close_stream(stdout) != 0
+        && !(ignore_EPIPE != 0 && *__errno_location() == 32)
+    {
+        let write_error: *const libc::c_char = gettext(
+            b"write error\0" as *const u8 as *const libc::c_char,
+        );
+        if !file_name.is_null() {
+            error(
+                0,
+                *__errno_location(),
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                quotearg_colon(file_name),
+                write_error,
+            );
+        } else {
+            error(
+                0,
+                *__errno_location(),
+                b"%s\0" as *const u8 as *const libc::c_char,
+                write_error,
+            );
+        }
+        _exit(exit_failure);
+    }
+    if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {
+        _exit(exit_failure);
+    }
+}
+</FUNC 2>

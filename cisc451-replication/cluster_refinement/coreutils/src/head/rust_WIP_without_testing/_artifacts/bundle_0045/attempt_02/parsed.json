@@ -1,0 +1,21 @@
+{
+  "bundle": 45,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:32:25.285847",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:79:1: 82:2 (#0)",
+    "src/xmalloc.rs:84:1: 90:2 (#0)",
+    "src/xmalloc.rs:56:1: 76:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn _gl_alloc_nomem() -> *mut libc::c_void {\n    unsafe {\n        *__errno_location() = 12;\n    }\n    std::ptr::null_mut()\n}",
+    "fn imalloc(s: idx_t) -> *mut libc::c_void {\n    if s <= i64::MAX as idx_t {\n        let s_usize = s as usize;\n        unsafe {\n            malloc(s_usize.try_into().unwrap())\n        }\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if n <= i64::MAX as idx_t && s <= i64::MAX as idx_t {\n        let mut nx = n as usize;\n        let mut sx = s as usize;\n        if n == 0 || s == 0 {\n            sx = 1;\n            nx = sx;\n        }\n        unsafe {\n            reallocarray(p, nx.try_into().unwrap(), sx.try_into().unwrap())\n        }\n    } else {\n        _gl_alloc_nomem()\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

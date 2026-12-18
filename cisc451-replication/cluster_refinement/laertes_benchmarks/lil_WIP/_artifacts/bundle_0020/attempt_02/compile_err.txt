@@ -1,0 +1,36 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+    --> lil.rs:1628:17
+     |
+1628 |         ee_expr(ee);
+     |         ------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2712:4
+     |
+2712 | fn ee_expr(ee: &mut expreval_t) {
+     |    ^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1634:25
+     |
+1634 |     } else { ee_element(ee); };
+     |              ---------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |              |
+     |              arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1611:4
+     |
+1611 | fn ee_element(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^ -------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

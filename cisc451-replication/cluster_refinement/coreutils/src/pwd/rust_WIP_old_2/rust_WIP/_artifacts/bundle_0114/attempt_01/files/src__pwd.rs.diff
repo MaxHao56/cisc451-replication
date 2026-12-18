@@ -1,0 +1,20 @@
+--- src/pwd.rs.old
++++ src/pwd.rs
+@@ -408,7 +408,7 @@
+ ];
+ #[no_mangle]
+ pub unsafe extern "C" fn usage(mut status: libc::c_int) {
+-    if status != 0 as libc::c_int {
++    if status != 0 {
+         fprintf(
+             stderr,
+             gettext(
+@@ -432,7 +432,7 @@
+         fputs_unlocked(
+             gettext(
+                 b"  -L, --logical   use PWD from environment, even if it contains symlinks\n\0"
+-                    as *const u8 as *const libc::c_char,
++                    as *const u8 as *const libc::cchar,
+             ),
+             stdout,
+         );

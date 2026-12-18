@@ -1,0 +1,17 @@
+{
+  "bundle": 6,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:14:09.313298",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:106:1: 114:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xcharalloc(mut n: size_t) -> *mut libc::c_char {\n    if core::mem::size_of::<libc::c_char>() as libc::c_ulong == 1 {\n        xmalloc(n) as *mut libc::c_char\n    } else {\n        xnmalloc(n, core::mem::size_of::<libc::c_char>() as libc::culong) as *mut libc::c_char\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

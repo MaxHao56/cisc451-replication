@@ -1,0 +1,30 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1523:24
+     |
+1523 |     set_custom_quoting(&mut o, left_quote, right_quote);
+     |     ------------------ ^^^^^^ expected enum `Option`, found `&mut quoting_options`
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut quoting_options>`
+             found mutable reference `&mut quoting_options`
+note: function defined here
+    --> src/quotearg.rs:208:8
+     |
+208  | pub fn set_custom_quoting(
+     |        ^^^^^^^^^^^^^^^^^^
+209  |     o: Option<&mut quoting_options>,
+     |     -------------------------------
+210  |     left_quote: *const libc::c_char,
+     |     -------------------------------
+211  |     right_quote: *const libc::c_char,
+     |     --------------------------------
+help: try wrapping the expression in `Some`
+     |
+1523 |     set_custom_quoting(Some(&mut o), left_quote, right_quote);
+     |                        +++++      +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

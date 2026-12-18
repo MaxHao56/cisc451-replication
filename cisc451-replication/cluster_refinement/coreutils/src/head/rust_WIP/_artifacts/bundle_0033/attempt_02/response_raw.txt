@@ -1,0 +1,31 @@
+The error message "mismatched types: expected raw pointer `*mut i8`, found raw pointer `*const i8`" indicates that the `gettext` function likely returns a `*mut i8` (mutable pointer), while `name_ascii` is a `*const i8` (immutable pointer). The comparison `translation != name_ascii` requires both operands to be of the same type.
+
+Here's the corrected code, addressing the mutability mismatch by casting `name_ascii` to `*mut i8` for the comparison.
+
+<FUNC 1>
+pub fn proper_name_lite(name_ascii: *const i8, name_utf8: *const i8) -> *const i8 {
+    let translation = unsafe { gettext(name_ascii) };
+    if translation != name_ascii as *mut i8 {
+        translation
+    } else {
+        let charset = unsafe { locale_charset() };
+        if unsafe { c_strcasecmp(charset, b"UTF-8\0".as_ptr() as *const i8) == 0 } {
+            name_utf8
+        } else {
+            name_ascii
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn __gl_setmode(_fd: i32, _mode: i32) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn set_binary_mode(fd: i32, mode: i32) -> i32 {
+    __gl_setmode(fd, mode)
+}
+</FUNC 3>

@@ -1,0 +1,17 @@
+{
+  "bundle": 244,
+  "attempt": 2,
+  "timestamp": "2026-01-17T05:38:05.551830",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1066:1: 1075:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn check_output_alive() {\n    if !monitor_output {\n        return;\n    }\n    if iopoll(-1, 1, false) == -2 {\n        die_pipe();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

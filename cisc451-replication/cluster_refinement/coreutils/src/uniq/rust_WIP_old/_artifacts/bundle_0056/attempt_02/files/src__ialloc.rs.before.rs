@@ -1,0 +1,86 @@
+use ::libc;
+extern "C" {
+    fn __errno_location() -> *mut libc::c_int;
+    fn malloc(_: libc::c_ulong) -> *mut libc::c_void;
+    fn calloc(_: libc::c_ulong, _: libc::c_ulong) -> *mut libc::c_void;
+    fn realloc(_: *mut libc::c_void, _: libc::c_ulong) -> *mut libc::c_void;
+    fn reallocarray(
+        __ptr: *mut libc::c_void,
+        __nmemb: size_t,
+        __size: size_t,
+    ) -> *mut libc::c_void;
+}
+pub type ptrdiff_t = libc::c_long;
+pub type size_t = libc::c_ulong;
+pub type idx_t = ptrdiff_t;
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub unsafe extern "C" fn ireallocarray(
+    p: *mut libc::c_void,
+    n: idx_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    if n as u64 <= u64::MAX && s as u64 <= u64::MAX {
+        let mut nx = n as size_t;
+        let mut sx = s as size_t;
+        if n == 0 || s == 0 {
+            sx = 1;
+            nx = sx;
+        }
+        reallocarray(p, nx, sx)
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub unsafe extern "C" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+    if usize::MAX < n as usize {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        n = 0;
+    }
+    if usize::MAX < s as usize {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        s = 0;
+    }
+    return calloc(n as libc::c_ulong, s as libc::c_ulong);
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub unsafe extern "C" fn irealloc(
+    mut p: *mut libc::c_void,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    if s as libc::c_ulong <= 18446744073709551615 {
+        let size = if s == 0 { 1 } else { s };
+        p = realloc(p, size as libc::c_ulong);
+        return p;
+    } else {
+        return _gl_alloc_nomem();
+    }
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub unsafe extern "C" fn imalloc(mut s: idx_t) -> *mut libc::c_void {
+    return if s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong {
+        malloc(s as libc::c_ulong)
+    } else {
+        _gl_alloc_nomem()
+    };
+}
+#[no_mangle]
+#[cold]
+#[inline]
+#[linkage = "external"]
+pub unsafe extern "C" fn _gl_alloc_nomem() -> *mut libc::c_void {
+    *__errno_location() = 12 as libc::c_int;
+    return 0 as *mut libc::c_void;
+}

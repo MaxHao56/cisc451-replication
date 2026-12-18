@@ -1,0 +1,47 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_char_mem(
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+    mut ch: libc::c_char,
+) -> *mut libc::c_char {
+    let mut options: quoting_options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: 0 as *const libc::c_char,
+        right_quote: 0 as *const libc::c_char,
+    };
+    options = default_quoting_options;
+    set_char_quoting(&mut options, ch, 1 as libc::c_int);
+    return quotearg_n_options(0 as libc::c_int, arg, argsize, &mut options);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quotearg_char(
+    mut arg: *const libc::c_char,
+    mut ch: libc::c_char,
+) -> *mut libc::c_char {
+    return quotearg_char_mem(arg, 18446744073709551615 as libc::c_ulong, ch);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn quotearg_colon(
+    mut arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    return quotearg_char(arg, ':' as i32 as libc::c_char);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Make sure bits of input and output are optimlized
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

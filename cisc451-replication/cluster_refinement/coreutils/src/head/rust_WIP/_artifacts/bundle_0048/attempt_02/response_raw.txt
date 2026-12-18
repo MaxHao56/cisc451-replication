@@ -1,0 +1,134 @@
+The compiler errors indicate that `Copy_fd_status` is being treated as a `u32` (or similar primitive type) rather than an enum with associated variants. Also, `usize::MAX` needs to be converted to `uintmax_t` for comparison.
+
+Here's the corrected code:
+
+<FUNC 1>
+#[repr(C)]
+#[derive(PartialEq, Eq, Clone, Copy, Debug)]
+pub enum Copy_fd_status {
+    COPY_FD_OK,
+    COPY_FD_READ_ERROR,
+    COPY_FD_UNEXPECTED_EOF,
+}
+
+#[no_mangle]
+pub extern "C" fn diagnose_copy_fd_failure(
+    err: Copy_fd_status,
+    filename: *const libc::c_char,
+) {
+    match err {
+        Copy_fd_status::COPY_FD_READ_ERROR => {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                unsafe { gettext(b"error reading %s\0" as *const u8 as *const libc::c_char) },
+                unsafe { quotearg_style(shell_escape_always_quoting_style, filename) },
+            );
+        }
+        Copy_fd_status::COPY_FD_UNEXPECTED_EOF => {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                unsafe {
+                    gettext(
+                        b"%s: file has shrunk too much\0" as *const u8 as *const libc::c_char,
+                    )
+                },
+                unsafe {
+                    quotearg_n_style_colon(
+                        0,
+                        shell_escape_quoting_style,
+                        filename,
+                    )
+                },
+            );
+        }
+        _ => {
+            unsafe {
+                __assert_fail(
+                    b"0\0" as *const u8 as *const libc::c_char,
+                    b"head.c\0" as *const u8 as *const libc::c_char,
+                    162,
+                    (b"void diagnose_copy_fd_failure(enum Copy_fd_status, const char *)\0")
+                        .as_ptr() as *const libc::c_char,
+                );
+            };
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+#[repr(C)]
+#[derive(PartialEq, Eq, Clone, Copy, Debug)]
+pub enum Copy_fd_status {
+    COPY_FD_OK,
+    COPY_FD_READ_ERROR,
+    COPY_FD_UNEXPECTED_EOF,
+}
+
+#[no_mangle]
+pub extern "C" fn copy_fd(
+    src_fd: libc::c_int,
+    mut n_bytes: uintmax_t,
+) -> Copy_fd_status {
+    let mut buf: [libc::c_char; 8192] = [0; 8192];
+    let buf_size = buf.len() as size_t;
+
+    while n_bytes > 0 {
+        let n_to_read = std::cmp::min(buf_size, n_bytes as size_t);
+        let n_read = unsafe {
+            safe_read(
+                src_fd,
+                buf.as_mut_ptr() as *mut libc::c_void,
+                n_to_read,
+            )
+        };
+
+        if n_read == usize::MAX {
+            return Copy_fd_status::COPY_FD_READ_ERROR;
+        }
+
+        n_bytes -= n_read as uintmax_t;
+
+        if n_read == 0 && n_bytes != 0 {
+            return Copy_fd_status::COPY_FD_UNEXPECTED_EOF;
+        }
+
+        unsafe { xwrite_stdout(buf.as_mut_ptr(), n_read) };
+    }
+
+    Copy_fd_status::COPY_FD_OK
+}
+</FUNC 2>
+
+<FUNC 3>
+#[no_mangle]
+pub extern "C" fn elseek(
+    fd: libc::c_int,
+    offset: off_t,
+    whence: libc::c_int,
+    filename: *const libc::c_char,
+) -> off_t {
+    let new_offset = unsafe { lseek(fd, offset, whence) };
+    let mut buf: [libc::c_char; 21] = [0; 21];
+
+    if new_offset < 0 {
+        let message = if whence == libc::SEEK_SET {
+            unsafe { b"%s: cannot seek to offset %s\0" as *const u8 as *const libc::c_char }
+        } else {
+            unsafe { b"%s: cannot seek to relative offset %s\0" as *const u8 as *const libc::c_char }
+        };
+
+        error(
+            0,
+            unsafe { *__errno_location() },
+            unsafe { gettext(message) },
+            unsafe { quotearg_n_style_colon(0, shell_escape_quoting_style, filename) },
+            unsafe { offtostr(offset, buf.as_mut_ptr()) },
+        );
+    }
+
+    new_offset
+}
+</FUNC 3>

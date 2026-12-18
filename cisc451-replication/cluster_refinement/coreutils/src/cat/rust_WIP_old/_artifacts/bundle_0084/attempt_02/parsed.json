@@ -1,0 +1,17 @@
+{
+  "bundle": 84,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:09:17.756574",
+  "imports_block": "",
+  "spans": [
+    "src/binary_io.rs:5:1: 10:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {\n    unsafe { __gl_setmode(fd, mode) }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

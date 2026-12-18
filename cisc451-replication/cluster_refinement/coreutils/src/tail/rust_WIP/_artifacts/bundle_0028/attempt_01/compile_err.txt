@@ -1,0 +1,473 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:1179:17
+     |
+1176 |             && fwrite_unlocked(
+     |                --------------- arguments to this function are incorrect
+...
+1179 |                 n_bytes,
+     |                 ^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/tail.rs:20:8
+     |
+20   |     fn fwrite_unlocked(
+     |        ^^^^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1179 |                 n_bytes.try_into().unwrap(),
+     |                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1181:17
+     |
+1181 |             ) < n_bytes
+     |                 ^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1181 |             ) < n_bytes.try_into().unwrap()
+     |                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1312:57
+     |
+1312 |             unsafe { xwrite_stdout(buffer.as_mut_ptr(), bytes_read) };
+     |                      -------------                      ^^^^^^^^^^ expected `usize`, found `u64`
+     |                      |
+     |                      arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1312 |             unsafe { xwrite_stdout(buffer.as_mut_ptr(), bytes_read.try_into().unwrap()) };
+     |                                                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1662:21
+     |
+1660 |                   unsafe { xwrite_stdout(
+     |                            ------------- arguments to this function are incorrect
+1661 |                       nl.offset(1 as libc::c_int as isize),
+1662 | /                     bytes_read
+1663 | |                         .wrapping_sub(n.wrapping_add(1 as libc::c_int as libc::c_ulong)),
+     | |________________________________________________________________________________________^ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1663 |                         .wrapping_sub(n.wrapping_add(1 as libc::c_int as libc::c_ulong)).try_into().unwrap(),
+     |                                                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1787:22
+     |
+1777 |           let mut n_read: usize = 0;
+     |                           ----- expected due to this type
+...
+1787 |               n_read = safe_read(
+     |  ______________________^
+1788 | |                 fd,
+1789 | |                 ((*tmp).buffer).as_mut_ptr() as *mut libc::c_void,
+1790 | |                 8192,
+1791 | |             );
+     | |_____________^ expected `usize`, found `u64`
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1797:29
+     |
+1797 |             (*tmp).nbytes = n_read;
+     |             -------------   ^^^^^^ expected `u64`, found `usize`
+     |             |
+     |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1823:52
+     |
+1823 |             total_lines = total_lines.wrapping_add((*tmp).nlines);
+     |                                       ------------ ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                       |
+     |                                       arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1823 |             total_lines = total_lines.wrapping_add((*tmp).nlines.try_into().unwrap());
+     |                                                                 ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1837:45
+     |
+1837 |                 if total_lines.wrapping_sub((*first).nlines) > n_lines as usize {
+     |                                ------------ ^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                |
+     |                                arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1837 |                 if total_lines.wrapping_sub((*first).nlines.try_into().unwrap()) > n_lines as usize {
+     |                                                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1839:60
+     |
+1839 |                     total_lines = total_lines.wrapping_sub((*first).nlines);
+     |                                               ------------ ^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                               |
+     |                                               arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1839 |                     total_lines = total_lines.wrapping_sub((*first).nlines.try_into().unwrap());
+     |                                                                           ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1894:48
+     |
+1894 |                 while total_lines.wrapping_sub((*tmp).nlines) > n_lines as usize {
+     |                                   ------------ ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                   |
+     |                                   arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1894 |                 while total_lines.wrapping_sub((*tmp).nlines.try_into().unwrap()) > n_lines as usize {
+     |                                                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1895:60
+     |
+1895 |                     total_lines = total_lines.wrapping_sub((*tmp).nlines);
+     |                                               ------------ ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                               |
+     |                                               arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1895 |                     total_lines = total_lines.wrapping_sub((*tmp).nlines.try_into().unwrap());
+     |                                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1921:65
+     |
+1921 |                     xwrite_stdout(((*tmp).buffer).as_mut_ptr(), (*tmp).nbytes);
+     |                     -------------                               ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1921 |                     xwrite_stdout(((*tmp).buffer).as_mut_ptr(), (*tmp).nbytes.try_into().unwrap());
+     |                                                                              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1959:22
+     |
+1950 |           let mut n_read: usize = 0;
+     |                           ----- expected due to this type
+...
+1959 |               n_read = safe_read(
+     |  ______________________^
+1960 | |                 fd,
+1961 | |                 ((*tmp).buffer).as_mut_ptr() as *mut libc::c_void,
+1962 | |                 8192,
+1963 | |             );
+     | |_____________^ expected `usize`, found `u64`
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1970:29
+     |
+1970 |             (*tmp).nbytes = n_read;
+     |             -------------   ^^^^^^ expected `u64`, found `usize`
+     |             |
+     |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1972:52
+     |
+1972 |             total_bytes = total_bytes.wrapping_add((*tmp).nbytes);
+     |                                       ------------ ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                       |
+     |                                       arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1972 |             total_bytes = total_bytes.wrapping_add((*tmp).nbytes.try_into().unwrap());
+     |                                                                 ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1985:45
+     |
+1985 |                 if total_bytes.wrapping_sub((*first).nbytes) > n_bytes as usize {
+     |                                ------------ ^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                |
+     |                                arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1985 |                 if total_bytes.wrapping_sub((*first).nbytes.try_into().unwrap()) > n_bytes as usize {
+     |                                                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1987:60
+     |
+1987 |                     total_bytes = total_bytes.wrapping_sub((*first).nbytes);
+     |                                               ------------ ^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                               |
+     |                                               arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1987 |                     total_bytes = total_bytes.wrapping_sub((*first).nbytes.try_into().unwrap());
+     |                                                                           ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2034:44
+     |
+2034 |             while total_bytes.wrapping_sub((*tmp).nbytes) > n_bytes as usize {
+     |                               ------------ ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                               |
+     |                               arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2034 |             while total_bytes.wrapping_sub((*tmp).nbytes.try_into().unwrap()) > n_bytes as usize {
+     |                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2035:56
+     |
+2035 |                 total_bytes = total_bytes.wrapping_sub((*tmp).nbytes);
+     |                                           ------------ ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                                           |
+     |                                           arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+     |
+890  | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894  | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895  | |     " on 64-bit targets" }
+     | |__________________________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2035 |                 total_bytes = total_bytes.wrapping_sub((*tmp).nbytes.try_into().unwrap());
+     |                                                                     ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2047:46
+     |
+2047 |                 ((*tmp).nbytes).wrapping_sub(i),
+     |                                 ------------ ^ expected `u64`, found `usize`
+     |                                 |
+     |                                 arguments to this function are incorrect
+     |
+note: associated function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:852:5
+     |
+852  | /     uint_impl! { u64, u64, i64, NonZeroU64, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+853  | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+854  | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+855  | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+856  | |     "", "", ""}
+     | |_______________^
+     = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+2047 |                 ((*tmp).nbytes).wrapping_sub(i.try_into().unwrap()),
+     |                                               ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2047:17
+     |
+2045 |             xwrite_stdout(
+     |             ------------- arguments to this function are incorrect
+2046 |                 &mut *((*tmp).buffer).as_mut_ptr().offset(i as isize),
+2047 |                 ((*tmp).nbytes).wrapping_sub(i),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2047 |                 ((*tmp).nbytes).wrapping_sub(i).try_into().unwrap(),
+     |                                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2052:61
+     |
+2052 |                 xwrite_stdout(((*tmp).buffer).as_mut_ptr(), (*tmp).nbytes);
+     |                 -------------                               ^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2052 |                 xwrite_stdout(((*tmp).buffer).as_mut_ptr(), (*tmp).nbytes.try_into().unwrap());
+     |                                                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2143:17
+     |
+2141 |             xwrite_stdout(
+     |             ------------- arguments to this function are incorrect
+2142 |                 &mut *buffer.as_mut_ptr().offset(n_bytes as isize),
+2143 |                 n_remaining,
+     |                 ^^^^^^^^^^^ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2143 |                 n_remaining.try_into().unwrap(),
+     |                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2242:25
+     |
+2240 |                     xwrite_stdout(
+     |                     ------------- arguments to this function are incorrect
+2241 |                         p,
+2242 |                         buffer_end.offset_from(p) as libc::c_long as size_t,
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2242 |                         (buffer_end.offset_from(p) as libc::c_long as size_t).try_into().unwrap(),
+     |                         +                                                   +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 24 previous errors
+

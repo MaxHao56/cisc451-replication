@@ -1,0 +1,17 @@
+{
+  "bundle": 175,
+  "attempt": 2,
+  "timestamp": "2026-01-17T05:15:48.493554",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:121:1: 123:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_get_n_entries(table: *const Hash_table) -> size_t {\n    (*table).n_entries\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

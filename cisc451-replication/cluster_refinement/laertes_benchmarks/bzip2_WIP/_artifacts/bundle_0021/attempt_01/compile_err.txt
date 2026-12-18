@@ -1,0 +1,20 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> blocksort.rs:861:11
+    |
+861 |     while incs[hp as usize] < bigN { hp += 1 }
+    |           ^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> blocksort.rs:864:13
+    |
+864 |         h = incs[hp as usize];
+    |             ^^^^^^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

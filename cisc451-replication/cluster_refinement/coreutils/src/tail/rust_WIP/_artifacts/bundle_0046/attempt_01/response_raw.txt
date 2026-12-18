@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn get_stat_ctime_ns(st: &stat) -> libc::c_long {
+    st.st_ctim.tv_nsec
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn get_stat_mtime_ns(st: &stat) -> libc::c_long {
+    st.st_mtim.tv_nsec
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn get_stat_atime_ns(st: &stat) -> libc::c_long {
+    st.st_atim.tv_nsec
+}
+</FUNC 3>

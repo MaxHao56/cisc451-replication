@@ -1,0 +1,85 @@
+<FUNC 1>
+pub extern "C" fn ti_sqrt(
+    size: i32,
+    inputs: *const *const f64,
+    _options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let in1 = *inputs.offset(0);
+        let output = *outputs.offset(0);
+
+        for i in 0..size {
+            *output.offset(i as isize) = sqrt(*in1.offset(i as isize));
+        }
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_stddev(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let input = *inputs.offset(0);
+        let period = *options.offset(0) as i32;
+        let output = *outputs.offset(0);
+
+        let scale = 1.0 / period as f64;
+
+        if period < 1 {
+            return 1;
+        }
+        if size <= ti_stddev_start(options) {
+            return 0;
+        }
+
+        let mut sum = 0.0;
+        let mut sum2 = 0.0;
+
+        for i in 0..period {
+            sum += *input.offset(i as isize);
+            sum2 += *input.offset(i as isize) * *input.offset(i as isize);
+        }
+
+        let mut s2s2 = sum2 * scale - sum * scale * (sum * scale);
+        if s2s2 > 0.0 {
+            s2s2 = sqrt(s2s2);
+        }
+
+        *output.offset(0) = s2s2;
+
+        for i in period..size {
+            sum += *input.offset(i as isize);
+            sum2 += *input.offset(i as isize) * *input.offset(i as isize);
+            sum -= *input.offset((i - period) as isize);
+            sum2 -= *input.offset((i - period) as isize) * *input.offset((i - period) as isize);
+
+            let mut s2s2_0 = sum2 * scale - sum * scale * (sum * scale);
+            if s2s2_0 > 0.0 {
+                s2s2_0 = sqrt(s2s2_0);
+            }
+
+            *output.offset((i - period + 1) as isize) = s2s2_0;
+        }
+
+        assert_eq!(
+            (output.offset((size - ti_stddev_start(options) -1) as isize)).offset_from(output),
+            (size - ti_stddev_start(options) -1) as isize
+        );
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_sqrt_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 3>

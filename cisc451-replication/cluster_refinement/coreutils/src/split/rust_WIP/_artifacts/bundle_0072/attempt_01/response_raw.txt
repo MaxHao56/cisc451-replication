@@ -1,0 +1,13 @@
+<FUNC 1>
+pub fn mkostemp_safer(templ: *mut libc::c_char, flags: libc::c_int) -> libc::c_int {
+    let fd = unsafe { mkostemp(templ, flags) };
+    fd_safer_flag(fd, flags)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn mkstemp_safer(templ: *mut libc::c_char) -> libc::c_int {
+    let fd = unsafe { mkstemp(templ) };
+    fd_safer(fd)
+}
+</FUNC 2>

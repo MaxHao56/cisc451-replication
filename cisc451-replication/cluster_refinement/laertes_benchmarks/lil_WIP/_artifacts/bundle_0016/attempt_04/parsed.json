@@ -1,0 +1,21 @@
+{
+  "bundle": 16,
+  "attempt": 4,
+  "timestamp": "2026-03-06T04:45:33.541958",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:1575:1: 1581:2 (#0)",
+    "lil.rs:1632:1: 1643:2 (#0)",
+    "lil.rs:1644:1: 1695:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn ee_skip_spaces(ee: &mut expreval_t) {\n    unsafe {\n        while ee.head < ee.len &&\n                  isspace(*ee.code.add(ee.head.try_into().unwrap()) as i32) != 0 {\n            ee.head = ee.head.wrapping_add(1);\n        }\n    }\n}",
+    "fn ee_paren(ee: &mut expreval_t) {\n    ee_skip_spaces(ee);\n    unsafe {\n        if *ee.code.add(ee.head.try_into().unwrap()) as i32 == '(' as i32 {\n            ee.head = ee.head.wrapping_add(1);\n            ee_expr(ee);\n            ee_skip_spaces(ee);\n            if *ee.code.add(ee.head.try_into().unwrap()) as i32 == ')' as i32 {\n                ee.head = ee.head.wrapping_add(1);\n            } else {\n                ee.error = 1;\n            }\n        } else {\n            ee_element(ee);\n        };\n    }\n}",
+    "fn ee_unary(ee: &mut expreval_t) {\n    ee_skip_spaces(ee);\n    unsafe {\n        if ee.head < ee.len && ee.error == 0 &&\n               (*ee.code.add(ee.head.try_into().unwrap()) as i32 == '-' as i32 ||\n                    *ee.code.add(ee.head.try_into().unwrap()) as i32 == '+' as i32 ||\n                    *ee.code.add(ee.head.try_into().unwrap()) as i32 == '~' as i32 ||\n                    *ee.code.add(ee.head.try_into().unwrap()) as i32 == '!' as i32) {\n            let op = *ee.code.add(ee.head.try_into().unwrap());\n            ee.head = ee.head.wrapping_add(1);\n            ee_unary(ee);\n            if ee.error != 0 { return }\n            match op as i32 {\n                45 => {\n                    match ee.type_0 {\n                        1 => { ee.dval = -ee.dval }\n                        0 => { ee.ival = -ee.ival }\n                        _ => { ee.error = 2 }\n                    }\n                }\n                126 => {\n                    match ee.type_0 {\n                        1 => {\n                            ee.ival = !(ee.dval as lilint_t);\n                            ee.type_0 = 0\n                        }\n                        0 => { ee.ival = !ee.ival }\n                        _ => { ee.error = 2 }\n                    }\n                }\n                33 => {\n                    match ee.type_0 {\n                        1 => {\n                            ee.dval =\n                                (ee.dval == 0.) as i32 as f64\n                        }\n                        0 => {\n                            ee.ival =\n                                (ee.ival == 0) as i32 as lilint_t\n                        }\n                        _ => { ee.error = 2 }\n                    }\n                }\n                43 | _ => { }\n            }\n        } else { ee_paren(ee); };\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

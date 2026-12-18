@@ -1,0 +1,17 @@
+{
+  "bundle": 140,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:42:29.708344",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:179:1: 208:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn set_char_quoting(\n    mut o: *mut quoting_options,\n    mut c: libc::c_char,\n    mut i: libc::c_int,\n) -> libc::c_int {\n    let uc: libc::c_uchar = c as libc::c_uchar;\n    let o = if o.is_null() {\n        &mut default_quoting_options\n    } else {\n        &mut *o\n    };\n    let p: *mut libc::c_uint = o\n        .quote_these_too\n        .as_mut_ptr()\n        .offset((uc as usize / std::mem::size_of::<libc::c_int>() / 8) as isize);\n    let shift: libc::c_int = (uc as usize % (std::mem::size_of::<libc::c_int>() * 8)) as libc::c_int;\n    let r: libc::c_int = ((*p >> shift) & 1) as libc::c_int;\n    *p ^= (((i & 1) ^ r) << shift) as libc::c_uint;\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

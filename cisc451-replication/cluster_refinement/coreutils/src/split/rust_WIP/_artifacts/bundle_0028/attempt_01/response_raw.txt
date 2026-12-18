@@ -1,0 +1,131 @@
+<FUNC 1>
+pub fn xnumtoumax(
+    n_str: *const libc::c_char,
+    base: libc::c_int,
+    min: uintmax_t,
+    max: uintmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> uintmax_t {
+    let mut s_err: strtol_error = LONGINT_OK;
+    let mut tnum: uintmax_t = 0;
+    unsafe {
+        s_err = xstrtoumax(n_str, 0 as *mut *mut libc::c_char, base, &mut tnum, suffixes);
+    }
+    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {
+        if tnum < min || max < tnum {
+            s_err = LONGINT_OVERFLOW;
+            if tnum > (2147483647 as libc::c_int / 2 as libc::c_int) as libc::c_ulong {
+                unsafe { *__errno_location() = 75 as libc::c_int };
+            } else {
+                unsafe { *__errno_location() = 34 as libc::c_int };
+            }
+        }
+    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {
+        unsafe { *__errno_location() = 75 as libc::c_int };
+    } else if s_err as libc::c_uint
+        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint
+    {
+        unsafe { *__errno_location() = 0 as libc::c_int };
+    }
+    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {
+        if 0 != 0 {
+            unsafe {
+                error(
+                    if err_exit != 0 { err_exit } else { 1 as libc::c_int },
+                    if *__errno_location() == 22 as libc::c_int {
+                        0 as libc::c_int
+                    } else {
+                        *__errno_location()
+                    },
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    err,
+                    quote(n_str),
+                );
+            }
+            if (if err_exit != 0 { err_exit } else { 1 as libc::c_int })
+                != 0 as libc::c_int
+            {
+                unreachable!();
+            }
+        } else {
+            let __errstatus: libc::c_int = if err_exit != 0 {
+                err_exit
+            } else {
+                1 as libc::c_int
+            };
+            unsafe {
+                error(
+                    __errstatus,
+                    if *__errno_location() == 22 as libc::c_int {
+                        0 as libc::c_int
+                    } else {
+                        *__errno_location()
+                    },
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    err,
+                    quote(n_str),
+                );
+            }
+            if __errstatus != 0 as libc::c_int {
+                unreachable!();
+            }
+            let __errstatus: libc::c_int = if err_exit != 0 {
+                err_exit
+            } else {
+                1 as libc::c_int
+            };
+            unsafe {
+                error(
+                    __errstatus,
+                    if *__errno_location() == 22 as libc::c_int {
+                        0 as libc::c_int
+                    } else {
+                        *__errno_location()
+                    },
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    err,
+                    quote(n_str),
+                );
+            }
+            if __errstatus != 0 as libc::c_int {
+                unreachable!();
+            }
+        };
+        unreachable!();
+    }
+    tnum
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xdectoumax(
+    n_str: *const libc::c_char,
+    min: uintmax_t,
+    max: uintmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> uintmax_t {
+    xnumtoumax(n_str, 10 as libc::c_int, min, max, suffixes, err, err_exit)
+}
+</FUNC 2>
+
+<FUNC 3>
+use core::ffi::VaList;
+
+pub fn version_etc(
+    stream: *mut FILE,
+    command_name: *const libc::c_char,
+    package: *const libc::c_char,
+    version: *const libc::c_char,
+    args: ...
+) {
+    let mut authors: VaList;
+    unsafe {
+        authors = args.clone();
+        version_etc_va(stream, command_name, package, version, authors);
+    }
+}
+</FUNC 3>

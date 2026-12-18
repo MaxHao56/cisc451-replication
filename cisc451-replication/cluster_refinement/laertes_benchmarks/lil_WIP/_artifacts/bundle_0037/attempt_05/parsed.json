@@ -1,0 +1,21 @@
+{
+  "bundle": 37,
+  "attempt": 5,
+  "timestamp": "2026-03-06T04:56:49.972893",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:4337:1: 4375:2 (#0)",
+    "lil.rs:4376:1: 4387:2 (#0)",
+    "lil.rs:4388:1: 4399:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn real_trim(\n    str_: *const i8,\n    chars: *const i8,\n    left: i32,\n    right: i32,\n) -> lil_value_t {\n    let mut base: i32 = 0;\n    let mut r: lil_value_t = std::ptr::null_mut();\n\n    if left != 0 {\n        while *str_.offset(base as isize) != 0\n            && !strchr(chars, *str_.offset(base as isize) as i32).is_null()\n        {\n            base += 1;\n        }\n\n        if right == 0 {\n            r = lil_alloc_string(if *str_.offset(base as isize) != 0 {\n                str_.offset(base as isize)\n            } else {\n                std::ptr::null()\n            });\n        }\n    }\n\n    if right != 0 {\n        let mut len: usize = 0;\n        let mut s: *mut i8 = std::ptr::null_mut();\n        s = strclone(str_.offset(base as isize));\n        len = strlen(s);\n\n        while len != 0\n            && !strchr(\n                chars,\n                *s.offset(len.wrapping_sub(1) as isize) as i32,\n            )\n            .is_null()\n        {\n            len = len.wrapping_sub(1);\n        }\n\n        *s.offset(len as isize) = 0;\n        r = lil_alloc_string(s);\n        free(s as *mut std::ffi::c_void);\n    }\n\n    r\n}",
+    "unsafe extern \"C\" fn fnc_trim(\n    lil: lil_t,\n    argc: usize,\n    argv: *mut lil_value_t,\n) -> lil_value_t {\n    let chars = if argc < 2 {\n        b\" \\x0c\\n\\r\\t\\x0b\\x00\".as_ptr() as *const i8\n    } else {\n        lil_to_string(*argv.offset(1))\n    };\n\n    real_trim(lil_to_string(*argv.offset(0)), chars, 1, 1)\n}",
+    "unsafe extern \"C\" fn fnc_ltrim(\n    lil: lil_t,\n    argc: usize,\n    argv: *mut lil_value_t,\n) -> lil_value_t {\n    let chars = if argc < 2 {\n        b\" \\x0c\\n\\r\\t\\x0b\\x00\".as_ptr() as *const i8\n    } else {\n        lil_to_string(*argv.offset(1))\n    };\n\n    real_trim(lil_to_string(*argv.offset(0)), chars, 1, 0)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

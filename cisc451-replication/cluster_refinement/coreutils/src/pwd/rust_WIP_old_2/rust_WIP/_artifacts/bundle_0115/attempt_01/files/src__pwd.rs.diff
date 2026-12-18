@@ -1,0 +1,18 @@
+--- src/pwd.rs.old
++++ src/pwd.rs
+@@ -476,8 +476,13 @@
+     exit(status);
+ }
+ unsafe extern "C" fn file_name_free(mut p: *mut file_name) {
+-    free((*p).buf as *mut libc::c_void);
+-    free(p as *mut libc::c_void);
++    if !p.is_null() {
++        let file_name = *p;
++        if !file_name.buf.is_null() {
++            free(file_name.buf as *mut libc::c_void);
++        }
++        free(p as *mut libc::c_void);
++    }
+ }
+ unsafe extern "C" fn file_name_init() -> *mut file_name {
+     let mut p: *mut file_name = xmalloc(

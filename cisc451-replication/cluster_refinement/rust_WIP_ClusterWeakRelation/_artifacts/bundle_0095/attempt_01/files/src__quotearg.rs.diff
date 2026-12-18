@@ -1,0 +1,57 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -206,9 +206,8 @@
+             (::core::mem::size_of::<libc::c_int>() as libc::c_ulong)
+                 .wrapping_mul(8 as libc::c_int as libc::c_ulong),
+         ) as libc::c_int;
+-    let mut r: libc::c_int = (*p >> shift & 1 as libc::c_int as libc::c_uint)
+-        as libc::c_int;
+-    *p ^= ((i & 1 as libc::c_int ^ r) << shift) as libc::c_uint;
++    let mut r: libc::c_int = (*p >> shift & 1) as libc::c_int;
++    *p ^= ((i & 1 ^ r) << shift) as libc::c_uint;
+     return r;
+ }
+ #[no_mangle]
+@@ -1341,10 +1340,13 @@
+         let mut preallocated: bool = sv == &mut slotvec0 as *mut slotvec;
+         let mut new_nslots: idx_t = nslots as idx_t;
+         sv = xpalloc(
+-            (if preallocated as libc::c_int != 0 { 0 as *mut slotvec } else { sv })
+-                as *mut libc::c_void,
++            (if preallocated {
++                std::ptr::null_mut()
++            } else {
++                sv as *mut libc::c_void
++            }),
+             &mut new_nslots,
+-            (n - nslots + 1 as libc::c_int) as idx_t,
++            (n - nslots + 1) as idx_t,
+             nslots_max as ptrdiff_t,
+             ::core::mem::size_of::<slotvec>() as libc::c_ulong as idx_t,
+         ) as *mut slotvec;
+@@ -1354,7 +1356,7 @@
+         }
+         memset(
+             sv.offset(nslots as isize) as *mut libc::c_void,
+-            0 as libc::c_int,
++            0,
+             ((new_nslots - nslots as libc::c_long) as libc::c_ulong)
+                 .wrapping_mul(::core::mem::size_of::<slotvec>() as libc::c_ulong),
+         );
+@@ -1375,14 +1377,13 @@
+         (*options).right_quote,
+     );
+     if size <= qsize {
+-        size = qsize.wrapping_add(1 as libc::c_int as libc::c_ulong);
++        size = qsize.wrapping_add(1);
+         (*sv.offset(n as isize)).size = size;
+         if val != slot0.as_mut_ptr() {
+             free(val as *mut libc::c_void);
+         }
+         val = xcharalloc(size);
+-        let ref mut fresh0 = (*sv.offset(n as isize)).val;
+-        *fresh0 = val;
++        (*sv.offset(n as isize)).val = val;
+         quotearg_buffer_restyled(
+             val,
+             size,

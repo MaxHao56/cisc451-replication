@@ -1,0 +1,27 @@
+The error message "mismatched types: expected enum `Option`, found enum `Result`" indicates that we are trying to match an `Option` with `Ok`, which is used for `Result`. `char::from_u32` returns an `Option<char>`, so we should use `if let Some(ch) = ...` instead of `if let Ok(ch) = ...`.
+
+<FUNC 1>
+pub fn c_isalnum(c: i32) -> bool {
+    if let Some(ch) = char::from_u32(c as u32) {
+        ch.is_ascii_alphanumeric()
+    } else {
+        false
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_isalpha(c: i32) -> bool {
+    if let Some(ch) = char::from_u32(c as u32) {
+        ch.is_ascii_alphabetic()
+    } else {
+        false
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isascii(c: i32) -> bool {
+    (0..=127).contains(&c)
+}
+</FUNC 3>

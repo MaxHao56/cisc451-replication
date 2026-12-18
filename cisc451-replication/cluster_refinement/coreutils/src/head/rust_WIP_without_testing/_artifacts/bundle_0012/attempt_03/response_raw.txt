@@ -1,0 +1,11 @@
+<FUNC 1>
+pub fn xzalloc(s: usize) -> *mut libc::c_void {
+    unsafe { xcalloc(s.try_into().unwrap(), 1) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    unsafe { check_nonnull(irealloc(p, s)) }
+}
+</FUNC 2>

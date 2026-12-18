@@ -1,0 +1,304 @@
+<FUNC 1>
+```rust
+pub unsafe extern "C" fn xpalloc(
+    mut pa: *mut libc::c_void,
+    mut pn: *mut idx_t,
+    mut n_incr_min: idx_t,
+    mut n_max: ptrdiff_t,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    let mut n0: idx_t = *pn;
+    let mut n: idx_t = 0;
+    let (temp, overflow) = n0.overflowing_add(n0 >> 1);
+    n = temp;
+    if overflow {
+        n = i64::MAX as idx_t;
+    }
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes = if idx_t::MIN < -1
+        && ((if true { 0 } else { n }) - 1) < 0
+        && ((if true { 0 } else { s }) - 1) < 0
+        && (if s < 0 {
+            if n < 0 {
+                if ((if true { 0 } else { -(1 as i32) as idx_t + s }) - 1) < 0 {
+                    (n < -(1 as i32) as idx_t / s) as i32
+                } else {
+                    ((if (if (if ((if true { 0 } else { s }) - 1) < 0 {
+                        !(((((if true { 0 } else { s }) + 1)
+                            << (core::mem::size_of::<idx_t>() as u64).wrapping_mul(8).wrapping_sub(2))
+                            - 1)
+                            * 2
+                            + 1)
+                    } else {
+                        if true { 0 } else { s }
+                    }) < 0
+                    {
+                        (s < -(if ((if true { 0 } else { s }) - 1) < 0 {
+                            ((((if true { 0 } else { s }) + 1)
+                                << (core::mem::size_of::<idx_t>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                - 1)
+                                * 2
+                                + 1
+                        } else {
+                            if true { 0 } else { s }
+                        })) as i32
+                    } else {
+                        (0 < s) as i32
+                    }) != 0
+                    {
+                        if true { 0 } else { s } + -(1 as i32) as idx_t
+                            >> (core::mem::size_of::<idx_t>() as u64).wrapping_mul(8).wrapping_sub(1)
+                    } else {
+                        -(1 as i32) as idx_t / -s
+                    }) <= -(1 as i32) as i64 - n) as i32
+                }
+            } else {
+                if (if (if ((if true { 0 } else { s + 0 }) - 1) < 0 {
+                    !(((((if true { 0 } else { s + 0 }) + 1)
+                        << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                        - 1)
+                        * 2
+                        + 1)
+                } else {
+                    if true { 0 } else { s + 0 }
+                }) < 0
+                {
+                    (s + 0 < -(if ((if true { 0 } else { s + 0 }) - 1) < 0 {
+                        ((((if true { 0 } else { s + 0 }) + 1)
+                            << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                            - 1)
+                            * 2
+                            + 1
+                    } else {
+                        if true { 0 } else { s + 0 }
+                    })) as i32
+                } else {
+                    (0 < s + 0) as i32
+                }) != 0
+                    && s == -(1 as i32) as i64
+                {
+                    if ((if true { 0 } else { n }) - 1) < 0 {
+                        (0 < n + 0) as i32
+                    } else {
+                        (0 < n && (-(1 as i32) as i64 - 0) < n - 1) as i32
+                    }
+                } else {
+                    (0 / s < n) as i32
+                }
+            }
+        } else {
+            if s == 0 {
+                0
+            } else {
+                if n < 0 {
+                    if (if (if ((if true { 0 } else { n + 0 }) - 1) < 0 {
+                        !(((((if true { 0 } else { n + 0 }) + 1)
+                            << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                            - 1)
+                            * 2
+                            + 1)
+                    } else {
+                        if true { 0 } else { n + 0 }
+                    }) < 0
+                    {
+                        (n + 0 < -(if ((if true { 0 } else { n + 0 }) - 1) < 0 {
+                            ((((if true { 0 } else { n + 0 }) + 1)
+                                << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                - 1)
+                                * 2
+                                + 1
+                        } else {
+                            if true { 0 } else { n + 0 }
+                        })) as i32
+                    } else {
+                        (0 < n + 0) as i32
+                    }) != 0
+                        && n == -(1 as i32) as i64
+                    {
+                        if ((if true { 0 } else { s }) - 1) < 0 {
+                            (0 < s + 0) as i32
+                        } else {
+                            ((-(1 as i32) as i64 - 0) < s - 1) as i32
+                        }
+                    } else {
+                        (0 / n < s) as i32
+                    }
+                } else {
+                    (-(1 as i32) as idx_t / s < n) as i32
+                }
+            }
+        }) != 0
+    {
+        let (temp, _overflow) = n.overflowing_mul(s);
+        nbytes = temp;
+    } else {
+        let (temp, overflow) = n.overflowing_mul(s);
+        nbytes = temp;
+        if overflow {
+        } else {
+        }
+    } as idx_t;
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+    if pa.is_null() {
+        *pn = 0;
+    }
+    if n - n0 < n_incr_min
+        && {
+            let (temp, overflow) = n0.overflowing_add(n_incr_min);
+            n = temp;
+            overflow
+                || 0 <= n_max && n_max < n as ptrdiff_t
+                || (idx_t::MIN < -1
+                    && ((if true { 0 } else { n }) - 1) < 0
+                    && ((if true { 0 } else { s }) - 1) < 0
+                    && (if s < 0 {
+                        if n < 0 {
+                            if ((if true { 0 } else { -(1 as i32) as idx_t + s }) - 1) < 0 {
+                                (n < -(1 as i32) as idx_t / s) as i32
+                            } else {
+                                ((if (if (if ((if true { 0 } else { s }) - 1) < 0 {
+                                    !(((((if true { 0 } else { s }) + 1)
+                                        << (core::mem::size_of::<idx_t>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                        - 1)
+                                        * 2
+                                        + 1)
+                                } else {
+                                    if true { 0 } else { s }
+                                }) < 0
+                                {
+                                    (s < -(if ((if true { 0 } else { s }) - 1) < 0 {
+                                        ((((if true { 0 } else { s }) + 1)
+                                            << (core::mem::size_of::<idx_t>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                            - 1)
+                                            * 2
+                                            + 1
+                                    } else {
+                                        if true { 0 } else { s }
+                                    })) as i32
+                                } else {
+                                    (0 < s) as i32
+                                }) != 0
+                                {
+                                    if true { 0 } else { s } + -(1 as i32) as idx_t
+                                        >> (core::mem::size_of::<idx_t>() as u64)
+                                            .wrapping_mul(8)
+                                            .wrapping_sub(1)
+                                } else {
+                                    -(1 as i32) as idx_t / -s
+                                }) <= -(1 as i32) as i64 - n) as i32
+                            }
+                        } else {
+                            if (if (if ((if true { 0 } else { s + 0 }) - 1) < 0 {
+                                !(((((if true { 0 } else { s + 0 }) + 1)
+                                    << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                    - 1)
+                                    * 2
+                                    + 1)
+                            } else {
+                                if true { 0 } else { s + 0 }
+                            }) < 0
+                            {
+                                (s + 0 < -(if ((if true { 0 } else { s + 0 }) - 1) < 0 {
+                                    ((((if true { 0 } else { s + 0 }) + 1)
+                                        << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                        - 1)
+                                        * 2
+                                        + 1
+                                } else {
+                                    if true { 0 } else { s + 0 }
+                                })) as i32
+                            } else {
+                                (0 < s + 0) as i32
+                            }) != 0
+                                && s == -(1 as i32) as i64
+                            {
+                                if ((if true { 0 } else { n }) - 1) < 0 {
+                                    (0 < n + 0) as i32
+                                } else {
+                                    (0 < n && (-(1 as i32) as i64 - 0) < n - 1) as i32
+                                }
+                            } else {
+                                (0 / s < n) as i32
+                            }
+                        }
+                    } else {
+                        if s == 0 {
+                            0
+                        } else {
+                            if n < 0 {
+                                if (if (if ((if true { 0 } else { n + 0 }) - 1) < 0 {
+                                    !(((((if true { 0 } else { n + 0 }) + 1)
+                                        << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                        - 1)
+                                        * 2
+                                        + 1)
+                                } else {
+                                    if true { 0 } else { n + 0 }
+                                }) < 0
+                                {
+                                    (n + 0 < -(if ((if true { 0 } else { n + 0 }) - 1) < 0 {
+                                        ((((if true { 0 } else { n + 0 }) + 1)
+                                            << (core::mem::size_of::<i64>() as u64).wrapping_mul(8).wrapping_sub(2))
+                                            - 1)
+                                            * 2
+                                            + 1
+                                    } else {
+                                        if true { 0 } else { n + 0 }
+                                })) as i32
+                                } else {
+                                    (0 < n + 0) as i32
+                                }) != 0
+                                    && n == -(1 as i32) as i64
+                                {
+                                    if ((if true { 0 } else { s }) - 1) < 0 {
+                                        (0 < s + 0) as i32
+                                    } else {
+                                        ((-(1 as i32) as i64 - 0) < s - 1) as i32
+                                    }
+                                } else {
+                                    (0 / n < s) as i32
+                                }
+                            } else {
+                                (-(1 as i32) as idx_t / s < n) as i32
+                            }
+                        }
+                    }) != 0)
+        }
+    {
+        xalloc_die();
+    }
+    pa = xrealloc(pa, nbytes as usize);
+    *pn = n;
+    pa
+}
+```
+</FUNC 1>
+
+<FUNC 2>
+```rust
+pub unsafe extern "C" fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+    fd = fileno(fp);
+    if fd < 0 {
+        return fclose(fp);
+    }
+    if !(__freading(fp) != 0 || lseek(fileno(fp), 0, 1) != -1) && rpl_fflush(fp) != 0 {
+        saved_errno = *__errno_location();
+    }
+    result = fclose(fp);
+    if saved_errno != 0 {
+        *__errno_location() = saved_errno;
+        result = -1;
+    }
+    result
+}
+```
+</FUNC 2>

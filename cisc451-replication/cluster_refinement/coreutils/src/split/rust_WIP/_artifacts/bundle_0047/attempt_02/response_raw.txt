@@ -1,0 +1,422 @@
+<FUNC 1>
+fn lines_chunk_split(
+    k: intmax_t,
+    n: intmax_t,
+    buf: *mut libc::c_char,
+    bufsize: idx_t,
+    mut initial_read: ssize_t,
+    file_size: off_t,
+) {
+    assert!(n != 0 && k <= n);
+
+    let rem_bytes: intmax_t = file_size % n;
+    let chunk_size: off_t = file_size / n;
+    let mut chunk_no: intmax_t = 1;
+    let mut chunk_end: off_t = chunk_size
+        + ((0 as libc::c_long) < rem_bytes) as libc::c_long;
+    let mut n_written: off_t = 0;
+    let mut new_file_flag: bool = true;
+    let mut chunk_truncated: bool = false;
+
+    if k > 1 && (0 as libc::c_long) < file_size {
+        let mut start: off_t = (k - 1) * chunk_size
+            + if (k - 1) < rem_bytes {
+                k - 1
+            } else {
+                rem_bytes
+            } - 1;
+
+        if start < initial_read {
+            unsafe {
+                memmove(
+                    buf as *mut libc::c_void,
+                    buf.offset(start as isize) as *const libc::c_void,
+                    (initial_read - start) as libc::c_ulong,
+                );
+            }
+            initial_read -= start;
+        } else {
+            if initial_read < start {
+                unsafe {
+                    if lseek(0, start - initial_read, 1) < 0 {
+                        unsafe {
+                            error(
+                                1,
+                                *__errno_location(),
+                                b"%s\0" as *const u8 as *const libc::c_char,
+                                quotearg_n_style_colon(
+                                    0,
+                                    shell_escape_quoting_style,
+                                    infile,
+                                ),
+                            );
+                        }
+                    }
+                }
+                initial_read = -1;
+            }
+        }
+        n_written = start;
+        chunk_no = k - 1;
+        chunk_end = start + 1;
+    }
+
+    while n_written < file_size {
+        let mut bp: *mut libc::c_char = buf;
+        let mut eob: *mut libc::c_char = std::ptr::null_mut();
+        let mut n_read: ssize_t = 0;
+
+        if 0 <= initial_read {
+            n_read = initial_read;
+            initial_read = -1;
+        } else {
+            let read_size = if bufsize < file_size - n_written {
+                bufsize
+            } else {
+                (file_size - n_written) as idx_t
+            };
+            unsafe {
+                n_read = read(0, buf as *mut libc::c_void, read_size as size_t);
+            }
+            if n_read < 0 {
+                unsafe {
+                    error(
+                        1,
+                        *__errno_location(),
+                        b"%s\0" as *const u8 as *const libc::c_char,
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            infile,
+                        ),
+                    );
+                }
+            }
+        }
+
+        if n_read == 0 {
+            break;
+        }
+
+        chunk_truncated = false;
+        unsafe {
+            eob = buf.offset(n_read as isize);
+        }
+
+        while bp != eob {
+            let mut to_write: idx_t = 0;
+            let mut next: bool = false;
+
+            let skip: off_t = if n_read
+                < if 0 > chunk_end - 1 - n_written {
+                    0
+                } else {
+                    chunk_end - 1 - n_written
+                }
+            {
+                n_read
+            } else if 0 > chunk_end - 1 - n_written {
+                0
+            } else {
+                chunk_end - 1 - n_written
+            };
+
+            let mut bp_out: *mut libc::c_char = unsafe {
+                memchr(
+                    bp.offset(skip as isize) as *const libc::c_void,
+                    eolchar,
+                    (n_read - skip) as libc::c_ulong,
+                ) as *mut libc::c_char
+            };
+
+            if !bp_out.is_null() {
+                unsafe {
+                    bp_out = bp_out.offset(1);
+                }
+                next = true;
+            } else {
+                bp_out = eob;
+            }
+
+            unsafe {
+                to_write = bp_out.offset_from(bp) as idx_t;
+            }
+
+            if k == chunk_no {
+                unsafe {
+                    if full_write(
+                        1,
+                        bp as *const libc::c_void,
+                        to_write as size_t,
+                    ) != to_write as libc::c_ulong
+                    {
+                        write_error();
+                    }
+                }
+            } else if k == 0 {
+                cwrite(new_file_flag, bp, to_write);
+            }
+
+            n_written += to_write as off_t;
+            unsafe {
+                bp = bp.offset(to_write as isize);
+            }
+            n_read -= to_write as ssize_t;
+            new_file_flag = next;
+
+            while next || chunk_end <= n_written {
+                if !next && bp == eob {
+                    chunk_truncated = true;
+                    break;
+                } else {
+                    if k == chunk_no {
+                        return;
+                    }
+
+                    chunk_end += chunk_size + (chunk_no < rem_bytes) as libc::c_long;
+                    chunk_no += 1;
+
+                    if chunk_end <= n_written {
+                        if k == 0 {
+                            cwrite(true, std::ptr::null(), 0);
+                        }
+                    } else {
+                        next = false;
+                    }
+                }
+            }
+        }
+    }
+
+    if chunk_truncated {
+        chunk_no += 1;
+    }
+
+    if k == 0 {
+        let mut chunk_no_temp = chunk_no;
+        while chunk_no_temp <= n {
+            cwrite(true, std::ptr::null(), 0);
+            chunk_no_temp += 1;
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn line_bytes_split(
+    n_bytes: intmax_t,
+    buf: *mut libc::c_char,
+    bufsize: idx_t,
+) {
+    let mut n_read: ssize_t = 0;
+    let mut n_out: intmax_t = 0;
+    let mut n_hold: idx_t = 0;
+    let mut hold: *mut libc::c_char = std::ptr::null_mut();
+    let mut hold_size: idx_t = 0;
+    let mut split_line: bool = false;
+
+    loop {
+        unsafe {
+            n_read = read(0, buf as *mut libc::c_void, bufsize as size_t);
+        }
+        if n_read < 0 {
+            unsafe {
+                error(
+                    1,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    quotearg_n_style_colon(
+                        0,
+                        shell_escape_quoting_style,
+                        infile,
+                    ),
+                );
+            }
+        }
+
+        let mut n_left: idx_t = n_read as idx_t;
+        let mut sob: *mut libc::c_char = buf;
+
+        while n_left != 0 {
+            let mut split_rest: idx_t = 0;
+            let mut eoc: *mut libc::c_char = std::ptr::null_mut();
+            let mut eol: *mut libc::c_char = std::ptr::null_mut();
+
+            if n_bytes - n_out - n_hold <= n_left as intmax_t {
+                split_rest = (n_bytes - n_out - n_hold) as idx_t;
+                unsafe {
+                    eoc = sob.offset(split_rest as isize).offset(-1);
+                }
+                unsafe {
+                    eol = memrchr(sob as *const libc::c_void, eolchar, split_rest as size_t)
+                        as *mut libc::c_char;
+                }
+            } else {
+                unsafe {
+                    eol = memrchr(sob as *const libc::c_void, eolchar, n_left as size_t)
+                        as *mut libc::c_char;
+                }
+            }
+
+            if n_hold != 0 && !(eol.is_null() && n_out != 0) {
+                cwrite(n_out == 0, hold, n_hold);
+                n_out += n_hold as intmax_t;
+                n_hold = 0;
+            }
+
+            if !eol.is_null() {
+                split_line = true;
+                let mut n_write: idx_t = unsafe { eol.offset_from(sob) as idx_t + 1 };
+                cwrite(n_out == 0, sob, n_write);
+                n_out += n_write as intmax_t;
+                n_left -= n_write;
+                unsafe {
+                    sob = sob.offset(n_write as isize);
+                }
+                if !eoc.is_null() {
+                    split_rest -= n_write;
+                }
+            }
+
+            if n_left != 0 && !split_line {
+                let mut n_write_0: idx_t = if !eoc.is_null() {
+                    split_rest
+                } else {
+                    n_left
+                };
+                cwrite(n_out == 0, sob, n_write_0);
+                n_out += n_write_0 as intmax_t;
+                n_left -= n_write_0;
+                unsafe {
+                    sob = sob.offset(n_write_0 as isize);
+                }
+                if !eoc.is_null() {
+                    split_rest -= n_write_0;
+                }
+            }
+
+            if !eoc.is_null() && split_rest != 0 || eoc.is_null() && n_left != 0 {
+                let mut n_buf: idx_t = if !eoc.is_null() { split_rest } else { n_left };
+                if hold_size - n_hold < n_buf {
+                    unsafe {
+                        hold = xpalloc(
+                            hold as *mut libc::c_void,
+                            &mut hold_size,
+                            n_buf - (hold_size - n_hold),
+                            -1,
+                            ::core::mem::size_of::<libc::c_char>() as idx_t,
+                        ) as *mut libc::c_char;
+                    }
+                }
+                unsafe {
+                    memcpy(
+                        hold.offset(n_hold as isize) as *mut libc::c_void,
+                        sob as *const libc::c_void,
+                        n_buf as libc::c_ulong,
+                    );
+                }
+                n_hold += n_buf;
+                n_left -= n_buf;
+                unsafe {
+                    sob = sob.offset(n_buf as isize);
+                }
+            }
+
+            if !eoc.is_null() {
+                n_out = 0;
+                split_line = false;
+            }
+        }
+
+        if n_read == 0 {
+            break;
+        }
+    }
+
+    if n_hold != 0 {
+        cwrite(n_out == 0, hold, n_hold);
+    }
+    unsafe {
+        free(hold as *mut libc::c_void);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn lines_split(
+    n_lines: intmax_t,
+    buf: *mut libc::c_char,
+    bufsize: idx_t,
+) {
+    let mut n_read: ssize_t = 0;
+    let mut bp: *mut libc::c_char = std::ptr::null_mut();
+    let mut bp_out: *mut libc::c_char = std::ptr::null_mut();
+    let mut eob: *mut libc::c_char = std::ptr::null_mut();
+    let mut new_file_flag: bool = true;
+    let mut n: intmax_t = 0;
+
+    loop {
+        unsafe {
+            n_read = read(0, buf as *mut libc::c_void, bufsize as size_t);
+        }
+        if n_read < 0 {
+            unsafe {
+                error(
+                    1,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    quotearg_n_style_colon(
+                        0,
+                        shell_escape_quoting_style,
+                        infile,
+                    ),
+                );
+            }
+        }
+
+        bp_out = buf;
+        bp = bp_out;
+        unsafe {
+            eob = bp.offset(n_read as isize);
+            *eob = eolchar as libc::c_char;
+        }
+
+        loop {
+            unsafe {
+                bp = rawmemchr(bp as *const libc::c_void, eolchar) as *mut libc::c_char;
+            }
+
+            if bp == eob {
+                if eob != bp_out {
+                    let len: idx_t = unsafe { eob.offset_from(bp_out) as idx_t };
+                    cwrite(new_file_flag, bp_out, len);
+                    new_file_flag = false;
+                }
+                break;
+            } else {
+                unsafe {
+                    bp = bp.offset(1);
+                }
+                n += 1;
+
+                if n >= n_lines {
+                    unsafe {
+                        cwrite(
+                            new_file_flag,
+                            bp_out,
+                            bp.offset_from(bp_out) as idx_t,
+                        );
+                    }
+                    bp_out = bp;
+                    new_file_flag = true;
+                    n = 0;
+                }
+            }
+        }
+
+        if n_read == 0 {
+            break;
+        }
+    }
+}
+</FUNC 3>

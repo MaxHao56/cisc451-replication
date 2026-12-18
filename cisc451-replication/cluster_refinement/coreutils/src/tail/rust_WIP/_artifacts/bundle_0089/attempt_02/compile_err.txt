@@ -1,0 +1,60 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0382]: use of partially moved value: `stream`
+  --> src/fflush.rs:60:31
+   |
+58 |         Some(stream_ref) => {
+   |              ---------- value partially moved here
+59 |             if !(__freading(stream_ref) != 0) {
+60 |                 return fflush(stream.map_or(std::ptr::null_mut(), |s| s));
+   |                               ^^^^^^ value used here after partial move
+   |
+   = note: partial move occurs because value has type `&mut fflush::_IO_FILE`, which does not implement the `Copy` trait
+help: borrow this field in the pattern to avoid moving `stream.0`
+   |
+58 |         Some(ref stream_ref) => {
+   |              +++
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fflush.rs:51:9
+   |
+51 |         rpl_fseeko(fp, 0, 1);
+   |         ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fflush.rs:59:18
+   |
+59 |             if !(__freading(stream_ref) != 0) {
+   |                  ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fflush.rs:57:17
+   |
+57 |         None => fflush(std::ptr::null_mut()),
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fflush.rs:60:24
+   |
+60 |                 return fflush(stream.map_or(std::ptr::null_mut(), |s| s));
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/fflush.rs:63:13
+   |
+63 |             fflush(stream.map_or(std::ptr::null_mut(), |s| s))
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0382.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 6 previous errors
+

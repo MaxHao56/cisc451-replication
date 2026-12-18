@@ -1,0 +1,323 @@
+<FUNC 1>
+fn sigmoid() {
+    let mut i = -20.0;
+    let max = 20.0;
+    let d = 0.0001;
+    while i < max {
+        unsafe { ltests += 1 };
+        if unsafe { (genann_act_sigmoid(i) - genann_act_sigmoid_cached(i)).abs() > 0.001 } {
+            unsafe { lfails += 1 };
+            unsafe {
+                printf(
+                    b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                    b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                    251,
+                    genann_act_sigmoid(i),
+                    genann_act_sigmoid_cached(i),
+                );
+            }
+        }
+        i += d;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn copy() {
+    let first = unsafe { genann_init(1000, 5, 50, 10) };
+    let second = unsafe { genann_copy(first) };
+
+    unsafe { ltests += 1 };
+    if unsafe { (*first).inputs != (*second).inputs } {
+        unsafe { lfails += 1 };
+        unsafe {
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                229,
+                (*first).inputs,
+                (*second).inputs,
+            );
+        }
+    }
+
+    unsafe { ltests += 1 };
+    if unsafe { (*first).hidden_layers != (*second).hidden_layers } {
+        unsafe { lfails += 1 };
+        unsafe {
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                230,
+                (*first).hidden_layers,
+                (*second).hidden_layers,
+            );
+        }
+    }
+
+    unsafe { ltests += 1 };
+    if unsafe { (*first).hidden != (*second).hidden } {
+        unsafe { lfails += 1 };
+        unsafe {
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                231,
+                (*first).hidden,
+                (*second).hidden,
+            );
+        }
+    }
+
+    unsafe { ltests += 1 };
+    if unsafe { (*first).outputs != (*second).outputs } {
+        unsafe { lfails += 1 };
+        unsafe {
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                232,
+                (*first).outputs,
+                (*second).outputs,
+            );
+        }
+    }
+
+    unsafe { ltests += 1 };
+    if unsafe { (*first).total_weights != (*second).total_weights } {
+        unsafe { lfails += 1 };
+        unsafe {
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                233,
+                (*first).total_weights,
+                (*second).total_weights,
+            );
+        }
+    }
+
+    let mut i = 0;
+    while i < unsafe { (*first).total_weights } {
+        unsafe { ltests += 1 };
+        if unsafe { ((*first).weight.offset(i as isize).read() - (*second).weight.offset(i as isize).read()).abs() > 0.001 } {
+            unsafe { lfails += 1 };
+            unsafe {
+                printf(
+                    b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                    b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                    237,
+                    (*first).weight.offset(i as isize).read(),
+                    (*second).weight.offset(i as isize).read(),
+                );
+            }
+        }
+        i += 1;
+    }
+
+    unsafe { genann_free(first) };
+    unsafe { genann_free(second) };
+}
+</FUNC 2>
+
+<FUNC 3>
+fn main_0(argc: i32, argv: *mut *mut i8) -> i32 {
+    unsafe {
+        printf(
+            b"GENANN TEST SUITE\n\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { srand(100 as u32) };
+    let ts = unsafe { ltests };
+    let fs = unsafe { lfails };
+    let start = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"basic\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { basic() };
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts - (lfails - fs),
+            lfails - fs,
+            clock().wrapping_sub(start).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_0 = unsafe { ltests };
+    let fs_0 = unsafe { lfails };
+    let start_0 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"xor\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { xor() };
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_0 - (lfails - fs_0),
+            lfails - fs_0,
+            clock().wrapping_sub(start_0).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_1 = unsafe { ltests };
+    let fs_1 = unsafe { lfails };
+    let start_1 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"backprop\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { backprop() };
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_1 - (lfails - fs_1),
+            lfails - fs_1,
+            clock().wrapping_sub(start_1).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_2 = unsafe { ltests };
+    let fs_2 = unsafe { lfails };
+    let start_2 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"train and\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { train_and() };
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_2 - (lfails - fs_2),
+            lfails - fs_2,
+            clock().wrapping_sub(start_2).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_3 = unsafe { ltests };
+    let fs_3 = unsafe { lfails };
+    let start_3 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"train or\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { train_or() };
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_3 - (lfails - fs_3),
+            lfails - fs_3,
+            clock().wrapping_sub(start_3).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_4 = unsafe { ltests };
+    let fs_4 = unsafe { lfails };
+    let start_4 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"train xor\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { train_xor() };
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_4 - (lfails - fs_4),
+            lfails - fs_4,
+            clock().wrapping_sub(start_4).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_5 = unsafe { ltests };
+    let fs_5 = unsafe { lfails };
+    let start_5 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"persist\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    unsafe { persist() };
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_5 - (lfails - fs_5),
+            lfails - fs_5,
+            clock().wrapping_sub(start_5).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_6 = unsafe { ltests };
+    let fs_6 = unsafe { lfails };
+    let start_6 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"copy\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    copy();
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_6 - (lfails - fs_6),
+            lfails - fs_6,
+            clock().wrapping_sub(start_6).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    let ts_7 = unsafe { ltests };
+    let fs_7 = unsafe { lfails };
+    let start_7 = unsafe { clock() };
+    unsafe {
+        printf(
+            b"\t%-14s\x00" as *const u8 as *const std::os::raw::c_char,
+            b"sigmoid\x00" as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    sigmoid();
+    unsafe {
+        printf(
+            b"pass:%2d   fail:%2d   %4dms\n\x00" as *const u8 as
+                *const std::os::raw::c_char,
+            ltests - ts_7 - (lfails - fs_7),
+            lfails - fs_7,
+            clock().wrapping_sub(start_7).wrapping_mul(1000).wrapping_div(1000000) as i32,
+        );
+    }
+    if unsafe { lfails } == 0 {
+        unsafe {
+            printf(
+                b"ALL TESTS PASSED (%d/%d)\n\x00" as *const u8 as
+                    *const std::os::raw::c_char,
+                ltests,
+                ltests,
+            );
+        }
+    } else {
+        unsafe {
+            printf(
+                b"SOME TESTS FAILED (%d/%d)\n\x00" as *const u8 as
+                    *const std::os::raw::c_char,
+                ltests - lfails,
+                ltests,
+            );
+        }
+    }
+    unsafe { (lfails != 0) as i32 }
+}
+</FUNC 3>

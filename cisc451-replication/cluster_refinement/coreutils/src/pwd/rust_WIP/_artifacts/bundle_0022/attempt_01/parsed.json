@@ -1,0 +1,21 @@
+{
+  "bundle": 22,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:45:01.751975",
+  "imports_block": "",
+  "spans": [
+    "src/progname.rs:59:1: 96:2 (#0)",
+    "src/mbrtoc32.rs:36:1: 42:2 (#0)",
+    "src/mbrtoc32.rs:48:1: 78:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_program_name(argv0: *const libc::c_char) {\n    if argv0.is_null() {\n        unsafe {\n            fputs(\n                b\"A NULL argv[0] was passed through an exec system call.\\n\\0\" as *const u8\n                    as *const libc::c_char,\n                stderr,\n            );\n            abort();\n        }\n    }\n\n    unsafe {\n        let slash = strrchr(argv0, '/' as i32);\n        let base = if !slash.is_null() {\n            slash.offset(1)\n        } else {\n            argv0\n        };\n\n        let argv0_ptr = if base.offset_from(argv0) >= 7\n            && strncmp(\n                base.offset(-7),\n                b\"/.libs/\\0\" as *const u8 as *const libc::c_char,\n                7,\n            ) == 0\n        {\n            let mut argv0_ptr = base;\n            if strncmp(\n                base,\n                b\"lt-\\0\" as *const u8 as *const libc::c_char,\n                3,\n            ) == 0\n            {\n                argv0_ptr = base.offset(3);\n                program_invocation_short_name = argv0_ptr as *mut libc::c_char;\n            }\n            argv0_ptr\n        } else {\n            argv0\n        };\n\n        program_name = argv0_ptr;\n        program_invocation_name = argv0_ptr as *mut libc::c_char;\n    }\n}",
+    "fn mbszero(ps: *mut mbstate_t) {\n    unsafe {\n        memset(\n            ps as *mut libc::c_void,\n            0,\n            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,\n        );\n    }\n}",
+    "pub fn rpl_mbrtoc32(\n    pwc: *mut char32_t,\n    s: *const libc::c_char,\n    n: size_t,\n    ps: *mut mbstate_t,\n) -> size_t {\n    let mut pwc = pwc;\n    let mut s = s;\n    let mut n = n;\n    let mut ps = ps;\n\n    if s.is_null() {\n        pwc = 0 as *mut char32_t;\n        s = b\"\\0\" as *const u8 as *const libc::c_char;\n        n = 1;\n    }\n\n    if ps.is_null() {\n        ps = unsafe { &mut internal_state };\n    }\n\n    unsafe {\n        let ret = mbrtoc32(pwc, s, n, ps);\n\n        if ret < (-(3 as i32) as size_t) && mbsinit(ps) == 0 {\n            mbszero(ps);\n        }\n\n        if ret == (-(3 as i32) as size_t) {\n            abort();\n        }\n\n        if (-(2 as i32) as size_t) <= ret && n != 0 && !hard_locale(0) {\n            if !pwc.is_null() {\n                *pwc = *s as libc::c_uchar as char32_t;\n            }\n            return 1;\n        }\n\n        return ret;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

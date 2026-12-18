@@ -1,0 +1,35 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -103,14 +103,12 @@
+     return check_nonnull(imalloc(s));
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xcharalloc(mut n: size_t) -> *mut libc::c_char {
+-    return (if ::core::mem::size_of::<libc::c_char>() as libc::c_ulong
+-        == 1 as libc::c_int as libc::c_ulong
+-    {
+-        xmalloc(n)
++pub unsafe extern "C" fn xcharalloc(n: size_t) -> *mut libc::c_char {
++    if core::mem::size_of::<libc::c_char>() as libc::c_ulong == 1 {
++        xmalloc(n) as *mut libc::c_char
+     } else {
+-        xnmalloc(n, ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)
+-    }) as *mut libc::c_char;
++        xnmalloc(n, core::mem::size_of::<libc::c_char>() as libc::c_ulong) as *mut libc::c_char
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xrealloc(
+@@ -941,9 +939,6 @@
+     memcpy(result as *mut libc::c_void, p, s as libc::c_ulong) as *mut libc::c_char
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xstrdup(mut string: *const libc::c_char) -> *mut libc::c_char {
+-    return xmemdup(
+-        string as *const libc::c_void,
+-        (strlen(string)).wrapping_add(1 as libc::c_int as libc::c_ulong),
+-    ) as *mut libc::c_char;
+-}
++pub unsafe extern "C" fn xstrdup(string: *const libc::c_char) -> *mut libc::c_char {
++    xmemdup(string as *const libc::c_void, strlen(string).wrapping_add(1)) as *mut libc::c_char
++}

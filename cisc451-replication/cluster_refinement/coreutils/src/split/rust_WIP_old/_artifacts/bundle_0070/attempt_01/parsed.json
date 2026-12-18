@@ -1,0 +1,17 @@
+{
+  "bundle": 70,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:16:56.306377",
+  "imports_block": "",
+  "spans": [
+    "src/tmpdir.rs:76:1: 143:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn path_search(\n    mut tmpl: *mut libc::c_char,\n    mut tmpl_len: size_t,\n    mut dir: *const libc::c_char,\n    mut pfx: *const libc::c_char,\n    mut try_tmpdir: bool,\n) -> libc::c_int {\n    let mut d: *const libc::c_char = std::ptr::null();\n    let mut dlen: size_t = 0;\n    let mut plen: size_t = 0;\n    let mut add_slash: bool = false;\n\n    if pfx.is_null() || *pfx.offset(0 as libc::c_int as isize) == 0 {\n        pfx = b\"file\\0\" as *const u8 as *const libc::c_char;\n        plen = 4 as libc::c_int as size_t;\n    } else {\n        plen = strlen(pfx);\n        if plen > 5 as libc::c_int as libc::c_ulong {\n            plen = 5 as libc::c_int as size_t;\n        }\n    }\n\n    if try_tmpdir {\n        d = secure_getenv(b\"TMPDIR\\0\" as *const u8 as *const libc::c_char);\n        if !d.is_null() && direxists(d) != 0 {\n            dir = d;\n        } else if !(!dir.is_null() && direxists(dir) != 0) {\n            dir = std::ptr::null();\n        }\n    }\n\n    if dir.is_null() {\n        if direxists(b\"/tmp\\0\" as *const u8 as *const libc::c_char) != 0 {\n            dir = b\"/tmp\\0\" as *const u8 as *const libc::c_char;\n        } else if strcmp(\n            b\"/tmp\\0\" as *const u8 as *const libc::c_char,\n            b\"/tmp\\0\" as *const u8 as *const libc::c_char,\n        ) != 0 as libc::c_int\n            && direxists(b\"/tmp\\0\" as *const u8 as *const libc::c_char) != 0\n        {\n            dir = b\"/tmp\\0\" as *const u8 as *const libc::c_char;\n        } else {\n            *__errno_location() = 2 as libc::c_int;\n            return -(1 as libc::c_int);\n        }\n    }\n\n    dlen = strlen(dir);\n    add_slash = dlen != 0 as libc::c_int as libc::c_ulong\n        && !(*dir.offset(dlen.wrapping_sub(1 as libc::c_int as libc::c_ulong) as isize)\n            as libc::c_int == '/' as i32);\n\n    if tmpl_len\n        < dlen\n            .wrapping_add(add_slash as libc::c_ulong)\n            .wrapping_add(plen)\n            .wrapping_add(6 as libc::c_int as libc::c_ulong)\n            .wrapping_add(1 as libc::c_int as libc::c_ulong)\n    {\n        *__errno_location() = 22 as libc::c_int;\n        return -(1 as libc::c_int);\n    }\n\n    memcpy(tmpl as *mut libc::c_void, dir as *const libc::c_void, dlen);\n\n    sprintf(\n        tmpl.offset(dlen as isize),\n        &*(b\"/%.*sXXXXXX\\0\" as *const u8 as *const libc::c_char)\n            .offset(!add_slash as libc::c_int as isize) as *const libc::c_char,\n        plen as libc::c_int,\n        pfx,\n    );\n\n    return 0 as libc::c_int;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

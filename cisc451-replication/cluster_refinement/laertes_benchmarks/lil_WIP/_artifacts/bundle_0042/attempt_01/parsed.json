@@ -1,0 +1,21 @@
+{
+  "bundle": 42,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:58:13.854707",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:580:1: 590:2 (#0)",
+    "lil.rs:3874:1: 3887:2 (#0)",
+    "lil.rs:3836:1: 3873:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_free_list(list: lil_list_t) {\n    if list.is_null() {\n        return;\n    }\n\n    unsafe {\n        for i in 0..(*list).c {\n            lil_free_value(*(*list).v.offset(i as isize));\n        }\n        free((*list).v as *mut std::os::raw::c_void);\n        free(list as *mut std::os::raw::c_void);\n    }\n}",
+    "fn fnc_list(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {\n    let list = lil_alloc_list();\n    let mut r: lil_value_t = std::ptr::null_mut();\n\n    unsafe {\n        for i in 0..argc {\n            lil_list_append(list, lil_clone_value(*argv.offset(i as isize)));\n        }\n        r = lil_list_to_value(list, 1);\n        lil_free_list(list);\n    }\n    return r;\n}",
+    "fn fnc_filter(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {\n    let mut list: lil_list_t = std::ptr::null_mut();\n    let mut filtered: lil_list_t = std::ptr::null_mut();\n    let mut r: lil_value_t = std::ptr::null_mut();\n    let mut varname: *const std::os::raw::c_char =\n        b\"x\\x00\" as *const u8 as *const std::os::raw::c_char;\n    let mut base: std::os::raw::c_int = 0;\n\n    if argc < 1 {\n        return std::ptr::null_mut();\n    }\n    if argc < 2 {\n        unsafe {\n            return lil_clone_value(*argv.offset(0));\n        }\n    }\n\n    if argc > 2 {\n        base = 1;\n        unsafe {\n            varname = lil_to_string(*argv.offset(0));\n        }\n    }\n\n    unsafe {\n        list = lil_subst_to_list(lil, *argv.offset(base as isize));\n        filtered = lil_alloc_list();\n\n        for i in 0..(*list).c {\n            if (*(*lil).env).breakrun != 0 {\n                break;\n            }\n            lil_set_var(lil, varname, *(*list).v.offset(i as isize), 3);\n            r = lil_eval_expr(lil, *argv.offset((base + 1) as isize));\n\n            if lil_to_boolean(r) != 0 {\n                lil_list_append(filtered, lil_clone_value(*(*list).v.offset(i as isize)));\n            }\n            lil_free_value(r);\n        }\n\n        lil_free_list(list);\n        r = lil_list_to_value(filtered, 1);\n        lil_free_list(filtered);\n    }\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

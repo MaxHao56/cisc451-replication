@@ -1,0 +1,17 @@
+{
+  "bundle": 156,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:10:30.995196",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:3473:1: 3488:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn any_non_remote_file(\n    f: *const File_spec,\n    n_files: size_t,\n) -> bool {\n    for i in 0..n_files {\n        if (*f.offset(i as isize)).fd >= 0 && !(*f.offset(i as isize)).remote {\n            return true;\n        }\n    }\n    false\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

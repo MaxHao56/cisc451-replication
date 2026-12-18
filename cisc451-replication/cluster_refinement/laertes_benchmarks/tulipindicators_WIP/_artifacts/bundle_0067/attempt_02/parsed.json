@@ -1,0 +1,21 @@
+{
+  "bundle": 67,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:45:42.334270",
+  "imports_block": "",
+  "spans": [
+    "indicators/stoch.rs:39:1: 48:2 (#0)",
+    "indicators/cci.rs:19:1: 24:2 (#0)",
+    "indicators/cci.rs:26:1: 92:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_stoch_start(options: &[f64]) -> i32 {\n    let kperiod = options[0] as i32;\n    let kslow = options[1] as i32;\n    let dperiod = options[2] as i32;\n    kperiod + kslow + dperiod - 3\n}",
+    "pub fn ti_cci_start(options: &[f64]) -> i32 {\n    let period = options[0] as i32;\n    (period - 1) * 2\n}",
+    "pub fn ti_cci(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [f64],\n) -> i32 {\n    let high = inputs[0];\n    let low = inputs[1];\n    let close = inputs[2];\n    let period = options[0] as i32;\n    let scale = 1.0 / period as f64;\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_cci_start(options) {\n        return 0;\n    }\n\n    let mut sum = ti_buffer_new(period);\n    let mut i = 0;\n    let mut j: i32;\n\n    i = 0;\n    while i < size {\n        let today = (high[i as usize] + low[i as usize] + close[i as usize]) * (1.0 / 3.0);\n\n        if unsafe {(*sum)}.pushes >= unsafe {(*sum)}.size {\n            unsafe {(*sum)}.sum -= unsafe {(*sum)}.vals[unsafe {(*sum)}.index as usize];\n        }\n        unsafe {(*sum)}.sum += today;\n        unsafe {(*sum)}.vals[unsafe {(*sum)}.index as usize] = today;\n        unsafe {(*sum)}.pushes += 1;\n        unsafe {(*sum)}.index = unsafe {(*sum)}.index + 1;\n        if unsafe {(*sum)}.index >= unsafe {(*sum)}.size {\n            unsafe {(*sum)}.index = 0;\n        }\n\n        let avg = unsafe {(*sum)}.sum * scale;\n\n        if i >= period * 2 - 2 {\n            let mut acc = 0.0;\n            j = 0;\n            while j < period {\n                acc += fabs(avg - unsafe {(*sum)}.vals[j as usize]);\n                j += 1;\n            }\n\n            let mut cci = acc * scale;\n            cci *= 0.015;\n            cci = (today - avg) / cci;\n            outputs[(i - ti_cci_start(options)) as usize] = cci;\n        }\n        i += 1;\n    }\n\n    ti_buffer_free(sum);\n\n    assert_eq!(\n        outputs.len() as i32,\n        (size - ti_cci_start(options)),\n        \"output - outputs[0] == size - ti_cci_start(options)\"\n    );\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

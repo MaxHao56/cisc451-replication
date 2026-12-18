@@ -1,0 +1,28 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1477:35
+     |
+1477 |     return quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char);
+     |            -----------------      ^^^^^^^ expected `usize`, found `u64`
+     |            |
+     |            arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/quotearg.rs:1445:8
+     |
+1445 | pub fn quotearg_char_mem(
+     |        ^^^^^^^^^^^^^^^^^
+1446 |     arg: *const libc::c_char,
+     |     ------------------------
+1447 |     argsize: usize,
+     |     --------------
+1448 |     ch: libc::c_char,
+     |     ----------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1477 |     return quotearg_char_mem(arg, argsize.try_into().unwrap(), ':' as i32 as libc::c_char);
+     |                                          ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

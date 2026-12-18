@@ -1,0 +1,17 @@
+{
+  "bundle": 81,
+  "attempt": 1,
+  "timestamp": "2026-01-28T05:08:57.231205",
+  "imports_block": "",
+  "spans": [
+    "src/closeout.rs:78:1: 173:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn close_stdout() {\n    if unsafe { close_stream(stdout) } != 0\n        && !(unsafe { ignore_EPIPE != 0 && *__errno_location() == 32 })\n    {\n        let write_error = unsafe { gettext(b\"write error\\0\".as_ptr() as *const libc::c_char) };\n        if !file_name.is_null() {\n            error(\n                0,\n                unsafe { *__errno_location() },\n                b\"%s: %s\\0\".as_ptr() as *const libc::c_char,\n                unsafe { quotearg_colon(file_name) },\n                write_error,\n            );\n        } else {\n            error(\n                0,\n                unsafe { *__errno_location() },\n                b\"%s\\0\".as_ptr() as *const libc::c_char,\n                write_error,\n            );\n        }\n        unsafe { _exit(exit_failure) };\n    }\n    if unsafe { SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 } {\n        unsafe { _exit(exit_failure) };\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

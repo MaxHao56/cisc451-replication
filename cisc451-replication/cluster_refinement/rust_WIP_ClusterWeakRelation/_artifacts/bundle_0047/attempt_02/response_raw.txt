@@ -1,0 +1,14 @@
+<FUNC 1>
+pub fn c_toupper(c: libc::c_int) -> libc::c_int {
+    match c {
+        b'a'..=b'z' => c - b'a' as i32 + b'A' as i32,
+        _ => c,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    xireallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 2>

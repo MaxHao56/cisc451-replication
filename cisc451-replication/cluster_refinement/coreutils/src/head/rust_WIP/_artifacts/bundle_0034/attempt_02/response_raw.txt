@@ -1,0 +1,27 @@
+The error message `error[E0308]: mismatched types ... expected u64, found usize` indicates that the `setlocale_null_r_unlocked` function expects a `u64` (unsigned 64-bit integer) for the `bufsize` argument, but it's receiving a `usize`. `usize`'s size depends on the target architecture (32-bit or 64-bit), while `u64` is always 64-bit.
+
+To fix this, we need to convert the `usize` to a `u64`. We can use `try_into()` to perform the conversion and handle potential errors if the `usize` value is too large to fit into a `u64`.
+
+<FUNC 1>
+pub fn setlocale_null_r(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: usize,
+) -> libc::c_int {
+    unsafe { setlocale_null_r_unlocked(category, buf, bufsize.try_into().unwrap()) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xicalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    unsafe { check_nonnull(icalloc(n, s)) }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn setlocale_null(
+    category: libc::c_int,
+) -> *const libc::c_char {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 3>

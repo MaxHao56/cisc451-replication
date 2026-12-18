@@ -1,0 +1,17 @@
+{
+  "bundle": 67,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:52:55.703321",
+  "imports_block": "",
+  "spans": [
+    "src/same_inode.rs:42:1: 44:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn psame_inode(a: &stat, b: &stat) -> bool {\n    a.st_dev ^ b.st_dev | a.st_ino ^ b.st_ino == 0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

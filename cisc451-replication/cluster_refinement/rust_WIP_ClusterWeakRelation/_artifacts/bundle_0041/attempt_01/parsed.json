@@ -1,0 +1,19 @@
+{
+  "bundle": 41,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:13:43.119598",
+  "imports_block": "",
+  "spans": [
+    "src/sig2str.rs:449:1: 459:2 (#0)",
+    "src/setlocale_null.rs:20:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn str2sig(\n    signame: *const libc::c_char,\n    signum: *mut libc::c_int,\n) -> libc::c_int {\n    *signum = str2signum(signame);\n    if *signum < 0 {\n        -1\n    } else {\n        0\n    }\n}",
+    "pub unsafe extern \"C\" fn setlocale_null(\n    category: libc::c_int,\n) -> *const libc::c_char {\n    setlocale_null_unlocked(category)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

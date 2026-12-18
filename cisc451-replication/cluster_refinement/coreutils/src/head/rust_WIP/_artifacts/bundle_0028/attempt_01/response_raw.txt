@@ -1,0 +1,41 @@
+<FUNC 1>
+fn quoting_options_from_style(style: quoting_style) -> quoting_options {
+    let mut o = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+
+    if style == custom_quoting_style {
+        std::process::abort();
+    }
+
+    o.style = style;
+    o
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg_n_style(
+    n: libc::c_int,
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    let o = quoting_options_from_style(s);
+    quotearg_n_options(n, arg, u64::MAX, &o)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_n_style_mem(
+    n: libc::c_int,
+    s: quoting_style,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    let o = quoting_options_from_style(s);
+    quotearg_n_options(n, arg, argsize, &o)
+}
+</FUNC 3>

@@ -1,0 +1,608 @@
+<FUNC 1>
+fn create(name: *const libc::c_char) -> libc::c_int {
+    unsafe {
+        if filter_command.is_null() {
+            if verbose {
+                fprintf(
+                    stdout,
+                    gettext(b"creating file %s\n\0" as *const u8 as *const libc::c_char),
+                    quotearg_style(shell_escape_always_quoting_style, name),
+                );
+            }
+            let oflags: libc::c_int = 0o1 | 0o100 | 0;
+            let mut fd: libc::c_int = open_safer(
+                name,
+                oflags | 0o200,
+                0o400 | 0o200
+                    | 0o400 >> 3
+                    | 0o200 >> 3
+                    | 0o400 >> 3 >> 3
+                    | 0o200 >> 3 >> 3,
+            );
+            if 0 <= fd || *__errno_location() != 17 {
+                return fd;
+            }
+            fd = open_safer(
+                name,
+                oflags,
+                0o400 | 0o200
+                    | 0o400 >> 3
+                    | 0o200 >> 3
+                    | 0o400 >> 3 >> 3
+                    | 0o200 >> 3 >> 3,
+            );
+            if fd < 0 {
+                return fd;
+            }
+            let mut out_stat_buf: stat = stat {
+                st_dev: 0,
+                st_ino: 0,
+                st_mode: 0,
+                st_nlink: 0,
+                st_uid: 0,
+                st_gid: 0,
+                st_rdev: 0,
+                __pad1: 0,
+                st_size: 0,
+                st_blksize: 0,
+                __pad2: 0,
+                st_blocks: 0,
+                st_atim: timespec { tv_sec: 0, tv_nsec: 0 },
+                st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },
+                st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+                __glibc_reserved: [0; 2],
+            };
+            if fstat(fd, &mut out_stat_buf) != 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+                        quotearg_style(shell_escape_always_quoting_style, name),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+                        quotearg_style(shell_escape_always_quoting_style, name),
+                    );
+                };
+            }
+            if psame_inode(&mut in_stat_buf, &mut out_stat_buf) {
+                if false {
+                    error(
+                        1,
+                        0,
+                        gettext(
+                            b"%s would overwrite input; aborting\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        quotearg_style(shell_escape_always_quoting_style, name),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        0,
+                        gettext(b"%s would overwrite input; aborting\0" as *const u8 as *const libc::c_char),
+                        quotearg_style(shell_escape_always_quoting_style, name),
+                    );
+                };
+            }
+            if ftruncate(fd, 0) < 0
+                && (out_stat_buf.st_mode & 0o170000 == 0o100000
+                    || (out_stat_buf.st_mode).wrapping_sub(out_stat_buf.st_mode) != 0)
+            {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(
+                            b"%s: error truncating\0" as *const u8 as *const libc::c_char,
+                        ),
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            name,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"%s: error truncating\0" as *const u8 as *const libc::c_char),
+                        quotearg_n_style_colon(0, shell_escape_quoting_style, name),
+                    );
+                };
+            }
+            return fd;
+        } else {
+            let mut fd_pair: [libc::c_int; 2] = [0; 2];
+            let mut child_pid: pid_t = 0;
+            let mut shell_prog: *const libc::c_char =
+                getenv(b"SHELL\0" as *const u8 as *const libc::c_char);
+            if shell_prog.is_null() {
+                shell_prog = b"/bin/sh\0" as *const u8 as *const libc::c_char;
+            }
+            if setenv(b"FILE\0" as *const u8 as *const libc::c_char, name, 1) != 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(
+                            b"failed to set FILE environment variable\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"failed to set FILE environment variable\0" as *const u8 as *const libc::c_char),
+                    );
+                };
+            }
+            if verbose {
+                fprintf(
+                    stdout,
+                    gettext(
+                        b"executing with FILE=%s\n\0" as *const u8 as *const libc::c_char,
+                    ),
+                    quotearg_n_style_colon(
+                        0,
+                        shell_escape_quoting_style,
+                        name,
+                    ),
+                );
+            }
+            if pipe(fd_pair.as_mut_ptr()) != 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(
+                            b"failed to create pipe\0" as *const u8 as *const libc::c_char,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"failed to create pipe\0" as *const u8 as *const libc::c_char),
+                    );
+                };
+            }
+            child_pid = fork();
+            if child_pid == 0 {
+                let mut j: libc::c_int = 0;
+                j = 0;
+                while j < n_open_pipes {
+                    if close(*open_pipes.offset(j as isize)) != 0 {
+                        if false {
+                            error(
+                                1,
+                                *__errno_location(),
+                                gettext(
+                                    b"closing prior pipe\0" as *const u8 as *const libc::c_char,
+                                ),
+                            );
+                            unreachable!();
+                        } else {
+                            error(
+                                1,
+                                *__errno_location(),
+                                gettext(b"closing prior pipe\0" as *const u8 as *const libc::c_char),
+                            );
+                        };
+                    }
+                    j += 1;
+                }
+                if close(fd_pair[1]) != 0 {
+                    if false {
+                        error(
+                            1,
+                            *__errno_location(),
+                            gettext(
+                                b"closing output pipe\0" as *const u8 as *const libc::c_char,
+                            ),
+                        );
+                        unreachable!();
+                    } else {
+                        error(
+                            1,
+                            *__errno_location(),
+                            gettext(b"closing output pipe\0" as *const u8 as *const libc::c_char),
+                        );
+                    };
+                }
+                if fd_pair[0] != 0 {
+                    if dup2(fd_pair[0], 0) != 0 {
+                        if false {
+                            error(
+                                1,
+                                *__errno_location(),
+                                gettext(
+                                    b"moving input pipe\0" as *const u8 as *const libc::c_char,
+                                ),
+                            );
+                            unreachable!();
+                        } else {
+                            error(
+                                1,
+                                *__errno_location(),
+                                gettext(b"moving input pipe\0" as *const u8 as *const libc::c_char),
+                            );
+                        };
+                    }
+                    if close(fd_pair[0]) != 0 {
+                        if false {
+                            error(
+                                1,
+                                *__errno_location(),
+                                gettext(
+                                    b"closing input pipe\0" as *const u8 as *const libc::c_char,
+                                ),
+                            );
+                            unreachable!();
+                        } else {
+                            error(
+                                1,
+                                *__errno_location(),
+                                gettext(b"closing input pipe\0" as *const u8 as *const libc::c_char),
+                            );
+                        };
+                    }
+                }
+                if default_SIGPIPE {
+                    signal(13, None);
+                }
+                execl(
+                    shell_prog,
+                    last_component(shell_prog),
+                    b"-c\0" as *const u8 as *const libc::c_char,
+                    filter_command,
+                    0 as *mut libc::c_void as *mut libc::c_char,
+                );
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(
+                            b"failed to run command: \"%s -c %s\"\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        shell_prog,
+                        filter_command,
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"failed to run command: \"%s -c %s\"\0" as *const u8 as *const libc::c_char),
+                        shell_prog,
+                        filter_command,
+                    );
+                };
+            }
+            if child_pid < 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(
+                            b"fork system call failed\0" as *const u8 as *const libc::c_char,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"fork system call failed\0" as *const u8 as *const libc::c_char),
+                    );
+                };
+            }
+            if close(fd_pair[0]) != 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(
+                            b"failed to close input pipe\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"failed to close input pipe\0" as *const u8 as *const libc::c_char),
+                    );
+                };
+            }
+            filter_pid = child_pid;
+            if n_open_pipes as libc::c_long == open_pipes_alloc {
+                open_pipes = xpalloc(
+                    open_pipes as *mut libc::c_void,
+                    &mut open_pipes_alloc,
+                    1 as libc::c_int as idx_t,
+                    if (2147483647 as libc::c_int as libc::c_long)
+                        < 9223372036854775807 as libc::c_long
+                    {
+                        2147483647 as libc::c_int as libc::c_long
+                    } else {
+                        9223372036854775807 as libc::c_long
+                    },
+                    ::core::mem::size_of::<libc::c_int>() as libc::c_ulong as idx_t,
+                ) as *mut libc::c_int;
+            }
+            let fresh15 = n_open_pipes;
+            n_open_pipes = n_open_pipes + 1;
+            *open_pipes.offset(fresh15 as isize) = fd_pair[1];
+            return fd_pair[1];
+        };
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn closeout(
+    fp: *mut FILE,
+    fd: libc::c_int,
+    pid: pid_t,
+    name: *const libc::c_char,
+) {
+    unsafe {
+        if !fp.is_null() && rpl_fclose(fp) != 0
+            && !ignorable(*__errno_location())
+        {
+            if false {
+                error(
+                    1,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    quotearg_n_style_colon(
+                        0,
+                        shell_escape_quoting_style,
+                        name,
+                    ),
+                );
+                unreachable!();
+            } else {
+                error(
+                    1,
+                    *__errno_location(),
+                    b"%s\0" as *const u8 as *const libc::c_char,
+                    quotearg_n_style_colon(0, shell_escape_quoting_style, name),
+                );
+            };
+        }
+        if fd >= 0 {
+            if fp.is_null() && close(fd) < 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        b"%s\0" as *const u8 as *const libc::c_char,
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            name,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        b"%s\0" as *const u8 as *const libc::c_char,
+                        quotearg_n_style_colon(0, shell_escape_quoting_style, name),
+                    );
+                };
+            }
+            let mut j: libc::c_int = 0;
+            j = 0;
+            while j < n_open_pipes {
+                if *open_pipes.offset(j as isize) == fd {
+                    n_open_pipes -= 1;
+                    *open_pipes
+                        .offset(j as isize) = *open_pipes.offset(n_open_pipes as isize);
+                    break;
+                } else {
+                    j += 1;
+                }
+            }
+        }
+        if pid > 0 {
+            let mut wstatus: libc::c_int = 0;
+            if waitpid(pid, &mut wstatus, 0) < 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(
+                            b"waiting for child process\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        gettext(b"waiting for child process\0" as *const u8 as *const libc::c_char),
+                    );
+                };
+            } else if ((wstatus & 0x7f) + 1) as libc::c_schar as libc::c_int >> 1 > 0
+            {
+                let mut sig: libc::c_int = wstatus & 0x7f;
+                if sig != 13 {
+                    let mut signame: [libc::c_char; 19] = [0; 19];
+                    if sig2str(sig, signame.as_mut_ptr()) != 0 {
+                        sprintf(
+                            signame.as_mut_ptr(),
+                            b"%d\0" as *const u8 as *const libc::c_char,
+                            sig,
+                        );
+                    }
+                    if false {
+                        error(
+                            sig + 128,
+                            0,
+                            gettext(
+                                b"with FILE=%s, signal %s from command: %s\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                            quotearg_n_style_colon(
+                                0,
+                                shell_escape_quoting_style,
+                                name,
+                            ),
+                            signame.as_mut_ptr(),
+                            filter_command,
+                        );
+                        unreachable!();
+                    } else {
+                        error(
+                            sig + 128,
+                            0,
+                            gettext(b"with FILE=%s, signal %s from command: %s\0" as *const u8 as *const libc::c_char),
+                            quotearg_n_style_colon(0, shell_escape_quoting_style, name),
+                            signame.as_mut_ptr(),
+                            filter_command,
+                        );
+                    };
+                }
+            } else if wstatus & 0x7f == 0 {
+                let mut ex: libc::c_int = (wstatus & 0xff00) >> 8;
+                if ex != 0 {
+                    if false {
+                        error(
+                            ex,
+                            0,
+                            gettext(
+                                b"with FILE=%s, exit %d from command: %s\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                            quotearg_n_style_colon(
+                                0,
+                                shell_escape_quoting_style,
+                                name,
+                            ),
+                            ex,
+                            filter_command,
+                        );
+                        unreachable!();
+                    } else {
+                        error(
+                            ex,
+                            0,
+                            gettext(b"with FILE=%s, exit %d from command: %s\0" as *const u8 as *const libc::c_char),
+                            quotearg_n_style_colon(0, shell_escape_quoting_style, name),
+                            ex,
+                            filter_command,
+                        );
+                    };
+                }
+            } else {
+                if false {
+                    error(
+                        1,
+                        0,
+                        gettext(
+                            b"unknown status from command (0x%X)\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        (wstatus as libc::c_uint).wrapping_add(0),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        0,
+                        gettext(b"unknown status from command (0x%X)\0" as *const u8 as *const libc::c_char),
+                        (wstatus as libc::c_uint).wrapping_add(0),
+                    );
+                };
+            }
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn cwrite(
+    new_file_flag: bool,
+    bp: *const libc::c_char,
+    bytes: idx_t,
+) -> bool {
+    unsafe {
+        if new_file_flag {
+            if bp.is_null() && bytes == 0 && elide_empty_files {
+                return true;
+            }
+            closeout(0 as *mut FILE, output_desc, filter_pid, outfile);
+            next_file_name();
+            output_desc = create(outfile);
+            if output_desc < 0 {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        b"%s\0" as *const u8 as *const libc::c_char,
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            outfile,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        b"%s\0" as *const u8 as *const libc::c_char,
+                        quotearg_n_style_colon(0, shell_escape_quoting_style, outfile),
+                    );
+                };
+            }
+        }
+        if full_write(output_desc, bp as *const libc::c_void, bytes as size_t)
+            == bytes as libc::c_ulong
+        {
+            return true;
+        } else {
+            if !ignorable(*__errno_location()) {
+                if false {
+                    error(
+                        1,
+                        *__errno_location(),
+                        b"%s\0" as *const u8 as *const libc::c_char,
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            outfile,
+                        ),
+                    );
+                    unreachable!();
+                } else {
+                    error(
+                        1,
+                        *__errno_location(),
+                        b"%s\0" as *const u8 as *const libc::c_char,
+                        quotearg_n_style_colon(0, shell_escape_quoting_style, outfile),
+                    );
+                };
+            }
+            return false;
+        };
+    }
+}
+</FUNC 3>

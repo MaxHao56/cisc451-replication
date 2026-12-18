@@ -1,0 +1,292 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:39:22
+   |
+39 | fn bkm_scale(x: &mut umax, scale_factor: i32) -> strtol_error {
+   |                      ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:40:21
+   |
+40 |     let mut scaled: umax = 0;
+   |                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:41:29
+   |
+41 |     let overflow = if (0 as umax) < (-(1 as i32) as umax)
+   |                             ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:41:53
+   |
+41 |     let overflow = if (0 as umax) < (-(1 as i32) as umax)
+   |                                                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:51:37
+   |
+51 |                     (-(1 as i32) as umax).wrapping_add(scale_factor as libc::c_ulong)
+   |                                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+  --> src/xstrtoumax.rs:56:43
+   |
+56 |                     (*x < (-(1 as i32) as umax).wrapping_div(scale_factor as libc::c_ulong))
+   |                                           ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:114:58
+    |
+114 | ...                   .wrapping_add(-(1 as i32) as umax)
+    |                                                    ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:119:41
+    |
+119 |                         (-(1 as i32) as umax).wrapping_div(-scale_factor as libc::c_ulong)
+    |                                         ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:126:78
+    |
+126 |                     (scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)
+    |                                                                              ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:134:82
+    |
+134 |                         (scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)
+    |                                                                                  ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:147:82
+    |
+147 |                         (scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)
+    |                                                                                  ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:152:79
+    |
+152 |                     ((scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)
+    |                                                                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:156:86
+    |
+156 | ...                   (scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)
+    |                                                                                ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:161:87
+    |
+161 | ...                   ((scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)
+    |                                                                                 ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:171:86
+    |
+171 | ...                   (scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)
+    |                                                                                ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:177:84
+    |
+177 |                         < (scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax)) as i32
+    |                                                                                    ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:181:79
+    |
+181 |                         ((0 as libc::c_ulong) < (*x).wrapping_add(0 as i32 as umax)) as i32
+    |                                                                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:185:59
+    |
+185 | ...                   .wrapping_sub(0 as i32 as umax)
+    |                                                 ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:189:28
+    |
+189 |                     ((0 as umax).wrapping_div(scale_factor as libc::c_ulong) < *x) as i32
+    |                            ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:200:55
+    |
+200 |                         (*x).wrapping_add(0 as i32 as umax)
+    |                                                       ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:208:59
+    |
+208 | ...                   (*x).wrapping_add(0 as i32 as umax)
+    |                                                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:221:59
+    |
+221 | ...                   (*x).wrapping_add(0 as i32 as umax)
+    |                                                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:226:56
+    |
+226 |                         ((*x).wrapping_add(0 as i32 as umax)
+    |                                                        ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:230:63
+    |
+230 | ...                   (*x).wrapping_add(0 as i32 as umax)
+    |                                                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:235:64
+    |
+235 | ...                   ((*x).wrapping_add(0 as i32 as umax)
+    |                                                      ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:245:63
+    |
+245 | ...                   (*x).wrapping_add(0 as i32 as umax)
+    |                                                     ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:250:79
+    |
+250 |                         ((0 as libc::c_ulong) < (*x).wrapping_add(0 as i32 as umax)) as i32
+    |                                                                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:260:92
+    |
+260 | ...                   < (scale_factor as libc::c_ulong).wrapping_add(0 as i32 as umax))
+    |                                                                                  ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:264:59
+    |
+264 | ...                   .wrapping_sub(0 as i32 as umax)
+    |                                                 ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:268:32
+    |
+268 |                         ((0 as umax).wrapping_div(*x) < scale_factor as libc::c_ulong) as i32
+    |                                ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:271:38
+    |
+271 |                     ((-(1 as i32) as umax).wrapping_div(scale_factor as libc::c_ulong) < *x) as i32
+    |                                      ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:287:23
+    |
+287 |             !if (0 as umax) < (-(1 as i32) as umax) {
+    |                       ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:287:47
+    |
+287 |             !if (0 as umax) < (-(1 as i32) as umax) {
+    |                                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:288:32
+    |
+288 |                 -(1 as i32) as umax
+    |                                ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:290:31
+    |
+290 |                 ((1 as i32 as umax)
+    |                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:291:48
+    |
+39  | fn bkm_scale(x: &mut umax, scale_factor: i32) -> strtol_error {
+    |             - help: you might be missing a type parameter: `<umax>`
+...
+291 |                     << (::core::mem::size_of::<umax>() as libc::c_ulong)
+    |                                                ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:298:25
+    |
+298 |         } else if (0 as umax) < (-(1 as i32) as umax) {
+    |                         ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:298:49
+    |
+298 |         } else if (0 as umax) < (-(1 as i32) as umax) {
+    |                                                 ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:299:28
+    |
+299 |             -(1 as i32) as umax
+    |                            ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:301:27
+    |
+301 |             ((1 as i32 as umax)
+    |                           ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:302:44
+    |
+39  | fn bkm_scale(x: &mut umax, scale_factor: i32) -> strtol_error {
+    |             - help: you might be missing a type parameter: `<umax>`
+...
+302 |                 << (::core::mem::size_of::<umax>() as libc::c_ulong)
+    |                                            ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:314:31
+    |
+314 | fn bkm_scale_by_power(x: &mut umax, base: i32, mut power: i32) -> strtol_error {
+    |                               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:331:15
+    |
+331 |     val: &mut umax,
+    |               ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:336:18
+    |
+336 |     let mut tmp: umax = 0;
+    |                  ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:376:14
+    |
+376 |     if (0 as umax) < (-(1 as i32) as umax) {
+    |              ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:376:38
+    |
+376 |     if (0 as umax) < (-(1 as i32) as umax) {
+    |                                      ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+   --> src/xstrtoumax.rs:397:31
+    |
+397 |             tmp = 1 as i32 as umax;
+    |                               ^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0412`.
+error: could not compile `rust` due to 47 previous errors
+

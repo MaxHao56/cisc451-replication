@@ -1,0 +1,17 @@
+{
+  "bundle": 145,
+  "attempt": 2,
+  "timestamp": "2026-01-17T05:06:03.728499",
+  "imports_block": "",
+  "spans": [
+    "src/cl_strtod.rs:11:1: 32:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn cl_strtod(\n    nptr: *const libc::c_char,\n    endptr: *mut *mut libc::c_char,\n) -> libc::c_double {\n    let mut end: *mut libc::c_char = std::ptr::null_mut();\n    let mut d: libc::c_double = strtod(nptr, &mut end);\n    if !end.is_null() && !(*end).is_null() {\n        let mut strtod_errno: libc::c_int = *__errno_location();\n        let mut c_end: *mut libc::c_char = std::ptr::null_mut();\n        let mut c: libc::c_double = c_strtod(nptr, &mut c_end);\n        if end < c_end {\n            d = c;\n            end = c_end;\n        } else {\n            *__errno_location() = strtod_errno;\n        }\n    }\n    if !endptr.is_null() {\n        *endptr = end;\n    }\n    return d;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

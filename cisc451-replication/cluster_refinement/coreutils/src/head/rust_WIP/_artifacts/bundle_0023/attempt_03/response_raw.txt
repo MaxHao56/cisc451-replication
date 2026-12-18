@@ -1,0 +1,22 @@
+The error message `error[E0133]: call to unsafe function is unsafe and requires unsafe function or block` indicates that the `iswprint` function is an unsafe function and must be called within an `unsafe` block. To fix this, we need to wrap the call to `iswprint` in an `unsafe` block.
+
+<FUNC 1>
+fn mbszero(ps: &mut mbstate_t) {
+    *ps = unsafe { std::mem::zeroed() };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn c32isprint(wc: wint_t) -> libc::c_int {
+    unsafe { iswprint(wc) }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_toupper(c: libc::c_int) -> libc::c_int {
+    match c {
+        97..=122 => c - 'a' as i32 + 'A' as i32,
+        _ => c,
+    }
+}
+</FUNC 3>

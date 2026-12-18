@@ -1,0 +1,41 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:267:27
+    |
+267 |     let new_ptr = xmalloc(s) as *mut u8;
+    |                   ------- ^ expected `u64`, found `usize`
+    |                   |
+    |                   arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:98:26
+    |
+98  | pub unsafe extern "C" fn xmalloc(mut s: size_t) -> *mut libc::c_void {
+    |                          ^^^^^^^ -------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+267 |     let new_ptr = xmalloc(s.try_into().unwrap()) as *mut u8;
+    |                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:295:48
+    |
+295 |     let new_ptr = xmemdup(string as *const u8, len + 1) as *mut i8;
+    |                   -------                      ^^^^^^^ expected `usize`, found `u64`
+    |                   |
+    |                   arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:266:8
+    |
+266 | pub fn xmemdup(p: *const u8, s: usize) -> *mut u8 {
+    |        ^^^^^^^ ------------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+295 |     let new_ptr = xmemdup(string as *const u8, (len + 1).try_into().unwrap()) as *mut i8;
+    |                                                +       +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

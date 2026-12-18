@@ -1,0 +1,17 @@
+{
+  "bundle": 126,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:01:17.325545",
+  "imports_block": "",
+  "spans": [
+    "src/fd_safer.rs:8:1: 17:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn fd_safer(mut fd: libc::c_int) -> libc::c_int {\n    if (0..=2).contains(&fd) {\n        let mut f = dup_safer(fd);\n        let mut e = *__errno_location();\n        close(fd);\n        *__errno_location() = e;\n        fd = f;\n    }\n    fd\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

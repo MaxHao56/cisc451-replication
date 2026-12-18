@@ -1,0 +1,1298 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:849:32
+     |
+849  |                 lil_free_value(lil_parse(lil, (*var).w,
+     |                                ^^^^^^^^^ --- expected `&mut *mut _lil_t`, found *-ptr
+850  |                                          0 as std::os::raw::c_int as size_t,
+     |                                          ---------------------------------- expected `usize`, found `u64`
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1272:8
+     |
+1272 | pub fn lil_parse(
+     |        ^^^^^^^^^
+1273 |     lil: &mut lil_t,
+     |     ---------------
+1274 |     code: *const std::os::raw::c_char,
+     |     ---------------------------------
+1275 |     codelen: usize,
+     |     --------------
+1276 |     funclevel: std::os::raw::c_int,
+     |     ------------------------------
+help: consider mutably borrowing here
+     |
+849  |                 lil_free_value(lil_parse(&mut lil, (*var).w,
+     |                                          ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+850  |                                          (0 as std::os::raw::c_int as size_t).try_into().unwrap(),
+     |                                          +                                  +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:1071:27
+     |
+1071 |     val = lil_parse_value(lil, cmd, 0 as std::os::raw::c_int);
+     |           --------------- ^^^
+     |           |               |
+     |           |               expected `&mut *mut _lil_t`, found *-ptr
+     |           |               help: consider mutably borrowing here: `&mut lil`
+     |           arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1084:27
+     |
+1084 |     val = lil_parse_value(lil, tmp, 0 as std::os::raw::c_int);
+     |           --------------- ^^^
+     |           |               |
+     |           |               expected `&mut *mut _lil_t`, found *-ptr
+     |           |               help: consider mutably borrowing here: `&mut lil`
+     |           arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+    --> lil.rs:1278:25
+     |
+1278 |     let save_code = lil.code;
+     |                     ----^^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1279:25
+     |
+1279 |     let save_clen = lil.clen;
+     |                     ----^^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1280:25
+     |
+1280 |     let save_head = lil.head;
+     |                     ----^^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `rootcode` on type `&mut *mut _lil_t`
+    --> lil.rs:1285:13
+     |
+1285 |         lil.rootcode = code;
+     |         ----^^^^^^^^
+     |         |
+     |         help: `lil` is a raw pointer; try dereferencing it: `(*lil).rootcode`
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+    --> lil.rs:1288:9
+     |
+1288 |     lil.code = code;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1289:9
+     |
+1289 |     lil.clen = if codelen != 0 {
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1294:9
+     |
+1294 |     lil.head = 0;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0308]: mismatched types
+    --> lil.rs:1296:17
+     |
+1296 |     skip_spaces(lil);
+     |     ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:966:22
+     |
+966  | unsafe extern "C" fn skip_spaces(mut lil: lil_t) {
+     |                      ^^^^^^^^^^^ --------------
+
+error[E0609]: no field `parse_depth` on type `&mut *mut _lil_t`
+    --> lil.rs:1297:9
+     |
+1297 |     lil.parse_depth += 1;
+     |     ----^^^^^^^^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).parse_depth`
+
+error[E0609]: no field `parse_depth` on type `&mut *mut _lil_t`
+    --> lil.rs:1299:12
+     |
+1299 |     if lil.parse_depth == 1 {
+     |        ----^^^^^^^^^^^
+     |        |
+     |        help: `lil` is a raw pointer; try dereferencing it: `(*lil).parse_depth`
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1300:13
+     |
+1300 |         lil.error = 0;
+     |         ----^^^^^
+     |         |
+     |         help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1304:13
+     |
+1304 |         lil.env.breakrun = 0;
+     |         ----^^^
+     |         |
+     |         help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1307:15
+     |
+1307 |     while lil.head < lil.clen && lil.error == 0 {
+     |           ----^^^^
+     |           |
+     |           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1307:26
+     |
+1307 |     while lil.head < lil.clen && lil.error == 0 {
+     |                      ----^^^^
+     |                      |
+     |                      help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1307:38
+     |
+1307 |     while lil.head < lil.clen && lil.error == 0 {
+     |                                  ----^^^^^
+     |                                  |
+     |                                  help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0308]: mismatched types
+    --> lil.rs:1316:28
+     |
+1316 |         words = substitute(lil);
+     |                 ---------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1212:22
+     |
+1212 | unsafe extern "C" fn substitute(mut lil: lil_t) -> lil_list_t {
+     |                      ^^^^^^^^^^ --------------
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1318:35
+     |
+1318 |         if words.is_null() || lil.error != 0 {
+     |                               ----^^^^^
+     |                               |
+     |                               help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0308]: mismatched types
+    --> lil.rs:1324:17
+     |
+1323 |             let cmd = find_cmd(
+     |                       -------- arguments to this function are incorrect
+1324 |                 lil,
+     |                 ^^^ expected struct `_lil_t`, found *-ptr
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:731:22
+     |
+731  | unsafe extern "C" fn find_cmd(mut lil: lil_t, mut name: *const std::os::raw::c_char)
+     |                      ^^^^^^^^ --------------  -------------------------------------
+
+error[E0609]: no field `catcher` on type `&mut *mut _lil_t`
+    --> lil.rs:1330:29
+     |
+1330 |                     if !lil.catcher.is_null() {
+     |                         ----^^^^^^^
+     |                         |
+     |                         help: `lil` is a raw pointer; try dereferencing it: `(*lil).catcher`
+
+error[E0609]: no field `in_catcher` on type `&mut *mut _lil_t`
+    --> lil.rs:1331:32
+     |
+1331 |                         if lil.in_catcher < 16384 {
+     |                            ----^^^^^^^^^^
+     |                            |
+     |                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).in_catcher`
+
+error[E0609]: no field `in_catcher` on type `&mut *mut _lil_t`
+    --> lil.rs:1333:33
+     |
+1333 | ...                   lil.in_catcher += 1;
+     |                       ----^^^^^^^^^^
+     |                       |
+     |                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).in_catcher`
+
+error[E0308]: mismatched types
+    --> lil.rs:1334:42
+     |
+1334 | ...                   lil_push_env(lil);
+     |                       ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:921:26
+     |
+921  | pub unsafe extern "C" fn lil_push_env(mut lil: lil_t) -> lil_env_t {
+     |                          ^^^^^^^^^^^^ --------------
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1335:33
+     |
+1335 | ...                   lil.env.catcher_for = *(*words).v.offset(0);
+     |                       ----^^^
+     |                       |
+     |                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0308]: mismatched types
+    --> lil.rs:1337:41
+     |
+1337 | ...                   lil_set_var(lil, b"args\x00" as *const u8 as *const std::os::raw::c_char, args, 2);
+     |                       ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:810:26
+     |
+810  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+811  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+812  |                                      mut val: lil_value_t,
+     |                                      --------------------
+813  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0609]: no field `catcher` on type `&mut *mut _lil_t`
+    --> lil.rs:1339:54
+     |
+1339 | ...                   val = lil_parse(lil, lil.catcher, 0, 1);
+     |                                            ----^^^^^^^
+     |                                            |
+     |                                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).catcher`
+
+error[E0308]: mismatched types
+    --> lil.rs:1340:41
+     |
+1340 | ...                   lil_pop_env(lil);
+     |                       ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:927:26
+     |
+927  | pub unsafe extern "C" fn lil_pop_env(mut lil: lil_t) {
+     |                          ^^^^^^^^^^^ --------------
+
+error[E0609]: no field `in_catcher` on type `&mut *mut _lil_t`
+    --> lil.rs:1341:33
+     |
+1341 | ...                   lil.in_catcher -= 1;
+     |                       ----^^^^^^^^^^
+     |                       |
+     |                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).in_catcher`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1350:55
+     |
+1350 | ...                   lil_set_error_at(lil, lil.head, msg);
+     |                                             ----^^^^
+     |                                             |
+     |                                             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0308]: mismatched types
+    --> lil.rs:1350:46
+     |
+1350 | ...                   lil_set_error_at(lil, lil.head, msg);
+     |                       ---------------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1531:26
+     |
+1531 | pub unsafe extern "C" fn lil_set_error_at(mut lil: lil_t, mut pos: size_t,
+     |                          ^^^^^^^^^^^^^^^^ --------------  ---------------
+1532 |                                           mut msg: *const std::os::raw::c_char) {
+     |                                           ------------------------------------
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1363:51
+     |
+1363 |                         lil_set_error_at(lil, lil.head, msg);
+     |                                               ----^^^^
+     |                                               |
+     |                                               help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0308]: mismatched types
+    --> lil.rs:1363:42
+     |
+1363 |                         lil_set_error_at(lil, lil.head, msg);
+     |                         ---------------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1531:26
+     |
+1531 | pub unsafe extern "C" fn lil_set_error_at(mut lil: lil_t, mut pos: size_t,
+     |                          ^^^^^^^^^^^^^^^^ --------------  ---------------
+1532 |                                           mut msg: *const std::os::raw::c_char) {
+     |                                           ------------------------------------
+
+error[E0609]: no field `proc_0` on type `*mut _lil_func_t`
+    --> lil.rs:1371:41
+     |
+1371 |                 if let Some(proc) = cmd.proc_0 {
+     |                                     ----^^^^^^
+     |                                     |
+     |                                     help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).proc_0`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1372:37
+     |
+1372 |                     let shead = lil.head;
+     |                                 ----^^^^
+     |                                 |
+     |                                 help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1374:28
+     |
+1374 |                     if lil.error == 2 {
+     |                        ----^^^^^
+     |                        |
+     |                        help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1375:29
+     |
+1375 |                         lil.error = 1;
+     |                         ----^^^^^
+     |                         |
+     |                         help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0609]: no field `err_head` on type `&mut *mut _lil_t`
+    --> lil.rs:1376:29
+     |
+1376 |                         lil.err_head = shead;
+     |                         ----^^^^^^^^
+     |                         |
+     |                         help: `lil` is a raw pointer; try dereferencing it: `(*lil).err_head`
+
+error[E0308]: mismatched types
+    --> lil.rs:1379:34
+     |
+1379 |                     lil_push_env(lil);
+     |                     ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:921:26
+     |
+921  | pub unsafe extern "C" fn lil_push_env(mut lil: lil_t) -> lil_env_t {
+     |                          ^^^^^^^^^^^^ --------------
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1380:25
+     |
+1380 |                     lil.env.func = cmd;
+     |                     ----^^^
+     |                     |
+     |                     help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1382:30
+     |
+1382 | ...   if (*cmd.argnames).c == 1 && strcmp(lil_to_string(*(*cmd.argnames).v.offset(0)), b"args\x00" as *const u8 as *const std::os::raw::c...
+     |            ----^^^^^^^^
+     |            |
+     |            help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1382:78
+     |
+1382 | ...& strcmp(lil_to_string(*(*cmd.argnames).v.offset(0)), b"args\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+     |                              ----^^^^^^^^
+     |                              |
+     |                              help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0308]: mismatched types
+    --> lil.rs:1384:37
+     |
+1384 |                         lil_set_var(lil, b"args\x00" as *const u8 as *const std::os::raw::c_char, args_0, 2);
+     |                         ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:810:26
+     |
+810  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+811  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+812  |                                      mut val: lil_value_t,
+     |                                      --------------------
+813  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1387:43
+     |
+1387 |                         for i in 0..(*cmd.argnames).c {
+     |                                       ----^^^^^^^^
+     |                                       |
+     |                                       help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1390:54
+     |
+1390 | ...                   lil_to_string(*(*cmd.argnames).v.offset(i as isize)),
+     |                                        ----^^^^^^^^
+     |                                        |
+     |                                        help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0609]: no field `empty` on type `&mut *mut _lil_t`
+    --> lil.rs:1394:41
+     |
+1394 | ...                   lil.empty
+     |                       ----^^^^^
+     |                       |
+     |                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).empty`
+
+error[E0308]: mismatched types
+    --> lil.rs:1389:33
+     |
+1388 | ...                   lil_set_var(
+     |                       ----------- arguments to this function are incorrect
+1389 | ...                       lil,
+     |                           ^^^ expected struct `_lil_t`, found *-ptr
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:810:26
+     |
+810  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+811  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+812  |                                      mut val: lil_value_t,
+     |                                      --------------------
+813  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0609]: no field `code` on type `*mut _lil_func_t`
+    --> lil.rs:1400:52
+     |
+1400 |                     val = lil_parse_value(lil, cmd.code, 1);
+     |                                                ----^^^^
+     |                                                |
+     |                                                help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).code`
+
+error[E0308]: mismatched types
+    --> lil.rs:1401:33
+     |
+1401 |                     lil_pop_env(lil);
+     |                     ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:927:26
+     |
+927  | pub unsafe extern "C" fn lil_pop_env(mut lil: lil_t) {
+     |                          ^^^^^^^^^^^ --------------
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1406:16
+     |
+1406 |         if lil.env.breakrun != 0 {
+     |            ----^^^
+     |            |
+     |            help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0308]: mismatched types
+    --> lil.rs:1410:21
+     |
+1410 |         skip_spaces(lil);
+     |         ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:966:22
+     |
+966  | unsafe extern "C" fn skip_spaces(mut lil: lil_t) {
+     |                      ^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1411:21
+     |
+1411 |         while ateol(lil) != 0 {
+     |               ----- ^^^ expected struct `_lil_t`, found *-ptr
+     |               |
+     |               arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:957:22
+     |
+957  | unsafe extern "C" fn ateol(mut lil: lil_t) -> std::os::raw::c_int {
+     |                      ^^^^^ --------------
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1412:17
+     |
+1412 |             lil.head += 1;
+     |             ----^^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0308]: mismatched types
+    --> lil.rs:1414:21
+     |
+1414 |         skip_spaces(lil);
+     |         ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:966:22
+     |
+966  | unsafe extern "C" fn skip_spaces(mut lil: lil_t) {
+     |                      ^^^^^^^^^^^ --------------
+
+error[E0609]: no field `error` on type `&mut *mut _lil_t`
+    --> lil.rs:1417:12
+     |
+1417 |     if lil.error != 0 && lil.callback[5].is_some() && lil.parse_depth == 1 {
+     |        ----^^^^^
+     |        |
+     |        help: `lil` is a raw pointer; try dereferencing it: `(*lil).error`
+
+error[E0609]: no field `callback` on type `&mut *mut _lil_t`
+    --> lil.rs:1417:30
+     |
+1417 |     if lil.error != 0 && lil.callback[5].is_some() && lil.parse_depth == 1 {
+     |                          ----^^^^^^^^
+     |                          |
+     |                          help: `lil` is a raw pointer; try dereferencing it: `(*lil).callback`
+
+error[E0609]: no field `parse_depth` on type `&mut *mut _lil_t`
+    --> lil.rs:1417:59
+     |
+1417 |     if lil.error != 0 && lil.callback[5].is_some() && lil.parse_depth == 1 {
+     |                                                       ----^^^^^^^^^^^
+     |                                                       |
+     |                                                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).parse_depth`
+
+error[E0609]: no field `callback` on type `&mut *mut _lil_t`
+    --> lil.rs:1419:48
+     |
+1419 |             unsafe { ::std::mem::transmute(lil.callback[5]) };
+     |                                            ----^^^^^^^^
+     |                                            |
+     |                                            help: `lil` is a raw pointer; try dereferencing it: `(*lil).callback`
+
+error[E0609]: no field `err_head` on type `&mut *mut _lil_t`
+    --> lil.rs:1420:61
+     |
+1420 |         proc_0.expect("non-null function pointer")(lil, lil.err_head, lil.err_msg);
+     |                                                         ----^^^^^^^^
+     |                                                         |
+     |                                                         help: `lil` is a raw pointer; try dereferencing it: `(*lil).err_head`
+
+error[E0609]: no field `err_msg` on type `&mut *mut _lil_t`
+    --> lil.rs:1420:75
+     |
+1420 |         proc_0.expect("non-null function pointer")(lil, lil.err_head, lil.err_msg);
+     |                                                                       ----^^^^^^^
+     |                                                                       |
+     |                                                                       help: `lil` is a raw pointer; try dereferencing it: `(*lil).err_msg`
+
+error[E0308]: mismatched types
+    --> lil.rs:1420:52
+     |
+1420 |         proc_0.expect("non-null function pointer")(lil, lil.err_head, lil.err_msg);
+     |         ------------------------------------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+    --> lil.rs:1427:9
+     |
+1427 |     lil.code = save_code;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `clen` on type `&mut *mut _lil_t`
+    --> lil.rs:1428:9
+     |
+1428 |     lil.clen = save_clen;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).clen`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+    --> lil.rs:1429:9
+     |
+1429 |     lil.head = save_head;
+     |     ----^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1431:30
+     |
+1431 |     if funclevel != 0 && lil.env.retval_set != 0 {
+     |                          ----^^^
+     |                          |
+     |                          help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1435:19
+     |
+1435 |         val = lil.env.retval;
+     |               ----^^^
+     |               |
+     |               help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1436:13
+     |
+1436 |         lil.env.retval = 0 as lil_value_t;
+     |         ----^^^
+     |         |
+     |         help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1437:13
+     |
+1437 |         lil.env.retval_set = 0;
+     |         ----^^^
+     |         |
+     |         help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1438:13
+     |
+1438 |         lil.env.breakrun = 0;
+     |         ----^^^
+     |         |
+     |         help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `parse_depth` on type `&mut *mut _lil_t`
+    --> lil.rs:1441:9
+     |
+1441 |     lil.parse_depth -= 1;
+     |     ----^^^^^^^^^^^
+     |     |
+     |     help: `lil` is a raw pointer; try dereferencing it: `(*lil).parse_depth`
+
+error[E0308]: mismatched types
+    --> lil.rs:1454:30
+     |
+1454 |     lil_parse(lil, (*val).d, (*val).l, funclevel)
+     |     ---------                ^^^^^^^^ expected `usize`, found `u64`
+     |     |
+     |     arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:1272:8
+     |
+1272 | pub fn lil_parse(
+     |        ^^^^^^^^^
+1273 |     lil: &mut lil_t,
+     |     ---------------
+1274 |     code: *const std::os::raw::c_char,
+     |     ---------------------------------
+1275 |     codelen: usize,
+     |     --------------
+1276 |     funclevel: std::os::raw::c_int,
+     |     ------------------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1454 |     lil_parse(lil, (*val).d, (*val).l.try_into().unwrap(), funclevel)
+     |                                      ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:1463:24
+     |
+1463 |     let cmd = find_cmd(lil, funcname);
+     |               -------- ^^^ expected struct `_lil_t`, found *-ptr
+     |               |
+     |               arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:731:22
+     |
+731  | unsafe extern "C" fn find_cmd(mut lil: lil_t, mut name: *const std::os::raw::c_char)
+     |                      ^^^^^^^^ --------------  -------------------------------------
+
+error[E0609]: no field `proc_0` on type `*mut _lil_func_t`
+    --> lil.rs:1467:33
+     |
+1467 |         if let Some(proc) = cmd.proc_0 {
+     |                             ----^^^^^^
+     |                             |
+     |                             help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).proc_0`
+
+error[E0308]: mismatched types
+    --> lil.rs:1471:26
+     |
+1471 |             lil_push_env(lil);
+     |             ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:921:26
+     |
+921  | pub unsafe extern "C" fn lil_push_env(mut lil: lil_t) -> lil_env_t {
+     |                          ^^^^^^^^^^^^ --------------
+
+error[E0609]: no field `env` on type `&mut *mut _lil_t`
+    --> lil.rs:1472:17
+     |
+1472 |             lil.env.func = cmd;
+     |             ----^^^
+     |             |
+     |             help: `lil` is a raw pointer; try dereferencing it: `(*lil).env`
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1474:22
+     |
+1474 | ...   if (*cmd.argnames).c == 1 && strcmp(lil_to_string(*(*cmd.argnames).v.offset(0)), b"args\x00" as *const u8 as *const std::os::raw::c...
+     |            ----^^^^^^^^
+     |            |
+     |            help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1474:70
+     |
+1474 | ...& strcmp(lil_to_string(*(*cmd.argnames).v.offset(0)), b"args\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+     |                              ----^^^^^^^^
+     |                              |
+     |                              help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0308]: mismatched types
+    --> lil.rs:1485:29
+     |
+1485 |                 lil_set_var(lil, b"args\x00" as *const u8 as *const std::os::raw::c_char, argsval, 2);
+     |                 ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:810:26
+     |
+810  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+811  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+812  |                                      mut val: lil_value_t,
+     |                                      --------------------
+813  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1490:33
+     |
+1490 |                 while i < (*cmd.argnames).c {
+     |                             ----^^^^^^^^
+     |                             |
+     |                             help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0609]: no field `argnames` on type `*mut _lil_func_t`
+    --> lil.rs:1493:46
+     |
+1493 |                         lil_to_string(*(*cmd.argnames).v.offset(i as isize)),
+     |                                          ----^^^^^^^^
+     |                                          |
+     |                                          help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).argnames`
+
+error[E0308]: mismatched types
+    --> lil.rs:1492:25
+     |
+1491 |                     lil_set_var(
+     |                     ----------- arguments to this function are incorrect
+1492 |                         lil,
+     |                         ^^^ expected struct `_lil_t`, found *-ptr
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:810:26
+     |
+810  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+811  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+812  |                                      mut val: lil_value_t,
+     |                                      --------------------
+813  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0609]: no field `code` on type `*mut _lil_func_t`
+    --> lil.rs:1505:42
+     |
+1505 |             r = lil_parse_value(lil, cmd.code, 1);
+     |                                      ----^^^^
+     |                                      |
+     |                                      help: `cmd` is a raw pointer; try dereferencing it: `(*cmd).code`
+
+error[E0308]: mismatched types
+    --> lil.rs:1506:25
+     |
+1506 |             lil_pop_env(lil);
+     |             ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut _lil_t`
+             found mutable reference `&mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:927:26
+     |
+927  | pub unsafe extern "C" fn lil_pop_env(mut lil: lil_t) {
+     |                          ^^^^^^^^^^^ --------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3122:20
+     |
+3122 |     lil_free_value(lil_parse(lil, lilcode, 0 as std::os::raw::c_int as size_t,
+     |                    ^^^^^^^^^ ---           ---------------------------------- expected `usize`, found `u64`
+     |                              |
+     |                              expected `&mut *mut _lil_t`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1272:8
+     |
+1272 | pub fn lil_parse(
+     |        ^^^^^^^^^
+1273 |     lil: &mut lil_t,
+     |     ---------------
+1274 |     code: *const std::os::raw::c_char,
+     |     ---------------------------------
+1275 |     codelen: usize,
+     |     --------------
+1276 |     funclevel: std::os::raw::c_int,
+     |     ------------------------------
+help: consider mutably borrowing here
+     |
+3122 |     lil_free_value(lil_parse(&mut lil, lilcode, 0 as std::os::raw::c_int as size_t,
+     |                              ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3122 |     lil_free_value(lil_parse(lil, lilcode, (0 as std::os::raw::c_int as size_t).try_into().unwrap(),
+     |                                            +                                  +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:3500:32
+     |
+3500 |         return lil_parse_value(lil, *argv.offset(0 as std::os::raw::c_int as isize),
+     |                --------------- ^^^
+     |                |               |
+     |                |               expected `&mut *mut _lil_t`, found *-ptr
+     |                |               help: consider mutably borrowing here: `&mut lil`
+     |                arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3513:29
+     |
+3513 |         r = lil_parse_value(lil, val, 0 as std::os::raw::c_int);
+     |             --------------- ^^^
+     |             |               |
+     |             |               expected `&mut *mut _lil_t`, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3602:25
+     |
+3602 |         lil_parse_value(lil, *argv.offset(codeindex as isize),
+     |         --------------- ^^^
+     |         |               |
+     |         |               expected `&mut *mut _lil_t`, found *-ptr
+     |         |               help: consider mutably borrowing here: `&mut lil`
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3683:25
+     |
+3683 |         lil_parse_value(sublil, *argv.offset(base as isize),
+     |         --------------- ^^^^^^
+     |         |               |
+     |         |               expected `&mut *mut _lil_t`, found *-ptr
+     |         |               help: consider mutably borrowing here: `&mut sublil`
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3899:29
+     |
+3899 |             lil_parse_value(lil, *argv.offset(codeidx as isize),
+     |             --------------- ^^^
+     |             |               |
+     |             |               expected `&mut *mut _lil_t`, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4093:29
+     |
+4093 |             lil_parse_value(lil,
+     |             --------------- ^^^
+     |             |               |
+     |             |               expected `&mut *mut _lil_t`, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4101:29
+     |
+4101 |             lil_parse_value(lil,
+     |             --------------- ^^^
+     |             |               |
+     |             |               expected `&mut *mut _lil_t`, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut lil`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4136:33
+     |
+4136 |                 lil_parse_value(lil,
+     |                 --------------- ^^^
+     |                 |               |
+     |                 |               expected `&mut *mut _lil_t`, found *-ptr
+     |                 |               help: consider mutably borrowing here: `&mut lil`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4149:36
+     |
+4149 |     lil_free_value(lil_parse_value(lil,
+     |                    --------------- ^^^
+     |                    |               |
+     |                    |               expected `&mut *mut _lil_t`, found *-ptr
+     |                    |               help: consider mutably borrowing here: `&mut lil`
+     |                    arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4161:33
+     |
+4161 |                 lil_parse_value(lil, *argv.offset(3 as std::os::raw::c_int as isize),
+     |                 --------------- ^^^
+     |                 |               |
+     |                 |               expected `&mut *mut _lil_t`, found *-ptr
+     |                 |               help: consider mutably borrowing here: `&mut lil`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4164:44
+     |
+4164 |             lil_free_value(lil_parse_value(lil,
+     |                            --------------- ^^^
+     |                            |               |
+     |                            |               expected `&mut *mut _lil_t`, found *-ptr
+     |                            |               help: consider mutably borrowing here: `&mut lil`
+     |                            arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4472:25
+     |
+4472 |         lil_parse_value(lil, *argv.offset(0 as std::os::raw::c_int as isize),
+     |         --------------- ^^^
+     |         |               |
+     |         |               expected `&mut *mut _lil_t`, found *-ptr
+     |         |               help: consider mutably borrowing here: `&mut lil`
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4479:33
+     |
+4479 |                 lil_parse_value(lil, *argv.offset(1 as std::os::raw::c_int as isize),
+     |                 --------------- ^^^
+     |                 |               |
+     |                 |               expected `&mut *mut _lil_t`, found *-ptr
+     |                 |               help: consider mutably borrowing here: `&mut lil`
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1450:8
+     |
+1450 | pub fn lil_parse_value(lil: &mut lil_t, val: lil_value_t, funclevel: std::os::raw::c_int) -> lil_value_t {
+     |        ^^^^^^^^^^^^^^^ ---------------  ----------------  ------------------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:4570:9
+     |
+4570 |     r = lil_parse(lil, buffer, 0 as std::os::raw::c_int as size_t, 0 as std::os::raw::c_int);
+     |         ^^^^^^^^^ ---          ---------------------------------- expected `usize`, found `u64`
+     |                   |
+     |                   expected `&mut *mut _lil_t`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1272:8
+     |
+1272 | pub fn lil_parse(
+     |        ^^^^^^^^^
+1273 |     lil: &mut lil_t,
+     |     ---------------
+1274 |     code: *const std::os::raw::c_char,
+     |     ---------------------------------
+1275 |     codelen: usize,
+     |     --------------
+1276 |     funclevel: std::os::raw::c_int,
+     |     ------------------------------
+help: consider mutably borrowing here
+     |
+4570 |     r = lil_parse(&mut lil, buffer, 0 as std::os::raw::c_int as size_t, 0 as std::os::raw::c_int);
+     |                   ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+4570 |     r = lil_parse(lil, buffer, (0 as std::os::raw::c_int as size_t).try_into().unwrap(), 0 as std::os::raw::c_int);
+     |                                +                                  +++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> main.rs:327:13
+     |
+327  |             lil_parse(lil, buffer.as_mut_ptr(), 0 as std::os::raw::c_int as size_t,
+     |             ^^^^^^^^^ ---                       ---------------------------------- expected `usize`, found `u64`
+     |                       |
+     |                       expected `&mut *mut _lil_t`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1272:8
+     |
+1272 | pub fn lil_parse(
+     |        ^^^^^^^^^
+1273 |     lil: &mut lil_t,
+     |     ---------------
+1274 |     code: *const std::os::raw::c_char,
+     |     ---------------------------------
+1275 |     codelen: usize,
+     |     --------------
+1276 |     funclevel: std::os::raw::c_int,
+     |     ------------------------------
+help: consider mutably borrowing here
+     |
+327  |             lil_parse(&mut lil, buffer.as_mut_ptr(), 0 as std::os::raw::c_int as size_t,
+     |                       ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+327  |             lil_parse(lil, buffer.as_mut_ptr(), (0 as std::os::raw::c_int as size_t).try_into().unwrap(),
+     |                                                 +                                  +++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> main.rs:383:9
+     |
+383  |         lil_parse(lil, tmpcode, 0 as std::os::raw::c_int as size_t, 1 as std::os::raw::c_int);
+     |         ^^^^^^^^^ ---           ---------------------------------- expected `usize`, found `u64`
+     |                   |
+     |                   expected `&mut *mut _lil_t`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1272:8
+     |
+1272 | pub fn lil_parse(
+     |        ^^^^^^^^^
+1273 |     lil: &mut lil_t,
+     |     ---------------
+1274 |     code: *const std::os::raw::c_char,
+     |     ---------------------------------
+1275 |     codelen: usize,
+     |     --------------
+1276 |     funclevel: std::os::raw::c_int,
+     |     ------------------------------
+help: consider mutably borrowing here
+     |
+383  |         lil_parse(&mut lil, tmpcode, 0 as std::os::raw::c_int as size_t, 1 as std::os::raw::c_int);
+     |                   ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+383  |         lil_parse(lil, tmpcode, (0 as std::os::raw::c_int as size_t).try_into().unwrap(), 1 as std::os::raw::c_int);
+     |                                 +                                  +++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 101 previous errors
+

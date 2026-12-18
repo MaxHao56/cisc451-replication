@@ -1,0 +1,18 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -3570,11 +3570,11 @@
+     return 0 as libc::c_int != 0;
+ }
+ unsafe extern "C" fn wd_hasher(
+-    mut entry: *const libc::c_void,
+-    mut tabsize: size_t,
++    entry: *const libc::c_void,
++    tabsize: size_t,
+ ) -> size_t {
+-    let mut spec: *const File_spec = entry as *const File_spec;
+-    return ((*spec).wd as libc::c_ulong).wrapping_rem(tabsize);
++    let spec: *const File_spec = entry as *const File_spec;
++    ((*spec).wd as libc::c_ulong).wrapping_rem(tabsize)
+ }
+ unsafe extern "C" fn wd_comparator(
+     mut e1: *const libc::c_void,

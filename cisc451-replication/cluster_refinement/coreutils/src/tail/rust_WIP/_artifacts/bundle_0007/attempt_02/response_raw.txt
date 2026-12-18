@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn xcalloc(n: usize, s: usize) -> *mut libc::c_void {
+    check_nonnull(unsafe { calloc(n.try_into().unwrap(), s.try_into().unwrap()) })
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xzalloc(s: usize) -> *mut libc::c_void {
+    xcalloc(s, 1)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xizalloc(s: idx_t) -> *mut libc::c_void {
+    xicalloc(s, 1 as idx_t)
+}
+</FUNC 3>

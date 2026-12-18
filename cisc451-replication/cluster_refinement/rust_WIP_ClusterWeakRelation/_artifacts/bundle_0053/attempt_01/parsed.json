@@ -1,0 +1,19 @@
+{
+  "bundle": 53,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:17:14.798060",
+  "imports_block": "",
+  "spans": [
+    "src/open_safer.rs:20:1: 32:2 (#0)",
+    "src/c_ctype.rs:75:1: 83:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn open_safer(\n    file: *const libc::c_char,\n    flags: libc::c_int,\n    mut args: ...\n) -> libc::c_int {\n    let mut mode: mode_t = 0;\n    if flags & 0o100 != 0 {\n        let ap: ::core::ffi::VaListImpl = args.clone();\n        mode = ap.arg::<mode_t>();\n    }\n    fd_safer(open(file, flags, mode))\n}",
+    "pub unsafe extern \"C\" fn c_islower(c: libc::c_int) -> bool {\n    match c {\n        97..=122 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

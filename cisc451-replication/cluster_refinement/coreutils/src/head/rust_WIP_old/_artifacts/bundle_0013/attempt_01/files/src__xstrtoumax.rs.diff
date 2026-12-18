@@ -1,0 +1,71 @@
+--- src/xstrtoumax.rs.old
++++ src/xstrtoumax.rs
+@@ -464,7 +464,7 @@
+     let mut p: *mut *mut libc::c_char = 0 as *mut *mut libc::c_char;
+     let mut tmp: uintmax_t = 0;
+     let mut err: strtol_error = LONGINT_OK;
+-    if 0 as libc::c_int <= strtol_base && strtol_base <= 36 as libc::c_int {} else {
++    if 0 <= strtol_base && strtol_base <= 36 {} else {
+         __assert_fail(
+             b"0 <= strtol_base && strtol_base <= 36\0" as *const u8
+                 as *const libc::c_char,
+@@ -479,8 +479,8 @@
+                 .as_ptr(),
+         );
+     }
+-    'c_2256: {
+-        if 0 as libc::c_int <= strtol_base && strtol_base <= 36 as libc::c_int {} else {
++    {
++        if 0 <= strtol_base && strtol_base <= 36 {} else {
+             __assert_fail(
+                 b"0 <= strtol_base && strtol_base <= 36\0" as *const u8
+                     as *const libc::c_char,
+@@ -498,7 +498,7 @@
+     };
+     p = if !ptr.is_null() { ptr } else { &mut t_ptr };
+     *__errno_location() = 0 as libc::c_int;
+-    if (0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t {
++    if (0 as libc::c_int as uintmax_t) < (-(1 as libc::c_int) as uintmax_t) {
+         let mut q: *const libc::c_char = s;
+         let mut ch: libc::c_uchar = *q as libc::c_uchar;
+         while *(*__ctype_b_loc()).offset(ch as libc::c_int as isize) as libc::c_int
+@@ -557,7 +557,6 @@
+                         66 | 68 => {
+                             base = 1000 as libc::c_int;
+                             suffixes += 1;
+-                            suffixes;
+                         }
+                         _ => {}
+                     }
+@@ -610,24 +609,17 @@
+             }
+             _ => {
+                 *val = tmp;
+-                return (err as libc::c_uint
+-                    | LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint)
+-                    as strtol_error;
+-            }
+-        }
+-        err = ::core::mem::transmute::<
+-            libc::c_uint,
+-            strtol_error,
+-        >(err as libc::c_uint | overflow as libc::c_uint);
++                return strtol_error::try_from(err as libc::c_uint
++                    | LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint).unwrap();
++            }
++        }
++        err = strtol_error::try_from(err as libc::c_uint | overflow as libc::c_uint).unwrap();
+         *p = (*p).offset(suffixes as isize);
+         if **p != 0 {
+-            err = ::core::mem::transmute::<
+-                libc::c_uint,
+-                strtol_error,
+-            >(
++            err = strtol_error::try_from(
+                 err as libc::c_uint
+                     | LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint,
+-            );
++            ).unwrap();
+         }
+     }
+     *val = tmp;

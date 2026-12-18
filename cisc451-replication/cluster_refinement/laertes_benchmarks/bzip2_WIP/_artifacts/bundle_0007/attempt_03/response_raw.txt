@@ -1,0 +1,35 @@
+<FUNC 1>
+fn hasSuffix(s: &mut String, suffix: &str) -> bool {
+    let ns = s.len();
+    let nx = suffix.len();
+    if ns < nx {
+        return false;
+    }
+    if s.ends_with(suffix) {
+        return true;
+    }
+    false
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mapSuffix(name: &mut String, old_suffix: &str, new_suffix: &str) -> bool {
+    if !hasSuffix(name, old_suffix) {
+        return false;
+    }
+    let len_name = name.len();
+    let len_old_suffix = old_suffix.len();
+    name.truncate(len_name - len_old_suffix);
+    name.push_str(new_suffix);
+    true
+}
+</FUNC 2>
+
+<FUNC 3>
+fn containsDubiousChars(name: &str) -> bool {
+    /* On unix, files can contain any characters and the file expansion
+    * is performed by the shell.
+    */
+    false
+}
+</FUNC 3>

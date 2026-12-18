@@ -1,0 +1,21 @@
+{
+  "bundle": 10,
+  "attempt": 2,
+  "timestamp": "2026-02-13T04:42:04.913314",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:19:1: 39:2 (#0)",
+    "src/localcharset.rs:391:1: 401:2 (#0)",
+    "src/ialloc.rs:43:1: 57:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if n <= i64::MAX as idx_t && s <= i64::MAX as idx_t {\n        let mut nx = n as usize;\n        let mut sx = s as usize;\n        if n == 0 || s == 0 {\n            sx = 1;\n            nx = sx;\n        }\n        let p = unsafe { reallocarray(p, nx as u64, sx as u64) };\n        return p;\n    } else {\n        unsafe { _gl_alloc_nomem() }\n    }\n}",
+    "pub fn locale_charset() -> *const libc::c_char {\n    let mut codeset: *const libc::c_char = std::ptr::null();\n    unsafe {\n        codeset = nl_langinfo(CODESET as i32);\n    }\n    if codeset.is_null() {\n        codeset = b\"\\0\" as *const u8 as *const libc::c_char;\n    }\n    unsafe {\n        if *codeset.offset(0) as i32 == '\\0' as i32 {\n            codeset = b\"ASCII\\0\" as *const u8 as *const libc::c_char;\n        }\n    }\n    return codeset;\n}",
+    "pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if n > i64::MAX as idx_t {\n        if s != 0 {\n            return unsafe { _gl_alloc_nomem() };\n        }\n        let n = 0;\n    }\n    if s > i64::MAX as idx_t {\n        if n != 0 {\n            return unsafe { _gl_alloc_nomem() };\n        }\n        let s = 0;\n    }\n    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

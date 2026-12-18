@@ -1,0 +1,91 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0308]: mismatched types
+     --> fuzzer.rs:380:47
+      |
+380   |         let info = unsafe { ti_find_indicator(indicator_name) };
+      |                             ----------------- ^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+      |                             |
+      |                             arguments to this function are incorrect
+      |
+      = note: expected reference `&str`
+               found raw pointer `*mut i8`
+note: function defined here
+     --> indicators_index.rs:11047:8
+      |
+11047 | pub fn ti_find_indicator(name: &str) -> Option<&'static ti_indicator_info> {
+      |        ^^^^^^^^^^^^^^^^^ ----------
+
+error[E0308]: mismatched types
+     --> sample.rs:185:30
+      |
+185   |     info = ti_find_indicator(*argv.offset(1 as std::os::raw::c_int as isize));
+      |            ----------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found *-ptr
+      |            |
+      |            arguments to this function are incorrect
+      |
+      = note: expected reference `&str`
+               found raw pointer `*mut i8`
+note: function defined here
+     --> indicators_index.rs:11047:8
+      |
+11047 | pub fn ti_find_indicator(name: &str) -> Option<&'static ti_indicator_info> {
+      |        ^^^^^^^^^^^^^^^^^ ----------
+
+error[E0308]: mismatched types
+   --> sample.rs:185:12
+    |
+105 |     let mut info: *const ti_indicator_info = ti_indicators.as_mut_ptr();
+    |                   ------------------------ expected due to this type
+...
+185 |     info = ti_find_indicator(*argv.offset(1 as std::os::raw::c_int as isize));
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found enum `Option`
+    |
+    = note: expected raw pointer `*const example2::ti_indicator_info`
+                      found enum `Option<&'static example2::ti_indicator_info>`
+
+error[E0308]: mismatched types
+     --> smoke.rs:218:64
+      |
+218   |     let mut info: *const ti_indicator_info = ti_find_indicator(name);
+      |                                              ----------------- ^^^^ expected `&str`, found *-ptr
+      |                                              |
+      |                                              arguments to this function are incorrect
+      |
+      = note: expected reference `&str`
+               found raw pointer `*const i8`
+note: function defined here
+     --> indicators_index.rs:11047:8
+      |
+11047 | pub fn ti_find_indicator(name: &str) -> Option<&'static ti_indicator_info> {
+      |        ^^^^^^^^^^^^^^^^^ ----------
+
+error[E0308]: mismatched types
+   --> smoke.rs:218:46
+    |
+218 |     let mut info: *const ti_indicator_info = ti_find_indicator(name);
+    |                   ------------------------   ^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found enum `Option`
+    |                   |
+    |                   expected due to this
+    |
+    = note: expected raw pointer `*const example2::ti_indicator_info`
+                      found enum `Option<&'static example2::ti_indicator_info>`
+
+error[E0308]: mismatched types
+   --> smoke.rs:405:17
+    |
+404 |     if !(strcmp(b"0.8.4\x00" as *const u8 as *const std::os::raw::c_char,
+    |          ------ arguments to this function are incorrect
+405 |                 ti_version()) == 0 as std::os::raw::c_int) {
+    |                 ^^^^^^^^^^^^ expected `i8`, found `str`
+    |
+    = note: expected raw pointer `*const i8`
+                 found reference `&'static str`
+note: function defined here
+   --> smoke.rs:18:8
+    |
+18  |     fn strcmp(_: *const std::os::raw::c_char, _: *const std::os::raw::c_char) -> std::os::raw::c_int;
+    |        ^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

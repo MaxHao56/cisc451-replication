@@ -1,0 +1,17 @@
+{
+  "bundle": 70,
+  "attempt": 1,
+  "timestamp": "2026-01-28T05:07:14.008055",
+  "imports_block": "",
+  "spans": [
+    "src/fpurge.rs:47:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn fpurge(fp: *mut FILE) -> libc::c_int {\n    unsafe { __fpurge(fp) };\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,104 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+  --> src/xalloc_die.rs:20:21
+   |
+20 |             gettext("memory exhausted\0"),
+   |             ------- ^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `str`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i8`
+                found reference `&'static str`
+note: function defined here
+  --> src/xalloc_die.rs:11:8
+   |
+11 |     fn gettext(__msgid: *const libc::c_char) -> *mut libc::c_char;
+   |        ^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/xalloc_die.rs:19:13
+   |
+16 |         error(
+   |         ----- arguments to this function are incorrect
+...
+19 |             "%s\0",
+   |             ^^^^^^ expected `i8`, found `str`
+   |
+   = note: expected raw pointer `*const i8`
+                found reference `&'static str`
+note: function defined here
+  --> src/xalloc_die.rs:4:8
+   |
+4  |     fn error(
+   |        ^^^^^
+
+error[E0308]: mismatched types
+  --> src/xalloc_die.rs:31:21
+   |
+31 |             gettext("memory exhausted\0"),
+   |             ------- ^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `str`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i8`
+                found reference `&'static str`
+note: function defined here
+  --> src/xalloc_die.rs:11:8
+   |
+11 |     fn gettext(__msgid: *const libc::c_char) -> *mut libc::c_char;
+   |        ^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/xalloc_die.rs:30:13
+   |
+27 |         error(
+   |         ----- arguments to this function are incorrect
+...
+30 |             "%s\0",
+   |             ^^^^^^ expected `i8`, found `str`
+   |
+   = note: expected raw pointer `*const i8`
+                found reference `&'static str`
+note: function defined here
+  --> src/xalloc_die.rs:4:8
+   |
+4  |     fn error(
+   |        ^^^^^
+
+error[E0308]: mismatched types
+  --> src/xalloc_die.rs:42:21
+   |
+42 |             gettext("memory exhausted\0"),
+   |             ------- ^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `str`
+   |             |
+   |             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i8`
+                found reference `&'static str`
+note: function defined here
+  --> src/xalloc_die.rs:11:8
+   |
+11 |     fn gettext(__msgid: *const libc::c_char) -> *mut libc::c_char;
+   |        ^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/xalloc_die.rs:41:13
+   |
+38 |         error(
+   |         ----- arguments to this function are incorrect
+...
+41 |             "%s\0",
+   |             ^^^^^^ expected `i8`, found `str`
+   |
+   = note: expected raw pointer `*const i8`
+                found reference `&'static str`
+note: function defined here
+  --> src/xalloc_die.rs:4:8
+   |
+4  |     fn error(
+   |        ^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

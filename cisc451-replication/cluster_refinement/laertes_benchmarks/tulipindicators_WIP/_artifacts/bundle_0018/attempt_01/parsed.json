@@ -1,0 +1,19 @@
+{
+  "bundle": 18,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:22:10.889454",
+  "imports_block": "",
+  "spans": [
+    "indicators/decay.rs:25:1: 28:2 (#0)",
+    "indicators/marketfi.rs:34:1: 71:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_decay_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub fn ti_marketfi(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    unsafe {\n        let high: *const f64 = *inputs.offset(0);\n        let low: *const f64 = *inputs.offset(1);\n        let volume: *const f64 = *inputs.offset(2);\n        let mut output: *mut f64 = *outputs.offset(0);\n\n        if size <= ti_marketfi_start(options) {\n            return 0;\n        }\n\n        for i in 0..size {\n            *output = (*high.offset(i as isize) - *low.offset(i as isize)) / *volume.offset(i as isize);\n            output = output.offset(1);\n        }\n\n        assert!(output.offset_from(*outputs.offset(0)) as i64 == (size - ti_marketfi_start(options)) as i64, \"output - outputs[0] == size - ti_marketfi_start(options)\");\n\n        0\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

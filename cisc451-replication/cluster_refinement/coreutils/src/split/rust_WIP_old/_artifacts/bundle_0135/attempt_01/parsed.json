@@ -1,0 +1,17 @@
+{
+  "bundle": 135,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:36:36.283635",
+  "imports_block": "",
+  "spans": [
+    "src/temp_stream.rs:84:1: 89:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn record_or_unlink_tempfile(\n    fn_0: *const libc::c_char,\n    _fp: *mut FILE,\n) {\n    unlink(fn_0);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

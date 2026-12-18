@@ -1,0 +1,29 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn proper_name_lite(
+    mut name_ascii: *const libc::c_char,
+    mut name_utf8: *const libc::c_char,
+) -> *const libc::c_char {
+    let mut translation: *const libc::c_char = gettext(name_ascii);
+    return if translation != name_ascii {
+        translation
+    } else if c_strcasecmp(
+        locale_charset(),
+        b"UTF-8\0" as *const u8 as *const libc::c_char,
+    ) == 0 as libc::c_int
+    {
+        name_utf8
+    } else {
+        name_ascii
+    };
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Avoid unsafe in external function calls and avoid having Foreign Function Interface
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

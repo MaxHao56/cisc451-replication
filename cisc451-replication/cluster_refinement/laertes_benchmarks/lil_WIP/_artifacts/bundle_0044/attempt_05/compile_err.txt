@@ -1,0 +1,28 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> lil.rs:1255:17
+     |
+1255 |     let words = lil_subst_to_list(lil, code);
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> lil.rs:1256:15
+     |
+1256 |     let val = lil_list_to_value(words, 0);
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> lil.rs:1257:5
+     |
+1257 |     lil_free_list(words);
+     |     ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

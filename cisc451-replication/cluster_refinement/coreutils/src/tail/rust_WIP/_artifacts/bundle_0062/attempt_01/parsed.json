@@ -1,0 +1,21 @@
+{
+  "bundle": 62,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:04:41.459469",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:19:1: 39:2 (#0)",
+    "src/offtostr.rs:5:1: 50:2 (#0)",
+    "src/ialloc.rs:43:1: 57:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ireallocarray(mut p: *mut libc::c_void, mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {\n    if n <= u64::MAX as idx_t && s <= u64::MAX as idx_t {\n        let mut nx = n as size_t;\n        let mut sx = s as size_t;\n        if n == 0 || s == 0 {\n            sx = 1;\n            nx = sx;\n        }\n        unsafe {\n            p = reallocarray(p, nx, sx);\n        }\n        return p;\n    } else {\n        unsafe {\n            return _gl_alloc_nomem();\n        }\n    }\n}",
+    "pub fn offtostr(mut i: off_t, mut buf: *mut libc::c_char) -> *mut libc::c_char {\n    let mut p: *mut libc::c_char = unsafe {\n        buf.offset(\n            (::core::mem::size_of::<off_t>() as u64)\n                .wrapping_mul(8)\n                .wrapping_sub(\n                    (!(0 as off_t) < -(1 as i32) as off_t) as i32 as u64,\n                )\n                .wrapping_mul(146)\n                .wrapping_add(484)\n                .wrapping_div(485)\n                .wrapping_add(\n                    (!(0 as off_t) < -(1 as i32) as off_t) as i32 as u64,\n                ) as isize,\n        )\n    };\n    unsafe {\n        *p = 0;\n    }\n    if i < 0 {\n        loop {\n            unsafe {\n                p = p.offset(-1);\n                *p = ('0' as i32 as i64 - i % 10) as libc::c_char;\n                i /= 10;\n                if !(i != 0) {\n                    break;\n                }\n            }\n        }\n        unsafe {\n            p = p.offset(-1);\n            *p = '-' as i32 as libc::c_char;\n        }\n    } else {\n        loop {\n            unsafe {\n                p = p.offset(-1);\n                *p = ('0' as i32 as i64 + i % 10) as libc::c_char;\n                i /= 10;\n                if !(i != 0) {\n                    break;\n                }\n            }\n        }\n    }\n    return p;\n}",
+    "pub fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {\n    if u64::MAX < n as u64 {\n        if s != 0 {\n            unsafe {\n                return _gl_alloc_nomem();\n            }\n        }\n        n = 0;\n    }\n    if u64::MAX < s as u64 {\n        if n != 0 {\n            unsafe {\n                return _gl_alloc_nomem();\n            }\n        }\n        s = 0;\n    }\n    unsafe {\n        return calloc(n as libc::c_ulong, s as libc::c_ulong);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

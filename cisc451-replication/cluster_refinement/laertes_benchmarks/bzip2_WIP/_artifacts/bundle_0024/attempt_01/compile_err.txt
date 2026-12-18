@@ -1,0 +1,22 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzip2.rs:2029:21
+     |
+1808 |     let mut magicNumberOK: Bool = 0;
+     |                            ---- expected due to this type
+...
+2029 |     magicNumberOK = uncompressStream(inStr, outStr);
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `bool`
+
+error[E0308]: mismatched types
+    --> bzip2.rs:2179:13
+     |
+2071 |     let mut allOK: Bool = 0;
+     |                    ---- expected due to this type
+...
+2179 |     allOK = testStream(inStr);
+     |             ^^^^^^^^^^^^^^^^^ expected `u8`, found `bool`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

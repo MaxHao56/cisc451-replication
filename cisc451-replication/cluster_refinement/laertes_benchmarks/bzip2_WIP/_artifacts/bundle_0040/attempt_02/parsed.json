@@ -1,0 +1,19 @@
+{
+  "bundle": 40,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:48:49.989276",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:1665:1: 1670:2 (#0)",
+    "bzlib.rs:241:2: 255:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn myfeof(mut f: *mut FILE) -> bool {\n    let c = fgetc(f);\n    if c == -1 { return true; }\n    ungetc(c, f);\n    false\n}",
+    "fn bz_config_ok() -> i32 {\n    if std::mem::size_of::<i32>() as u64 != 4 {\n        return 0;\n    }\n    if std::mem::size_of::<i16>() as u64 != 2 {\n        return 0;\n    }\n    if std::mem::size_of::<i8>() as u64 != 1 {\n        return 0;\n    }\n    1\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

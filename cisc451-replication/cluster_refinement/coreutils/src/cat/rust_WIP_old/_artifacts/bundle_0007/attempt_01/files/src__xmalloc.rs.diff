@@ -1,0 +1,22 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -103,14 +103,12 @@
+     return check_nonnull(imalloc(s));
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xcharalloc(mut n: size_t) -> *mut libc::c_char {
+-    return (if ::core::mem::size_of::<libc::c_char>() as libc::c_ulong
+-        == 1 as libc::c_int as libc::c_ulong
+-    {
+-        xmalloc(n)
++pub fn xcharalloc(n: usize) -> *mut libc::c_char {
++    if std::mem::size_of::<libc::c_char>() == 1 {
++        xmalloc(n) as *mut libc::c_char
+     } else {
+-        xnmalloc(n, ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)
+-    }) as *mut libc::c_char;
++        xnmalloc(n, std::mem::size_of::<libc::c_char>()) as *mut libc::c_char
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xrealloc(

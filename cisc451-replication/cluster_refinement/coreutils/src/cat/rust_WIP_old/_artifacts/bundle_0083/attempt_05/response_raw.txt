@@ -1,0 +1,7 @@
+<FUNC 1>
+pub fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let alignment = alignment.min(usize::MAX as idx_t);
+    let size = size.min(usize::MAX as idx_t);
+    unsafe { aligned_alloc(alignment as usize, size as usize) }
+}
+</FUNC 1>

@@ -1,0 +1,81 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0412]: cannot find type `LilValue` in this scope
+   --> lil.rs:565:29
+    |
+565 | fn lil_free_value(val: *mut LilValue) {
+    |                             ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilState` in this scope
+    --> lil.rs:2739:28
+     |
+2739 | fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {
+     |                            ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:2739:49
+     |
+2739 | fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {
+     |                                                 ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:2739:67
+     |
+2739 | fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {
+     |                                                                   ^^^^^^^^ not found in this scope
+
+error[E0422]: cannot find struct, variant or union type `Expreval` in this scope
+    --> lil.rs:2740:18
+     |
+2740 |     let mut ee = Expreval {
+     |                  ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilState` in this scope
+    --> lil.rs:3971:23
+     |
+3971 | fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {
+     |                       ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:3971:62
+     |
+3971 | fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {
+     |                                                              ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:3971:80
+     |
+3971 | fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {
+     |                                                                                ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:3978:25
+     |
+3978 |         let mut r: *mut LilValue = std::ptr::null_mut();
+     |                         ^^^^^^^^ not found in this scope
+
+error[E0603]: function `lil_free_value` is private
+   --> main.rs:79:21
+    |
+79  | pub use crate::lil::lil_free_value;
+    |                     ^^^^^^^^^^^^^^ private function
+    |
+note: the function `lil_free_value` is defined here
+   --> lil.rs:565:1
+    |
+565 | fn lil_free_value(val: *mut LilValue) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0605]: non-primitive cast: `fn(*mut [type error], usize, *mut *mut [type error]) -> *mut [type error] {fnc_expr}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4820:23
+     |
+4820 |                    Some(fnc_expr as
+     |  _______________________^
+4821 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4822 | |                                                _: *mut lil_value_t)
+4823 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0412, E0422, E0603, E0605.
+For more information about an error, try `rustc --explain E0412`.
+error: could not compile `c2rust_out` due to 11 previous errors
+

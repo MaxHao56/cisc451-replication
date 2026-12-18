@@ -1,0 +1,25 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+    --> src/quotearg.rs:1458:5
+     |
+1458 |     set_char_quoting(&mut options, ch, 1 as libc::c_int);
+     |     ^^^^^^^^^^^^^^^^ ------------  -- expected `char`, found `i8`
+     |                      |
+     |                      expected enum `Option`, found `&mut quoting_options`
+     |
+     = note:           expected enum `Option<&mut quoting_options>`
+             found mutable reference `&mut quoting_options`
+note: function defined here
+    --> src/quotearg.rs:184:8
+     |
+184  | pub fn set_char_quoting(mut o: Option<&mut quoting_options>, c: char, i: i32) -> i32 {
+     |        ^^^^^^^^^^^^^^^^ -----------------------------------  -------  ------
+help: try wrapping the expression in `Some`
+     |
+1458 |     set_char_quoting(Some(&mut options), ch, 1 as libc::c_int);
+     |                      +++++            +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

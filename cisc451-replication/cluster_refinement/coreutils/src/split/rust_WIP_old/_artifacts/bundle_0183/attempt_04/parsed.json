@@ -1,0 +1,17 @@
+{
+  "bundle": 183,
+  "attempt": 4,
+  "timestamp": "2026-01-15T05:54:38.886586",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:574:1: 641:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn io_blksize(mut st: *const stat) -> idx_t {\n    let mut blocksize: idx_t = {\n        let blksize = if (*st).st_blksize > 0\n            && (*st).st_blksize as libc::c_ulong\n                <= (usize::MAX / 8) as libc::c_ulong + 1\n        {\n            (*st).st_blksize\n        } else {\n            512\n        };\n        if blksize <= 0 {\n            IO_BUFSIZE as libc::c_int\n        } else if (*st).st_blksize > 0\n            && (*st).st_blksize as libc::c_ulong\n                <= (usize::MAX / 8) as libc::c_ulong + 1\n        {\n            (*st).st_blksize\n        } else {\n            512\n        }\n    } as idx_t;\n\n    blocksize += (IO_BUFSIZE as libc::c_int - 1) as libc::c_long\n        - (IO_BUFSIZE as libc::c_int - 1) as libc::c_long % blocksize;\n\n    if (*st).st_mode & 0o170000 as libc::c_uint == 0o100000 as libc::c_uint\n        && blocksize & (blocksize - 1) != 0\n    {\n        let mut leading_zeros: libc::c_int =\n            stdc_leading_zeros_ull(blocksize as libc::c_ulonglong) as libc::c_int;\n        if (i64::MAX as libc::c_ulonglong)\n            < (i64::MAX as libc::c_longlong as libc::c_ulonglong).wrapping_mul(2).wrapping_add(1)\n            || leading_zeros != 0\n        {\n            let mut power: libc::c_ulonglong =\n                (1 as libc::c_ulonglong) << 64 as libc::c_int - leading_zeros;\n            if power <= i64::MAX as libc::c_ulonglong {\n                blocksize = power as idx_t;\n            }\n        }\n    }\n\n    let max_idx_t = (usize::MAX / 2) as idx_t;\n    return (if max_idx_t < blocksize && max_idx_t != idx_t::MAX {\n        max_idx_t.wrapping_add(1)\n    } else {\n        blocksize\n    }) as idx_t;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

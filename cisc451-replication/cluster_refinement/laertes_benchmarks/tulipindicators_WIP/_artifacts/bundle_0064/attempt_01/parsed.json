@@ -1,0 +1,21 @@
+{
+  "bundle": 64,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:43:50.981744",
+  "imports_block": "",
+  "spans": [
+    "indicators/linregintercept.rs:30:1: 35:2 (#0)",
+    "indicators/ultosc.rs:39:1: 42:2 (#0)",
+    "indicators/ultosc.rs:44:1: 171:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_linregintercept_start(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}",
+    "pub fn ti_ultosc_start(options: &[f64]) -> i32 {\n    options[2] as i32\n}",
+    "pub fn ti_ultosc(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut f64],\n) -> i32 {\n    let high = inputs[0];\n    let low = inputs[1];\n    let close = inputs[2];\n    let short_period = options[0] as i32;\n    let medium_period = options[1] as i32;\n    let long_period = options[2] as i32;\n    let output = &mut outputs[0];\n\n    if short_period < 1 {\n        return 1;\n    }\n    if medium_period < short_period {\n        return 1;\n    }\n    if long_period < medium_period {\n        return 1;\n    }\n    if size <= ti_ultosc_start(options) {\n        return 0;\n    }\n\n    let mut bp_buf = ti_buffer_new(long_period);\n    let mut r_buf = ti_buffer_new(long_period);\n    let mut bp_short_sum = 0.0;\n    let mut bp_medium_sum = 0.0;\n    let mut r_short_sum = 0.0;\n    let mut r_medium_sum = 0.0;\n\n    for i in 1..size {\n        let true_low = if low[i as usize] < close[(i - 1) as usize] {\n            low[i as usize]\n        } else {\n            close[(i - 1) as usize]\n        };\n        let true_high = if high[i as usize] > close[(i - 1) as usize] {\n            high[i as usize]\n        } else {\n            close[(i - 1) as usize]\n        };\n\n        let bp = close[i as usize] - true_low;\n        let r = true_high - true_low;\n\n        bp_short_sum += bp;\n        bp_medium_sum += bp;\n        r_short_sum += r;\n        r_medium_sum += r;\n\n        if bp_buf.pushes >= bp_buf.size {\n            bp_buf.sum -= bp_buf.vals[bp_buf.index as usize];\n        }\n        bp_buf.sum += bp;\n        bp_buf.vals[bp_buf.index as usize] = bp;\n        bp_buf.pushes += 1;\n        bp_buf.index = bp_buf.index + 1;\n        if bp_buf.index >= bp_buf.size {\n            bp_buf.index = 0;\n        }\n\n        if r_buf.pushes >= r_buf.size {\n            r_buf.sum -= r_buf.vals[r_buf.index as usize];\n        }\n        r_buf.sum += r;\n        r_buf.vals[r_buf.index as usize] = r;\n        r_buf.pushes += 1;\n        r_buf.index = r_buf.index + 1;\n        if r_buf.index >= r_buf.size {\n            r_buf.index = 0;\n        }\n\n        /* The long sum takes care of itself, but we're piggy-backing\n         * the medium and short sums off the same buffers. */\n        if i > short_period {\n            let mut short_index = bp_buf.index - short_period - 1;\n            if short_index < 0 {\n                short_index += long_period;\n            }\n            bp_short_sum -= bp_buf.vals[short_index as usize];\n            r_short_sum -= r_buf.vals[short_index as usize];\n\n            if i > medium_period {\n                let mut medium_index = bp_buf.index - medium_period - 1;\n                if medium_index < 0 {\n                    medium_index += long_period;\n                }\n                bp_medium_sum -= bp_buf.vals[medium_index as usize];\n                r_medium_sum -= r_buf.vals[medium_index as usize];\n            }\n        }\n\n        if i >= long_period {\n            let first = 4.0 * bp_short_sum / r_short_sum;\n            let second = 2.0 * bp_medium_sum / r_medium_sum;\n            let third = 1.0 * bp_buf.sum / r_buf.sum;\n            let ult = (first + second + third) * 100.0 / 7.0;\n            output[(i - ti_ultosc_start(options)) as usize] = ult;\n        }\n    }\n\n    ti_buffer_free(bp_buf);\n    ti_buffer_free(r_buf);\n\n    assert_eq!(\n        output.len() as i32,\n        (size - ti_ultosc_start(options)) as i32,\n        \"output - outputs[0] == size - ti_ultosc_start(options)\"\n    );\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,186 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0425]: cannot find function `null_mut` in this scope
+   --> src/hash.rs:461:38
+    |
+461 |     let mut table: *mut Hash_table = null_mut();
+    |                                      ^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::null_mut;
+    |
+1   | use std::ptr::null_mut;
+    |
+
+error[E0425]: cannot find function `null_mut` in this scope
+   --> src/hash.rs:468:16
+    |
+468 |         return null_mut();
+    |                ^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::null_mut;
+    |
+1   | use std::ptr::null_mut;
+    |
+
+error[E0425]: cannot find function `null_mut` in this scope
+   --> src/hash.rs:491:48
+    |
+491 |                     (*table).free_entry_list = null_mut();
+    |                                                ^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::null_mut;
+    |
+1   | use std::ptr::null_mut;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> src/hash.rs:496:28
+    |
+496 |         free(table as *mut c_void);
+    |                            ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::c_void;
+    |
+1   | use crate::src::hash::libc::c_void;
+    |
+1   | use libc::c_void;
+    |
+1   | use std::ffi::c_void;
+    |
+      and 1 other candidate
+
+error[E0425]: cannot find function `null_mut` in this scope
+   --> src/hash.rs:498:5
+    |
+498 |     null_mut()
+    |     ^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ptr::null_mut;
+    |
+1   | use std::ptr::null_mut;
+    |
+
+error[E0308]: mismatched types
+   --> src/hash.rs:393:48
+    |
+393 |     while usize::MAX != candidate && !is_prime(candidate) {
+    |                                       -------- ^^^^^^^^^ expected `u64`, found `usize`
+    |                                       |
+    |                                       arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:370:22
+    |
+370 | unsafe extern "C" fn is_prime(mut candidate: size_t) -> bool {
+    |                      ^^^^^^^^ ---------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+393 |     while usize::MAX != candidate && !is_prime(candidate.try_into().unwrap()) {
+    |                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:463:35
+    |
+463 |     let hasher = hasher.unwrap_or(raw_hasher);
+    |                         --------- ^^^^^^^^^^ expected enum `Option`, found fn item
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+    = note: expected enum `Option<unsafe extern "C" fn(*const c_void, u64) -> u64>`
+            found fn item `unsafe extern "C" fn(*const c_void, u64) -> u64 {raw_hasher}`
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:796:18
+    |
+796 |     pub const fn unwrap_or(self, default: T) -> T
+    |                  ^^^^^^^^^
+help: try wrapping the expression in `Some`
+    |
+463 |     let hasher = hasher.unwrap_or(Some(raw_hasher));
+    |                                   +++++          +
+
+error[E0308]: mismatched types
+   --> src/hash.rs:464:43
+    |
+464 |     let comparator = comparator.unwrap_or(raw_comparator);
+    |                                 --------- ^^^^^^^^^^^^^^ expected enum `Option`, found fn item
+    |                                 |
+    |                                 arguments to this function are incorrect
+    |
+    = note: expected enum `Option<unsafe extern "C" fn(*const c_void, *const c_void) -> bool>`
+            found fn item `unsafe extern "C" fn(*const c_void, *const c_void) -> bool {raw_comparator}`
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:796:18
+    |
+796 |     pub const fn unwrap_or(self, default: T) -> T
+    |                  ^^^^^^^^^
+help: try wrapping the expression in `Some`
+    |
+464 |     let comparator = comparator.unwrap_or(Some(raw_comparator));
+    |                                           +++++              +
+
+error[E0308]: mismatched types
+   --> src/hash.rs:478:34
+    |
+478 |             (*table).n_buckets = compute_bucket_size(candidate, tuning);
+    |             ------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |             |
+    |             expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> src/hash.rs:490:43
+    |
+490 |                     (*table).data_freer = data_freer;
+    |                     -------------------   ^^^^^^^^^^ expected fn pointer, found enum `Option`
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note: expected enum `Option<unsafe extern "C" fn(*mut c_void)>`
+               found enum `Option<Option<unsafe extern "C" fn(*mut c_void)>>`
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hash.rs:713:32
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate, (*table).tuning);
+    |                                ^^^^^^^^^^^^^^^^^^^ ---------  --------------- expected `&hash_tuning`, found *-ptr
+    |                                                    |
+    |                                                    expected `usize`, found `u64`
+    |
+    = note: expected reference `&hash_tuning`
+             found raw pointer `*const hash_tuning`
+note: function defined here
+   --> src/hash.rs:432:4
+    |
+432 | fn compute_bucket_size(mut candidate: usize, tuning: &Hash_tuning) -> usize {
+    |    ^^^^^^^^^^^^^^^^^^^ --------------------  --------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate.try_into().unwrap(), (*table).tuning);
+    |                                                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:713:32
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate, (*table).tuning);
+    |                       ------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |                       |
+    |                       expected due to this
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+713 |     let mut new_size: size_t = compute_bucket_size(candidate, (*table).tuning).try_into().unwrap();
+    |                                                                               ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0412, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 12 previous errors
+

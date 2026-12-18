@@ -1,0 +1,161 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `fn(*const f64) -> i32 {ti_avgprice_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:2081:45
+     |
+2081 |   ...                   Some(ti_avgprice_start as
+     |  ____________________________^
+2082 | | ...                            unsafe extern "C" fn(_:
+2083 | | ...                                                     *const std::os::raw::c_double)
+2084 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_avgprice}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:2086:45
+     |
+2086 |   ...                   Some(ti_avgprice as
+     |  ____________________________^
+2087 | | ...                            unsafe extern "C" fn(_:
+2088 | | ...                                                     std::os::raw::c_int,
+2089 | | ...                                                 _:
+...    |
+2094 | | ...                                                     *const *mut std::os::raw::c_double)
+2095 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_mass}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:5650:45
+     |
+5650 |   ...                   Some(ti_mass as
+     |  ____________________________^
+5651 | | ...                            unsafe extern "C" fn(_:
+5652 | | ...                                                     std::os::raw::c_int,
+5653 | | ...                                                 _:
+...    |
+5658 | | ...                                                     *const *mut std::os::raw::c_double)
+5659 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0609]: no field `pushes` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:88:24
+   |
+88 |                 if sum.pushes >= sum.size {
+   |                    ----^^^^^^
+   |                    |
+   |                    help: `sum` is a raw pointer; try dereferencing it: `(*sum).pushes`
+
+error[E0609]: no field `size` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:88:38
+   |
+88 |                 if sum.pushes >= sum.size {
+   |                                  ----^^^^
+   |                                  |
+   |                                  help: `sum` is a raw pointer; try dereferencing it: `(*sum).size`
+
+error[E0609]: no field `sum` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:89:25
+   |
+89 |                     sum.sum -= unsafe { *sum.vals.as_mut_ptr().offset(sum.index as isize) };
+   |                     ----^^^
+   |                     |
+   |                     help: `sum` is a raw pointer; try dereferencing it: `(*sum).sum`
+
+error[E0609]: no field `vals` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:89:46
+   |
+89 |                     sum.sum -= unsafe { *sum.vals.as_mut_ptr().offset(sum.index as isize) };
+   |                                          ----^^^^
+   |                                          |
+   |                                          help: `sum` is a raw pointer; try dereferencing it: `(*sum).vals`
+
+error[E0609]: no field `index` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:89:75
+   |
+89 |                     sum.sum -= unsafe { *sum.vals.as_mut_ptr().offset(sum.index as isize) };
+   |                                                                       ----^^^^^
+   |                                                                       |
+   |                                                                       help: `sum` is a raw pointer; try dereferencing it: `(*sum).index`
+
+error[E0609]: no field `sum` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:91:21
+   |
+91 |                 sum.sum += ema / ema2;
+   |                 ----^^^
+   |                 |
+   |                 help: `sum` is a raw pointer; try dereferencing it: `(*sum).sum`
+
+error[E0609]: no field `vals` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:92:31
+   |
+92 |                 unsafe { *sum.vals.as_mut_ptr().offset(sum.index as isize) = ema / ema2 };
+   |                           ----^^^^
+   |                           |
+   |                           help: `sum` is a raw pointer; try dereferencing it: `(*sum).vals`
+
+error[E0609]: no field `index` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:92:60
+   |
+92 |                 unsafe { *sum.vals.as_mut_ptr().offset(sum.index as isize) = ema / ema2 };
+   |                                                        ----^^^^^
+   |                                                        |
+   |                                                        help: `sum` is a raw pointer; try dereferencing it: `(*sum).index`
+
+error[E0609]: no field `pushes` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:93:21
+   |
+93 |                 sum.pushes += 1;
+   |                 ----^^^^^^
+   |                 |
+   |                 help: `sum` is a raw pointer; try dereferencing it: `(*sum).pushes`
+
+error[E0609]: no field `index` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:94:21
+   |
+94 |                 sum.index = sum.index + 1;
+   |                 ----^^^^^
+   |                 |
+   |                 help: `sum` is a raw pointer; try dereferencing it: `(*sum).index`
+
+error[E0609]: no field `index` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:94:33
+   |
+94 |                 sum.index = sum.index + 1;
+   |                             ----^^^^^
+   |                             |
+   |                             help: `sum` is a raw pointer; try dereferencing it: `(*sum).index`
+
+error[E0609]: no field `index` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:95:24
+   |
+95 |                 if sum.index >= sum.size {
+   |                    ----^^^^^
+   |                    |
+   |                    help: `sum` is a raw pointer; try dereferencing it: `(*sum).index`
+
+error[E0609]: no field `size` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:95:37
+   |
+95 |                 if sum.index >= sum.size {
+   |                                 ----^^^^
+   |                                 |
+   |                                 help: `sum` is a raw pointer; try dereferencing it: `(*sum).size`
+
+error[E0609]: no field `index` on type `*mut adxr::ti_buffer`
+  --> indicators/mass.rs:96:25
+   |
+96 |                     sum.index = 0;
+   |                     ----^^^^^
+   |                     |
+   |                     help: `sum` is a raw pointer; try dereferencing it: `(*sum).index`
+
+error[E0609]: no field `sum` on type `*mut adxr::ti_buffer`
+   --> indicators/mass.rs:100:39
+    |
+100 |                         *output = sum.sum;
+    |                                   ----^^^
+    |                                   |
+    |                                   help: `sum` is a raw pointer; try dereferencing it: `(*sum).sum`
+
+Some errors have detailed explanations: E0605, E0609.
+For more information about an error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 18 previous errors
+

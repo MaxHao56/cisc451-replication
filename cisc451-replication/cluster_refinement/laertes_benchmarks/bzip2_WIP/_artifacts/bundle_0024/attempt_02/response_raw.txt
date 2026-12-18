@@ -1,0 +1,401 @@
+<FUNC 1>
+fn ioError() -> ! {
+    unsafe {
+        fprintf(
+            __stderrp,
+            b"\n%s: I/O or other error, bailing out.  Possible reason follows.\n\x00"
+                as *const u8 as *const std::os::raw::c_char,
+            progName,
+        );
+        perror(progName);
+        showFileNames();
+        cleanUpAndFail(1);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn testStream(zStream: *mut FILE) -> u8 {
+    let mut bzf: *mut std::os::raw::c_void = std::ptr::null_mut();
+    let mut bzerr: i32 = 0;
+    let mut bzerr_dummy: i32 = 0;
+    let mut ret: i32 = 0;
+    let mut streamNo: i32 = 0;
+    let mut i: i32 = 0;
+    let mut obuf: [u8; 5000] = [0; 5000];
+    let mut unused: [u8; 5000] = [0; 5000];
+    let mut nUnused: i32 = 0;
+    let mut unusedTmpV: *mut std::os::raw::c_void = std::ptr::null_mut();
+    let mut unusedTmp: *mut u8 = std::ptr::null_mut();
+    nUnused = 0;
+    streamNo = 0;
+
+    unsafe {
+        if ferror(zStream) == 0 {
+            loop {
+                if true {
+                    bzf = BZ2_bzReadOpen(
+                        &mut bzerr,
+                        zStream,
+                        verbosity,
+                        smallMode as i32,
+                        unused.as_mut_ptr() as *mut std::os::raw::c_void,
+                        nUnused,
+                    );
+                    if bzf.is_null() || bzerr != 0 {
+                        break;
+                    }
+                    streamNo += 1;
+                    while bzerr == 0 {
+                        BZ2_bzRead(
+                            &mut bzerr,
+                            bzf,
+                            obuf.as_mut_ptr() as *mut std::os::raw::c_void,
+                            5000,
+                        );
+                        if bzerr == -5 {
+                            break;
+                        }
+                    }
+                    if bzerr != 4 {
+                        break;
+                    }
+                    BZ2_bzReadGetUnused(&mut bzerr, bzf, &mut unusedTmpV, &mut nUnused);
+                    if bzerr != 0 {
+                        panic!("test:bzReadGetUnused");
+                    }
+                    unusedTmp = unusedTmpV as *mut u8;
+                    i = 0;
+                    while i < nUnused {
+                        unused[i as usize] = *unusedTmp.offset(i as isize);
+                        i += 1;
+                    }
+                    BZ2_bzReadClose(&mut bzerr, bzf);
+                    if bzerr != 0 {
+                        panic!("test:bzReadGetUnused");
+                    }
+                    if nUnused == 0 && myfeof(zStream) != 0 {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+
+            if ferror(zStream) == 0 {
+                ret = fclose(zStream);
+                if ret != -1 {
+                    if verbosity >= 2 {
+                        fprintf(__stderrp, b"\n    \x00" as *const u8 as *const std::os::raw::c_char);
+                    }
+                    return 1;
+                }
+            } else {
+                BZ2_bzReadClose(&mut bzerr_dummy, bzf);
+                if verbosity == 0 {
+                    fprintf(
+                        __stderrp,
+                        b"%s: %s: \x00" as *const u8 as *const std::os::raw::c_char,
+                        progName,
+                        inName.as_mut_ptr(),
+                    );
+                }
+
+                match bzerr {
+                    -9 => {
+                        configError();
+                    }
+                    -6 => {}
+                    -4 => {
+                        crcError();
+                    }
+                    -3 => {
+                        outOfMemory();
+                    }
+                    -7 => {
+                        compressedStreamEOF();
+                    }
+                    -5 => {
+                        if zStream != __stdinp {
+                            fclose(zStream);
+                        }
+                        if streamNo == 1 {
+                            fprintf(
+                                __stderrp,
+                                b"bad magic number (file not created by bzip2)\n\x00" as *const u8
+                                    as *const std::os::raw::c_char,
+                            );
+                            return 0;
+                        } else {
+                            if noisy != 0 {
+                                fprintf(
+                                    __stderrp,
+                                    b"trailing garbage after EOF ignored\n\x00" as *const u8
+                                        as *const std::os::raw::c_char,
+                                );
+                            }
+                            return 1;
+                        }
+                    }
+                    _ => {
+                        panic!("test:unexpected error");
+                    }
+                }
+            }
+        }
+        ioError()
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn uncompressStream(zStream: *mut FILE, stream: *mut FILE) -> u8 {
+    let mut bzf: *mut std::os::raw::c_void = std::ptr::null_mut();
+    let mut bzerr: i32 = 0;
+    let mut bzerr_dummy: i32 = 0;
+    let mut ret: i32 = 0;
+    let mut nread: i32 = 0;
+    let mut streamNo: i32 = 0;
+    let mut i: i32 = 0;
+    let mut obuf: [u8; 5000] = [0; 5000];
+    let mut unused: [u8; 5000] = [0; 5000];
+    let mut nUnused: i32 = 0;
+    let mut unusedTmpV: *mut std::os::raw::c_void = std::ptr::null_mut();
+    let mut unusedTmp: *mut u8 = std::ptr::null_mut();
+    nUnused = 0;
+    streamNo = 0;
+
+    unsafe {
+        if ferror(stream) == 0 {
+            if ferror(zStream) == 0 {
+                loop {
+                    if true {
+                        bzf = BZ2_bzReadOpen(
+                            &mut bzerr,
+                            zStream,
+                            verbosity,
+                            smallMode as i32,
+                            unused.as_mut_ptr() as *mut std::os::raw::c_void,
+                            nUnused,
+                        );
+                        if bzf.is_null() || bzerr != 0 {
+                            break;
+                        }
+                        streamNo += 1;
+                        while bzerr == 0 {
+                            nread = BZ2_bzRead(
+                                &mut bzerr,
+                                bzf,
+                                obuf.as_mut_ptr() as *mut std::os::raw::c_void,
+                                5000,
+                            );
+                            if bzerr == -5 {
+                                break;
+                            }
+                            if (bzerr == 0 || bzerr == 4) && nread > 0 {
+                                fwrite(
+                                    obuf.as_mut_ptr() as *const std::os::raw::c_void,
+                                    std::mem::size_of::<u8>() as std::os::raw::c_ulong,
+                                    nread as std::os::raw::c_ulong,
+                                    stream,
+                                );
+                            }
+                            if ferror(stream) != 0 {
+                                break;
+                            }
+                        }
+                        if bzerr != 4 {
+                            break;
+                        }
+                        BZ2_bzReadGetUnused(&mut bzerr, bzf, &mut unusedTmpV, &mut nUnused);
+                        if bzerr != 0 {
+                            panic!("decompress:bzReadGetUnused");
+                        }
+                        unusedTmp = unusedTmpV as *mut u8;
+                        i = 0;
+                        while i < nUnused {
+                            unused[i as usize] = *unusedTmp.offset(i as isize);
+                            i += 1;
+                        }
+                        BZ2_bzReadClose(&mut bzerr, bzf);
+                        if bzerr != 0 {
+                            panic!("decompress:bzReadGetUnused");
+                        }
+                        if nUnused == 0 && myfeof(zStream) != 0 {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                }
+
+                if ferror(stream) != 0 {
+                } else {
+                    if bzerr == -5 {
+                        if forceOverwrite != 0 {
+                            rewind(zStream);
+                            loop {
+                                if true {
+                                    if myfeof(zStream) != 0 {
+                                        break;
+                                    }
+                                    nread = fread(
+                                        obuf.as_mut_ptr() as *mut std::os::raw::c_void,
+                                        std::mem::size_of::<u8>() as std::os::raw::c_ulong,
+                                        5000 as std::os::raw::c_int as std::os::raw::c_ulong,
+                                        zStream,
+                                    ) as i32;
+                                    if ferror(zStream) != 0 {
+                                        break;
+                                    }
+                                    if nread > 0 {
+                                        fwrite(
+                                            obuf.as_mut_ptr() as *const std::os::raw::c_void,
+                                            std::mem::size_of::<u8>() as std::os::raw::c_ulong,
+                                            nread as std::os::raw::c_ulong,
+                                            stream,
+                                        );
+                                    }
+                                    if ferror(stream) != 0 {
+                                        break;
+                                    }
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                    } else {
+                        BZ2_bzReadClose(&mut bzerr_dummy, bzf);
+                        match bzerr {
+                            -9 => {
+                                configError();
+                            }
+                            -6 => {}
+                            -4 => {
+                                crcError();
+                            }
+                            -3 => {
+                                outOfMemory();
+                            }
+                            -7 => {
+                                compressedStreamEOF();
+                            }
+                            -5 => {
+                                if zStream != __stdinp {
+                                    fclose(zStream);
+                                }
+                                if stream != __stdoutp {
+                                    fclose(stream);
+                                }
+                                if streamNo == 1 {
+                                    return 0;
+                                } else {
+                                    if noisy != 0 {
+                                        fprintf(
+                                            __stderrp,
+                                            b"\n%s: %s: trailing garbage after EOF ignored\n\x00"
+                                                as *const u8 as *const std::os::raw::c_char,
+                                            progName,
+                                            inName.as_mut_ptr(),
+                                        );
+                                    }
+                                    return 1;
+                                }
+                            }
+                            _ => {
+                                panic!("decompress:unexpected error");
+                            }
+                        }
+                    }
+
+                    if ferror(stream) != 0 {
+                    } else {
+                        if ferror(zStream) == 0 {
+                            let mut fd: i32;
+                            if stream != __stdoutp {
+                                fd = fileno(stream);
+                                if fd < 0 {
+                                } else {
+                                    applySavedFileAttrToOutputFile(fd);
+                                    ret = fclose(zStream);
+                                    if ret != -1 {
+                                        if ferror(stream) == 0 {
+                                            ret = fflush(stream);
+                                            if ret != 0 {
+                                            } else {
+                                                if stream != __stdoutp {
+                                                    ret = fclose(stream);
+                                                    outputHandleJustInCase = std::ptr::null_mut();
+                                                    if ret == -1 {
+                                                    } else {
+                                                        outputHandleJustInCase = std::ptr::null_mut();
+                                                        if verbosity >= 2 {
+                                                            fprintf(
+                                                                __stderrp,
+                                                                b"\n    \x00" as *const u8
+                                                                    as *const std::os::raw::c_char,
+                                                            );
+                                                        }
+                                                        return 1;
+                                                    }
+                                                } else {
+                                                    outputHandleJustInCase = std::ptr::null_mut();
+                                                    if verbosity >= 2 {
+                                                        fprintf(
+                                                            __stderrp,
+                                                            b"\n    \x00" as *const u8
+                                                                as *const std::os::raw::c_char,
+                                                        );
+                                                    }
+                                                    return 1;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                ret = fclose(zStream);
+                                if ret != -1 {
+                                    if ferror(stream) == 0 {
+                                        ret = fflush(stream);
+                                        if ret != 0 {
+                                        } else {
+                                            if stream != __stdoutp {
+                                                ret = fclose(stream);
+                                                outputHandleJustInCase = std::ptr::null_mut();
+                                                if ret == -1 {
+                                                } else {
+                                                    outputHandleJustInCase = std::ptr::null_mut();
+                                                    if verbosity >= 2 {
+                                                        fprintf(
+                                                            __stderrp,
+                                                            b"\n    \x00" as *const u8
+                                                                as *const std::os::raw::c_char,
+                                                        );
+                                                    }
+                                                    return 1;
+                                                }
+                                            } else {
+                                                outputHandleJustInCase = std::ptr::null_mut();
+                                                if verbosity >= 2 {
+                                                    fprintf(
+                                                        __stderrp,
+                                                        b"\n    \x00" as *const u8
+                                                            as *const std::os::raw::c_char,
+                                                    );
+                                                }
+                                                return 1;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        ioError()
+    }
+}
+</FUNC 3>

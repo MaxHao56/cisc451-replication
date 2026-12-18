@@ -1,0 +1,17 @@
+{
+  "bundle": 253,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:45:02.765406",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1086:1: 1102:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn record_open_fd(\n    mut f: *mut File_spec,\n    mut fd: libc::c_int,\n    mut size: off_t,\n    mut st: *const stat,\n    mut blocking: libc::c_int,\n) {\n    (*f).fd = fd;\n    (*f).size = size;\n    (*f).mtime = get_stat_mtime(st);\n    (*f).dev = (*st).st_dev;\n    (*f).ino = (*st).st_ino;\n    (*f).mode = (*st).st_mode;\n    (*f).blocking = blocking;\n    (*f).n_unchanged_stats = 0 as libc::c_int as uintmax_t;\n    (*f).ignore = false;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

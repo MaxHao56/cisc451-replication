@@ -1,0 +1,35 @@
+--- src/mcel.rs.old
++++ src/mcel.rs
+@@ -51,24 +51,19 @@
+ #[inline]
+ #[linkage = "external"]
+ pub unsafe extern "C" fn mcel_scant(
+-    mut p: *const libc::c_char,
+-    mut terminator: libc::c_char,
++    p: *const libc::c_char,
++    terminator: libc::c_char,
+ ) -> mcel_t {
+     if mcel_isbasic(*p) {
+-        return mcel_ch(*p as char32_t, 1 as libc::c_int as size_t);
++        return mcel_ch(*p as u32, 1);
+     }
+-    let mut lim: *const libc::c_char = p.offset(1 as libc::c_int as isize);
+-    let mut i: libc::c_int = 0 as libc::c_int;
+-    while i < MCEL_LEN_MAX as libc::c_int - 1 as libc::c_int {
+-        lim = lim
+-            .offset(
+-                (*lim as libc::c_int != terminator as libc::c_int) as libc::c_int
+-                    as isize,
+-            );
++    let mut lim: *const libc::c_char = p.offset(1);
++    let mut i: i32 = 0;
++    while i < MCEL_LEN_MAX as i32 - 1 {
++        lim = lim.offset(if *lim as i32 != terminator as i32 { 1 } else { 0 });
+         i += 1;
+-        i;
+     }
+-    return mcel_scan(p, lim);
++    mcel_scan(p, lim)
+ }
+ #[no_mangle]
+ #[inline]

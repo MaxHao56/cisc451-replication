@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn quotearg_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {
+    unsafe { quotearg_n_mem(0, arg, argsize) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {
+    unsafe { quote_n(0, arg) }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg(arg: *const libc::c_char) -> *mut libc::c_char {
+    unsafe { quotearg_n(0, arg) }
+}
+</FUNC 3>

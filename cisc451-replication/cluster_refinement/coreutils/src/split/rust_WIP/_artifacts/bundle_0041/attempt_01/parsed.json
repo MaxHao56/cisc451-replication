@@ -1,0 +1,21 @@
+{
+  "bundle": 41,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:41:27.149882",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:43:1: 57:2 (#0)",
+    "src/c_strcasecmp.rs:3:1: 11:2 (#0)",
+    "src/c_strcasecmp.rs:13:1: 46:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    if (u64::MAX) < n as u64 {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        let n = 0 as idx_t;\n        return calloc(n as u64, s as u64);\n    }\n    if (u64::MAX) < s as u64 {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        let s = 0 as idx_t;\n        return calloc(n as u64, s as u64);\n    }\n    calloc(n as u64, s as u64)\n}",
+    "fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {\n    let mut p1 = s1 as *const u8;\n    let mut p2 = s2 as *const u8;\n    if p1 == p2 {\n        return 0;\n    }\n\n    loop {\n        let c1 = c_tolower(unsafe { *p1 } as i32) as u8;\n        let c2 = c_tolower(unsafe { *p2 } as i32) as u8;\n\n        if c1 as i32 == '\\0' as i32 {\n            break;\n        }\n\n        p1 = unsafe { p1.offset(1) };\n        p2 = unsafe { p2.offset(1) };\n\n        if c1 as i32 != c2 as i32 {\n            break;\n        }\n    }\n\n    if 127 * 2 + 1 <= i32::MAX {\n        c1 as i32 - c2 as i32\n    } else {\n        (c1 > c2) as i32 - (c1 < c2) as i32\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": 49,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:05:11.917929",
+  "imports_block": "",
+  "spans": [
+    "src/linebuffer.rs:77:1: 82:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn readlinebuffer(\n    mut linebuffer: *mut linebuffer,\n    mut stream: *mut FILE,\n) -> *mut linebuffer {\n    readlinebuffer_delim(linebuffer, stream, '\\n' as i32 as libc::c_char)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

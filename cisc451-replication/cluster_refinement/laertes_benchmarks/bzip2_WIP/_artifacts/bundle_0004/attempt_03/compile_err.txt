@@ -1,0 +1,36 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+   --> bzip2.rs:608:72
+    |
+608 | ...                   uInt64_toAscii(buf_nin.as_mut_ptr(),
+    |                       -------------- ^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [i8]`
+                     found raw pointer `*mut i8`
+note: function defined here
+   --> bzip2.rs:421:4
+    |
+421 | fn uInt64_toAscii(outbuf: &mut [i8], n: &mut UInt64) {
+    |    ^^^^^^^^^^^^^^ -----------------  --------------
+
+error[E0308]: mismatched types
+   --> bzip2.rs:610:72
+    |
+610 | ...                   uInt64_toAscii(buf_nout.as_mut_ptr(),
+    |                       -------------- ^^^^^^^^^^^^^^^^^^^^^ expected `&mut [i8]`, found *-ptr
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut [i8]`
+                     found raw pointer `*mut i8`
+note: function defined here
+   --> bzip2.rs:421:4
+    |
+421 | fn uInt64_toAscii(outbuf: &mut [i8], n: &mut UInt64) {
+    |    ^^^^^^^^^^^^^^ -----------------  --------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

@@ -1,0 +1,10 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:3320:50
+     |
+3320 |     let mut want_header: bool = print_headers != 0 && fspec != *prev_fspec;
+     |                                                  ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

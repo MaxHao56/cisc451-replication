@@ -1,0 +1,15 @@
+<FUNC 1>
+pub fn c_toupper(c: libc::c_int) -> libc::c_int {
+    if (c >= i32::from(b'a')) && (c <= i32::from(b'z')) {
+        c - i32::from(b'a') + i32::from(b'A')
+    } else {
+        c
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    xireallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 2>

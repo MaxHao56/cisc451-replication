@@ -1,0 +1,150 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_qstick(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let inputs_slice = unsafe { std::slice::from_raw_parts(inputs, 2) };
+    let options_slice = unsafe { std::slice::from_raw_parts(options, 1) };
+    let outputs_slice = unsafe { std::slice::from_raw_parts(outputs as *const *mut f64, 1) };
+
+    let open = unsafe { std::slice::from_raw_parts(*inputs_slice.get_unchecked(0), size as usize) };
+    let close = unsafe { std::slice::from_raw_parts(*inputs_slice.get_unchecked(1), size as usize) };
+    let output = unsafe { std::slice::from_raw_parts_mut(*outputs_slice.get_unchecked(0), size as usize) };
+    let period = options_slice[0] as i32;
+    let scale = 1.0 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_qstick_start(options) {
+        return 0;
+    }
+
+    let mut sum = 0.0;
+    for i in 0..period {
+        sum += close[i as usize] - open[i as usize];
+    }
+
+    output[0] = sum * scale;
+
+    for i in period..size {
+        sum += close[i as usize] - open[i as usize];
+        sum -= close[(i - period) as usize] - open[(i - period) as usize];
+        output[(i - period + 1) as usize] = sum * scale;
+    }
+
+    assert_eq!(
+        output.len() as i32,
+        size - ti_qstick_start(options),
+        "output - outputs[0] == size - ti_qstick_start(options)"
+    );
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn ti_psar_start(options: *const f64) -> i32 {
+    1
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn ti_psar(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let inputs_slice = unsafe { std::slice::from_raw_parts(inputs, 2) };
+    let options_slice = unsafe { std::slice::from_raw_parts(options, 2) };
+    let outputs_slice = unsafe { std::slice::from_raw_parts(outputs as *const *mut f64, 1) };
+
+    let high = unsafe { std::slice::from_raw_parts(*inputs_slice.get_unchecked(0), size as usize) };
+    let low = unsafe { std::slice::from_raw_parts(*inputs_slice.get_unchecked(1), size as usize) };
+    let output = unsafe { std::slice::from_raw_parts_mut(*outputs_slice.get_unchecked(0), size as usize) };
+
+    let accel_step = options_slice[0];
+    let accel_max = options_slice[1];
+
+    if accel_step <= 0.0 {
+        return 1;
+    }
+    if accel_max <= accel_step {
+        return 1;
+    }
+    if size < 2 {
+        return 0;
+    }
+
+    // Try to choose if we start as short or long.
+    // There is really no right answer here.
+    let lng = if high[0] + low[0] <= high[1] + low[1] {
+        1
+    } else {
+        0
+    };
+
+    let mut sar;
+    let mut extreme;
+    if lng != 0 {
+        extreme = high[0];
+        sar = low[0];
+    } else {
+        extreme = low[0];
+        sar = high[0];
+    }
+
+    let mut accel = accel_step;
+
+    for i in 1..size {
+        sar = (extreme - sar) * accel + sar;
+
+        if lng != 0 {
+            if i >= 2 && sar > low[(i - 2) as usize] {
+                sar = low[(i - 2) as usize];
+            }
+            if sar > low[(i - 1) as usize] {
+                sar = low[(i - 1) as usize];
+            }
+            if accel < accel_max && high[i as usize] > extreme {
+                accel += accel_step;
+                if accel > accel_max {
+                    accel = accel_max;
+                }
+            }
+            if high[i as usize] > extreme {
+                extreme = high[i as usize];
+            }
+        } else {
+            if i >= 2 && sar < high[(i - 2) as usize] {
+                sar = high[(i - 2) as usize];
+            }
+            if sar < high[(i - 1) as usize] {
+                sar = high[(i - 1) as usize];
+            }
+            if accel < accel_max && low[i as usize] < extreme {
+                accel += accel_step;
+                if accel > accel_max {
+                    accel = accel_max;
+                }
+            }
+            if low[i as usize] < extreme {
+                extreme = low[i as usize];
+            }
+        }
+
+        output[i as usize] = sar;
+    }
+
+    assert_eq!(
+        output.len() as i32,
+        size - ti_psar_start(options),
+        "output - outputs[0] == size - ti_psar_start(options)"
+    );
+
+    0
+}
+</FUNC 3>

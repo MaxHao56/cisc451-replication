@@ -1,0 +1,166 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -578,69 +578,31 @@
+ }
+ #[inline]
+ unsafe extern "C" fn io_blksize(mut st: *const stat) -> idx_t {
+-    let mut blocksize: idx_t = (if (if (0 as libc::c_int) < (*st).st_blksize
+-        && (*st).st_blksize as libc::c_ulong
+-            <= (-(1 as libc::c_int) as size_t)
+-                .wrapping_div(8 as libc::c_int as libc::c_ulong)
+-                .wrapping_add(1 as libc::c_int as libc::c_ulong)
++    let mut blocksize: idx_t = (if ((*st).st_blksize > 0
++        && (*st).st_blksize as libc::c_ulong <= size_t::MAX / 8 + 1)
+     {
+         (*st).st_blksize
+     } else {
+-        512 as libc::c_int
+-    }) <= 0 as libc::c_int
+-    {
+-        IO_BUFSIZE as libc::c_int
+-    } else if (0 as libc::c_int) < (*st).st_blksize
+-        && (*st).st_blksize as libc::c_ulong
+-            <= (-(1 as libc::c_int) as size_t)
+-                .wrapping_div(8 as libc::c_int as libc::c_ulong)
+-                .wrapping_add(1 as libc::c_int as libc::c_ulong)
+-    {
+-        (*st).st_blksize
+-    } else {
+-        512 as libc::c_int
++        512
+     }) as idx_t;
+-    blocksize
+-        += (IO_BUFSIZE as libc::c_int - 1 as libc::c_int) as libc::c_long
+-            - (IO_BUFSIZE as libc::c_int - 1 as libc::c_int) as libc::c_long % blocksize;
+-    if (*st).st_mode & 0o170000 as libc::c_int as libc::c_uint
+-        == 0o100000 as libc::c_int as libc::c_uint
+-        && blocksize & blocksize - 1 as libc::c_int as libc::c_long != 0
++    blocksize += (IO_BUFSIZE - 1) - (IO_BUFSIZE - 1) % blocksize;
++    if (*st).st_mode & 0o170000 == 0o100000
++        && blocksize & blocksize - 1 != 0
+     {
+         let mut leading_zeros: libc::c_int = stdc_leading_zeros_ull(
+             blocksize as libc::c_ulonglong,
+         ) as libc::c_int;
+-        if (9223372036854775807 as libc::c_long as libc::c_ulonglong)
+-            < (9223372036854775807 as libc::c_longlong as libc::c_ulonglong)
+-                .wrapping_mul(2 as libc::c_ulonglong)
+-                .wrapping_add(1 as libc::c_ulonglong) || leading_zeros != 0
++        if u64::MAX < u64::MAX.wrapping_mul(2).wrapping_add(1) || leading_zeros != 0
+         {
+             let mut power: libc::c_ulonglong = (1 as libc::c_ulonglong)
+-                << 64 as libc::c_int - leading_zeros;
+-            if power <= 9223372036854775807 as libc::c_long as libc::c_ulonglong {
++                << 64 - leading_zeros;
++            if power <= i64::MAX as libc::c_ulonglong {
+                 blocksize = power as idx_t;
+             }
+         }
+     }
+-    return (if (if (9223372036854775807 as libc::c_long as libc::c_ulong)
+-        < 18446744073709551615 as libc::c_ulong
+-    {
+-        9223372036854775807 as libc::c_long as libc::c_ulong
+-    } else {
+-        18446744073709551615 as libc::c_ulong
+-    })
+-        .wrapping_div(2 as libc::c_int as libc::c_ulong)
+-        .wrapping_add(1 as libc::c_int as libc::c_ulong) < blocksize as libc::c_ulong
+-    {
+-        (if (9223372036854775807 as libc::c_long as libc::c_ulong)
+-            < 18446744073709551615 as libc::c_ulong
+-        {
+-            9223372036854775807 as libc::c_long as libc::c_ulong
+-        } else {
+-            18446744073709551615 as libc::c_ulong
+-        })
+-            .wrapping_div(2 as libc::c_int as libc::c_ulong)
+-            .wrapping_add(1 as libc::c_int as libc::c_ulong)
++    return (if u64::MAX / 2 + 1 < blocksize as libc::c_ulong {
++        u64::MAX / 2 + 1
+     } else {
+         blocksize as libc::c_ulong
+     }) as idx_t;
+@@ -1088,15 +1050,15 @@
+     mut buf: *mut libc::c_char,
+     mut bufsize: idx_t,
+ ) -> off_t {
+-    let mut size: off_t = 0 as libc::c_int as off_t;
++    let mut size: off_t = 0;
+     loop {
+         let mut n_read: ssize_t = read(
+             fd,
+             buf.offset(size as isize) as *mut libc::c_void,
+             (bufsize - size) as size_t,
+         );
+-        if n_read <= 0 as libc::c_int as libc::c_long {
+-            return if n_read < 0 as libc::c_int as libc::c_long { n_read } else { size };
++        if n_read <= 0 {
++            return if n_read < 0 { n_read } else { size };
+         }
+         size += n_read;
+         if !(size < bufsize) {
+@@ -1107,47 +1069,36 @@
+     let mut end: off_t = 0;
+     if usable_st_size(st) as libc::c_int != 0 && (*st).st_size < size
+         || {
+-            cur = lseek(fd, 0 as libc::c_int as __off_t, 1 as libc::c_int);
+-            cur < 0 as libc::c_int as libc::c_long
++            cur = lseek(fd, 0, 1);
++            cur < 0
+         } || cur < size
+         || {
+-            end = lseek(fd, 0 as libc::c_int as __off_t, 2 as libc::c_int);
+-            end < 0 as libc::c_int as libc::c_long
++            end = lseek(fd, 0, 2);
++            end < 0
+         }
+     {
+         let mut tmpbuf: *mut libc::c_char = xmalloc(bufsize as size_t)
+             as *mut libc::c_char;
+         end = copy_to_tmpfile(fd, tmpbuf, bufsize);
+         free(tmpbuf as *mut libc::c_void);
+-        if end < 0 as libc::c_int as libc::c_long {
++        if end < 0 {
+             return end;
+         }
+-        cur = 0 as libc::c_int as off_t;
++        cur = 0;
+     }
+-    if end
+-        == (if (0 as libc::c_int as off_t) < -(1 as libc::c_int) as off_t {
+-            -(1 as libc::c_int) as off_t
+-        } else {
+-            (((1 as libc::c_int as off_t)
+-                << (::core::mem::size_of::<off_t>() as libc::c_ulong)
+-                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+-                - 1 as libc::c_int as libc::c_long) * 2 as libc::c_int as libc::c_long
+-                + 1 as libc::c_int as libc::c_long
+-        })
+-        || cur < end
+-            && {
+-                let (fresh4, fresh5) = size.overflowing_add(end - cur);
+-                *(&mut size as *mut off_t) = fresh4;
+-                fresh5 as libc::c_int != 0
+-            }
++    if end == off_t::MAX || cur < end
++        && {
++            let (fresh4, fresh5) = size.overflowing_add(end - cur);
++            *(&mut size as *mut off_t) = fresh4;
++            fresh5 as libc::c_int != 0
++        }
+     {
+-        *__errno_location() = 75 as libc::c_int;
+-        return -(1 as libc::c_int) as off_t;
++        *__errno_location() = 75;
++        return -1;
+     }
+     if cur < end {
+-        let mut r: off_t = lseek(fd, cur, 0 as libc::c_int);
+-        if r < 0 as libc::c_int as libc::c_long {
++        let mut r: off_t = lseek(fd, cur, 0);
++        if r < 0 {
+             return r;
+         }
+     }

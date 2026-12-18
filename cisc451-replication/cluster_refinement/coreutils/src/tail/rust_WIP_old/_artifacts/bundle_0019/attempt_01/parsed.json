@@ -1,0 +1,17 @@
+{
+  "bundle": 19,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:34:09.554498",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:413:1: 418:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn raw_comparator(a: *const libc::c_void, b: *const libc::c_void) -> bool {\n    a == b\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

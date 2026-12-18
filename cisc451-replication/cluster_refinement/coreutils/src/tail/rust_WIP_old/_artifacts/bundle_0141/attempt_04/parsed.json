@@ -1,0 +1,17 @@
+{
+  "bundle": 141,
+  "attempt": 4,
+  "timestamp": "2026-01-17T05:05:08.826469",
+  "imports_block": "",
+  "spans": [
+    "src/nanosleep.rs:21:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn rpl_nanosleep(\n    requested_delay: *const timespec,\n    remaining_delay: *mut timespec,\n) -> libc::c_int {\n    if (*requested_delay).tv_nsec < 0 || BILLION as i64 <= (*requested_delay).tv_nsec {\n        *__errno_location() = 22;\n        return -1;\n    }\n    let limit: time_t = (24 * 24 * 60 * 60) as time_t;\n    let mut seconds: time_t = (*requested_delay).tv_sec;\n    let mut intermediate: timespec = *requested_delay;\n    while limit < seconds {\n        let mut result: libc::c_int = 0;\n        intermediate.tv_sec = limit;\n        result = nanosleep(&mut intermediate, remaining_delay);\n        seconds -= limit;\n        if result != 0 {\n            if !remaining_delay.is_null() {\n                (*remaining_delay).tv_sec += seconds;\n            }\n            return result;\n        }\n        intermediate.tv_nsec = 0;\n    }\n    intermediate.tv_sec = seconds;\n    return nanosleep(&mut intermediate, remaining_delay);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

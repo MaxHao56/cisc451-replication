@@ -1,0 +1,30 @@
+<FUNC 1>
+pub fn ti_tanh(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let in1 = inputs[0];
+    let output = outputs[0];
+
+    for i in 0..size {
+        unsafe {
+            *output.offset(i as isize) = tanh(*in1.offset(i as isize));
+        }
+    }
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_tan_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_tanh_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 3>

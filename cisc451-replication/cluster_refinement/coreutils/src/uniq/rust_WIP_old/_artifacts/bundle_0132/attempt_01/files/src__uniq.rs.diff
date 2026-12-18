@@ -1,0 +1,11 @@
+--- src/uniq.rs.old
++++ src/uniq.rs
+@@ -439,7 +439,7 @@
+ }
+ #[inline]
+ unsafe extern "C" fn c32isblank(mut wc: wint_t) -> libc::c_int {
+-    return iswblank(wc);
++    iswblank(wc)
+ }
+ #[inline]
+ unsafe extern "C" fn mcel_ch(ch: char32_t, len: size_t) -> mcel_t {

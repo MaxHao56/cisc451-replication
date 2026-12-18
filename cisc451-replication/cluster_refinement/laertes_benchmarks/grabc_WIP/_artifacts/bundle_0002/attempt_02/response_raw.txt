@@ -1,0 +1,130 @@
+<FUNC 1>
+fn MXError(display: *mut Display, error: *mut XErrorEvent) -> i32 {
+    unsafe {
+        let xerrcode = (*error).error_code as i32;
+        if xerrcode == 11 || (xerrcode == 10 && (*error).request_code as i32 == 88) {
+            return 0;
+        } else {
+            match (*error).request_code as i32 {
+                14 => {
+                    if (*error).error_code as i32 == 9 {
+                        return 0;
+                    }
+                }
+                3 | 15 => {
+                    if (*error).error_code as i32 == 3 {
+                        return 0;
+                    }
+                }
+                91 => {
+                    if (*error).error_code as i32 == 2 {
+                        return 0;
+                    }
+                }
+                _ => {}
+            }
+        }
+        1
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn main_0(argc: i32, argv: *mut *mut std::os::raw::c_char) -> i32 {
+    let mut display: *mut Display = std::ptr::null_mut();
+    let mut status: i32 = 0;
+    let mut color: XColor = XColor {
+        pixel: 0,
+        red: 0,
+        green: 0,
+        blue: 0,
+        flags: 0,
+        pad: 0,
+    };
+    let mut cmap: Colormap = 0;
+    let mut i: i32 = 0;
+    let mut r: i32 = 0;
+    let mut g: i32 = 0;
+    let mut b: i32 = 0;
+
+    i = 1;
+    while i < argc {
+        unsafe {
+            if strncmp(*argv.offset(i as isize),
+                       b"-h\x00" as *const u8 as *const std::os::raw::c_char,
+                       2 as std::os::raw::c_int as std::os::raw::c_ulong) == 0 {
+                fprintf(stderr,
+                        b"grabc 1.1 by Muhammad A Muquit\n\x00" as *const u8 as
+                            *const std::os::raw::c_char);
+                exit(1);
+            }
+        }
+        i += 1;
+    }
+
+    unsafe {
+        display = XOpenDisplay(std::ptr::null_mut() as *mut std::os::raw::c_void as *mut std::os::raw::c_char);
+    }
+
+    unsafe {
+        cmap = (*(*display as *mut _XPrivDisplay)).screens.offset((*(*display as *mut _XPrivDisplay)).default_screen as isize)).cmap;
+    }
+
+    unsafe {
+        XSetErrorHandler(Some(std::mem::transmute(MXError as fn(_: *mut Display, _: *mut XErrorEvent) -> i32)));
+    }
+
+    if display.is_null() {
+        unsafe {
+            fprintf(stderr,
+                    b"Failed to open local DISPLAY!\'n\x00" as *const u8 as
+                        *const std::os::raw::c_char);
+            exit(1);
+        }
+    }
+
+    status = getWindowColor(display, &mut color);
+
+    if status == 1 {
+        unsafe {
+            XQueryColor(display, cmap, &mut color);
+        }
+        r = color.red as i32 >> 8;
+        g = color.green as i32 >> 8;
+        b = color.blue as i32 >> 8;
+
+        unsafe {
+            fprintf(stdout,
+                    b"#%02x%02x%02x\n\x00" as *const u8 as *const std::os::raw::c_char, r,
+                    g, b);
+            fflush(stdout);
+
+            fprintf(stderr, b"%d,%d,%d\n\x00" as *const u8 as *const std::os::raw::c_char,
+                    r, g, b);
+        }
+    } else {
+        unsafe {
+            fprintf(stderr,
+                    b"Failed to grab color!\n\x00" as *const u8 as
+                        *const std::os::raw::c_char);
+        }
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() {
+    let mut args: Vec<*mut std::os::raw::c_char> = Vec::new();
+    for arg in ::std::env::args() {
+        args.push(::std::ffi::CString::new(arg).expect("Failed to convert argument into CString.").into_raw());
+    };
+    args.push(::std::ptr::null_mut());
+    let exit_code = unsafe {
+        main_0((args.len() - 1) as i32,
+               args.as_mut_ptr() as *mut *mut std::os::raw::c_char)
+    };
+    ::std::process::exit(exit_code);
+}
+</FUNC 3>

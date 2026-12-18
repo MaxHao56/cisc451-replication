@@ -1,0 +1,61 @@
+```text
+error[E0425]: cannot find value `SIZE_MAX` in crate `libc`
+  --> src/full_read.rs:16:26
+   |
+16 |         if n_rw == libc::SIZE_MAX {
+   |                          ^^^^^^^^ not found in `libc`
+```
+
+The error `E0425: cannot find value SIZE_MAX in crate libc` indicates that the constant `SIZE_MAX` is not directly available in the `libc` crate. It's possible that it's behind a feature flag or has a different name. A common alternative is `usize::MAX` after casting `n_rw` to `usize`.
+
+```
+error_message: `libc::SIZE_MAX` not found.
+solution: Use `usize::MAX` after casting `n_rw` to `usize`.
+```
+
+<FUNC 1>
+pub fn full_read(fd: i32, buf: *mut libc::c_void, count: usize) -> usize {
+    let mut total: usize = 0;
+    let mut ptr: *mut libc::c_char = buf as *mut libc::c_char;
+    let mut remaining_count = count;
+
+    while remaining_count > 0 {
+        let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count as size_t);
+
+        if (n_rw as usize) == usize::MAX {
+            break;
+        }
+
+        if n_rw == 0 {
+            unsafe { *__errno_location() = 0 };
+            break;
+        } else {
+            let n_rw_usize = n_rw as usize;
+            total += n_rw_usize;
+            ptr = unsafe { ptr.add(n_rw_usize) };
+            remaining_count -= n_rw_usize;
+        }
+    }
+    total
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_ispunct(c: i32) -> bool {
+    match c {
+        33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58
+        | 59 | 60 | 61 | 62 | 63 | 64 | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125
+        | 126 => true,
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isspace(c: i32) -> bool {
+    match c {
+        32 | 9 | 10 | 11 | 12 | 13 => true,
+        _ => false,
+    }
+}
+</FUNC 3>

@@ -1,0 +1,64 @@
+<FUNC 1>
+fn fnc_foreach(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut list: lil_list_t = std::ptr::null_mut();
+    let mut rlist: lil_list_t = std::ptr::null_mut();
+    let mut r: lil_value_t = std::ptr::null_mut();
+    let mut i: usize = 0;
+    let mut listidx: usize = 0;
+    let mut codeidx: usize = 1;
+    let mut varname: *const std::os::raw::c_char =
+        b"i\x00" as *const u8 as *const std::os::raw::c_char;
+    if argc < 2 { return std::ptr::null_mut() }
+    if argc >= 3 {
+        varname = lil_to_string(unsafe { *argv.offset(0) });
+        listidx = 1;
+        codeidx = 2
+    }
+    rlist = lil_alloc_list();
+    list = lil_subst_to_list(lil, unsafe { *argv.offset(listidx as isize) });
+    i = 0;
+    while i < unsafe { (*list).c } {
+        let mut rv: lil_value_t = std::ptr::null_mut();
+        lil_set_var(lil, varname, unsafe { *(*list).v.offset(i as isize) },
+                    3);
+        rv =
+            lil_parse_value(lil, unsafe { *argv.offset(codeidx as isize) },
+                            0);
+        if unsafe { (*rv).l } != 0 {
+            lil_list_append(rlist, rv);
+        } else { lil_free_value(rv); }
+        if unsafe { (*(*lil).env).breakrun } != 0 || unsafe { (*lil).error } != 0 { break ; }
+        i = i.wrapping_add(1)
+    }
+    r = lil_list_to_value(rlist, 1);
+    lil_free_list(list);
+    lil_free_list(rlist);
+    return r;
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_lmap(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut list: lil_list_t = std::ptr::null_mut();
+    let mut i: usize = 0;
+    if argc < 2 { return std::ptr::null_mut() }
+    list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });
+    i = 1;
+    while i < argc {
+        lil_set_var(lil, lil_to_string(unsafe { *argv.offset(i as isize) }),
+                    lil_list_get(list,
+                                 i.wrapping_sub(1)),
+                    1);
+        i = i.wrapping_add(1)
+    }
+    lil_free_list(list);
+    return std::ptr::null_mut();
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_subst(mut lil: lil_t, mut argc: usize, mut argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 1 { return std::ptr::null_mut() }
+    return lil_subst_to_value(lil, unsafe { *argv.offset(0) });
+}
+</FUNC 3>

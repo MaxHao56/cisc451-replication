@@ -1,0 +1,26 @@
+<FUNC 1>
+fn emit_stdin_note() {
+    unsafe {
+        fputs_unlocked(
+            gettext(
+                b"\nWith no FILE, or when FILE is -, read standard input.\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            stdout,
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn timespec_cmp(a: timespec, b: timespec) -> libc::c_int {
+    (2 * ((a.tv_sec > b.tv_sec) as i32 - (a.tv_sec < b.tv_sec) as i32)
+        + ((a.tv_nsec > b.tv_nsec) as i32 - (a.tv_nsec < b.tv_nsec) as i32)) as libc::c_int
+}
+</FUNC 2>
+
+<FUNC 3>
+fn usable_st_size(sb: &stat) -> bool {
+    (sb.st_mode & 0o170000) == 0o100000 || (sb.st_mode & 0o170000) == 0o120000 || sb.st_mode.wrapping_sub(sb.st_mode) != 0
+}
+</FUNC 3>

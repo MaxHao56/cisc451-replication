@@ -1,0 +1,17 @@
+{
+  "bundle": 30,
+  "attempt": 3,
+  "timestamp": "2026-01-17T06:00:35.433269",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:165:1: 173:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_toupper(c: libc::c_int) -> libc::c_int {\n    if (b'a'..=b'z').contains(&(c as u8)) {\n        c - b'a' as i32 + b'A' as i32\n    } else {\n        c\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

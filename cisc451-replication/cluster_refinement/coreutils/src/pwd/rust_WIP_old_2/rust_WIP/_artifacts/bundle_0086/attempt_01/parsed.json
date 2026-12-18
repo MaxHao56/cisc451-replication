@@ -1,0 +1,17 @@
+{
+  "bundle": 86,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:27:38.688574",
+  "imports_block": "",
+  "spans": [
+    "src/c_strcasecmp.rs:3:1: 11:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn c_tolower(c: libc::c_int) -> libc::c_int {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

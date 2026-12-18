@@ -1,0 +1,17 @@
+{
+  "bundle": 73,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:48:32.233370",
+  "imports_block": "",
+  "spans": [
+    "indicators/tan.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_tan(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let in1: *const f64 = *inputs.offset(0);\n    let output: *mut f64 = *outputs.offset(0);\n    for i in 0..size {\n        *output.offset(i as isize) = tan(*in1.offset(i as isize));\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

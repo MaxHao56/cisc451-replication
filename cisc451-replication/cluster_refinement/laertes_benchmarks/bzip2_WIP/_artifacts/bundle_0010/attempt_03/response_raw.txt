@@ -1,0 +1,21 @@
+<FUNC 1>
+fn __istype(_c: i32, _f: u64) -> i32 {
+    if isascii(_c) != 0 {
+        unsafe { ((_DefaultRuneLocale.__runetype[_c as usize] as u64) & _f != 0) as i32 }
+    } else {
+        unsafe { (__maskrune(_c, _f) != 0) as i32 }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn isspace(_c: i32) -> i32 {
+    __istype(_c, 0x4000)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn isascii(_c: i32) -> i32 {
+    ((_c & !0x7f) == 0) as i32
+}
+</FUNC 3>

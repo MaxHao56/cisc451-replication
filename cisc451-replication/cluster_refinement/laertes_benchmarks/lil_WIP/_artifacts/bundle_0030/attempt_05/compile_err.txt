@@ -1,0 +1,131 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0252]: the name `c_char` is defined multiple times
+   --> lil.rs:384:20
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                    ------ previous import of the type `c_char` here
+...
+384 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                    ^^^^^^--
+    |                    |
+    |                    `c_char` reimported here
+    |                    help: remove unnecessary import
+    |
+    = note: `c_char` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+   --> lil.rs:384:28
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                            ------ previous import of the type `c_void` here
+...
+384 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                            ^^^^^^--
+    |                            |
+    |                            `c_void` reimported here
+    |                            help: remove unnecessary import
+    |
+    = note: `c_void` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_char` is defined multiple times
+   --> lil.rs:733:20
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                    ------ previous import of the type `c_char` here
+...
+733 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                    ^^^^^^--
+    |                    |
+    |                    `c_char` reimported here
+    |                    help: remove unnecessary import
+    |
+    = note: `c_char` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+   --> lil.rs:733:28
+    |
+338 | use std::os::raw::{c_char, c_void};
+    |                            ------ previous import of the type `c_void` here
+...
+733 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                            ^^^^^^--
+    |                            |
+    |                            `c_void` reimported here
+    |                            help: remove unnecessary import
+    |
+    = note: `c_void` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_ulong` is defined multiple times
+   --> lil.rs:733:36
+    |
+384 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                                    ------- previous import of the type `c_ulong` here
+...
+733 | use std::os::raw::{c_char, c_void, c_ulong};
+    |                                    ^^^^^^^ `c_ulong` reimported here
+    |
+    = note: `c_ulong` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `TryInto` is defined multiple times
+   --> lil.rs:734:5
+    |
+385 | use std::convert::TryInto;
+    |     --------------------- previous import of the trait `TryInto` here
+...
+734 | use std::convert::TryInto;
+    |     ^^^^^^^^^^^^^^^^^^^^^ `TryInto` reimported here
+    |
+    = note: `TryInto` must be defined only once in the type namespace of this module
+
+error[E0308]: mismatched types
+   --> lil.rs:400:74
+    |
+400 |             (((std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1))).try_into().unwrap()) as c_ulong,
+    |                                                             ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                             |
+    |                                                             arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+400 |             (((std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1).try_into().unwrap())).try_into().unwrap()) as c_ulong,
+    |                                                                                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:756:73
+    |
+756 |             (((std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1))).try_into().unwrap()) as c_ulong,
+    |                                                            ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                            |
+    |                                                            arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+756 |             (((std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1).try_into().unwrap())).try_into().unwrap()) as c_ulong,
+    |                                                                                                    ++++++++++++++++++++
+
+Some errors have detailed explanations: E0252, E0308.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `c2rust_out` due to 8 previous errors
+

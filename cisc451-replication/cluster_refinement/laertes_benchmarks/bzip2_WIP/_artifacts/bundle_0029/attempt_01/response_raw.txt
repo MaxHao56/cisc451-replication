@@ -1,0 +1,71 @@
+<FUNC 1>
+#[allow(clippy::missing_safety_doc)]
+pub unsafe fn BZ2_bzWriteOpen(
+    bzerror: *mut i32,
+    f: *mut FILE,
+    block_size_100k: i32,
+    verbosity: i32,
+    work_factor: i32,
+) -> *mut std::ffi::c_void {
+    if !bzerror.is_null() {
+        *bzerror = 0;
+    }
+
+    if f.is_null()
+        || (block_size_100k < 1 || block_size_100k > 9)
+        || (work_factor < 0 || work_factor > 250)
+        || (verbosity < 0 || verbosity > 4)
+    {
+        if !bzerror.is_null() {
+            *bzerror = -2;
+        }
+        return std::ptr::null_mut();
+    }
+
+    if ferror(f) != 0 {
+        if !bzerror.is_null() {
+            *bzerror = -6;
+        }
+        return std::ptr::null_mut();
+    }
+
+    let bzf = malloc(std::mem::size_of::<bzFile>() as u64) as *mut bzFile;
+    if bzf.is_null() {
+        if !bzerror.is_null() {
+            *bzerror = -3;
+        }
+        return std::ptr::null_mut();
+    }
+
+    if !bzerror.is_null() {
+        *bzerror = 0;
+    }
+
+    (*bzf).initialisedOk = false;
+    (*bzf).bufN = 0;
+    (*bzf).handle = f;
+    (*bzf).writing = true;
+    (*bzf).strm.bzalloc = None;
+    (*bzf).strm.bzfree = None;
+    (*bzf).strm.opaque = std::ptr::null_mut();
+
+    let mut work_factor = work_factor;
+    if work_factor == 0 {
+        work_factor = 30;
+    }
+
+    let ret = BZ2_bzCompressInit(&mut (*bzf).strm, block_size_100k, verbosity, work_factor);
+    if ret != 0 {
+        if !bzerror.is_null() {
+            *bzerror = ret;
+        }
+        free(bzf as *mut std::ffi::c_void);
+        return std::ptr::null_mut();
+    }
+
+    (*bzf).strm.avail_in = 0;
+    (*bzf).initialisedOk = true;
+
+    bzf as *mut std::ffi::c_void
+}
+</FUNC 1>

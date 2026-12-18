@@ -1,0 +1,14 @@
+<FUNC 1>
+pub unsafe extern "C" fn ximalloc(s: idx_t) -> *mut libc::c_void {
+    check_nonnull(imalloc(s))
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quote_n(
+    n: libc::c_int,
+    arg: *const libc::c_char,
+) -> *const libc::c_char {
+    quote_n_mem(n, arg, u64::MAX)
+}
+</FUNC 2>

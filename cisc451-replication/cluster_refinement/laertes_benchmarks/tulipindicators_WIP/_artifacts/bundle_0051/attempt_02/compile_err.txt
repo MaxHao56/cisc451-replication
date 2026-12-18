@@ -1,0 +1,24 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `fn(*const f64) -> i32 {ti_macd_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:5443:45
+     |
+5443 |   ...                   Some(ti_macd_start as
+     |  ____________________________^
+5444 | | ...                            unsafe extern "C" fn(_:
+5445 | | ...                                                     *const std::os::raw::c_double)
+5446 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*const f64) -> i32 {ti_sum_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:8509:45
+     |
+8509 |   ...                   Some(ti_sum_start as
+     |  ____________________________^
+8510 | | ...                            unsafe extern "C" fn(_:
+8511 | | ...                                                     *const std::os::raw::c_double)
+8512 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

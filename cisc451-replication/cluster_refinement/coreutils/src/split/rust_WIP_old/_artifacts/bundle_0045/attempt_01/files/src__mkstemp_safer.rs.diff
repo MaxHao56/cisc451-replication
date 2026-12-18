@@ -1,0 +1,14 @@
+--- src/mkstemp_safer.rs.old
++++ src/mkstemp_safer.rs
+@@ -11,8 +11,8 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn mkostemp_safer(
+-    mut templ: *mut libc::c_char,
+-    mut flags: libc::c_int,
++    templ: *mut libc::c_char,
++    flags: libc::c_int,
+ ) -> libc::c_int {
+-    return fd_safer_flag(mkostemp(templ, flags), flags);
++    fd_safer_flag(mkostemp(templ, flags), flags)
+ }

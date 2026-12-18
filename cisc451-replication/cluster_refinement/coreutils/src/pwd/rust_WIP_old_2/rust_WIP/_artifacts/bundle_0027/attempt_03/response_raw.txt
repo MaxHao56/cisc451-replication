@@ -1,0 +1,35 @@
+<FUNC 1>
+pub unsafe extern "C" fn c_strcasecmp(
+    s1: *const libc::c_char,
+    s2: *const libc::c_char,
+) -> libc::c_int {
+    let mut p1 = s1 as *const libc::c_uchar;
+    let mut p2 = s2 as *const libc::c_uchar;
+
+    if p1 == p2 {
+        return 0;
+    }
+
+    loop {
+        let c1 = c_tolower(*p1 as libc::c_int) as libc::c_uchar;
+        let c2 = c_tolower(*p2 as libc::c_int) as libc::c_uchar;
+
+        if c1 == 0 {
+            break;
+        }
+
+        p1 = p1.offset(1);
+        p2 = p2.offset(1);
+
+        if c1 != c2 {
+            break;
+        }
+    }
+
+    if 127 * 2 + 1 <= i32::MAX {
+        c1 as i32 - c2 as i32
+    } else {
+        (c1 > c2) as i32 - (c1 < c2) as i32
+    }
+}
+</FUNC 1>

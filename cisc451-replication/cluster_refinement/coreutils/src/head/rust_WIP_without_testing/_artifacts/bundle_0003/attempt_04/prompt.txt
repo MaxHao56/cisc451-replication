@@ -1,0 +1,63 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn xreallocarray(
+    mut p: *mut libc::c_void,
+    mut n: size_t,
+    mut s: size_t,
+) -> *mut libc::c_void {
+    let mut r: *mut libc::c_void = reallocarray(p, n, s);
+    if r.is_null() && (p.is_null() || n != 0 && s != 0) {
+        xalloc_die();
+    }
+    return r;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn x2nrealloc(
+    mut p: *mut libc::c_void,
+    mut pn: *mut size_t,
+    mut s: size_t,
+) -> *mut libc::c_void {
+    let mut n: size_t = *pn;
+    if p.is_null() {
+        if n == 0 {
+            n = (DEFAULT_MXFAST as libc::c_int as libc::c_ulong).wrapping_div(s);
+            n = (n as libc::c_ulong)
+                .wrapping_add((n == 0) as libc::c_int as libc::c_ulong) as size_t
+                as size_t;
+        }
+    } else {
+        let (fresh0, fresh1) = n
+            .overflowing_add(
+                (n >> 1 as libc::c_int).wrapping_add(1 as libc::c_int as libc::c_ulong),
+            );
+        *(&mut n as *mut size_t) = fresh0;
+        if fresh1 {
+            xalloc_die();
+        }
+    }
+    p = xreallocarray(p, n, s);
+    *pn = n;
+    return p;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn x2realloc(
+    mut p: *mut libc::c_void,
+    mut ps: *mut size_t,
+) -> *mut libc::c_void {
+    return x2nrealloc(p, ps, 1 as libc::c_int as size_t);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

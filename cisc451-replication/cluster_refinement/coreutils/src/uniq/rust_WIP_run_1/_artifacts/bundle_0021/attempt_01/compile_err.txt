@@ -1,0 +1,55 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/uniq.rs:871:13
+    |
+868 |         lp = skip_buf_matching(
+    |              ----------------- arguments to this function are incorrect
+...
+871 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected fn pointer, found enum `Option`
+    |
+    = note: expected fn pointer `fn(mcel_t) -> bool`
+                     found enum `Option<unsafe extern "C" fn(mcel_t) -> bool>`
+note: function defined here
+   --> src/uniq.rs:508:4
+    |
+508 | fn skip_buf_matching(
+    |    ^^^^^^^^^^^^^^^^^
+509 |     buf: *const libc::c_char,
+    |     ------------------------
+510 |     lim: *const libc::c_char,
+    |     ------------------------
+511 |     predicate: fn(mcel_t) -> bool,
+    |     -----------------------------
+512 |     ok: bool,
+    |     --------
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:877:13
+    |
+874 |         lp = skip_buf_matching(
+    |              ----------------- arguments to this function are incorrect
+...
+877 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected fn pointer, found enum `Option`
+    |
+    = note: expected fn pointer `fn(mcel_t) -> bool`
+                     found enum `Option<unsafe extern "C" fn(mcel_t) -> bool>`
+note: function defined here
+   --> src/uniq.rs:508:4
+    |
+508 | fn skip_buf_matching(
+    |    ^^^^^^^^^^^^^^^^^
+509 |     buf: *const libc::c_char,
+    |     ------------------------
+510 |     lim: *const libc::c_char,
+    |     ------------------------
+511 |     predicate: fn(mcel_t) -> bool,
+    |     -----------------------------
+512 |     ok: bool,
+    |     --------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

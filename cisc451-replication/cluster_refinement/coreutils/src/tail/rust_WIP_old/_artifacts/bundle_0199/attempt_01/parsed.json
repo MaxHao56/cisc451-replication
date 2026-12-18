@@ -1,0 +1,17 @@
+{
+  "bundle": 199,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:22:25.114149",
+  "imports_block": "",
+  "spans": [
+    "src/argmatch.rs:152:1: 205:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn argmatch_invalid(\n    mut context: *const libc::c_char,\n    mut value: *const libc::c_char,\n    mut problem: ptrdiff_t,\n) {\n    let format: *const libc::c_char = if problem == -(1 as libc::c_int) as libc::c_long {\n        gettext(b\"invalid argument %s for %s\\0\" as *const u8 as *const libc::c_char)\n    } else {\n        gettext(b\"ambiguous argument %s for %s\\0\" as *const u8 as *const libc::c_char)\n    };\n\n    if 0 != 0 {\n        error(\n            0,\n            0,\n            format,\n            quotearg_n_style(0, locale_quoting_style, value),\n            quote_n(1, context),\n        );\n        if 0 != 0 {\n            unreachable!();\n        }\n    } else {\n        let __errstatus: libc::c_int = 0;\n        error(\n            __errstatus,\n            0,\n            format,\n            quotearg_n_style(0, locale_quoting_style, value),\n            quote_n(1, context),\n        );\n        if __errstatus != 0 {\n            unreachable!();\n        }\n\n        let __errstatus: libc::c_int = 0;\n        error(\n            __errstatus,\n            0,\n            format,\n            quotearg_n_style(0, locale_quoting_style, value),\n            quote_n(1, context),\n        );\n        if __errstatus != 0 {\n            unreachable!();\n        }\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

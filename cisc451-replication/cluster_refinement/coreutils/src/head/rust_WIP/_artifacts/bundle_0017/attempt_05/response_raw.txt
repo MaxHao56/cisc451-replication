@@ -1,0 +1,24 @@
+I understand the problem now. I was focusing on the definition of `xmalloc` and missed the crucial point that the error messages are originating from the *call sites* of `xmalloc` and `memcpy`. Since I cannot modify the call sites, and the type mismatch is happening there, the only solution is to change the signature of `xmalloc` to accept `u64` instead of `usize`. This will require a cast within `xmalloc` to `usize` for internal use, but it will resolve the type errors at the call sites.
+
+<FUNC 1>
+fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xmalloc(s: u64) -> *mut libc::c_void {
+    let ptr = unsafe { malloc(s as libc::c_ulong) };
+    check_nonnull(ptr)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ximalloc(s: idx_t) -> *mut libc::c_void {
+    let ptr = unsafe { imalloc(s) };
+    check_nonnull(ptr)
+}
+</FUNC 3>

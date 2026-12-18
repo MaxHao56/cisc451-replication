@@ -1,0 +1,17 @@
+{
+  "bundle": 117,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:46:41.181684",
+  "imports_block": "",
+  "spans": [
+    "src/fflush.rs:49:1: 53:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn clear_ungetc_buffer_preserving_position(mut fp: *mut FILE) {\n    if (*fp)._flags & 0x100 != 0 {\n        rpl_fseeko(fp, 0, 1);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

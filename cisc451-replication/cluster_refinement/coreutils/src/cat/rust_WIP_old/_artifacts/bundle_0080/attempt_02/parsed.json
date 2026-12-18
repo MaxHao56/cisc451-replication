@@ -1,0 +1,17 @@
+{
+  "bundle": 80,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:08:51.058888",
+  "imports_block": "",
+  "spans": [
+    "src/safe_write.rs:12:1: 34:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn safe_write(fd: libc::c_int, buf: *const libc::c_void, mut count: size_t) -> size_t {\n    loop {\n        let result = unsafe { libc::write(fd, buf, count) };\n        if result >= 0 {\n            return result as size_t;\n        } else {\n            let errno = unsafe { *libc::__errno_location() };\n            if errno == libc::EINTR {\n                continue;\n            }\n            if errno == libc::EINVAL && (SYS_BUFSIZE_MAX as size_t) < count {\n                count = SYS_BUFSIZE_MAX as size_t;\n            } else {\n                return result as size_t;\n            }\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

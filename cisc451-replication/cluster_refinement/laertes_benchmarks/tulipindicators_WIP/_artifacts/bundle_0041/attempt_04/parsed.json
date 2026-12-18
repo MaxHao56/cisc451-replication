@@ -1,0 +1,21 @@
+{
+  "bundle": 41,
+  "attempt": 4,
+  "timestamp": "2026-03-06T06:32:11.168447",
+  "imports_block": "",
+  "spans": [
+    "indicators/sma.rs:30:1: 34:2 (#0)",
+    "indicators/sma.rs:36:1: 78:2 (#0)",
+    "indicators/trima.rs:39:1: 146:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_sma_start(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}",
+    "pub fn ti_sma(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {\n    let input = inputs[0];\n    let period = options[0] as i32;\n    let output = &mut outputs[0];\n    let scale = 1.0 / period as f64;\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_sma_start(options) {\n        return 0;\n    }\n\n    let mut sum = 0.0;\n    for i in 0..period {\n        sum += input[i as usize];\n    }\n\n    output[0] = sum * scale;\n\n    for i in period..size {\n        sum += input[i as usize];\n        sum -= input[(i - period) as usize];\n        output[(i - ti_sma_start(options)) as usize] = sum * scale;\n    }\n\n    debug_assert!(\n        (output.as_ptr() as usize).wrapping_sub(outputs[0].as_ptr() as usize) as isize\n            == ((size - ti_sma_start(options)) as isize * std::mem::size_of::<f64>() as isize)\n    );\n\n    0\n}",
+    "pub fn ti_trima(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {\n    let input = inputs[0];\n    let period = options[0] as i32;\n    let output = &mut outputs[0];\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_trima_start_safe(options) {\n        return 0;\n    }\n    if period <= 2 {\n        return ti_sma(size, inputs, options, outputs);\n    }\n\n    let weights = 1.0 / if period % 2 != 0 {\n        ((period / 2) + 1) * ((period / 2) + 1)\n    } else {\n        ((period / 2) + 1) * (period / 2)\n    } as f64;\n\n    let mut weight_sum = 0.0;\n    let mut lead_sum = 0.0;\n    let mut trail_sum = 0.0;\n\n    let lead_period = if period % 2 != 0 {\n        (period) / 2\n    } else {\n        (period / 2) - 1\n    };\n    let trail_period = lead_period + 1;\n\n    let mut w = 1;\n    for i in 0..period - 1 {\n        weight_sum += input[i as usize] * w as f64;\n        if i + 1 > period - lead_period {\n            lead_sum += input[i as usize];\n        }\n        if i + 1 <= trail_period {\n            trail_sum += input[i as usize];\n        }\n        if (i + 1) < trail_period {\n            w += 1;\n        }\n        if i + 1 >= period - lead_period {\n            w -= 1;\n        }\n    }\n\n    let mut lsi = period - 1 - lead_period + 1;\n    let mut tsi1 = period - 1 - period + 1 + trail_period;\n    let mut tsi2 = period - 1 - period + 1;\n\n    for i in period - 1..size {\n        weight_sum += input[i as usize];\n        output[(i - ti_trima_start_safe(options)) as usize] = weight_sum * weights;\n        lead_sum += input[i as usize];\n        weight_sum += lead_sum;\n        weight_sum -= trail_sum;\n        lead_sum -= input[lsi as usize];\n        lsi += 1;\n        trail_sum += input[tsi1 as usize];\n        tsi1 += 1;\n        trail_sum -= input[tsi2 as usize];\n        tsi2 += 1;\n    }\n\n    debug_assert!(\n        (output.as_ptr() as usize).wrapping_sub(outputs[0].as_ptr() as usize) as isize\n            == ((size - ti_trima_start_safe(options)) as isize * std::mem::size_of::<f64>() as isize)\n    );\n\n    0\n}\n\nfn ti_trima_start_safe(options: &[f64]) -> i32 {\n    extern \"C\" {\n        fn ti_trima_start(options: *const f64) -> i32;\n    }\n    unsafe { ti_trima_start(options.as_ptr()) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

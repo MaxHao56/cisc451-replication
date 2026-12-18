@@ -1,0 +1,89 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn mcel_isbasic(mut c: libc::c_char) -> bool {
+    return (0 as libc::c_int <= c as libc::c_int
+        && (c as libc::c_int) < MCEL_ERR_MIN as libc::c_int) as libc::c_int
+        as libc::c_long != 0;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn newline_or_blank(mut g: mcel_t) -> bool {
+    return g.ch == '\n' as i32 as libc::c_uint || c32isblank(g.ch) != 0;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn size_opt(
+    mut opt: *const libc::c_char,
+    mut msgid: *const libc::c_char,
+) -> idx_t {
+    let mut size: intmax_t = 0;
+    if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)
+        < xstrtoimax(
+            opt,
+            0 as *mut *mut libc::c_char,
+            10 as libc::c_int,
+            &mut size,
+            b"\0" as *const u8 as *const libc::c_char,
+        ) as libc::c_uint || size < 0 as libc::c_int as libc::c_long
+    {
+        if 0 != 0 {
+            error(
+                1 as libc::c_int,
+                0 as libc::c_int,
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                opt,
+                gettext(msgid),
+            );
+            if 1 as libc::c_int != 0 as libc::c_int {
+                unreachable!();
+            } else {};
+        } else {
+            ({
+                let __errstatus: libc::c_int = 1 as libc::c_int;
+                error(
+                    __errstatus,
+                    0 as libc::c_int,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    opt,
+                    gettext(msgid),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                } else {};
+                
+            });
+            ({
+                let __errstatus: libc::c_int = 1 as libc::c_int;
+                error(
+                    __errstatus,
+                    0 as libc::c_int,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    opt,
+                    gettext(msgid),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                } else {};
+                
+            });
+        };
+    }
+    return if size < 9223372036854775807 as libc::c_long {
+        size
+    } else {
+        9223372036854775807 as libc::c_long
+    };
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

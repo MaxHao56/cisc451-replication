@@ -1,0 +1,102 @@
+<FUNC 1>
+pub extern "C" fn ti_tr(
+    size: i32,
+    inputs: *const *const f64,
+    _options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let high = *inputs.offset(0);
+        let low = *inputs.offset(1);
+        let close = *inputs.offset(2);
+        let output = *outputs.offset(0);
+
+        let mut truerange: f64 = 0.0;
+        *output.offset(0) = *high.offset(0) - *low.offset(0);
+
+        for i in 1..size {
+            let l = *low.offset(i as isize);
+            let h = *high.offset(i as isize);
+            let c = *close.offset((i - 1) as isize);
+            let ych = (h - c).abs();
+            let ycl = (l - c).abs();
+            let mut v = h - l;
+            if ych > v {
+                v = ych;
+            }
+            if ycl > v {
+                v = ycl;
+            }
+            truerange = v;
+            *output.offset(i as isize) = truerange;
+        }
+    }
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_linreg_start(options: *const f64) -> i32 {
+    unsafe {
+        (*options.offset(0) as i32) - 1
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_linreg(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let input = *inputs.offset(0);
+        let period = *options.offset(0) as i32;
+        let mut output = *outputs.offset(0);
+
+        if period < 1 {
+            return 1;
+        }
+        if size <= ti_linreg_start(options) {
+            return 0;
+        }
+
+        let mut x: f64 = 0.0;
+        let mut x2: f64 = 0.0;
+        let mut y: f64 = 0.0;
+        let mut xy: f64 = 0.0;
+        let p: f64 = 1.0 / period as f64;
+
+        for i in 0..period - 1 {
+            x += (i + 1) as f64;
+            x2 += ((i + 1) * (i + 1)) as f64;
+            xy += *input.offset(i as isize) * (i + 1) as f64;
+            y += *input.offset(i as isize);
+        }
+
+        x += period as f64;
+        x2 += (period * period) as f64;
+
+        let bd: f64 = 1.0 / (period as f64 * x2 - x * x);
+
+        for i in period - 1..size {
+            xy += *input.offset(i as isize) * period as f64;
+            y += *input.offset(i as isize);
+
+            let b: f64 = (period as f64 * xy - x * y) * bd;
+            let a: f64 = (y - b * x) * p;
+
+            *output = a + b * period as f64;
+            output = output.offset(1);
+
+            xy -= y;
+            y -= *input.offset((i - period + 1) as isize);
+        }
+
+        assert_eq!(output.offset_from(*outputs.offset(0)), (size - ti_linreg_start(options)) as isize, "output - outputs[0] == size - ti_linreg_start(options)");
+    }
+
+    0
+}
+</FUNC 3>

@@ -1,0 +1,17 @@
+{
+  "bundle": 25,
+  "attempt": 3,
+  "timestamp": "2026-02-09T05:44:02.767110",
+  "imports_block": "",
+  "spans": [
+    "src/fclose.rs:52:1: 72:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn rpl_fclose(fp: *mut FILE) -> libc::c_int {\n    let mut saved_errno: libc::c_int = 0;\n    let fd: libc::c_int;\n    let result: libc::c_int;\n\n    unsafe {\n        fd = fileno(fp);\n        if fd < 0 {\n            return fclose(fp);\n        }\n\n        if !(__freading(fp) != 0) || lseek(fileno(fp), 0, 1) != -1 && rpl_fflush(fp) != 0 {\n            saved_errno = *__errno_location();\n        }\n\n        result = fclose(fp);\n\n        if saved_errno != 0 {\n            *__errno_location() = saved_errno;\n            return -1;\n        }\n\n        return result;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

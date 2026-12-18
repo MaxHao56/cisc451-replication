@@ -1,0 +1,51 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0428]: the name `infomap` is defined multiple times
+   --> src/uniq.rs:282:1
+    |
+203 | pub struct infomap {
+    | ------------------ previous definition of the type `infomap` here
+...
+282 | struct infomap {
+    | ^^^^^^^^^^^^^^ `infomap` redefined here
+    |
+    = note: `infomap` must be defined only once in the type namespace of this module
+
+error[E0518]: attribute should be applied to function or closure
+   --> src/uniq.rs:280:1
+    |
+280 |   #[inline]
+    |   ^^^^^^^^^
+281 |   #[derive(Clone, Copy)]
+282 | / struct infomap {
+283 | |     program: *const libc::c_char,
+284 | |     node: *const libc::c_char,
+285 | | }
+    | |_- not a function or closure
+
+error[E0119]: conflicting implementations of trait `std::marker::Copy` for type `infomap`
+   --> src/uniq.rs:281:17
+    |
+201 | #[derive(Copy, Clone)]
+    |          ---- first implementation here
+...
+281 | #[derive(Clone, Copy)]
+    |                 ^^^^ conflicting implementation for `infomap`
+    |
+    = note: this error originates in the derive macro `Copy` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0119]: conflicting implementations of trait `std::clone::Clone` for type `infomap`
+   --> src/uniq.rs:281:10
+    |
+201 | #[derive(Copy, Clone)]
+    |                ----- first implementation here
+...
+281 | #[derive(Clone, Copy)]
+    |          ^^^^^ conflicting implementation for `infomap`
+    |
+    = note: this error originates in the derive macro `Clone` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0119, E0428, E0518.
+For more information about an error, try `rustc --explain E0119`.
+error: could not compile `rust` due to 4 previous errors
+

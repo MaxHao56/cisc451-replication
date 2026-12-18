@@ -1,0 +1,13 @@
+--- src/xbinary_io.rs.old
++++ src/xbinary_io.rs
+@@ -2,8 +2,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn xset_binary_mode(mut fd: libc::c_int, mut mode: libc::c_int) {
+-    if set_binary_mode(fd, mode) < 0 as libc::c_int {
++pub fn xset_binary_mode(fd: libc::c_int, mode: libc::c_int) {
++    if set_binary_mode(fd, mode) < 0 {
+         xset_binary_mode_error();
+     }
+ }

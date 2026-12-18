@@ -1,0 +1,136 @@
+<FUNC 1>
+fn makeMaps_e(s: &mut EState) {
+    s.nInUse = 0;
+    let mut i: i32 = 0;
+    while i < 256 {
+        if s.inUse[i as usize] != 0 {
+            s.unseqToSeq[i as usize] = s.nInUse as u8;
+            s.nInUse += 1;
+        }
+        i += 1;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn generateMTFValues(s: &mut EState) {
+    let mut yy: [u8; 256] = [0; 256];
+    let mut i: i32 = 0;
+    let mut j: i32 = 0;
+    let mut zPend: i32 = 0;
+    let mut wr: i32 = 0;
+    let mut EOB: i32 = 0;
+
+    let ptr = s.ptr;
+    let block = s.block;
+    let mtfv = s.mtfv;
+
+    makeMaps_e(s);
+    EOB = s.nInUse + 1;
+    i = 0;
+    while i <= EOB {
+        s.mtfFreq[i as usize] = 0;
+        i += 1;
+    }
+    wr = 0;
+    zPend = 0;
+    i = 0;
+    while i < s.nInUse {
+        yy[i as usize] = i as u8;
+        i += 1;
+    }
+    i = 0;
+    while i < s.nblock {
+        let mut ll_i: u8 = 0;
+        j = unsafe {
+            (*ptr.offset(i as isize)).wrapping_sub(1) as i32
+        };
+        if j < 0 {
+            j += s.nblock;
+        }
+        ll_i = s.unseqToSeq[unsafe { *block.offset(j as isize) } as usize];
+        if yy[0] as i32 == ll_i as i32 {
+            zPend += 1;
+        } else {
+            if zPend > 0 {
+                zPend -= 1;
+                while true {
+                    if zPend & 1 != 0 {
+                        unsafe { *mtfv.offset(wr as isize) = 1 };
+                        wr += 1;
+                        s.mtfFreq[1] += 1;
+                    } else {
+                        unsafe { *mtfv.offset(wr as isize) = 0 };
+                        wr += 1;
+                        s.mtfFreq[0] += 1;
+                    }
+                    if zPend < 2 {
+                        break;
+                    }
+                    zPend = (zPend - 2) / 2;
+                }
+                zPend = 0;
+            }
+            let mut rtmp: u8 = 0;
+            let mut ryy_j: *mut u8 = &mut yy[1] as *mut u8;
+            let mut rll_i: u8 = 0;
+            rtmp = yy[1];
+            yy[1] = yy[0];
+            rll_i = ll_i;
+            while rll_i as i32 != rtmp as i32 {
+                unsafe {
+                    ryy_j = ryy_j.offset(1);
+                }
+                let mut rtmp2: u8 = rtmp;
+                unsafe {
+                    rtmp = *ryy_j;
+                    *ryy_j = rtmp2;
+                }
+            }
+            yy[0] = rtmp;
+            j = unsafe { ryy_j.offset_from(&mut yy[0] as *mut u8) as i32 };
+            unsafe { *mtfv.offset(wr as isize) = (j + 1) as u16 };
+            wr += 1;
+            s.mtfFreq[(j + 1) as usize] += 1;
+        }
+        i += 1;
+    }
+    if zPend > 0 {
+        zPend -= 1;
+        while true {
+            if zPend & 1 != 0 {
+                unsafe { *mtfv.offset(wr as isize) = 1 };
+                wr += 1;
+                s.mtfFreq[1] += 1;
+            } else {
+                unsafe { *mtfv.offset(wr as isize) = 0 };
+                wr += 1;
+                s.mtfFreq[0] += 1;
+            }
+            if zPend < 2 {
+                break;
+            }
+            zPend = (zPend - 2) / 2;
+        }
+        zPend = 0;
+    }
+    unsafe { *mtfv.offset(wr as isize) = EOB as u16 };
+    wr += 1;
+    s.mtfFreq[EOB as usize] += 1;
+    s.nMTF = wr;
+}
+</FUNC 2>
+
+<FUNC 3>
+fn redundant(flag: *mut i8) {
+    unsafe {
+        fprintf(
+            __stderrp,
+            b"%s: %s is redundant in versions 0.9.5 and above\n\x00" as *const u8
+                as *const std::os::raw::c_char,
+            progName,
+            flag,
+        );
+    }
+}
+</FUNC 3>

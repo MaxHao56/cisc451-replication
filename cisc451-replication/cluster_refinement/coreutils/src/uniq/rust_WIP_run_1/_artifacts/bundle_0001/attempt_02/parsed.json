@@ -1,0 +1,21 @@
+{
+  "bundle": 1,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:11:02.826485",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:243:1: 261:2 (#0)",
+    "src/quotearg.rs:1429:1: 1436:2 (#0)",
+    "src/quotearg.rs:1438:1: 1446:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn quoting_options_from_style(style: quoting_style) -> quoting_options {\n    let mut o = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: std::ptr::null(),\n        right_quote: std::ptr::null(),\n    };\n\n    if style == custom_quoting_style {\n        panic!(\"custom_quoting_style is not supported\");\n    }\n\n    o.style = style;\n    o\n}",
+    "pub fn quotearg_n_style(\n    n: libc::c_int,\n    s: quoting_style,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    let o = quoting_options_from_style(s);\n    unsafe { quotearg_n_options(n, arg, u64::MAX, &o) }\n}",
+    "pub fn quotearg_n_style_mem(\n    n: libc::c_int,\n    s: quoting_style,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *mut libc::c_char {\n    let o = quoting_options_from_style(s);\n    unsafe { quotearg_n_options(n, arg, argsize, &o) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,13 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -1060,8 +1060,8 @@
+     exit(status);
+ }
+ unsafe extern "C" fn die_pipe() {
+-    raise(13 as libc::c_int);
+-    exit(1 as libc::c_int);
++    libc::raise(13);
++    std::process::exit(1);
+ }
+ unsafe extern "C" fn check_output_alive() {
+     if !monitor_output {

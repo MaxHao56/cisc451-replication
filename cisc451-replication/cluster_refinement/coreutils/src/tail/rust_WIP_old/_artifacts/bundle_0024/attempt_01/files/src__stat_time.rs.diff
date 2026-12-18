@@ -1,0 +1,11 @@
+--- src/stat_time.rs.old
++++ src/stat_time.rs
+@@ -98,6 +98,6 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn get_stat_atime_ns(mut st: *const stat) -> libc::c_long {
+-    return (*st).st_atim.tv_nsec;
++pub unsafe extern "C" fn get_stat_atime_ns(st: *const stat) -> libc::c_long {
++    (*st).st_atim.tv_nsec
+ }

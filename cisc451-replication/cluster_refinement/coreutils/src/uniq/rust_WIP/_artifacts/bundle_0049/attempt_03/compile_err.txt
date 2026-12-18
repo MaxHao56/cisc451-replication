@@ -1,0 +1,16 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0384]: cannot assign twice to immutable variable `end`
+   --> src/linebuffer.rs:135:13
+    |
+96  |     let end: *mut libc::c_char = unsafe { buffer.offset(linebuffer.size as isize) };
+    |         ---
+    |         |
+    |         first assignment to `end`
+    |         help: consider making this binding mutable: `mut end`
+...
+135 |             end = unsafe { new_buffer.offset(linebuffer.size as isize) };
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rust` due to previous error
+

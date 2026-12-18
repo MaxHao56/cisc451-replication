@@ -1,0 +1,54 @@
+I am extremely sorry. I am making repeated mistakes. I will carefully examine the code and correct the error.
+
+<FUNC 1>
+pub fn set_char_quoting(
+    o: Option<&mut quoting_options>,
+    c: libc::c_char,
+    i: libc::c_int,
+) -> libc::c_int {
+    let uc: u8 = c as u8;
+    let options = o.unwrap_or(&mut default_quoting_options);
+    let p_index = (uc as usize) / (std::mem::size_of::<libc::c_int>() * 8);
+    let shift = (uc as usize) % (std::mem::size_of::<libc::c_int>() * 8);
+
+    let p = &mut options.quote_these_too[p_index];
+    let r = ((*p >> shift) & 1) as libc::c_int;
+    *p ^= ((i & 1 ^ r) << shift) as u32;
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn set_quoting_style(o: Option<&mut quoting_options>, s: quoting_style) {
+    let options = o.unwrap_or(&mut default_quoting_options);
+    options.style = s;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_n_style_colon(
+    n: libc::c_int,
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    let mut options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+    options = quoting_options_from_style(s);
+    set_char_quoting(
+        Some(&mut options),
+        ':' as i32 as libc::c_char,
+        1 as libc::c_int,
+    );
+    quotearg_n_options(
+        n,
+        arg,
+        18446744073709551615 as libc::c_ulong,
+        &mut options,
+    )
+}
+</FUNC 3>

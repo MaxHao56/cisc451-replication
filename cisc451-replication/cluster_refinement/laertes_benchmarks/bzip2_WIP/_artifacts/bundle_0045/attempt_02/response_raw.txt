@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn main() {
+    let args: Vec<String> = ::std::env::args().collect();
+    let c_args: Vec<::std::ffi::CString> = args
+        .iter()
+        .map(|arg| ::std::ffi::CString::new(arg.clone()).expect("Failed to convert argument into CString."))
+        .collect();
+    let mut arg_ptrs: Vec<*mut i8> = c_args
+        .iter()
+        .map(|arg| arg.as_ptr() as *mut i8)
+        .collect();
+    arg_ptrs.push(::std::ptr::null_mut());
+
+    let exit_code = unsafe { main_0(args.len() as IntNative, arg_ptrs.as_mut_ptr() as *mut *mut Char) };
+    ::std::process::exit(exit_code as i32);
+}
+</FUNC 1>

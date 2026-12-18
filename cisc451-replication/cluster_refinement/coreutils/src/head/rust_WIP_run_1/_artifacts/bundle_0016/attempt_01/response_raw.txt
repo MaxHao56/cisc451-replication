@@ -1,0 +1,71 @@
+<FUNC 1>
+pub fn clone_quoting_options(o: Option<&mut quoting_options>) -> Option<Box<quoting_options>> {
+    let e = unsafe { *__errno_location() };
+    let p = unsafe {
+        let ptr = xmemdup(
+            (if let Some(o) = o {
+                o
+            } else {
+                &mut default_quoting_options
+            } as *mut quoting_options) as *const libc::c_void,
+            ::core::mem::size_of::<quoting_options>() as libc::c_ulong,
+        ) as *mut quoting_options;
+        *__errno_location() = e;
+        ptr
+    };
+
+    if p.is_null() {
+        None
+    } else {
+        Some(unsafe { Box::from_raw(p) })
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn setlocale_null_unlocked(category: libc::c_int) -> Option<String> {
+    let result = unsafe { setlocale(category, std::ptr::null()) };
+    if result.is_null() {
+        None
+    } else {
+        unsafe {
+            let c_str = std::ffi::CStr::from_ptr(result);
+            c_str.to_str().ok().map(|s| s.to_string())
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn setlocale_null_r_unlocked(
+    category: libc::c_int,
+    buf: &mut [libc::c_char],
+) -> libc::c_int {
+    let bufsize = buf.len();
+    let result = setlocale_null_unlocked(category);
+    match result {
+        None => {
+            if bufsize > 0 {
+                buf[0] = 0;
+            }
+            22
+        }
+        Some(locale_str) => {
+            let length = locale_str.len();
+            if length < bufsize {
+                buf[..length].copy_from_slice(locale_str.as_bytes().iter().map(|&b| b as libc::c_char).collect::<Vec<_>>().as_slice());
+                if length < bufsize {
+                    buf[length] = 0;
+                }
+                0
+            } else {
+                if bufsize > 0 {
+                    buf[..bufsize - 1].copy_from_slice(locale_str.as_bytes().iter().take(bufsize - 1).map(|&b| b as libc::c_char).collect::<Vec<_>>().as_slice());
+                    buf[bufsize - 1] = 0;
+                }
+                34
+            }
+        }
+    }
+}
+</FUNC 3>

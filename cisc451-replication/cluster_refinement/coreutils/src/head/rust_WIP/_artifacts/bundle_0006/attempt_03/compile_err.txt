@@ -1,0 +1,26 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+ --> src/c_ctype.rs:6:12
+  |
+6 |     if let Ok(ch) = char::from_u32(c as u32) {
+  |            ^^^^^^   ------------------------ this expression has type `Option<char>`
+  |            |
+  |            expected enum `Option`, found enum `Result`
+  |
+  = note: expected enum `Option<char>`
+             found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+  --> src/c_ctype.rs:16:12
+   |
+16 |     if let Ok(ch) = char::from_u32(c as u32) {
+   |            ^^^^^^   ------------------------ this expression has type `Option<char>`
+   |            |
+   |            expected enum `Option`, found enum `Result`
+   |
+   = note: expected enum `Option<char>`
+              found enum `Result<_, _>`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

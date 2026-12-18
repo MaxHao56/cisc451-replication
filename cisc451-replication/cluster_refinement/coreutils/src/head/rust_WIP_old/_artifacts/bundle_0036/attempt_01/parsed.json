@@ -1,0 +1,17 @@
+{
+  "bundle": 36,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:21:50.634971",
+  "imports_block": "",
+  "spans": [
+    "src/umaxtostr.rs:5:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn umaxtostr(\n    mut i: uintmax_t,\n    mut buf: *mut libc::c_char,\n) -> *mut libc::c_char {\n    let mut p: *mut libc::c_char = buf.offset(\n        (::core::mem::size_of::<uintmax_t>() as libc::c_ulong)\n            .wrapping_mul(8 as libc::c_int as libc::c_ulong)\n            .wrapping_sub(\n                !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)\n                    as libc::c_int as libc::c_ulong,\n            )\n            .wrapping_mul(146 as libc::c_int as libc::c_ulong)\n            .wrapping_add(484 as libc::c_int as libc::c_ulong)\n            .wrapping_div(485 as libc::c_int as libc::c_ulong)\n            .wrapping_add(\n                !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)\n                    as libc::c_int as libc::c_ulong,\n            ) as isize,\n    );\n    *p = 0 as libc::c_int as libc::c_char;\n    if i < 0 as libc::c_int as libc::c_ulong {\n        loop {\n            p = p.offset(-1);\n            *p = ('0' as i32 as libc::c_ulong)\n                .wrapping_sub(i.wrapping_rem(10 as libc::c_int as libc::c_ulong))\n                as libc::c_char;\n            i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)\n                as uintmax_t as uintmax_t;\n            if i != 0 {\n                continue;\n            }\n            break;\n        }\n        p = p.offset(-1);\n        *p = '-' as i32 as libc::c_char;\n    } else {\n        loop {\n            p = p.offset(-1);\n            *p = ('0' as i32 as libc::c_ulong)\n                .wrapping_add(i.wrapping_rem(10 as libc::c_int as libc::c_ulong))\n                as libc::c_char;\n            i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)\n                as uintmax_t as uintmax_t;\n            if i != 0 {\n                continue;\n            }\n            break;\n        }\n    }\n    return p;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

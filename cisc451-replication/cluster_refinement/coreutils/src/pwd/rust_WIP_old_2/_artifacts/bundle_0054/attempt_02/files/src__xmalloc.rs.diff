@@ -1,0 +1,11 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -96,7 +96,7 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xmalloc(mut s: size_t) -> *mut libc::c_void {
+-    return check_nonnull(malloc(s));
++    check_nonnull(malloc(s))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn ximalloc(s: idx_t) -> *mut libc::c_void {

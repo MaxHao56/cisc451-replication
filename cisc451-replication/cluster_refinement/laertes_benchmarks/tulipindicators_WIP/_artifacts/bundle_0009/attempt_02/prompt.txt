@@ -1,0 +1,55 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn banner() {
+    printf(b"  ______ _    _ __________________ _____  \n\x00" as *const u8 as
+               *const std::os::raw::c_char);
+    printf(b" |  ____| |  | |___  /___  /  ____|  __ \\ \n\x00" as *const u8
+               as *const std::os::raw::c_char);
+    printf(b" | |__  | |  | |  / /   / /| |__  | |__) |\n\x00" as *const u8 as
+               *const std::os::raw::c_char);
+    printf(b" |  __| | |  | | / /   / / |  __| |  _  / \n\x00" as *const u8 as
+               *const std::os::raw::c_char);
+    printf(b" | |    | |__| |/ /__ / /__| |____| | \\ \\ \n\x00" as *const u8
+               as *const std::os::raw::c_char);
+    printf(b" |_|     \\____//_____/_____|______|_|  \\_\\\n\n\x00" as
+               *const u8 as *const std::os::raw::c_char);
+    printf(b"This program tries each indicator with a lot of options.\n\x00"
+               as *const u8 as *const std::os::raw::c_char);
+    printf(b"It\'s good for checking for crashes or assertion failures.\n\x00"
+               as *const u8 as *const std::os::raw::c_char);
+    printf(b"Use with a memory tool to check for memory errors in ti.\n\n\x00"
+               as *const u8 as *const std::os::raw::c_char);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn main() {
+    let mut args: Vec<*mut std::os::raw::c_char> = Vec::new();
+    for arg in ::std::env::args() {
+        args.push(::std::ffi::CString::new(arg).expect("Failed to convert argument into CString.").into_raw());
+    };
+    args.push(::std::ptr::null_mut());
+    unsafe {
+        ::std::process::exit(main_0((args.len() - 1) as std::os::raw::c_int,
+                                    args.as_mut_ptr() as
+                                        *mut *mut std::os::raw::c_char) as i32)
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn ti_rsi_start(mut options: *const std::os::raw::c_double)
+ -> std::os::raw::c_int {
+    return *options.offset(0 as std::os::raw::c_int as isize) as std::os::raw::c_int;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

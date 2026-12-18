@@ -1,0 +1,48 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:110:9
+    |
+110 |         xnmalloc(n, ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)
+    |         ^^^^^^^^ -  ------------------------------------------------------- expected `usize`, found `u64`
+    |                  |
+    |                  expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:144:8
+    |
+144 | pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^ --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+110 |         xnmalloc(n.try_into().unwrap(), ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)
+    |                   ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+110 |         xnmalloc(n, (::core::mem::size_of::<libc::c_char>() as libc::c_ulong).try_into().unwrap())
+    |                     +                                                       +++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:182:9
+    |
+182 |     p = xreallocarray(p, n, s);
+    |         ^^^^^^^^^^^^^    -  - expected `usize`, found `u64`
+    |                          |
+    |                          expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:132:8
+    |
+132 | pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^^^^^^ --------------------  --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+182 |     p = xreallocarray(p, n.try_into().unwrap(), s);
+    |                           ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+182 |     p = xreallocarray(p, n, s.try_into().unwrap());
+    |                              ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

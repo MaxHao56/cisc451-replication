@@ -1,0 +1,19 @@
+{
+  "bundle": 37,
+  "attempt": 3,
+  "timestamp": "2026-03-06T05:47:11.122483",
+  "imports_block": "",
+  "spans": [
+    "bzip2recover.rs:221:1: 234:2 (#0)",
+    "bzip2recover.rs:239:1: 253:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn bsPutBit(bs: &mut BitStream, bit: i32) {\n    if bs.buffLive == 8 {\n        let ret_val = putc(bs.buffer as u8 as i32, bs.handle);\n        if ret_val == -1 {\n            writeError();\n        }\n        unsafe { bytesOut = bytesOut.wrapping_add(1); }\n        bs.buffLive = 1;\n        bs.buffer = bit & 0x1;\n    } else {\n        bs.buffer = bs.buffer << 1 | bit & 0x1;\n        bs.buffLive += 1;\n    }\n}",
+    "fn bsGetBit(bs: &mut BitStream) -> i32 {\n    if bs.buffLive > 0 {\n        bs.buffLive -= 1;\n        (bs.buffer >> bs.buffLive) & 0x1\n    } else {\n        let ret_val = getc(bs.handle);\n        if ret_val == -1 {\n            if unsafe { *__error() } != 0 {\n                readError();\n            }\n            return 2;\n        }\n        bs.buffLive = 7;\n        bs.buffer = ret_val;\n        (bs.buffer >> 7) & 0x1\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

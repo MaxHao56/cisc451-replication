@@ -1,0 +1,92 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:41:13
+   |
+38 |         memset(
+   |         ------ arguments to this function are incorrect
+...
+41 |             ::core::mem::size_of::<mbstate_t>(),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |
+note: function defined here
+  --> src/mbrtoc32.rs:3:8
+   |
+3  |     fn memset(
+   |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+41 |             ::core::mem::size_of::<mbstate_t>().try_into().unwrap(),
+   |                                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:71:41
+   |
+71 |     let ret = unsafe { mbrtoc32(pwc, s, n, ps) };
+   |                        --------         ^ expected `u64`, found `usize`
+   |                        |
+   |                        arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/mbrtoc32.rs:8:8
+   |
+8  |     fn mbrtoc32(
+   |        ^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+71 |     let ret = unsafe { mbrtoc32(pwc, s, n.try_into().unwrap(), ps) };
+   |                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:88:5
+   |
+55 | ) -> usize {
+   |      ----- expected `usize` because of return type
+...
+88 |     ret
+   |     ^^^ expected `usize`, found `u64`
+   |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |
+88 |     ret.try_into().unwrap()
+   |        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:113:33
+    |
+113 |     let r = unsafe { realloc(p, s) };
+    |                      -------    ^ expected `u64`, found `usize`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:5:8
+    |
+5   |     fn realloc(_: *mut libc::c_void, _: libc::c_ulong) -> *mut libc::c_void;
+    |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+113 |     let r = unsafe { realloc(p, s.try_into().unwrap()) };
+    |                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:890:23
+    |
+890 |     pa = xrealloc(pa, nbytes as size_t);
+    |          --------     ^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |          |
+    |          arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:112:8
+    |
+112 | pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^ --------------------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+890 |     pa = xrealloc(pa, (nbytes as size_t).try_into().unwrap());
+    |                       +                +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 5 previous errors
+

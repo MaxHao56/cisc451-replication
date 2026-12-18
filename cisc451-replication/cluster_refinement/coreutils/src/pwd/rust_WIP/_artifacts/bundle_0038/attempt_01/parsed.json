@@ -1,0 +1,21 @@
+{
+  "bundle": 38,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:54:35.170804",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:113:1: 120:2 (#0)",
+    "src/c_ctype.rs:124:1: 129:2 (#0)",
+    "src/c_ctype.rs:133:1: 139:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_ispunct(c: i32) -> bool {\n    match c {\n        33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58\n        | 59 | 60 | 61 | 62 | 63 | 64 | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125\n        | 126 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isspace(c: i32) -> bool {\n    match c {\n        32 | 9 | 10 | 11 | 12 | 13 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_isupper(c: i32) -> bool {\n    match c {\n        65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80\n        | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

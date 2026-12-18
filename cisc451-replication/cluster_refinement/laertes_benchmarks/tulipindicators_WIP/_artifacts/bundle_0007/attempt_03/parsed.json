@@ -1,0 +1,21 @@
+{
+  "bundle": 7,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:17:34.430488",
+  "imports_block": "",
+  "spans": [
+    "indicators_index.rs:11047:1: 11072:2 (#0)",
+    "indicators_index.rs:673:1: 675:2 (#0)",
+    "indicators_index.rs:669:1: 671:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_find_indicator(name: *const std::os::raw::c_char) -> *const ti_indicator_info {\n    let mut imin: usize = 0;\n    let mut imax: usize = ti_indicators.len().saturating_sub(1);\n\n    /*Binary search.*/\n    while imax >= imin {\n        let i: usize = imin + (imax - imin) / 2;\n        let c: std::cmp::Ordering = unsafe { std::ffi::CStr::from_ptr(name) }.to_str().unwrap().cmp(unsafe { std::ffi::CStr::from_ptr(ti_indicators[i].name) }.to_str().unwrap());\n        match c {\n            std::cmp::Ordering::Equal => {\n                return &ti_indicators[i] as *const ti_indicator_info;\n            }\n            std::cmp::Ordering::Greater => {\n                imin = i + 1;\n            }\n            std::cmp::Ordering::Less => {\n                imax = i.saturating_sub(1);\n            }\n        }\n    }\n    std::ptr::null()\n}",
+    "pub fn ti_build() -> i64 {\n    1537377628i32 as i64\n}",
+    "pub fn ti_version() -> *const std::os::raw::c_char {\n    b\"0.8.4\\x00\" as *const u8 as *const std::os::raw::c_char\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

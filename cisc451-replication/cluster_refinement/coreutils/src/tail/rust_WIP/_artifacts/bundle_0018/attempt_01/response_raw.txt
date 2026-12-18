@@ -1,0 +1,5 @@
+<FUNC 1>
+pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {
+    quote_n(0, arg)
+}
+</FUNC 1>

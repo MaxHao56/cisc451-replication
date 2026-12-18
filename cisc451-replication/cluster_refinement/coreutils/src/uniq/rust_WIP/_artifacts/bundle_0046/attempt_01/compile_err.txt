@@ -1,0 +1,80 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/uniq.rs:468:25
+    |
+468 |         if mcel_isbasic(c) {
+    |            ------------ ^ expected `char`, found `i8`
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/uniq.rs:461:4
+    |
+461 | fn mcel_isbasic(c: char) -> bool {
+    |    ^^^^^^^^^^^^ -------
+
+error[E0605]: non-primitive cast: `fn(mcel_t) -> bool {newline_or_blank}` as `unsafe extern "C" fn(mcel_t) -> bool`
+   --> src/uniq.rs:846:18
+    |
+846 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(mcel_t) -> bool {newline_or_blank}` as `unsafe extern "C" fn(mcel_t) -> bool`
+   --> src/uniq.rs:852:18
+    |
+852 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+error[E0308]: mismatched types
+    --> src/uniq.rs:1841:25
+     |
+1840 |                     skip_fields = size_opt(
+     |                                   -------- arguments to this function are incorrect
+1841 |                         optarg,
+     |                         ^^^^^^ expected `&str`, found *-ptr
+     |
+     = note: expected reference `&str`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> src/uniq.rs:788:4
+     |
+788  | fn size_opt(opt: &str, msgid: *const libc::c_char) -> idx_t {
+     |    ^^^^^^^^ ---------  --------------------------
+
+error[E0308]: mismatched types
+    --> src/uniq.rs:1851:25
+     |
+1850 |                     skip_chars = size_opt(
+     |                                  -------- arguments to this function are incorrect
+1851 |                         optarg,
+     |                         ^^^^^^ expected `&str`, found *-ptr
+     |
+     = note: expected reference `&str`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> src/uniq.rs:788:4
+     |
+788  | fn size_opt(opt: &str, msgid: *const libc::c_char) -> idx_t {
+     |    ^^^^^^^^ ---------  --------------------------
+
+error[E0308]: mismatched types
+    --> src/uniq.rs:1862:25
+     |
+1861 |                     check_chars = size_opt(
+     |                                   -------- arguments to this function are incorrect
+1862 |                         optarg,
+     |                         ^^^^^^ expected `&str`, found *-ptr
+     |
+     = note: expected reference `&str`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> src/uniq.rs:788:4
+     |
+788  | fn size_opt(opt: &str, msgid: *const libc::c_char) -> idx_t {
+     |    ^^^^^^^^ ---------  --------------------------
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

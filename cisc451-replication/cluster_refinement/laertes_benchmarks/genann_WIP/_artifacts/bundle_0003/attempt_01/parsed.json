@@ -1,0 +1,17 @@
+{
+  "bundle": 3,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:22:14.144604",
+  "imports_block": "",
+  "spans": [
+    "example2.rs:124:1: 135:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn main() {\n    let args: Vec<String> = std::env::args().collect();\n    let exit_code = main_0(args.clone());\n    std::process::exit(exit_code);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "bundle": 61,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:19:45.661403",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1590:1: 1595:2 (#0)",
+    "src/xstrtoumax.rs:436:1: 454:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quote_n(\n    n: libc::c_int,\n    arg: *const libc::c_char,\n) -> *const libc::c_char {\n    quote_n_mem(n, arg, u64::MAX)\n}",
+    "unsafe fn bkm_scale_by_power(\n    x: *mut uintmax_t,\n    base: libc::c_int,\n    power: libc::c_int,\n) -> strtol_error {\n    let mut err: strtol_error = LONGINT_OK;\n    let mut power = power;\n    for _ in 0..power {\n        err = core::mem::transmute::<libc::c_uint, strtol_error>(\n            err as libc::c_uint | bkm_scale(x, base) as libc::c_uint,\n        );\n    }\n    err\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

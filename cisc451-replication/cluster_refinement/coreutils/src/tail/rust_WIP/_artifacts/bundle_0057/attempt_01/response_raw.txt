@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn rotl16(x: u16, n: i32) -> u16 {
+    x.rotate_left(n as u32)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn rotr16(x: u16, n: i32) -> u16 {
+    x.rotate_right(n as u32)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rotl8(x: u8, n: i32) -> u8 {
+    x.rotate_left(n as u32)
+}
+</FUNC 3>

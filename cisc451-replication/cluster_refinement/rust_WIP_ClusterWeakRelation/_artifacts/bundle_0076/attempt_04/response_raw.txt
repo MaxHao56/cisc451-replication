@@ -1,0 +1,104 @@
+<FUNC 1>
+pub unsafe extern "C" fn xnumtoumax(
+    mut n_str: *const libc::c_char,
+    mut base: libc::c_int,
+    mut min: uintmax_t,
+    mut max: uintmax_t,
+    mut suffixes: *const libc::c_char,
+    mut err: *const libc::c_char,
+    mut err_exit: libc::c_int,
+) -> uintmax_t {
+    let mut s_err: strtol_error = LONGINT_OK;
+    let mut tnum: uintmax_t = 0;
+    s_err = xstrtoumax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);
+    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {
+        if tnum < min || max < tnum {
+            s_err = LONGINT_OVERFLOW;
+            if tnum > (i32::MAX / 2) as uintmax_t {
+                *__errno_location() = 75;
+            } else {
+                *__errno_location() = 34;
+            }
+        }
+    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {
+        *__errno_location() = 75;
+    } else if s_err as libc::c_uint
+        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint
+    {
+        *__errno_location() = 0;
+    }
+    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {
+        let err_status = if err_exit != 0 { err_exit } else { 1 };
+        error(
+            err_status,
+            if *__errno_location() == 22 {
+                0
+            } else {
+                *__errno_location()
+            },
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            err,
+            quote(n_str),
+        );
+        if err_status != 0 {
+            unreachable!();
+        }
+    }
+    tnum
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn str2signum(mut signame: *const libc::c_char) -> libc::c_int {
+    if (*signame as libc::c_uint).wrapping_sub('0' as i32 as libc::c_uint) <= 9 {
+        let mut endp: *mut libc::c_char = std::ptr::null_mut();
+        let mut n: libc::c_long = strtol(signame, &mut endp, 10);
+        if endp.is_null() && n <= (64 + 1 - 1) as libc::c_long {
+            return n as libc::c_int;
+        }
+    } else {
+        let mut i: libc::c_uint = 0;
+        while (i as libc::c_ulong) < (std::mem::size_of::<[numname; 35]>() / std::mem::size_of::<numname>()) as u64 {
+            if strcmp((numname_table[i as usize].name).as_ptr(), signame) == 0 {
+                return numname_table[i as usize].num;
+            }
+            i = i.wrapping_add(1);
+        }
+        let mut endp_0: *mut libc::c_char = std::ptr::null_mut();
+        let mut rtmin: libc::c_int = __libc_current_sigrtmin();
+        let mut rtmax: libc::c_int = __libc_current_sigrtmax();
+        if 0 < rtmin
+            && strncmp(
+                signame,
+                b"RTMIN\0" as *const u8 as *const libc::c_char,
+                5,
+            ) == 0
+        {
+            let mut n_0: libc::c_long = strtol(
+                signame.offset(5),
+                &mut endp_0,
+                10,
+            );
+            if endp_0.is_null() && 0 <= n_0 && n_0 <= (rtmax - rtmin) as libc::c_long {
+                return (rtmin as libc::c_long + n_0) as libc::c_int;
+            }
+        } else if 0 < rtmax
+            && strncmp(
+                signame,
+                b"RTMAX\0" as *const u8 as *const libc::c_char,
+                5,
+            ) == 0
+        {
+            let mut n_1: libc::c_long = strtol(
+                signame.offset(5),
+                &mut endp_0,
+                10,
+            );
+            if endp_0.is_null() && (rtmin - rtmax) as libc::c_long <= n_1 && n_1 <= 0 {
+                return (rtmax as libc::c_long + n_1) as libc::c_int;
+            }
+        }
+    }
+    -(1 as libc::c_int)
+}
+</FUNC 2>

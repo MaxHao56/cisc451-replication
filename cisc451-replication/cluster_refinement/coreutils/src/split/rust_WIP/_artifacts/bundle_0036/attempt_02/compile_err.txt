@@ -1,0 +1,70 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xdectoimax.rs:74:17
+   |
+74 |                 quote(n_str),
+   |                 ^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xdectoimax.rs:65:13
+   |
+65 | /             error(
+66 | |                 if err_exit != 0 { err_exit } else { 1 as libc::c_int },
+67 | |                 if unsafe { *__errno_location() } == 22 as libc::c_int {
+68 | |                     0 as libc::c_int
+...  |
+74 | |                 quote(n_str),
+75 | |             );
+   | |_____________^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xdectoimax.rs:97:21
+   |
+97 |                     quote(n_str),
+   |                     ^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xdectoimax.rs:88:17
+   |
+88 | /                 error(
+89 | |                     __errstatus,
+90 | |                     if unsafe { *__errno_location() } == 22 as libc::c_int {
+91 | |                         0 as libc::c_int
+...  |
+97 | |                     quote(n_str),
+98 | |                 );
+   | |_________________^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xdectoimax.rs:118:21
+    |
+118 |                     quote(n_str),
+    |                     ^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/xdectoimax.rs:109:17
+    |
+109 | /                 error(
+110 | |                     __errstatus,
+111 | |                     if unsafe { *__errno_location() } == 22 as libc::c_int {
+112 | |                         0 as libc::c_int
+...   |
+118 | |                     quote(n_str),
+119 | |                 );
+    | |_________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 6 previous errors
+

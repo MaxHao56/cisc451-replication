@@ -1,0 +1,82 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_qstick_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:7130:45
+     |
+7130 |   ...                   Some(ti_qstick_start as
+     |  ____________________________^
+7131 | | ...                            unsafe extern "C" fn(_:
+7132 | | ...                                                     *const std::os::raw::c_double)
+7133 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_tema_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:8803:45
+     |
+8803 |   ...                   Some(ti_tema_start as
+     |  ____________________________^
+8804 | | ...                            unsafe extern "C" fn(_:
+8805 | | ...                                                     *const std::os::raw::c_double)
+8806 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_tema}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:8808:45
+     |
+8808 |   ...                   Some(ti_tema as
+     |  ____________________________^
+8809 | | ...                            unsafe extern "C" fn(_:
+8810 | | ...                                                     std::os::raw::c_int,
+8811 | | ...                                                 _:
+...    |
+8816 | | ...                                                     *const *mut std::os::raw::c_double)
+8817 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/qstick.rs:53:32
+   |
+53 |     if size <= ti_qstick_start(options) {
+   |                --------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected reference `&[f64]`
+            found raw pointer `*const f64`
+note: function defined here
+  --> indicators/qstick.rs:30:8
+   |
+30 | pub fn ti_qstick_start(options: &[f64]) -> i32 {
+   |        ^^^^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+  --> indicators/qstick.rs:72:32
+   |
+72 |         size - ti_qstick_start(options),
+   |                --------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected reference `&[f64]`
+            found raw pointer `*const f64`
+note: function defined here
+  --> indicators/qstick.rs:30:8
+   |
+30 | pub fn ti_qstick_start(options: &[f64]) -> i32 {
+   |        ^^^^^^^^^^^^^^^ ---------------
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/tema.rs:77:35
+   |
+77 |                     output = &mut outputs[0][(i - ti_tema_start(options)) as usize];
+   |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `as_mut_ptr` found for mutable reference `&mut f64` in the current scope
+  --> indicators/tema.rs:85:53
+   |
+85 |         (output as *mut f64).offset_from(outputs[0].as_mut_ptr()) as usize,
+   |                                                     ^^^^^^^^^^ method not found in `&mut f64`
+
+Some errors have detailed explanations: E0308, E0599, E0605, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

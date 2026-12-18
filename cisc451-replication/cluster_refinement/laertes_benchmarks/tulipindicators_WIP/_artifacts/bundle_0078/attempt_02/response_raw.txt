@@ -1,0 +1,22 @@
+<FUNC 1>
+pub fn ti_floor_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_max_start(options: &[f64]) -> i32 {
+    options[0] as i32 - 1
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_floor(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {
+    let in1 = inputs[0];
+    let output = outputs[0];
+    for i in 0..size {
+        output[i as usize] = floor(in1[i as usize]);
+    }
+    0
+}
+</FUNC 3>

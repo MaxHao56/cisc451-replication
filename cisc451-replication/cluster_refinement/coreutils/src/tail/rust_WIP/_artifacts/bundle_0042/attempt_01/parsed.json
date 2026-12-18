@@ -1,0 +1,21 @@
+{
+  "bundle": 42,
+  "attempt": 1,
+  "timestamp": "2026-02-09T05:53:21.349400",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:28:1: 38:2 (#0)",
+    "src/mbrtoc32.rs:36:1: 42:2 (#0)",
+    "src/mbrtoc32.rs:48:1: 78:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn irealloc(mut p: *mut libc::c_void, mut s: idx_t) -> *mut libc::c_void {\n    if s as libc::c_ulong <= 18446744073709551615 {\n        let size = (s | (if s == 0 { 1 } else { 0 })) as libc::c_ulong;\n        p = unsafe { realloc(p, size) };\n        p\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "fn mbszero(mut ps: *mut mbstate_t) {\n    unsafe {\n        memset(\n            ps as *mut libc::c_void,\n            0,\n            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,\n        );\n    }\n}",
+    "pub fn rpl_mbrtoc32(\n    mut pwc: *mut char32_t,\n    mut s: *const libc::c_char,\n    mut n: size_t,\n    mut ps: *mut mbstate_t,\n) -> size_t {\n    let mut s = s;\n    let mut n = n;\n    let mut pwc = pwc;\n    if s.is_null() {\n        pwc = 0 as *mut char32_t;\n        s = b\"\\0\" as *const u8 as *const libc::c_char;\n        n = 1;\n    }\n    let mut ps = if ps.is_null() {\n        unsafe { &mut internal_state }\n    } else {\n        ps\n    };\n    let mut ret: size_t = unsafe { mbrtoc32(pwc, s, n, ps) };\n    if ret < (-(3 as libc::c_int) as size_t) && unsafe { mbsinit(ps) } == 0 {\n        mbszero(ps);\n    }\n    if ret == (-(3 as libc::c_int) as size_t) {\n        unsafe { abort() };\n    }\n    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 && !hard_locale(0) {\n        if !pwc.is_null() {\n            unsafe { *pwc = *s as libc::c_uchar as char32_t };\n        }\n        return 1;\n    }\n    ret\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

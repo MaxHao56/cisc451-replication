@@ -1,0 +1,88 @@
+<FUNC 1>
+fn copy_input_until_stop(s: &mut EState) -> Bool {
+    let mut progress_in: Bool = false;
+    if s.mode == 2 {
+        /*-- fast track the common case --*/
+        loop {
+            /*-- block full? --*/
+            if s.nblock >= s.nblockMAX {
+                break;
+            }
+            /*-- no input? --*/
+            if s.strm.avail_in == 0 {
+                break;
+            }
+            progress_in = true;
+            let zchh: UInt32 = s.strm.next_in.read_unaligned() as UInt32;
+            if zchh != s.state_in_ch && s.state_in_len == 1 {
+                let ch: UChar = s.state_in_ch as UChar;
+                s.blockCRC =
+                    s.blockCRC << 8 ^
+                        BZ2_crc32Table[((s.blockCRC >> 24) ^ ch as UInt32) as usize];
+                s.inUse[s.state_in_ch as usize] = true;
+                s.block[s.nblock as usize] = ch;
+                s.nblock += 1;
+                s.state_in_ch = zchh;
+            } else if zchh != s.state_in_ch || s.state_in_len == 255 {
+                if s.state_in_ch < 256 {
+                    add_pair_to_block(s);
+                }
+                s.state_in_ch = zchh;
+                s.state_in_len = 1;
+            } else {
+                s.state_in_len += 1;
+            }
+            s.strm.next_in = s.strm.next_in.wrapping_add(1);
+            s.strm.avail_in = s.strm.avail_in.wrapping_sub(1);
+            s.strm.total_in_lo32 = s.strm.total_in_lo32.wrapping_add(1);
+            if s.strm.total_in_lo32 == 0 {
+                s.strm.total_in_hi32 = s.strm.total_in_hi32.wrapping_add(1);
+            }
+        }
+    } else {
+        /*-- general, uncommon case --*/
+        loop {
+            /*-- block full? --*/
+            if s.nblock >= s.nblockMAX {
+                break;
+            }
+            /*-- no input? --*/
+            if s.strm.avail_in == 0 {
+                break;
+            }
+            /*-- flush/finish end? --*/
+            if s.avail_in_expect == 0 {
+                break;
+            }
+            progress_in = true;
+            let zchh_0: UInt32 = s.strm.next_in.read_unaligned() as UInt32;
+            if zchh_0 != s.state_in_ch && s.state_in_len == 1 {
+                let ch_0: UChar = s.state_in_ch as UChar;
+                s.blockCRC =
+                    s.blockCRC << 8 ^
+                        BZ2_crc32Table[((s.blockCRC >> 24) ^ ch_0 as UInt32) as usize];
+                s.inUse[s.state_in_ch as usize] = true;
+                s.block[s.nblock as usize] = ch_0;
+                s.nblock += 1;
+                s.state_in_ch = zchh_0;
+            } else if zchh_0 != s.state_in_ch || s.state_in_len == 255 {
+                if s.state_in_ch < 256 {
+                    add_pair_to_block(s);
+                }
+                s.state_in_ch = zchh_0;
+                s.state_in_len = 1;
+            } else {
+                s.state_in_len += 1;
+            }
+            s.strm.next_in = s.strm.next_in.wrapping_add(1);
+            s.strm.avail_in = s.strm.avail_in.wrapping_sub(1);
+            s.strm.total_in_lo32 = s.strm.total_in_lo32.wrapping_add(1);
+            if s.strm.total_in_lo32 == 0 {
+                s.strm.total_in_hi32 = s.strm.total_in_hi32.wrapping_add(1);
+            }
+            s.avail_in_expect = s.avail_in_expect.wrapping_sub(1);
+        }
+    }
+    return progress_in;
+}
+</FUNC 1>

@@ -1,0 +1,13 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0596]: cannot borrow `pwc` as mutable, as it is not declared as mutable
+  --> src/mbrtoc32.rs:74:25
+   |
+51 |     pwc: Option<&mut char32_t>,
+   |     --- help: consider changing this to be mutable: `mut pwc`
+...
+74 |     let pwc_ptr = match pwc.as_deref_mut() {
+   |                         ^^^^^^^^^^^^^^^^^^ cannot borrow as mutable
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `rust` due to previous error
+

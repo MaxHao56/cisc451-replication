@@ -1,0 +1,21 @@
+{
+  "bundle": 4,
+  "attempt": 4,
+  "timestamp": "2026-03-06T04:22:39.960366",
+  "imports_block": "",
+  "spans": [
+    "genann.rs:42:1: 47:2 (#0)",
+    "genann.rs:82:1: 86:2 (#0)",
+    "genann.rs:49:1: 80:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn genann_act_sigmoid(a: f64) -> f64 {\n    if a < -45.0 {\n        0.0\n    } else if a > 45.0 {\n        1.0\n    } else {\n        1.0 / (1.0 + (-a).exp())\n    }\n}",
+    "pub fn genann_act_threshold(a: f64) -> f64 {\n    if a > 0.0 { 1.0 } else { 0.0 }\n}",
+    "pub fn genann_act_sigmoid_cached(a: f64) -> f64 {\n    /* If you're optimizing for memory usage, just\n     * delete this entire function and replace references\n     * of genann_act_sigmoid_cached to genann_act_sigmoid\n     */\n    const MIN: f64 = -15.0;\n    const MAX: f64 = 15.0;\n    const LOOKUP_SIZE: usize = 4096;\n\n    static mut INTERVAL: f64 = 0.0;\n    static mut INITIALIZED: bool = false;\n    static mut LOOKUP: [f64; LOOKUP_SIZE] = [0.0; LOOKUP_SIZE];\n\n    unsafe {\n        /* Calculate entire lookup table on first run. */\n        if !INITIALIZED {\n            INTERVAL = (MAX - MIN) / LOOKUP_SIZE as f64;\n            for i in 0..LOOKUP_SIZE {\n                LOOKUP[i] = genann_act_sigmoid(MIN + INTERVAL * i as f64);\n            }\n            /* This is down here to make this thread safe. */\n            INITIALIZED = true;\n        }\n\n        let i = ((a - MIN) / INTERVAL + 0.5) as i32;\n        if i <= 0 {\n            LOOKUP[0]\n        } else if i >= LOOKUP_SIZE as i32 {\n            LOOKUP[LOOKUP_SIZE - 1]\n        } else {\n            LOOKUP[i as usize]\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

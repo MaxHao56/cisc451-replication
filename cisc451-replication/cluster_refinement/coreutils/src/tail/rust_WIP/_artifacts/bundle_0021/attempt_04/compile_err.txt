@@ -1,0 +1,31 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error: expected `;`, found `{`
+   --> src/xmalloc.rs:300:35
+    |
+300 |                         && (s < 0)
+    |                                   ^ help: add `;` here
+301 |                     {
+    |                     - unexpected token
+
+error: expected expression, found keyword `else`
+   --> src/xmalloc.rs:319:23
+    |
+319 |                     } else {
+    |                       ^^^^ expected expression
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:295:17
+    |
+295 | /                 fresh13
+296 | |                     || 0 <= n_max && n_max < n as ptrdiff_t
+297 | |                     || (0 as idx_t) < idx_t::MIN
+298 | |                         && ((n) - 1) < 0
+299 | |                         && ((s) - 1) < 0
+300 | |                         && (s < 0)
+    | |                                  ^- help: consider using a semicolon here
+    | |__________________________________|
+    |                                    expected `()`, found `bool`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

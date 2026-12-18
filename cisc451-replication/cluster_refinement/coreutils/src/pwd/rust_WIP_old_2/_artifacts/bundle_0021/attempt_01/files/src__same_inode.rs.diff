@@ -1,0 +1,11 @@
+--- src/same_inode.rs.old
++++ src/same_inode.rs
+@@ -39,6 +39,6 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn psame_inode(mut a: *const stat, mut b: *const stat) -> bool {
+-    return (*a).st_dev ^ (*b).st_dev | (*a).st_ino ^ (*b).st_ino == 0;
++pub unsafe extern "C" fn psame_inode(a: *const stat, b: *const stat) -> bool {
++    ((*a).st_dev ^ (*b).st_dev) | ((*a).st_ino ^ (*b).st_ino) == 0
+ }

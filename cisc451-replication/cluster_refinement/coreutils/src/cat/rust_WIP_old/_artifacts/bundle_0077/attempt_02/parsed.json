@@ -1,0 +1,17 @@
+{
+  "bundle": 77,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:08:39.802149",
+  "imports_block": "",
+  "spans": [
+    "src/mbszero.rs:25:1: 31:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn mbszero(ps: &mut mbstate_t) {\n    ps.as_bytes_mut().fill(0);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

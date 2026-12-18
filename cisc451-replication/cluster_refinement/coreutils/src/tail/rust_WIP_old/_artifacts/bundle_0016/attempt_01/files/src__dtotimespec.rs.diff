@@ -1,0 +1,20 @@
+--- src/dtotimespec.rs.old
++++ src/dtotimespec.rs
+@@ -42,7 +42,7 @@
+                     * 2 as libc::c_int as libc::c_long + 1 as libc::c_int as libc::c_long
+             },
+             0 as libc::c_int as libc::c_long,
+-        )
++        );
+     } else if !(sec
+         < 1.0f64
+             + (if (0 as libc::c_int as time_t) < -(1 as libc::c_int) as time_t {
+@@ -68,7 +68,7 @@
+                     * 2 as libc::c_int as libc::c_long + 1 as libc::c_int as libc::c_long
+             },
+             (TIMESPEC_HZ as libc::c_int - 1 as libc::c_int) as libc::c_long,
+-        )
++        );
+     } else {
+         let mut s: time_t = sec as time_t;
+         let mut frac: libc::c_double = TIMESPEC_HZ as libc::c_int as libc::c_double

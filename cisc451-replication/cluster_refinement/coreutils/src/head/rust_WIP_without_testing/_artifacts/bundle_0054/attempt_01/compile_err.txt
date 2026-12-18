@@ -1,0 +1,108 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:17:13
+   |
+17 |             exit_failure,
+   |             ^^^^^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:20:13
+   |
+20 |             gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:16:9
+   |
+16 | /         error(
+17 | |             exit_failure,
+18 | |             0,
+19 | |             b"%s\0" as *const u8 as *const libc::c_char,
+20 | |             gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+21 | |         );
+   | |_________^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:22:12
+   |
+22 |         if exit_failure != 0 {
+   |            ^^^^^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:26:32
+   |
+26 |         let __errstatus: i32 = exit_failure;
+   |                                ^^^^^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:31:13
+   |
+31 |             gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:27:9
+   |
+27 | /         error(
+28 | |             __errstatus,
+29 | |             0,
+30 | |             b"%s\0" as *const u8 as *const libc::c_char,
+31 | |             gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+32 | |         );
+   | |_________^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:37:32
+   |
+37 |         let __errstatus: i32 = exit_failure;
+   |                                ^^^^^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:42:13
+   |
+42 |             gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:38:9
+   |
+38 | /         error(
+39 | |             __errstatus,
+40 | |             0,
+41 | |             b"%s\0" as *const u8 as *const libc::c_char,
+42 | |             gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+43 | |         );
+   | |_________^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/xalloc_die.rs:48:5
+   |
+48 |     abort();
+   |     ^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 11 previous errors
+

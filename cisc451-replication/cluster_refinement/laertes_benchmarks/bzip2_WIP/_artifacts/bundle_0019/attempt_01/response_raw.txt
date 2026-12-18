@@ -1,0 +1,133 @@
+<FUNC 1>
+pub fn BZ2_bzWrite(
+    bzerror: Option<&mut i32>,
+    b: *mut std::ffi::c_void,
+    buf: *mut std::ffi::c_void,
+    len: i32,
+) {
+    let mut n: i32 = 0;
+    let mut n2: i32 = 0;
+    let mut ret: i32 = 0;
+    let bzf: *mut bzFile = b as *mut bzFile;
+
+    if let Some(err) = bzerror {
+        *err = 0;
+    }
+
+    if !bzf.is_null() {
+        unsafe { (*bzf).lastErr = 0 };
+    }
+
+    if bzf.is_null() || buf.is_null() || len < 0 {
+        if let Some(err) = bzerror {
+            *err = -2;
+        }
+        if !bzf.is_null() {
+            unsafe { (*bzf).lastErr = -2 };
+        }
+        return;
+    }
+
+    unsafe {
+        if (*bzf).writing == 0 {
+            if let Some(err) = bzerror {
+                *err = -1;
+            }
+            (*bzf).lastErr = -1;
+            return;
+        }
+
+        if ferror((*bzf).handle) != 0 {
+            if let Some(err) = bzerror {
+                *err = -6;
+            }
+            (*bzf).lastErr = -6;
+            return;
+        }
+
+        if len == 0 {
+            if let Some(err) = bzerror {
+                *err = 0;
+            }
+            (*bzf).lastErr = 0;
+            return;
+        }
+
+        (*bzf).strm.avail_in = len as u32;
+        (*bzf).strm.next_in = buf as *mut std::ffi::c_char;
+
+        loop {
+            (*bzf).strm.avail_out = 5000;
+            (*bzf).strm.next_out = (*bzf).buf.as_mut_ptr();
+            ret = BZ2_bzCompress(&mut (*bzf).strm, 0);
+
+            if ret != 1 {
+                if let Some(err) = bzerror {
+                    *err = ret;
+                }
+                (*bzf).lastErr = ret;
+                return;
+            }
+
+            if (*bzf).strm.avail_out < 5000 {
+                n = (5000 - (*bzf).strm.avail_out) as i32;
+                n2 = fwrite(
+                    (*bzf).buf.as_mut_ptr() as *mut std::ffi::c_void,
+                    std::mem::size_of::<UChar>() as u64,
+                    n as u64,
+                    (*bzf).handle,
+                ) as i32;
+
+                if n != n2 || ferror((*bzf).handle) != 0 {
+                    if let Some(err) = bzerror {
+                        *err = -6;
+                    }
+                    (*bzf).lastErr = -6;
+                    return;
+                }
+            }
+
+            if (*bzf).strm.avail_in == 0 {
+                if let Some(err) = bzerror {
+                    *err = 0;
+                }
+                (*bzf).lastErr = 0;
+                return;
+            }
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn BZ2_bzwrite(b: *mut std::ffi::c_void, buf: *mut std::ffi::c_void, len: i32) -> i32 {
+    let mut bzerr: i32 = 0;
+    BZ2_bzWrite(Some(&mut bzerr), b, buf, len);
+    if bzerr == 0 {
+        return len;
+    } else {
+        return -1;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn BZ2_bzread(b: *mut std::ffi::c_void, buf: *mut std::ffi::c_void, len: i32) -> i32 {
+    let mut bzerr: i32 = 0;
+    let mut nread: i32 = 0;
+
+    unsafe {
+        if (*(b as *mut bzFile)).lastErr == 4 {
+            return 0;
+        }
+    }
+
+    nread = BZ2_bzRead(Some(&mut bzerr), b, buf, len);
+
+    if bzerr == 0 || bzerr == 4 {
+        return nread;
+    } else {
+        return -1;
+    }
+}
+</FUNC 3>

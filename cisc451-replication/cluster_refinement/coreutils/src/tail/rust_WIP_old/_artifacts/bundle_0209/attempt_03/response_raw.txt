@@ -1,0 +1,233 @@
+<FUNC 1>
+unsafe fn main_0(
+    mut argc: libc::c_int,
+    mut argv: *mut *mut libc::c_char,
+) -> libc::c_int {
+    let mut header_mode: header_mode = multiple_files;
+    let mut ok: bool = true;
+    let mut n_units: uintmax_t = 10;
+    let mut n_files: size_t = 0;
+    let mut file: *mut *mut libc::c_char = std::ptr::null_mut();
+    let mut F: *mut File_spec = std::ptr::null_mut();
+    let mut i: size_t = 0;
+    let mut obsolete_option: bool = false;
+    let mut sleep_interval: libc::c_double = 1.0;
+
+    set_program_name(*argv.offset(0));
+    setlocale(6, b"\0" as *const u8 as *const libc::c_char);
+    bindtextdomain(
+        b"coreutils\0" as *const u8 as *const libc::c_char,
+        b"/usr/local/share/locale\0" as *const u8 as *const libc::c_char,
+    );
+    textdomain(b"coreutils\0" as *const u8 as *const libc::c_char);
+    atexit(Some(close_stdout as unsafe extern "C" fn() -> ()));
+
+    page_size = getpagesize() as idx_t;
+    have_read_stdin = false;
+    count_lines = true;
+    print_headers = false;
+    from_start = print_headers;
+    forever = from_start;
+    line_end = '\n' as i32 as libc::c_char;
+
+    obsolete_option = parse_obsolete_option(argc, argv, &mut n_units);
+    argc -= obsolete_option as libc::c_int;
+    argv = argv.offset(obsolete_option as libc::c_int as isize);
+
+    parse_options(argc, argv, &mut n_units, &mut header_mode, &mut sleep_interval);
+
+    if from_start {
+        if n_units != 0 {
+            n_units = n_units.wrapping_sub(1);
+        }
+    }
+
+    if optind < argc {
+        n_files = (argc - optind) as size_t;
+        file = argv.offset(optind as isize);
+    } else {
+        static mut dummy_stdin: *mut libc::c_char = b"-\0" as *const u8
+            as *const libc::c_char as *mut libc::c_char;
+        n_files = 1;
+        file = &mut dummy_stdin;
+    }
+
+    let mut found_hyphen: bool = false;
+    i = 0;
+    while i < n_files {
+        if strcmp(*file.offset(i as isize), b"-\0" as *const u8 as *const libc::c_char) == 0 {
+            found_hyphen = true;
+        }
+        i = i.wrapping_add(1);
+    }
+
+    if found_hyphen && follow_mode as libc::c_uint == Follow_name as libc::c_int as libc::c_uint {
+        error(
+            1,
+            0,
+            gettext(
+                b"cannot follow %s by name\0" as *const u8 as *const libc::c_char,
+            ),
+            quotearg_style(
+                shell_escape_always_quoting_style,
+                b"-\0" as *const u8 as *const libc::c_char,
+            ),
+        );
+        std::process::exit(1);
+    }
+
+    if forever && found_hyphen {
+        let mut in_stat: stat = stat {
+            st_dev: 0,
+            st_ino: 0,
+            st_mode: 0,
+            st_nlink: 0,
+            st_uid: 0,
+            st_gid: 0,
+            st_rdev: 0,
+            __pad1: 0,
+            st_size: 0,
+            st_blksize: 0,
+            __pad2: 0,
+            st_blocks: 0,
+            st_atim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+            __glibc_reserved: [0; 2],
+        };
+
+        let mut blocking_stdin: bool = false;
+        blocking_stdin = nbpids == 0
+            && follow_mode as libc::c_uint
+                == Follow_descriptor as libc::c_int as libc::c_uint
+            && n_files == 1
+            && fstat(0, &mut in_stat) == 0
+            && !(in_stat.st_mode & 0o170000 as libc::c_int as libc::c_uint
+                == 0o100000 as libc::c_int as libc::c_uint);
+
+        if !blocking_stdin && isatty(0) != 0 {
+            error(
+                0,
+                0,
+                gettext(
+                    b"warning: following standard input indefinitely is ineffective\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+            );
+        }
+    }
+
+    if n_units == 0 && !forever && !from_start {
+        return 0;
+    }
+
+    F = xnmalloc(n_files, ::core::mem::size_of::<File_spec>() as libc::c_ulong)
+        as *mut File_spec;
+
+    i = 0;
+    while i < n_files {
+        (*F.offset(i as isize)).name = *file.offset(i as isize);
+        i = i.wrapping_add(1);
+    }
+
+    if header_mode as libc::c_uint == always as libc::c_int as libc::c_uint
+        || header_mode as libc::c_uint == multiple_files as libc::c_int as libc::c_uint
+            && n_files > 1
+    {
+        print_headers = true;
+    }
+
+    xset_binary_mode(1, 0);
+
+    i = 0;
+    while i < n_files {
+        ok = ok && tail_file(&mut *F.offset(i as isize), n_units);
+        i = i.wrapping_add(1);
+    }
+
+    if forever && ignore_fifo_and_pipe(F, n_files) != 0 {
+        let mut out_stat: stat = stat {
+            st_dev: 0,
+            st_ino: 0,
+            st_mode: 0,
+            st_nlink: 0,
+            st_uid: 0,
+            st_gid: 0,
+            st_rdev: 0,
+            __pad1: 0,
+            st_size: 0,
+            st_blksize: 0,
+            __pad2: 0,
+            st_blocks: 0,
+            st_atim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+            __glibc_reserved: [0; 2],
+        };
+
+        if fstat(1, &mut out_stat) < 0 {
+            error(
+                1,
+                *__errno_location(),
+                gettext(b"standard output\0" as *const u8 as *const libc::c_char),
+            );
+            std::process::exit(1);
+        }
+
+        monitor_output = out_stat.st_mode & 0o170000 as libc::c_int as libc::c_uint
+            == 0o10000 as libc::c_int as libc::c_uint
+            || 1 != 1 && isapipe(1) != 0;
+
+        if !disable_inotify
+            && (tailable_stdin(F, n_files) as libc::c_int != 0
+                || any_remote_file(F, n_files) as libc::c_int != 0
+                || !any_non_remote_file(F, n_files)
+                || any_symlinks(F, n_files) as libc::c_int != 0
+                || any_non_regular_fifo(F, n_files) as libc::c_int != 0
+                || !ok
+                    && follow_mode as libc::c_uint
+                        == Follow_descriptor as libc::c_int as libc::c_uint)
+        {
+            disable_inotify = true;
+        }
+
+        if !disable_inotify {
+            let mut wd: libc::c_int = inotify_init();
+            if 0 <= wd {
+                if fflush_unlocked(stdout) != 0 {
+                    write_error();
+                }
+
+                let mut ht: *mut Hash_table = std::ptr::null_mut();
+                tail_forever_inotify(wd, F, n_files, sleep_interval, &mut ht);
+                hash_free(ht);
+                close(wd);
+                *__errno_location() = 0;
+            }
+
+            error(
+                0,
+                *__errno_location(),
+                gettext(
+                    b"inotify cannot be used, reverting to polling\0" as *const u8
+                        as *const libc::c_char,
+                ),
+            );
+        }
+
+        disable_inotify = true;
+        tail_forever(F, n_files, sleep_interval);
+    }
+
+    if have_read_stdin && close(0) < 0 {
+        error(
+            1,
+            *__errno_location(),
+            b"-\0" as *const u8 as *const libc::c_char,
+        );
+        std::process::exit(1);
+    }
+
+    std::process::exit(if ok { 0 } else { 1 });
+}
+</FUNC 1>

@@ -1,0 +1,7 @@
+<FUNC 1>
+pub fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let exit_code = main_0(args.len() as i32, &args);
+    std::process::exit(exit_code as i32);
+}
+</FUNC 1>

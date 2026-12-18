@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    xreallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    check_nonnull(ireallocarray(p, n, s))
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    xireallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 3>

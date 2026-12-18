@@ -1,0 +1,26 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:901:12
+    |
+901 |     return xcalloc(s, 1 as libc::c_int as size_t);
+    |            ^^^^^^^ -  -------------------------- expected `usize`, found `u64`
+    |                    |
+    |                    expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:908:8
+    |
+908 | pub fn xcalloc(n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^ --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+901 |     return xcalloc(s.try_into().unwrap(), 1 as libc::c_int as size_t);
+    |                     ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+901 |     return xcalloc(s, (1 as libc::c_int as size_t).try_into().unwrap());
+    |                       +                          +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

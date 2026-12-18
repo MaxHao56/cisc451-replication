@@ -1,0 +1,57 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2549:15
+     |
+2549 |               ee.code[ee.head as usize] as i32 == '|' as i32 &&
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2550:31
+     |
+2550 |               ee_invalidpunct(ee.code[ee.head.wrapping_add(1) as usize] as i32) == 0 {
+     |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2589:15
+     |
+2589 |               ee.code[ee.head as usize] as i32 == '&' as i32 &&
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2590:15
+     |
+2590 |               ee.code[ee.head.wrapping_add(1) as usize] as i32 == '&' as i32 {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2644:15
+     |
+2644 |               ee.code[ee.head as usize] as i32 == '|' as i32 &&
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2645:15
+     |
+2645 |               ee.code[ee.head.wrapping_add(1) as usize] as i32 == '|' as i32 {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> lil.rs:2696:14
+     |
+2696 |     ee_logor(ee);
+     |     -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2640:4
+     |
+2640 | fn ee_logor(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+Some errors have detailed explanations: E0308, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

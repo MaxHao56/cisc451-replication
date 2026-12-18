@@ -1,0 +1,69 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0603]: function `ti_aroonosc` is private
+   --> indicators_index.rs:442:38
+    |
+442 | pub use crate::indicators::aroonosc::ti_aroonosc;
+    |                                      ^^^^^^^^^^^ private function
+    |
+note: the function `ti_aroonosc` is defined here
+   --> indicators/aroonosc.rs:37:1
+    |
+37  | / fn ti_aroonosc(
+38  | |     size: i32,
+39  | |     inputs: &[&[f64]],
+40  | |     options: &[f64],
+...   |
+124 | |     0
+125 | | }
+    | |_^
+
+error[E0603]: function `ti_aroonosc_start` is private
+   --> indicators_index.rs:443:38
+    |
+443 | pub use crate::indicators::aroonosc::ti_aroonosc_start;
+    |                                      ^^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `ti_aroonosc_start` is defined here
+   --> indicators/aroonosc.rs:33:1
+    |
+33  | fn ti_aroonosc_start(options: &[f64]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `ti_sin` is private
+   --> indicators_index.rs:562:33
+    |
+562 | pub use crate::indicators::sin::ti_sin;
+    |                                 ^^^^^^ private function
+    |
+note: the function `ti_sin` is defined here
+   --> indicators/sin.rs:29:1
+    |
+29  | / fn ti_sin(
+30  | |     size: i32,
+31  | |     inputs: &[&[f64]],
+32  | |     _options: &[f64],
+...   |
+42  | |     0
+43  | | }
+    | |_^
+
+error[E0308]: mismatched types
+  --> indicators/aroonosc.rs:51:31
+   |
+51 |     if size <= ti_aroon_start(options) {
+   |                -------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/aroon.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_aroon_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0603.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

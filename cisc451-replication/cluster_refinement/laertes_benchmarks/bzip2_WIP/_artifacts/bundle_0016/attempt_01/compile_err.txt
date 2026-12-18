@@ -1,0 +1,22 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> blocksort.rs:481:17
+    |
+481 |                 fallbackQSort3(fmap, eclass, l, r);
+    |                 ^^^^^^^^^^^^^^ ----  ------ expected `&mut [u32]`, found *-ptr
+    |                                |
+    |                                expected `&mut [u32]`, found *-ptr
+    |
+    = note: expected mutable reference `&mut [u32]`
+                     found raw pointer `*mut u32`
+    = note: expected mutable reference `&mut [u32]`
+                     found raw pointer `*mut u32`
+note: function defined here
+   --> blocksort.rs:175:4
+    |
+175 | fn fallbackQSort3(fmap: &mut [u32], eclass: &mut [u32], lo_st: i32, hi_st: i32) {
+    |    ^^^^^^^^^^^^^^ ----------------  ------------------  ----------  ----------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to previous error
+

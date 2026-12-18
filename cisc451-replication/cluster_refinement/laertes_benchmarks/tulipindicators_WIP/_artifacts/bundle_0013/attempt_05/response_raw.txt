@@ -1,0 +1,74 @@
+<FUNC 1>
+pub fn ti_min(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    unsafe {
+        let input = *inputs.get_unchecked(0);
+        let period = options[0] as i32;
+        let output = *outputs.get_unchecked(0);
+
+        if period < 1 {
+            return 1;
+        }
+        if size <= ti_min_start(options) {
+            return 0;
+        }
+
+        let mut trail: i32 = 0;
+        let mut mini: i32 = -1;
+        let mut min: f64 = *input.offset(0);
+        let mut i: i32 = period - 1;
+        let mut j: i32 = 0;
+        let mut current_output = output;
+
+        while i < size {
+            let bar: f64 = *input.offset(i as isize);
+            if mini < trail {
+                mini = trail;
+                min = *input.offset(mini as isize);
+                j = trail;
+                loop {
+                    j += 1;
+                    if !(j <= i) {
+                        break;
+                    }
+                    let bar = *input.offset(j as isize);
+                    if bar <= min {
+                        min = bar;
+                        mini = j;
+                    }
+                }
+            } else if bar <= min {
+                mini = i;
+                min = bar;
+            }
+
+            *current_output = min;
+            current_output = current_output.offset(1);
+            i += 1;
+            trail += 1;
+        }
+
+        let output_diff = current_output.offset_from(output);
+        if output_diff != (size - ti_min_start(options)) as isize {
+            __assert_rtn(
+                (b"ti_min\x00" as *const u8).cast(),
+                (b"indicators/min.c\x00" as *const u8).cast(),
+                66,
+                (b"output - outputs[0] == size - ti_min_start(options)\x00" as *const u8).cast(),
+            );
+        }
+
+        0
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_min_start(options: &[f64]) -> i32 {
+    options[0] as i32 - 1
+}
+</FUNC 2>

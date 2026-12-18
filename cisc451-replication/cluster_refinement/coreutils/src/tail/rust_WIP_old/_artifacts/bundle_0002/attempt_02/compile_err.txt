@@ -1,0 +1,38 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error: mismatched closing delimiter: `}`
+   --> src/hash.rs:232:8
+    |
+229 | ) -> *mut libc::c_void {
+    |                        - closing delimiter possibly meant for this
+...
+232 |     if ((*bucket).data.is_null() {
+    |        ^ unclosed delimiter
+...
+246 | }
+    | ^ mismatched closing delimiter
+
+error: expected one of `)`, `,`, `.`, `?`, or an operator, found `{`
+   --> src/hash.rs:232:8
+    |
+232 |     if ((*bucket).data.is_null() {
+    |        ^                        -^
+    |        |                        |
+    |        unclosed delimiter       help: `)` may belong here
+
+error: expected one of `.`, `;`, `?`, `}`, or an operator, found `)`
+   --> src/hash.rs:246:1
+    |
+245 |     std::ptr::null_mut()
+    |                         - expected one of `.`, `;`, `?`, `}`, or an operator
+246 | }
+    | ^ unexpected token
+
+error[E0308]: mismatched types
+   --> src/hash.rs:239:80
+    |
+239 |                 .expect("non-null function pointer")(entry, (*cursor).data) != 0
+    |                                                                                ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

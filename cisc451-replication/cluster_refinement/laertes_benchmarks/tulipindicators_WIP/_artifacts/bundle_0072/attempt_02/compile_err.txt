@@ -1,0 +1,30 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut [f64]]) -> i32 {ti_bbands}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:2187:45
+     |
+2187 |   ...                   Some(ti_bbands as
+     |  ____________________________^
+2188 | | ...                            unsafe extern "C" fn(_:
+2189 | | ...                                                     std::os::raw::c_int,
+2190 | | ...                                                 _:
+...    |
+2195 | | ...                                                     *const *mut std::os::raw::c_double)
+2196 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut [f64]]) -> i32 {ti_tsf}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:9496:45
+     |
+9496 |   ...                   Some(ti_tsf as
+     |  ____________________________^
+9497 | | ...                            unsafe extern "C" fn(_:
+9498 | | ...                                                     std::os::raw::c_int,
+9499 | | ...                                                 _:
+...    |
+9504 | | ...                                                     *const *mut std::os::raw::c_double)
+9505 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

@@ -1,0 +1,121 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1265:13
+     |
+1261 |         (quotearg_buffer_restyled(
+     |          ------------------------ arguments to this function are incorrect
+...
+1265 |             argsize,
+     |             ^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/quotearg.rs:301:22
+     |
+301  | unsafe extern "C" fn quotearg_buffer_restyled(
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^
+302  |     mut buffer: *mut libc::c_char,
+     |     -----------------------------
+303  |     mut buffersize: size_t,
+     |     ----------------------
+304  |     mut arg: *const libc::c_char,
+     |     ----------------------------
+305  |     mut argsize: size_t,
+     |     -------------------
+306  |     mut quoting_style: quoting_style,
+     |     --------------------------------
+307  |     mut flags: libc::c_int,
+     |     ----------------------
+308  |     mut quote_these_too: *const libc::c_uint,
+     |     ----------------------------------------
+309  |     mut left_quote: *const libc::c_char,
+     |     -----------------------------------
+310  |     mut right_quote: *const libc::c_char,
+     |     ------------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1265 |             argsize.try_into().unwrap(),
+     |                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1261:9
+     |
+1261 | /         (quotearg_buffer_restyled(
+1262 | |             0 as *mut libc::c_char,
+1263 | |             0,
+1264 | |             arg,
+...    |
+1271 | |         ))
+1272 | |             .wrapping_add(1)
+     | |____________________________^ expected `usize`, found `u64`
+     |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1272 |             .wrapping_add(1).try_into().unwrap()
+     |                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1274:54
+     |
+1274 |     let buf: *mut libc::c_char = unsafe { xcharalloc(bufsize) };
+     |                                           ---------- ^^^^^^^ expected `u64`, found `usize`
+     |                                           |
+     |                                           arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/quotearg.rs:14:8
+     |
+14   |     fn xcharalloc(n: size_t) -> *mut libc::c_char;
+     |        ^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1274 |     let buf: *mut libc::c_char = unsafe { xcharalloc(bufsize.try_into().unwrap()) };
+     |                                                             ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> src/quotearg.rs:1276:9
+     |
+1276 |         quotearg_buffer_restyled(
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+1277 |             buf,
+1278 |             bufsize,
+     |             ------- expected `u64`, found `usize`
+1279 |             arg,
+1280 |             argsize,
+     |             ------- expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/quotearg.rs:301:22
+     |
+301  | unsafe extern "C" fn quotearg_buffer_restyled(
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^
+302  |     mut buffer: *mut libc::c_char,
+     |     -----------------------------
+303  |     mut buffersize: size_t,
+     |     ----------------------
+304  |     mut arg: *const libc::c_char,
+     |     ----------------------------
+305  |     mut argsize: size_t,
+     |     -------------------
+306  |     mut quoting_style: quoting_style,
+     |     --------------------------------
+307  |     mut flags: libc::c_int,
+     |     ----------------------
+308  |     mut quote_these_too: *const libc::c_uint,
+     |     ----------------------------------------
+309  |     mut left_quote: *const libc::c_char,
+     |     -----------------------------------
+310  |     mut right_quote: *const libc::c_char,
+     |     ------------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1278 |             bufsize.try_into().unwrap(),
+     |                    ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1280 |             argsize.try_into().unwrap(),
+     |                    ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

@@ -1,0 +1,66 @@
+--- src/umaxtostr.rs.old
++++ src/umaxtostr.rs
+@@ -6,22 +6,21 @@
+     mut i: uintmax_t,
+     mut buf: *mut libc::c_char,
+ ) -> *mut libc::c_char {
+-    let mut p: *mut libc::c_char = buf
+-        .offset(
+-            (::core::mem::size_of::<uintmax_t>() as libc::c_ulong)
+-                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                .wrapping_sub(
+-                    !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
+-                        as libc::c_int as libc::c_ulong,
+-                )
+-                .wrapping_mul(146 as libc::c_int as libc::c_ulong)
+-                .wrapping_add(484 as libc::c_int as libc::c_ulong)
+-                .wrapping_div(485 as libc::c_int as libc::c_ulong)
+-                .wrapping_add(
+-                    !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
+-                        as libc::c_int as libc::c_ulong,
+-                ) as isize,
+-        );
++    let mut p: *mut libc::c_char = buf.offset(
++        (::core::mem::size_of::<uintmax_t>() as libc::c_ulong)
++            .wrapping_mul(8 as libc::c_int as libc::c_ulong)
++            .wrapping_sub(
++                !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
++                    as libc::c_int as libc::c_ulong,
++            )
++            .wrapping_mul(146 as libc::c_int as libc::c_ulong)
++            .wrapping_add(484 as libc::c_int as libc::c_ulong)
++            .wrapping_div(485 as libc::c_int as libc::c_ulong)
++            .wrapping_add(
++                !((0 as libc::c_int as uintmax_t) < -(1 as libc::c_int) as uintmax_t)
++                    as libc::c_int as libc::c_ulong,
++            ) as isize,
++    );
+     *p = 0 as libc::c_int as libc::c_char;
+     if i < 0 as libc::c_int as libc::c_ulong {
+         loop {
+@@ -31,9 +30,10 @@
+                 as libc::c_char;
+             i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)
+                 as uintmax_t as uintmax_t;
+-            if !(i != 0 as libc::c_int as libc::c_ulong) {
+-                break;
++            if i != 0 {
++                continue;
+             }
++            break;
+         }
+         p = p.offset(-1);
+         *p = '-' as i32 as libc::c_char;
+@@ -45,9 +45,10 @@
+                 as libc::c_char;
+             i = (i as libc::c_ulong).wrapping_div(10 as libc::c_int as libc::c_ulong)
+                 as uintmax_t as uintmax_t;
+-            if !(i != 0 as libc::c_int as libc::c_ulong) {
+-                break;
++            if i != 0 {
++                continue;
+             }
++            break;
+         }
+     }
+     return p;

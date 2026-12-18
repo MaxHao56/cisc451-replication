@@ -1,0 +1,21 @@
+{
+  "bundle": 32,
+  "attempt": 3,
+  "timestamp": "2026-03-06T05:44:23.029916",
+  "imports_block": "",
+  "spans": [
+    "compress.rs:115:1: 126:2 (#0)",
+    "compress.rs:128:1: 251:2 (#0)",
+    "bzip2.rs:2125:1: 2129:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn makeMaps_e(s: &mut EState) {\n    s.nInUse = 0;\n    let mut i: i32 = 0;\n    while i < 256 {\n        if s.inUse[i as usize] != 0 {\n            s.unseqToSeq[i as usize] = s.nInUse as u8;\n            s.nInUse += 1;\n        }\n        i += 1;\n    }\n}",
+    "fn generateMTFValues(s: &mut EState) {\n    let mut yy: [u8; 256] = [0; 256];\n    let mut i: i32 = 0;\n    let mut j: i32 = 0;\n    let mut zPend: i32 = 0;\n    let mut wr: i32 = 0;\n    let mut EOB: i32 = 0;\n\n    let ptr = s.ptr;\n    let block = s.block;\n    let mtfv = s.mtfv;\n\n    makeMaps_e(s);\n    EOB = s.nInUse + 1;\n    i = 0;\n    while i <= EOB {\n        s.mtfFreq[i as usize] = 0;\n        i += 1;\n    }\n    wr = 0;\n    zPend = 0;\n    i = 0;\n    while i < s.nInUse {\n        yy[i as usize] = i as u8;\n        i += 1;\n    }\n    i = 0;\n    while i < s.nblock {\n        let mut ll_i: u8 = 0;\n        j = unsafe {\n            (*ptr.offset(i as isize)).wrapping_sub(1) as i32\n        };\n        if j < 0 {\n            j += s.nblock;\n        }\n        ll_i = s.unseqToSeq[unsafe { *block.offset(j as isize) } as usize];\n        if yy[0] as i32 == ll_i as i32 {\n            zPend += 1;\n        } else {\n            if zPend > 0 {\n                zPend -= 1;\n                while true {\n                    if zPend & 1 != 0 {\n                        unsafe { *mtfv.offset(wr as isize) = 1 };\n                        wr += 1;\n                        s.mtfFreq[1] += 1;\n                    } else {\n                        unsafe { *mtfv.offset(wr as isize) = 0 };\n                        wr += 1;\n                        s.mtfFreq[0] += 1;\n                    }\n                    if zPend < 2 {\n                        break;\n                    }\n                    zPend = (zPend - 2) / 2;\n                }\n                zPend = 0;\n            }\n            let mut rtmp: u8 = 0;\n            let mut ryy_j: *mut u8 = &mut yy[1] as *mut u8;\n            let mut rll_i: u8 = 0;\n            rtmp = yy[1];\n            yy[1] = yy[0];\n            rll_i = ll_i;\n            while rll_i as i32 != rtmp as i32 {\n                unsafe {\n                    ryy_j = ryy_j.offset(1);\n                }\n                let mut rtmp2: u8 = rtmp;\n                unsafe {\n                    rtmp = *ryy_j;\n                    *ryy_j = rtmp2;\n                }\n            }\n            yy[0] = rtmp;\n            j = unsafe { ryy_j.offset_from(&mut yy[0] as *mut u8) as i32 };\n            unsafe { *mtfv.offset(wr as isize) = (j + 1) as u16 };\n            wr += 1;\n            s.mtfFreq[(j + 1) as usize] += 1;\n        }\n        i += 1;\n    }\n    if zPend > 0 {\n        zPend -= 1;\n        while true {\n            if zPend & 1 != 0 {\n                unsafe { *mtfv.offset(wr as isize) = 1 };\n                wr += 1;\n                s.mtfFreq[1] += 1;\n            } else {\n                unsafe { *mtfv.offset(wr as isize) = 0 };\n                wr += 1;\n                s.mtfFreq[0] += 1;\n            }\n            if zPend < 2 {\n                break;\n            }\n            zPend = (zPend - 2) / 2;\n        }\n        zPend = 0;\n    }\n    unsafe { *mtfv.offset(wr as isize) = EOB as u16 };\n    wr += 1;\n    s.mtfFreq[EOB as usize] += 1;\n    s.nMTF = wr;\n}",
+    "fn redundant(flag: *mut i8) {\n    unsafe {\n        fprintf(\n            __stderrp,\n            b\"%s: %s is redundant in versions 0.9.5 and above\\n\\x00\" as *const u8\n                as *const std::os::raw::c_char,\n            progName,\n            flag,\n        );\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

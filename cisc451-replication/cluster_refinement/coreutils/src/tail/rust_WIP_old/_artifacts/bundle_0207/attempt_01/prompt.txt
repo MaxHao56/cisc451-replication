@@ -1,0 +1,24 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn tail(
+    mut filename: *const libc::c_char,
+    mut fd: libc::c_int,
+    mut n_units: uintmax_t,
+    mut read_pos: *mut uintmax_t,
+) -> bool {
+    *read_pos = 0 as libc::c_int as uintmax_t;
+    if count_lines {
+        return tail_lines(filename, fd, n_units, read_pos)
+    } else {
+        return tail_bytes(filename, fd, n_units, read_pos)
+    };
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

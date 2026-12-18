@@ -1,0 +1,104 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzip2.rs:743:40
+     |
+743  | ...                   BZ2_bzRead(&mut bzerr, bzf,
+     |                       ---------- ^^^^^^^^^^ expected enum `Option`, found `&mut i32`
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+note: function defined here
+    --> bzlib.rs:1992:8
+     |
+1992 | pub fn BZ2_bzRead(
+     |        ^^^^^^^^^^
+1993 |     bzerror: Option<&mut std::os::raw::c_int>,
+     |     -----------------------------------------
+1994 |     b: *mut std::os::raw::c_void,
+     |     ----------------------------
+1995 |     buf: *mut std::os::raw::c_void,
+     |     ------------------------------
+1996 |     len: std::os::raw::c_int,
+     |     ------------------------
+help: try wrapping the expression in `Some`
+     |
+743  |                             BZ2_bzRead(Some(&mut bzerr), bzf,
+     |                                        +++++          +
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1288:32
+     |
+1288 |                     BZ2_bzRead(&mut bzerr, bzf,
+     |                     ---------- ^^^^^^^^^^ expected enum `Option`, found `&mut i32`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+note: function defined here
+    --> bzlib.rs:1992:8
+     |
+1992 | pub fn BZ2_bzRead(
+     |        ^^^^^^^^^^
+1993 |     bzerror: Option<&mut std::os::raw::c_int>,
+     |     -----------------------------------------
+1994 |     b: *mut std::os::raw::c_void,
+     |     ----------------------------
+1995 |     buf: *mut std::os::raw::c_void,
+     |     ------------------------------
+1996 |     len: std::os::raw::c_int,
+     |     ------------------------
+help: try wrapping the expression in `Some`
+     |
+1288 |                     BZ2_bzRead(Some(&mut bzerr), bzf,
+     |                                +++++          +
+
+error[E0308]: mismatched types
+    --> bzlib.rs:2367:24
+     |
+2367 |     nread = BZ2_bzRead(&mut bzerr, b, buf, len);
+     |             ---------- ^^^^^^^^^^ expected enum `Option`, found `&mut i32`
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+note: function defined here
+    --> bzlib.rs:1992:8
+     |
+1992 | pub fn BZ2_bzRead(
+     |        ^^^^^^^^^^
+1993 |     bzerror: Option<&mut std::os::raw::c_int>,
+     |     -----------------------------------------
+1994 |     b: *mut std::os::raw::c_void,
+     |     ----------------------------
+1995 |     buf: *mut std::os::raw::c_void,
+     |     ------------------------------
+1996 |     len: std::os::raw::c_int,
+     |     ------------------------
+help: try wrapping the expression in `Some`
+     |
+2367 |     nread = BZ2_bzRead(Some(&mut bzerr), b, buf, len);
+     |                        +++++          +
+
+error[E0308]: mismatched types
+    --> compress.rs:2469:25
+     |
+2469 |         BZ2_bsInitWrite(s);
+     |         --------------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:71:8
+     |
+71   | pub fn BZ2_bsInitWrite(s: &mut EState) {
+     |        ^^^^^^^^^^^^^^^ --------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

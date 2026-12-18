@@ -1,0 +1,17 @@
+{
+  "bundle": 3,
+  "attempt": 3,
+  "timestamp": "2026-03-06T04:22:18.822374",
+  "imports_block": "",
+  "spans": [
+    "example2.rs:124:1: 135:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn main() {\n    let args: Vec<String> = std::env::args().collect();\n    let argc = args.len() as i32;\n    let argv: Vec<*mut i8> = args\n        .iter()\n        .map(|arg| std::ffi::CString::new(arg.clone()).unwrap().into_raw())\n        .collect();\n    let argv_ptr = argv.as_ptr() as *mut *mut i8;\n    let exit_code = main_0(argc, argv_ptr);\n\n    // Manually free the allocated CStrings\n    for ptr in argv {\n        unsafe {\n            if !ptr.is_null() {\n                let _ = std::ffi::CString::from_raw(ptr);\n            }\n        }\n    }\n\n    std::process::exit(exit_code);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

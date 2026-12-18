@@ -1,0 +1,40 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -761,7 +761,7 @@
+     if entry.is_null() {
+         abort();
+     }
+-    data = hash_find_entry(table, entry, &mut bucket, 0 as libc::c_int != 0);
++    data = hash_find_entry(table, entry, &mut bucket, false);
+     if !data.is_null() {
+         if !matched_ent.is_null() {
+             *matched_ent = data;
+@@ -791,8 +791,7 @@
+             if !hash_rehash(table, candidate as size_t) {
+                 return -(1 as libc::c_int);
+             }
+-            if !(hash_find_entry(table, entry, &mut bucket, 0 as libc::c_int != 0))
+-                .is_null()
++            if !(hash_find_entry(table, entry, &mut bucket, false)).is_null()
+             {
+                 abort();
+             }
+@@ -806,15 +805,12 @@
+         (*new_entry).data = entry as *mut libc::c_void;
+         (*new_entry).next = (*bucket).next;
+         (*bucket).next = new_entry;
+-        (*table).n_entries = ((*table).n_entries).wrapping_add(1);
+-        (*table).n_entries;
++        (*table).n_entries = (*table).n_entries.wrapping_add(1);
+         return 1 as libc::c_int;
+     }
+     (*bucket).data = entry as *mut libc::c_void;
+-    (*table).n_entries = ((*table).n_entries).wrapping_add(1);
+-    (*table).n_entries;
+-    (*table).n_buckets_used = ((*table).n_buckets_used).wrapping_add(1);
+-    (*table).n_buckets_used;
++    (*table).n_entries = (*table).n_entries.wrapping_add(1);
++    (*table).n_buckets_used = (*table).n_buckets_used.wrapping_add(1);
+     return 1 as libc::c_int;
+ }
+ #[no_mangle]

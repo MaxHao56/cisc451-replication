@@ -1,0 +1,15 @@
+--- src/skipchars.rs.old
++++ src/skipchars.rs
+@@ -130,10 +130,8 @@
+     return mcel_ch(ch, len);
+ }
+ #[inline]
+-unsafe extern "C" fn mcel_isbasic(mut c: libc::c_char) -> bool {
+-    return (0 as libc::c_int <= c as libc::c_int
+-        && (c as libc::c_int) < MCEL_ERR_MIN as libc::c_int) as libc::c_int
+-        as libc::c_long != 0;
++unsafe extern "C" fn mcel_isbasic(c: libc::c_char) -> bool {
++    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)
+ }
+ #[inline]
+ unsafe extern "C" fn mcel_err(mut err: libc::c_uchar) -> mcel_t {

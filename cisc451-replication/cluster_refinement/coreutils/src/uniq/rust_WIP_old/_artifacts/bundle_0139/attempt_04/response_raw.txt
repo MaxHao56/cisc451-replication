@@ -1,0 +1,24 @@
+<FUNC 1>
+unsafe extern "C" fn bkm_scale(
+    mut x: *mut intmax_t,
+    mut scale_factor: libc::c_int,
+) -> strtol_error {
+    let scaled: intmax_t;
+
+    match (*x).checked_mul(scale_factor as intmax_t) {
+        Some(result) => {
+            scaled = result;
+            *x = scaled;
+            LONGINT_OK
+        }
+        None => {
+            *x = if *x < 0 {
+                intmax_t::MIN
+            } else {
+                intmax_t::MAX
+            };
+            LONGINT_OVERFLOW
+        }
+    }
+}
+</FUNC 1>

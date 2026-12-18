@@ -1,0 +1,39 @@
+--- src/safe_write.rs.old
++++ src/safe_write.rs
+@@ -9,26 +9,21 @@
+ pub const SYS_BUFSIZE_MAX: C2RustUnnamed = 2146435072;
+ pub type C2RustUnnamed = libc::c_uint;
+ #[no_mangle]
+-pub unsafe extern "C" fn safe_write(
+-    mut fd: libc::c_int,
+-    mut buf: *const libc::c_void,
+-    mut count: size_t,
+-) -> size_t {
++pub fn safe_write(fd: libc::c_int, buf: *const libc::c_void, mut count: usize) -> usize {
+     loop {
+-        let mut result: ssize_t = write(fd, buf, count);
+-        if 0 as libc::c_int as libc::c_long <= result {
+-            return result as size_t
++        let result = unsafe { libc::write(fd, buf, count) };
++        if result >= 0 {
++            return result as usize;
+         } else {
+-            if *__errno_location() == 4 as libc::c_int {
++            let errno = unsafe { *libc::__errno_location() };
++            if errno == libc::EINTR {
+                 continue;
+             }
+-            if *__errno_location() == 22 as libc::c_int
+-                && (SYS_BUFSIZE_MAX as libc::c_int as libc::c_ulong) < count
+-            {
+-                count = SYS_BUFSIZE_MAX as libc::c_int as size_t;
++            if errno == libc::EINVAL && (SYS_BUFSIZE_MAX as usize) < count {
++                count = SYS_BUFSIZE_MAX as usize;
+             } else {
+-                return result as size_t
++                return result as usize;
+             }
+         }
+-    };
++    }
+ }

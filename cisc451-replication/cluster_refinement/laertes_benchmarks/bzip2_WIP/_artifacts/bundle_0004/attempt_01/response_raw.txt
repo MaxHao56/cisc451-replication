@@ -1,0 +1,53 @@
+<FUNC 1>
+fn uInt64_qrm10(n: &mut UInt64) -> Int32 {
+    let mut rem: UInt32 = 0;
+    let mut tmp: UInt32 = 0;
+    let mut i: Int32 = 7;
+    rem = 0;
+    while i >= 0 {
+        tmp = rem.wrapping_mul(256).wrapping_add(n.b[i as usize] as UInt32);
+        n.b[i as usize] = (tmp.wrapping_div(10) as UChar);
+        rem = tmp.wrapping_rem(10);
+        i -= 1;
+    }
+    rem as Int32
+}
+</FUNC 1>
+
+<FUNC 2>
+fn uInt64_toAscii(outbuf: &mut [std::os::raw::c_char], n: &mut UInt64) {
+    let mut i: Int32 = 0;
+    let mut q: Int32 = 0;
+    let mut buf: [UChar; 32] = [0; 32];
+    let mut nBuf: Int32 = 0;
+    let mut n_copy: UInt64 = *n;
+    loop {
+        q = uInt64_qrm10(&mut n_copy);
+        buf[nBuf as usize] = (q + '0' as i32) as UChar;
+        nBuf += 1;
+        if uInt64_isZero(&mut n_copy) != 0 {
+            break;
+        }
+    }
+    outbuf[nBuf as usize] = 0;
+    i = 0;
+    while i < nBuf {
+        outbuf[i as usize] = buf[(nBuf - i - 1) as usize] as std::os::raw::c_char;
+        i += 1;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn uInt64_isZero(n: &mut UInt64) -> Bool {
+    let mut i: Int32 = 0;
+    i = 0;
+    while i < 8 {
+        if n.b[i as usize] as std::os::raw::c_int != 0 {
+            return 0 as Bool;
+        }
+        i += 1;
+    }
+    1 as Bool
+}
+</FUNC 3>

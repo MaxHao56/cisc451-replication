@@ -1,0 +1,63 @@
+<FUNC 1>
+pub fn ti_vosc(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut f64],
+) -> i32 {
+    let input = inputs[0];
+    let output = &mut outputs[0];
+    let short_period = options[0] as i32;
+    let long_period = options[1] as i32;
+    let short_div = 1.0 / short_period as f64;
+    let long_div = 1.0 / long_period as f64;
+
+    if short_period < 1 {
+        return 1;
+    }
+    if long_period < short_period {
+        return 1;
+    }
+    if size <= ti_vosc_start(options) {
+        return 0;
+    }
+
+    let mut short_sum = 0.0;
+    let mut long_sum = 0.0;
+
+    for i in 0..long_period {
+        if i >= long_period - short_period {
+            short_sum += input[i as usize];
+        }
+        long_sum += input[i as usize];
+    }
+
+    let savg = short_sum * short_div;
+    let lavg = long_sum * long_div;
+
+    output[0] = 100.0 * (savg - lavg) / lavg;
+
+    for i in long_period..size {
+        short_sum += input[i as usize];
+        short_sum -= input[(i - short_period) as usize];
+        long_sum += input[i as usize];
+        long_sum -= input[(i - long_period) as usize];
+
+        let savg_0 = short_sum * short_div;
+        let lavg_0 = long_sum * long_div;
+
+        output[(i - ti_vosc_start(options)) as usize] = 100.0 * (savg_0 - lavg_0) / lavg_0;
+    }
+
+    if output.len() as i32 != size - ti_vosc_start(options) {
+        __assert_rtn(
+            (b"ti_vosc\x00").as_ptr() as *const i8,
+            b"indicators/vosc.c\x00" as *const u8 as *const i8,
+            76,
+            b"output - outputs[0] == size - ti_vosc_start(options)\x00" as *const u8 as *const i8,
+        );
+    }
+
+    0
+}
+</FUNC 1>

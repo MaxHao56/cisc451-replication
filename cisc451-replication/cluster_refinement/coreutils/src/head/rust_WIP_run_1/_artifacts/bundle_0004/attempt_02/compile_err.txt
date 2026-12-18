@@ -1,0 +1,24 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error: expected mut or const in raw pointer type
+  --> src/c_strcasecmp.rs:33:70
+   |
+33 |         unsafe { ((*p1 as i32 > *p2 as i32) as i32) - ((*p1 as i32 < *p2 as i32) as i32) }
+   |                                                                      ^ expected mut or const in raw pointer type
+   |
+   = help: use `*mut T` or `*const T` as appropriate
+
+error: `<` is interpreted as a start of generic arguments for `i32`, not a comparison
+  --> src/c_strcasecmp.rs:33:68
+   |
+33 |         unsafe { ((*p1 as i32 > *p2 as i32) as i32) - ((*p1 as i32 < *p2 as i32) as i32) }
+   |                                                                    ^ ------ interpreted as generic arguments
+   |                                                                    |
+   |                                                                    not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+33 |         unsafe { ((*p1 as i32 > *p2 as i32) as i32) - (((*p1 as i32) < *p2 as i32) as i32) }
+   |                                                         +          +
+
+error: could not compile `rust` due to 2 previous errors
+

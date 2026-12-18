@@ -1,0 +1,37 @@
+use ::libc;
+pub type __time_t = libc::c_long;
+pub type __syscall_slong_t = libc::c_long;
+pub type time_t = __time_t;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct timespec {
+    pub tv_sec: __time_t,
+    pub tv_nsec: __syscall_slong_t,
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn make_timespec(s: time_t, ns: libc::c_long) -> timespec {
+    timespec { tv_sec: s, tv_nsec: ns }
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn timespec_cmp(a: timespec, b: timespec) -> libc::c_int {
+    (a.tv_sec > b.tv_sec) as libc::c_int * 2 - (a.tv_sec < b.tv_sec) as libc::c_int * 2 +
+    (a.tv_nsec > b.tv_nsec) as libc::c_int - (a.tv_nsec < b.tv_nsec) as libc::c_int
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn timespec_sign(a: timespec) -> libc::c_int {
+    (a.tv_sec > 0) as libc::c_int
+        - (a.tv_sec < 0) as libc::c_int
+        + ((a.tv_sec == 0) as libc::c_int & (a.tv_nsec != 0) as libc::c_int)
+}
+#[no_mangle]
+#[inline]
+#[linkage = "external"]
+pub fn timespectod(a: timespec) -> f64 {
+    a.tv_sec as f64 + a.tv_nsec as f64 / 1e9
+}

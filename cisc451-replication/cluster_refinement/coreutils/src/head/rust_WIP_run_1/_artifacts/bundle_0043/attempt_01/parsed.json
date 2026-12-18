@@ -1,0 +1,17 @@
+{
+  "bundle": 43,
+  "attempt": 1,
+  "timestamp": "2026-02-13T20:07:17.715478",
+  "imports_block": "",
+  "spans": [
+    "src/localcharset.rs:391:1: 401:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn locale_charset() -> &'static str {\n    let codeset_ptr = nl_langinfo(CODESET as i32);\n    let codeset = if codeset_ptr.is_null() {\n        \"\"\n    } else {\n        unsafe {\n            let bytes = CStr::from_ptr(codeset_ptr).to_bytes();\n            if bytes.is_empty() {\n                \"ASCII\"\n            } else {\n                CStr::from_ptr(codeset_ptr).to_str().unwrap_or(\"ASCII\")\n            }\n        }\n    };\n    if codeset.is_empty() {\n        \"ASCII\"\n    } else {\n        codeset\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

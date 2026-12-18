@@ -1,0 +1,21 @@
+{
+  "bundle": 11,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:26:55.813659",
+  "imports_block": "",
+  "spans": [
+    "genann.rs:542:1: 554:2 (#0)",
+    "example1.rs:36:1: 103:2 (#0)",
+    "example1.rs:104:1: 115:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn genann_write(ann: &genann, mut out: *mut FILE) {\n    unsafe {\n        fprintf(\n            out,\n            b\"%d %d %d %d\\x00\" as *const u8 as *const std::os::raw::c_char,\n            ann.inputs,\n            ann.hidden_layers,\n            ann.hidden,\n            ann.outputs,\n        );\n        for i in 0..ann.total_weights {\n            fprintf(\n                out,\n                b\" %.20e\\x00\" as *const u8 as *const std::os::raw::c_char,\n                *ann.weight.offset(i as isize),\n            );\n        }\n    }\n}",
+    "fn main_0(argc: i32, argv: *mut *mut std::os::raw::c_char) -> i32 {\n    unsafe {\n        printf(b\"GENANN example 1.\\n\\x00\" as *const u8 as *const std::os::raw::c_char);\n        printf(\n            b\"Train a small ANN to the XOR function using backpropagation.\\n\\x00\" as *const u8\n                as *const std::os::raw::c_char,\n        );\n\n        let input: [[f64; 2]; 4] = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]];\n        let output: [f64; 4] = [0.0, 1.0, 1.0, 0.0];\n\n        let mut ann: *mut genann =\n            genann_init(2, 1, 2, 1);\n\n        for _ in 0..300 {\n            genann_train(ann, input[0].as_ptr(), output.as_ptr().offset(0), 3.0);\n            genann_train(ann, input[1].as_ptr(), output.as_ptr().offset(1), 3.0);\n            genann_train(ann, input[2].as_ptr(), output.as_ptr().offset(2), 3.0);\n            genann_train(ann, input[3].as_ptr(), output.as_ptr().offset(3), 3.0);\n        }\n\n        printf(\n            b\"Output for [%1.f, %1.f] is %1.f.\\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n            input[0][0],\n            input[0][1],\n            *genann_run(ann, input[0].as_ptr()),\n        );\n        printf(\n            b\"Output for [%1.f, %1.f] is %1.f.\\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n            input[1][0],\n            input[1][1],\n            *genann_run(ann, input[1].as_ptr()),\n        );\n        printf(\n            b\"Output for [%1.f, %1.f] is %1.f.\\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n            input[2][0],\n            input[2][1],\n            *genann_run(ann, input[2].as_ptr()),\n        );\n        printf(\n            b\"Output for [%1.f, %1.f] is %1.f.\\n\\x00\" as *const u8 as *const std::os::raw::c_char,\n            input[3][0],\n            input[3][1],\n            *genann_run(ann, input[3].as_ptr()),\n        );\n\n        genann_free(ann);\n        0\n    }\n}",
+    "pub fn main() {\n    let mut args: Vec<*mut std::os::raw::c_char> = Vec::new();\n    for arg in ::std::env::args() {\n        args.push(::std::ffi::CString::new(arg).expect(\"Failed to convert argument into CString.\").into_raw());\n    };\n    args.push(::std::ptr::null_mut());\n    let exit_code = unsafe {\n        main_0((args.len() - 1) as std::os::raw::c_int,\n                                    args.as_mut_ptr() as\n                                        *mut *mut std::os::raw::c_char)\n    };\n    std::process::exit(exit_code);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

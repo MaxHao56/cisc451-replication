@@ -1,0 +1,17 @@
+{
+  "bundle": 93,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:25:09.888673",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:864:1: 866:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn newline_or_blank(mut g: mcel_t) -> bool {\n    g.ch == '\\n' as i32 as libc::c_uint || c32isblank(g.ch) != 0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

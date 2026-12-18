@@ -1,0 +1,17 @@
+{
+  "bundle": 195,
+  "attempt": 2,
+  "timestamp": "2026-01-17T05:21:15.721707",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:420:1: 461:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn compute_bucket_size(\n    mut candidate: size_t,\n    mut tuning: *const Hash_tuning,\n) -> size_t {\n    if !(*tuning).is_n_buckets {\n        let new_candidate: f32 = candidate as f32 / (*tuning).growth_threshold;\n        if usize::MAX as f32 <= new_candidate {\n            *__errno_location() = 12;\n            return 0;\n        } else {\n            candidate = new_candidate as size_t;\n        }\n    }\n\n    candidate = next_prime(candidate);\n    if ::core::mem::size_of::<*mut hash_entry>() as usize != 0\n        && (usize::MAX / ::core::mem::size_of::<*mut hash_entry>() as usize) < candidate.try_into().unwrap()\n    {\n        *__errno_location() = 12;\n        return 0;\n    }\n\n    candidate\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

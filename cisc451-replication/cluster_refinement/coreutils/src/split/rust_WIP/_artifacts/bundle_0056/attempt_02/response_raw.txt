@@ -1,0 +1,24 @@
+<FUNC 1>
+fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xmalloc(s: usize) -> *mut libc::c_void {
+    unsafe {
+        check_nonnull(malloc(s.try_into().unwrap()))
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xmemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {
+    unsafe {
+        memcpy(xmalloc(s), p, s.try_into().unwrap())
+    }
+}
+</FUNC 3>

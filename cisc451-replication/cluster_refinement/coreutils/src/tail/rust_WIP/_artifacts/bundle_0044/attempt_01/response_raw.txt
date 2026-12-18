@@ -1,0 +1,645 @@
+<FUNC 1>
+fn parse_options(
+    mut argc: libc::c_int,
+    mut argv: *mut *mut libc::c_char,
+    mut n_units: *mut uintmax_t,
+    mut header_mode: *mut header_mode,
+    mut sleep_interval: *mut libc::c_double,
+) {
+    let mut c: libc::c_int = 0;
+    loop {
+        c = unsafe {
+            getopt_long(
+                argc,
+                argv,
+                b"c:n:fFqs:vz0123456789\0" as *const u8 as *const libc::c_char,
+                long_options.as_ptr(),
+                0 as *mut libc::c_int,
+            )
+        };
+        if !(c != -(1 as libc::c_int)) {
+            break;
+        }
+        let mut current_block_33: u64;
+        match c {
+            70 => {
+                forever = true;
+                follow_mode = Follow_name;
+                reopen_inaccessible_files = true;
+                current_block_33 = 4567019141635105728;
+            }
+            99 | 110 => {
+                count_lines = c == 'n' as i32;
+                let optarg_ptr = unsafe { optarg };
+                if unsafe { *optarg_ptr } as libc::c_int == '+' as i32 {
+                    from_start = true;
+                } else if unsafe { *optarg_ptr } as libc::c_int == '-' as i32 {
+                    unsafe { optarg = optarg.offset(1) };
+                }
+                *n_units = unsafe {
+                    xdectoumax(
+                        optarg,
+                        0 as libc::c_int as uintmax_t,
+                        18446744073709551615 as libc::c_ulong,
+                        b"bkKmMGTPEZYRQ0\0" as *const u8 as *const libc::c_char,
+                        if count_lines {
+                            gettext(
+                                b"invalid number of lines\0" as *const u8
+                                    as *const libc::c_char,
+                            )
+                        } else {
+                            gettext(
+                                b"invalid number of bytes\0" as *const u8
+                                    as *const libc::c_char,
+                            )
+                        },
+                        0 as libc::c_int,
+                    )
+                };
+                current_block_33 = 4567019141635105728;
+            }
+            102 | 260 => {
+                forever = true;
+                if unsafe { optarg }.is_null() {
+                    follow_mode = Follow_descriptor;
+                } else {
+                    let optarg_ptr = unsafe { optarg };
+                    follow_mode = follow_mode_map[unsafe {
+                        __xargmatch_internal(
+                            b"--follow\0" as *const u8 as *const libc::c_char,
+                            optarg_ptr,
+                            follow_mode_string.as_ptr(),
+                            follow_mode_map.as_ptr() as *const libc::c_void,
+                            ::core::mem::size_of::<Follow_mode>() as libc::c_ulong,
+                            argmatch_die,
+                            true,
+                        ) as usize
+                    }];
+                }
+                current_block_33 = 4567019141635105728;
+            }
+            256 => {
+                reopen_inaccessible_files = true;
+                current_block_33 = 4567019141635105728;
+            }
+            257 => {
+                let optarg_ptr = unsafe { optarg };
+                max_n_unchanged_stats_between_opens = unsafe {
+                    xdectoumax(
+                        optarg_ptr,
+                        0 as libc::c_int as uintmax_t,
+                        18446744073709551615 as libc::c_ulong,
+                        b"\0" as *const u8 as *const libc::c_char,
+                        gettext(
+                            b"invalid maximum number of unchanged stats between opens\0"
+                                as *const u8 as *const libc::c_char,
+                        ),
+                        0 as libc::c_int,
+                    )
+                };
+                current_block_33 = 4567019141635105728;
+            }
+            261 => {
+                disable_inotify = true;
+                current_block_33 = 4567019141635105728;
+            }
+            258 => {
+                if nbpids as libc::c_long == pids_alloc {
+                    pids = unsafe {
+                        xpalloc(
+                            pids as *mut libc::c_void,
+                            &mut pids_alloc,
+                            1 as libc::c_int as idx_t,
+                            if (2147483647 as libc::c_int as libc::c_long)
+                                < 9223372036854775807 as libc::c_long
+                            {
+                                2147483647 as libc::c_int as libc::c_long
+                            } else {
+                                9223372036854775807 as libc::c_long
+                            },
+                            ::core::mem::size_of::<pid_t>() as libc::c_ulong as idx_t,
+                        ) as *mut pid_t
+                    };
+                }
+                let fresh6 = nbpids;
+                nbpids = nbpids + 1;
+                let optarg_ptr = unsafe { optarg };
+                unsafe {
+                    *pids.offset(fresh6 as isize) = xdectoumax(
+                        optarg_ptr,
+                        0 as libc::c_int as uintmax_t,
+                        (if (0 as libc::c_int) < -(1 as libc::c_int) {
+                            -(1 as libc::c_int)
+                        } else {
+                            (((1 as libc::c_int)
+                                << (::core::mem::size_of::<pid_t>() as libc::c_ulong)
+                                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                                - 1 as libc::c_int) * 2 as libc::c_int + 1 as libc::c_int
+                        }) as uintmax_t,
+                        b"\0" as *const u8 as *const libc::c_char,
+                        gettext(b"invalid PID\0" as *const u8 as *const libc::c_char),
+                        0 as libc::c_int,
+                    ) as pid_t;
+                }
+                current_block_33 = 4567019141635105728;
+            }
+            259 => {
+                presume_input_pipe = true;
+                current_block_33 = 4567019141635105728;
+            }
+            113 => {
+                *header_mode = never;
+                current_block_33 = 4567019141635105728;
+            }
+            115 => {
+                let mut s: libc::c_double = 0.;
+                let optarg_ptr = unsafe { optarg };
+                if unsafe {
+                    xstrtod(
+                        optarg_ptr,
+                        0 as *mut *const libc::c_char,
+                        &mut s,
+                        Some(
+                            cl_strtod
+                                as unsafe extern "C" fn(
+                                    *const libc::c_char,
+                                    *mut *mut libc::c_char,
+                                ) -> libc::c_double,
+                        ),
+                    )
+                } as libc::c_int != 0 && 0 as libc::c_int as libc::c_double <= s
+                {
+                } else {
+                    error(
+                        true,
+                        0 as libc::c_int,
+                        gettext(
+                            b"invalid number of seconds: %s\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        unsafe { quote(optarg) },
+                    );
+                }
+                *sleep_interval = s;
+                current_block_33 = 4567019141635105728;
+            }
+            118 => {
+                *header_mode = always;
+                current_block_33 = 4567019141635105728;
+            }
+            122 => {
+                line_end = '\0' as i32 as libc::c_char;
+                current_block_33 = 4567019141635105728;
+            }
+            -2 => {
+                usage(0 as libc::c_int);
+                current_block_33 = 4567019141635105728;
+            }
+            -3 => {
+                unsafe {
+                    version_etc(
+                        stdout,
+                        b"tail\0" as *const u8 as *const libc::c_char,
+                        b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+                        Version,
+                        proper_name_lite(
+                            b"Paul Rubin\0" as *const u8 as *const libc::c_char,
+                            b"Paul Rubin\0" as *const u8 as *const libc::c_char,
+                        ),
+                        proper_name_lite(
+                            b"David MacKenzie\0" as *const u8 as *const libc::c_char,
+                            b"David MacKenzie\0" as *const u8 as *const libc::c_char,
+                        ),
+                        proper_name_lite(
+                            b"Ian Lance Taylor\0" as *const u8 as *const libc::c_char,
+                            b"Ian Lance Taylor\0" as *const u8 as *const libc::c_char,
+                        ),
+                        proper_name_lite(
+                            b"Jim Meyering\0" as *const u8 as *const libc::c_char,
+                            b"Jim Meyering\0" as *const u8 as *const libc::c_char,
+                        ),
+                        0 as *mut libc::c_void as *mut libc::c_char,
+                    )
+                };
+                exit(0 as libc::c_int);
+            }
+            48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
+                error(
+                    true,
+                    0 as libc::c_int,
+                    gettext(
+                        b"option used in invalid context -- %c\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    c,
+                );
+                current_block_33 = 17156019370052222107;
+            }
+            _ => {
+                current_block_33 = 17156019370052222107;
+            }
+        }
+        match current_block_33 {
+            17156019370052222107 => {
+                usage(1 as libc::c_int);
+            }
+            _ => {}
+        }
+    }
+    if reopen_inaccessible_files {
+        if !forever {
+            reopen_inaccessible_files = false;
+            error(
+                false,
+                0 as libc::c_int,
+                gettext(
+                    b"warning: --retry ignored; --retry is useful only when following\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+            );
+        } else if follow_mode as libc::c_uint
+            == Follow_descriptor as libc::c_int as libc::c_uint
+        {
+            error(
+                false,
+                0 as libc::c_int,
+                gettext(
+                    b"warning: --retry only effective for the initial open\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+            );
+        }
+    }
+    if nbpids != 0 && !forever {
+        error(
+            false,
+            0 as libc::c_int,
+            gettext(
+                b"warning: PID ignored; --pid=PID is useful only when following\0"
+                    as *const u8 as *const libc::c_char,
+            ),
+        );
+    } else if nbpids != 0
+        && unsafe { kill(*pids.offset(0 as libc::c_int as isize), 0 as libc::c_int) }
+            != 0 as libc::c_int && unsafe { *__errno_location() } == 38 as libc::c_int
+    {
+        error(
+            false,
+            0 as libc::c_int,
+            gettext(
+                b"warning: --pid=PID is not supported on this system\0" as *const u8
+                    as *const libc::c_char,
+            ),
+        );
+        nbpids = 0 as libc::c_int;
+        unsafe { free(pids as *mut libc::c_void) };
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn parse_obsolete_option(
+    mut argc: libc::c_int,
+    mut argv: *const *mut libc::c_char,
+    mut n_units: *mut uintmax_t,
+) -> bool {
+    let mut p: *const libc::c_char = 0 as *const libc::c_char;
+    let mut n_string: *const libc::c_char = 0 as *const libc::c_char;
+    let mut n_string_end: *const libc::c_char = 0 as *const libc::c_char;
+    let mut default_count: libc::c_int = 10 as libc::c_int;
+    let mut t_from_start: bool = false;
+    let mut t_count_lines: bool = true;
+    let mut t_forever: bool = false;
+    if !(argc == 2 as libc::c_int
+        || argc == 3 as libc::c_int
+            && unsafe {
+                !(*(*argv.offset(2 as libc::c_int as isize))
+                    .offset(0 as libc::c_int as isize) as libc::c_int == '-' as i32
+                    && *(*argv.offset(2 as libc::c_int as isize))
+                        .offset(1 as libc::c_int as isize) as libc::c_int != 0)
+            }
+        || 3 as libc::c_int <= argc && argc <= 4 as libc::c_int
+            && unsafe {
+                strcmp(
+                    *argv.offset(2 as libc::c_int as isize),
+                    b"--\0" as *const u8 as *const libc::c_char,
+                ) == 0 as libc::c_int
+            })
+    {
+        return false;
+    }
+    let mut posix_ver: libc::c_int = unsafe { posix2_version() };
+    let mut obsolete_usage: bool = posix_ver < 200112 as libc::c_int;
+    let mut traditional_usage: bool = obsolete_usage || 200809 as libc::c_int <= posix_ver;
+    p = unsafe { *argv.offset(1 as libc::c_int as isize) };
+    let fresh5 = p;
+    p = unsafe { p.offset(1) };
+    match unsafe { *fresh5 } as libc::c_int {
+        43 => {
+            if !traditional_usage {
+                return false;
+            }
+            t_from_start = true;
+        }
+        45 => {
+            if !obsolete_usage
+                && unsafe {
+                    *p.offset(
+                        (*p.offset(0 as libc::c_int as isize) as libc::c_int == 'c' as i32)
+                            as libc::c_int as isize,
+                    )
+                } == 0
+            {
+                return false;
+            }
+            t_from_start = false;
+        }
+        _ => return false,
+    }
+    n_string = p;
+    while (unsafe { *p } as libc::c_uint).wrapping_sub('0' as i32 as libc::c_uint)
+        <= 9 as libc::c_int as libc::c_uint
+    {
+        p = unsafe { p.offset(1) };
+    }
+    n_string_end = p;
+    let mut current_block_19: u64;
+    match unsafe { *p } as libc::c_int {
+        98 => {
+            default_count *= 512 as libc::c_int;
+            current_block_19 = 12856559154846489347;
+        }
+        99 => {
+            current_block_19 = 12856559154846489347;
+        }
+        108 => {
+            current_block_19 = 7044594549367080378;
+        }
+        _ => {
+            current_block_19 = 5783071609795492627;
+        }
+    }
+    match current_block_19 {
+        12856559154846489347 => {
+            t_count_lines = false;
+            current_block_19 = 7044594549367080378;
+        }
+        _ => {}
+    }
+    match current_block_19 {
+        7044594549367080378 => {
+            p = unsafe { p.offset(1) };
+        }
+        _ => {}
+    }
+    if unsafe { *p } as libc::c_int == 'f' as i32 {
+        t_forever = true;
+        p = unsafe { p.offset(1) };
+    }
+    if unsafe { *p } != 0 {
+        return false;
+    }
+    if n_string == n_string_end {
+        *n_units = default_count as uintmax_t;
+    } else if unsafe {
+        xstrtoumax(
+            n_string,
+            0 as *mut *mut libc::c_char,
+            10 as libc::c_int,
+            n_units,
+            b"b\0" as *const u8 as *const libc::c_char,
+        )
+    } as libc::c_uint & !(LONGINT_INVALID_SUFFIX_CHAR as libc::c_int) as libc::c_uint
+        != LONGINT_OK as libc::c_int as libc::c_uint
+    {
+        error(
+            true,
+            unsafe { *__errno_location() },
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            gettext(b"invalid number\0" as *const u8 as *const libc::c_char),
+            unsafe { quote(*argv.offset(1 as libc::c_int as isize)) },
+        );
+    }
+    from_start = t_from_start;
+    count_lines = t_count_lines;
+    forever = t_forever;
+    return true;
+}
+</FUNC 2>
+
+<FUNC 3>
+fn main_0(
+    mut argc: libc::c_int,
+    mut argv: *mut *mut libc::c_char,
+) -> libc::c_int {
+    let mut header_mode: header_mode = multiple_files;
+    let mut ok: bool = true;
+    let mut n_units: uintmax_t = 10 as libc::c_int as uintmax_t;
+    let mut n_files: size_t = 0;
+    let mut file: *mut *mut libc::c_char = 0 as *mut *mut libc::c_char;
+    let mut F: *mut File_spec = 0 as *mut File_spec;
+    let mut i: size_t = 0;
+    let mut obsolete_option: bool = false;
+    let mut sleep_interval: libc::c_double = 1.0f64;
+    unsafe { set_program_name(*argv.offset(0 as libc::c_int as isize)) };
+    unsafe { setlocale(6 as libc::c_int, b"\0" as *const u8 as *const libc::c_char) };
+    unsafe {
+        bindtextdomain(
+            b"coreutils\0" as *const u8 as *const libc::c_char,
+            b"/usr/local/share/locale\0" as *const u8 as *const libc::c_char,
+        )
+    };
+    unsafe { textdomain(b"coreutils\0" as *const u8 as *const libc::c_char) };
+    unsafe { atexit(Some(close_stdout as unsafe extern "C" fn() -> ())) };
+    page_size = unsafe { getpagesize() } as idx_t;
+    have_read_stdin = false;
+    count_lines = true;
+    print_headers = false;
+    from_start = print_headers;
+    forever = from_start;
+    line_end = '\n' as i32 as libc::c_char;
+    obsolete_option = parse_obsolete_option(argc, argv as *const *mut libc::c_char, &mut n_units);
+    argc -= obsolete_option as libc::c_int;
+    argv = unsafe { argv.offset(obsolete_option as libc::c_int as isize) };
+    parse_options(argc, argv, &mut n_units, &mut header_mode, &mut sleep_interval);
+    if from_start {
+        if n_units != 0 {
+            n_units = n_units.wrapping_sub(1);
+        }
+    }
+    if optind < argc {
+        n_files = (argc - optind) as size_t;
+        file = unsafe { argv.offset(optind as isize) };
+    } else {
+        static mut dummy_stdin: *mut libc::c_char = b"-\0" as *const u8
+            as *const libc::c_char as *mut libc::c_char;
+        n_files = 1 as libc::c_int as size_t;
+        file = unsafe { &mut dummy_stdin };
+    }
+    let mut found_hyphen: bool = false;
+    i = 0 as libc::c_int as size_t;
+    while i < n_files {
+        if unsafe {
+            strcmp(
+                *file.offset(i as isize),
+                b"-\0" as *const u8 as *const libc::c_char,
+            ) == 0 as libc::c_int
+        } {
+            found_hyphen = true;
+        }
+        i = i.wrapping_add(1);
+    }
+    if found_hyphen && follow_mode == Follow_name {
+        error(
+            true,
+            0 as libc::c_int,
+            gettext(
+                b"cannot follow %s by name\0" as *const u8 as *const libc::c_char,
+            ),
+            unsafe {
+                quotearg_style(
+                    shell_escape_always_quoting_style,
+                    b"-\0" as *const u8 as *const libc::c_char,
+                )
+            },
+        );
+    }
+    if forever && found_hyphen {
+        let mut in_stat: stat = stat {
+            st_dev: 0,
+            st_ino: 0,
+            st_mode: 0,
+            st_nlink: 0,
+            st_uid: 0,
+            st_gid: 0,
+            st_rdev: 0,
+            __pad1: 0,
+            st_size: 0,
+            st_blksize: 0,
+            __pad2: 0,
+            st_blocks: 0,
+            st_atim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+            __glibc_reserved: [0; 2],
+        };
+        let mut blocking_stdin: bool = false;
+        blocking_stdin = nbpids == 0
+            && follow_mode == Follow_descriptor
+            && n_files == 1 as libc::c_int as libc::c_ulong
+            && unsafe { fstat(0 as libc::c_int, &mut in_stat) == 0 }
+            && !(in_stat.st_mode & 0o170000 as libc::c_int as libc::c_uint
+                == 0o100000 as libc::c_int as libc::c_uint);
+        if !blocking_stdin && unsafe { isatty(0 as libc::c_int) } != 0 {
+            error(
+                false,
+                0 as libc::c_int,
+                gettext(
+                    b"warning: following standard input indefinitely is ineffective\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+            );
+        }
+    }
+    if n_units == 0 && !forever && !from_start {
+        return 0 as libc::c_int;
+    }
+    F = unsafe {
+        xnmalloc(
+            n_files,
+            ::core::mem::size_of::<File_spec>() as libc::c_ulong,
+        ) as *mut File_spec
+    };
+    i = 0 as libc::c_int as size_t;
+    while i < n_files {
+        unsafe {
+            (*F.offset(i as isize)).name = *file.offset(i as isize);
+        }
+        i = i.wrapping_add(1);
+    }
+    if header_mode == always
+        || header_mode == multiple_files && n_files > 1 as libc::c_int as libc::c_ulong
+    {
+        print_headers = true;
+    }
+    unsafe { xset_binary_mode(1 as libc::c_int, 0 as libc::c_int) };
+    i = 0 as libc::c_int as size_t;
+    while i < n_files {
+        ok = (ok as libc::c_int
+            & unsafe { tail_file(&mut *F.offset(i as isize), n_units) } as libc::c_int) != 0;
+        i = i.wrapping_add(1);
+    }
+    if forever && ignore_fifo_and_pipe(F, n_files) != 0 {
+        let mut out_stat: stat = stat {
+            st_dev: 0,
+            st_ino: 0,
+            st_mode: 0,
+            st_nlink: 0,
+            st_uid: 0,
+            st_gid: 0,
+            st_rdev: 0,
+            __pad1: 0,
+            st_size: 0,
+            st_blksize: 0,
+            __pad2: 0,
+            st_blocks: 0,
+            st_atim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+            __glibc_reserved: [0; 2],
+        };
+        if unsafe { fstat(1 as libc::c_int, &mut out_stat) } < 0 as libc::c_int {
+            error(
+                true,
+                unsafe { *__errno_location() },
+                gettext(b"standard output\0" as *const u8 as *const libc::c_char),
+            );
+        }
+        monitor_output = out_stat.st_mode & 0o170000 as libc::c_int as libc::c_uint
+            == 0o10000 as libc::c_int as libc::c_uint
+            || 1 as libc::c_int != 1 as libc::c_int && unsafe { isapipe(1 as libc::c_int) } != 0;
+        if !disable_inotify
+            && (tailable_stdin(F, n_files) != 0
+                || any_remote_file(F, n_files) != 0
+                || !any_non_remote_file(F, n_files)
+                || any_symlinks(F, n_files) != 0
+                || any_non_regular_fifo(F, n_files) != 0
+                || !ok && follow_mode == Follow_descriptor)
+        {
+            disable_inotify = true;
+        }
+        if !disable_inotify {
+            let mut wd: libc::c_int = inotify_init();
+            if 0 as libc::c_int <= wd {
+                if unsafe { fflush_unlocked(stdout) } != 0 as libc::c_int {
+                    write_error();
+                }
+                let mut ht: *mut Hash_table = 0 as *mut Hash_table;
+                tail_forever_inotify(wd, F, n_files, sleep_interval, &mut ht);
+                hash_free(ht);
+                unsafe { close(wd) };
+                unsafe { *__errno_location() = 0 as libc::c_int };
+            }
+            error(
+                false,
+                unsafe { *__errno_location() },
+                gettext(
+                    b"inotify cannot be used, reverting to polling\0" as *const u8
+                        as *const libc::c_char,
+                ),
+            );
+        }
+        disable_inotify = true;
+        tail_forever(F, n_files, sleep_interval);
+    }
+    if have_read_stdin && unsafe { close(0 as libc::c_int) } < 0 as libc::c_int {
+        error(
+            true,
+            unsafe { *__errno_location() },
+            b"-\0" as *const u8 as *const libc::c_char,
+        );
+    }
+    exit(if ok { 0 as libc::c_int } else { 1 as libc::c_int });
+}
+</FUNC 3>

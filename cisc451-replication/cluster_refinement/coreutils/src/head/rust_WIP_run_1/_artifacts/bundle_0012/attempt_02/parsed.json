@@ -1,0 +1,21 @@
+{
+  "bundle": 12,
+  "attempt": 2,
+  "timestamp": "2026-02-13T19:52:59.708253",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:135:1: 143:2 (#0)",
+    "src/xmalloc.rs:904:1: 906:2 (#0)",
+    "src/c_ctype.rs:125:1: 131:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub fn xzalloc(s: usize) -> *mut libc::c_void {\n    xcalloc(s.try_into().unwrap(), 1)\n}",
+    "pub fn c_isxdigit(c: i32) -> bool {\n    match c {\n        48..=57 | 97..=102 | 65..=70 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

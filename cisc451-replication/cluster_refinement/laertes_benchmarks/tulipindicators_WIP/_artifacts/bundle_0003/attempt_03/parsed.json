@@ -1,0 +1,21 @@
+{
+  "bundle": 3,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:15:08.948925",
+  "imports_block": "",
+  "spans": [
+    "indicators/rocr.rs:35:1: 69:2 (#0)",
+    "indicators/rocr.rs:30:1: 33:2 (#0)",
+    "indicators/vwma.rs:30:1: 34:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_rocr(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut f64]],\n) -> i32 {\n    let input = inputs[0];\n    let period = options[0] as i32;\n    let output = &mut outputs[0];\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_rocr_start(options) {\n        return 0;\n    }\n\n    let start = ti_rocr_start(options) as usize;\n    if size as usize <= start {\n        return 0;\n    }\n\n    for i in period..size {\n        output[(i - period) as usize] = input[i as usize] / input[(i - period) as usize];\n    }\n\n    debug_assert!(\n        output.len() == (size as usize - start),\n        \"output.len() == size - ti_rocr_start(options)\"\n    );\n\n    0\n}",
+    "pub fn ti_rocr_start(options: &[f64]) -> i32 {\n    options[0] as i32\n}",
+    "pub fn ti_vwma_start(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

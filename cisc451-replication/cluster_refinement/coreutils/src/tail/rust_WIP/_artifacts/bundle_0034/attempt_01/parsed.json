@@ -1,0 +1,19 @@
+{
+  "bundle": 34,
+  "attempt": 1,
+  "timestamp": "2026-02-09T05:50:32.044671",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1484:1: 1489:2 (#0)",
+    "src/fseeko.rs:50:1: 67:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_colon_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {\n    quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char)\n}",
+    "pub fn rpl_fseeko(fp: *mut FILE, offset: off_t, whence: libc::c_int) -> libc::c_int {\n    unsafe {\n        if (*fp)._IO_read_end == (*fp)._IO_read_ptr\n            && (*fp)._IO_write_ptr == (*fp)._IO_write_base\n            && ((*fp)._IO_save_base).is_null()\n        {\n            let pos: off_t = lseek(fileno(fp), offset, whence);\n            if pos == -(1 as libc::c_int) as libc::c_long {\n                return -(1 as libc::c_int);\n            }\n            (*fp)._flags &= !(0x10 as libc::c_int);\n            (*fp)._offset = pos;\n            return 0 as libc::c_int;\n        }\n        fseeko(fp, offset, whence)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,28 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -210,17 +210,14 @@
+     return r;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn set_quoting_flags(
+-    mut o: *mut quoting_options,
+-    mut i: libc::c_int,
+-) -> libc::c_int {
+-    let mut r: libc::c_int = 0;
+-    if o.is_null() {
+-        o = &mut default_quoting_options;
+-    }
+-    r = (*o).flags;
+-    (*o).flags = i;
+-    return r;
++pub fn set_quoting_flags(o: Option<&mut quoting_options>, i: libc::c_int) -> libc::c_int {
++    let mut o = match o {
++        Some(x) => x,
++        None => unsafe { &mut default_quoting_options },
++    };
++    let r = o.flags;
++    o.flags = i;
++    r
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn set_custom_quoting(

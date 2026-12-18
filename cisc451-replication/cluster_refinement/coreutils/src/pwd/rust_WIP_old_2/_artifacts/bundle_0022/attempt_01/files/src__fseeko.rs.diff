@@ -1,0 +1,15 @@
+--- src/fseeko.rs.old
++++ src/fseeko.rs
+@@ -53,9 +53,10 @@
+     mut whence: libc::c_int,
+ ) -> libc::c_int {
+     if (*fp)._IO_read_end == (*fp)._IO_read_ptr
+-        && (*fp)._IO_write_ptr == (*fp)._IO_write_base && ((*fp)._IO_save_base).is_null()
++        && (*fp)._IO_write_ptr == (*fp)._IO_write_base
++        && ((*fp)._IO_save_base).is_null()
+     {
+-        let mut pos: off_t = lseek(fileno(fp), offset, whence);
++        let pos: off_t = lseek(fileno(fp), offset, whence);
+         if pos == -(1 as libc::c_int) as libc::c_long {
+             return -(1 as libc::c_int);
+         }

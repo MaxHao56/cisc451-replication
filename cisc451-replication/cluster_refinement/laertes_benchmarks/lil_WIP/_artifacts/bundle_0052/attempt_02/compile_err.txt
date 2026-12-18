@@ -1,0 +1,51 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+    --> lil.rs:2831:22
+     |
+2831 |     let s = unsafe { CStr::from_ptr(lil_to_string(val)).to_string_lossy().into_owned() };
+     |                      ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+407  | use core::ffi::CStr;
+     |
+407  | use std::ffi::CStr;
+     |
+
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+    --> lil.rs:4264:27
+     |
+4264 |     let str_rs = unsafe { CStr::from_ptr(str_ptr).to_string_lossy().into_owned() };
+     |                           ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+407  | use core::ffi::CStr;
+     |
+407  | use std::ffi::CStr;
+     |
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_char}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4909:23
+     |
+4909 |                    Some(fnc_char as
+     |  _______________________^
+4910 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4911 | |                                                _: *mut lil_value_t)
+4912 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_charat}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4914:23
+     |
+4914 |                    Some(fnc_charat as
+     |  _______________________^
+4915 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4916 | |                                                _: *mut lil_value_t)
+4917 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0433, E0605.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

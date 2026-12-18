@@ -1,0 +1,17 @@
+{
+  "bundle": 21,
+  "attempt": 1,
+  "timestamp": "2026-01-28T04:57:22.939231",
+  "imports_block": "",
+  "spans": [
+    "src/closeout.rs:63:1: 65:2 (#0)"
+  ],
+  "func_blocks": [
+    "static mut file_name: *const libc::c_char = std::ptr::null();\n\npub fn close_stdout_set_file_name(file: *const libc::c_char) {\n    unsafe {\n        file_name = file;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

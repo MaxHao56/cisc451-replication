@@ -1,0 +1,56 @@
+<FUNC 1>
+fn mallocFail(n: i32) {
+    unsafe {
+        fprintf(
+            __stderrp,
+            b"%s: malloc failed on request for %d bytes.\n\x00" as *const u8
+                as *const std::os::raw::c_char,
+            progName.as_mut_ptr(),
+            n,
+        );
+        fprintf(
+            __stderrp,
+            b"%s: warning: output file(s) may be incomplete.\n\x00" as *const u8
+                as *const std::os::raw::c_char,
+            progName.as_mut_ptr(),
+        );
+        exit(1);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn bsOpenReadStream(stream: *mut FILE) -> *mut BitStream {
+    let bs: *mut BitStream = unsafe {
+        malloc(std::mem::size_of::<BitStream>() as std::os::raw::c_ulong) as *mut BitStream
+    };
+    if bs.is_null() {
+        mallocFail(unsafe { std::mem::size_of::<BitStream>() as std::os::raw::c_ulong as i32 });
+    }
+    unsafe {
+        (*bs).handle = stream;
+        (*bs).buffer = 0;
+        (*bs).buffLive = 0;
+        (*bs).mode = 'r' as i32 as u8;
+    }
+    bs
+}
+</FUNC 2>
+
+<FUNC 3>
+fn bsOpenWriteStream(stream: *mut FILE) -> *mut BitStream {
+    let bs: *mut BitStream = unsafe {
+        malloc(std::mem::size_of::<BitStream>() as std::os::raw::c_ulong) as *mut BitStream
+    };
+    if bs.is_null() {
+        mallocFail(unsafe { std::mem::size_of::<BitStream>() as std::os::raw::c_ulong as i32 });
+    }
+    unsafe {
+        (*bs).handle = stream;
+        (*bs).buffer = 0;
+        (*bs).buffLive = 0;
+        (*bs).mode = 'w' as i32 as u8;
+    }
+    bs
+}
+</FUNC 3>

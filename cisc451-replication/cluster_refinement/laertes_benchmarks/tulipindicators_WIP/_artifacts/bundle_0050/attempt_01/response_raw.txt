@@ -1,0 +1,121 @@
+<FUNC 1>
+pub fn ti_edecay(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let input: *const f64 = *inputs.offset(0);
+        let period: i32 = *options.offset(0) as i32;
+        let mut output: *mut f64 = *outputs.offset(0);
+        let scale: f64 = 1.0 - 1.0 / period as f64;
+
+        *output = *input.offset(0);
+        output = output.offset(1);
+
+        for i in 1..size {
+            let d: f64 = *output.offset(-1) * scale;
+            *output = if *input.offset(i as isize) > d {
+                *input.offset(i as isize)
+            } else {
+                d
+            };
+            output = output.offset(1);
+        }
+    }
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_macd(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let input: *const f64 = *inputs.offset(0);
+        let mut macd: *mut f64 = *outputs.offset(0);
+        let mut signal: *mut f64 = *outputs.offset(1);
+        let mut hist: *mut f64 = *outputs.offset(2);
+        let short_period: i32 = *options.offset(0) as i32;
+        let long_period: i32 = *options.offset(1) as i32;
+        let signal_period: i32 = *options.offset(2) as i32;
+
+        if short_period < 1 {
+            return 1;
+        }
+        if long_period < 2 {
+            return 1;
+        }
+        if long_period < short_period {
+            return 1;
+        }
+        if signal_period < 1 {
+            return 1;
+        }
+        if size <= ti_macd_start(options) {
+            return 0;
+        }
+
+        let mut short_per: f64 = 2.0 / (short_period as f64 + 1.0);
+        let mut long_per: f64 = 2.0 / (long_period as f64 + 1.0);
+        let mut signal_per: f64 = 2.0 / (signal_period as f64 + 1.0);
+
+        if short_period == 12 && long_period == 26 {
+            /* I don't like this, but it's what people expect. */
+            short_per = 0.15;
+            long_per = 0.075;
+        }
+
+        let mut short_ema: f64 = *input.offset(0);
+        let mut long_ema: f64 = *input.offset(0);
+        let mut signal_ema: f64 = 0.0;
+
+        for i in 1..size {
+            short_ema = (*input.offset(i as isize) - short_ema) * short_per + short_ema;
+            long_ema = (*input.offset(i as isize) - long_ema) * long_per + long_ema;
+            let out: f64 = short_ema - long_ema;
+
+            if i == long_period - 1 {
+                signal_ema = out;
+            }
+
+            if i >= long_period - 1 {
+                signal_ema = (out - signal_ema) * signal_per + signal_ema;
+                *macd = out;
+                macd = macd.offset(1);
+                *signal = signal_ema;
+                signal = signal.offset(1);
+                *hist = out - signal_ema;
+                hist = hist.offset(1);
+            }
+        }
+
+        debug_assert!(
+            macd.offset_from(*outputs.offset(0)) as i64
+                == (size - ti_macd_start(options)) as i64,
+            "macd - outputs[0] == size - ti_macd_start(options)"
+        );
+        debug_assert!(
+            signal.offset_from(*outputs.offset(1)) as i64
+                == (size - ti_macd_start(options)) as i64,
+            "signal - outputs[1] == size - ti_macd_start(options)"
+        );
+        debug_assert!(
+            hist.offset_from(*outputs.offset(2)) as i64
+                == (size - ti_macd_start(options)) as i64,
+            "hist - outputs[2] == size - ti_macd_start(options)"
+        );
+    }
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_edecay_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 3>

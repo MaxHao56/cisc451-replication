@@ -1,0 +1,194 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn ee_bitor(mut ee: *mut expreval_t) {
+    ee_bitand(ee);
+    ee_skip_spaces(ee);
+    while (*ee).head < (*ee).len && (*ee).error == 0 &&
+              (*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                   '|' as i32 &&
+                   ee_invalidpunct(*(*ee).code.offset((*ee).head.wrapping_add(1
+                                                                                  as
+                                                                                  std::os::raw::c_int
+                                                                                  as
+                                                                                  std::os::raw::c_ulong)
+                                                          as isize) as
+                                       std::os::raw::c_int) == 0) {
+        let mut odval: std::os::raw::c_double = (*ee).dval;
+        let mut oival: lilint_t = (*ee).ival;
+        (*ee).head = (*ee).head.wrapping_add(1);
+        match (*ee).type_0 {
+            1 => {
+                ee_bitand(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival =
+                            odval as lilint_t | (*ee).dval as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => { (*ee).ival = odval as lilint_t | (*ee).ival }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            0 => {
+                ee_bitand(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival = oival | (*ee).dval as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => { (*ee).ival = oival | (*ee).ival }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            _ => { (*ee).error = 2 as std::os::raw::c_int }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn ee_logand(mut ee: *mut expreval_t) {
+    ee_bitor(ee);
+    ee_skip_spaces(ee);
+    while (*ee).head < (*ee).len && (*ee).error == 0 &&
+              (*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                   '&' as i32 &&
+                   *(*ee).code.offset((*ee).head.wrapping_add(1 as std::os::raw::c_int
+                                                                  as
+                                                                  std::os::raw::c_ulong)
+                                          as isize) as std::os::raw::c_int ==
+                       '&' as i32) {
+        let mut odval: std::os::raw::c_double = (*ee).dval;
+        let mut oival: lilint_t = (*ee).ival;
+        (*ee).head =
+            ((*ee).head as
+                 std::os::raw::c_ulong).wrapping_add(2 as std::os::raw::c_int as
+                                                 std::os::raw::c_ulong) as size_t as
+                size_t;
+        match (*ee).type_0 {
+            1 => {
+                ee_bitor(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival =
+                            if odval != 0. && (*ee).dval != 0. {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => {
+                        (*ee).ival =
+                            if odval != 0. && (*ee).ival != 0 {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            0 => {
+                ee_bitor(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival =
+                            if oival != 0 && (*ee).dval != 0. {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => {
+                        (*ee).ival =
+                            if oival != 0 && (*ee).ival != 0 {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            _ => { (*ee).error = 2 as std::os::raw::c_int }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn ee_logor(mut ee: *mut expreval_t) {
+    ee_logand(ee);
+    ee_skip_spaces(ee);
+    while (*ee).head < (*ee).len && (*ee).error == 0 &&
+              (*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                   '|' as i32 &&
+                   *(*ee).code.offset((*ee).head.wrapping_add(1 as std::os::raw::c_int
+                                                                  as
+                                                                  std::os::raw::c_ulong)
+                                          as isize) as std::os::raw::c_int ==
+                       '|' as i32) {
+        let mut odval: std::os::raw::c_double = (*ee).dval;
+        let mut oival: lilint_t = (*ee).ival;
+        (*ee).head =
+            ((*ee).head as
+                 std::os::raw::c_ulong).wrapping_add(2 as std::os::raw::c_int as
+                                                 std::os::raw::c_ulong) as size_t as
+                size_t;
+        match (*ee).type_0 {
+            1 => {
+                ee_logand(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival =
+                            if odval != 0. || (*ee).dval != 0. {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => {
+                        (*ee).ival =
+                            if odval != 0. || (*ee).ival != 0 {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            0 => {
+                ee_logand(ee);
+                if (*ee).error != 0 { return }
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival =
+                            if oival != 0 || (*ee).dval != 0. {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t;
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => {
+                        (*ee).ival =
+                            if oival != 0 || (*ee).ival != 0 {
+                                1 as std::os::raw::c_int
+                            } else { 0 as std::os::raw::c_int } as lilint_t
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            _ => { (*ee).error = 2 as std::os::raw::c_int }
+        }
+        ee_skip_spaces(ee);
+    };
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

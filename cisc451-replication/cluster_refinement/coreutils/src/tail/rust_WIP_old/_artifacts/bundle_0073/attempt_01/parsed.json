@@ -1,0 +1,17 @@
+{
+  "bundle": 73,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:48:08.200397",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:479:1: 533:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_initialize(\n    candidate: size_t,\n    tuning: *const Hash_tuning,\n    hasher: Hash_hasher,\n    comparator: Hash_comparator,\n    data_freer: Hash_data_freer,\n) -> *mut Hash_table {\n    let mut table: *mut Hash_table = std::ptr::null_mut();\n    let mut hasher = hasher;\n    if hasher.is_none() {\n        hasher = Some(raw_hasher);\n    }\n    let mut comparator = comparator;\n    if comparator.is_none() {\n        comparator = Some(raw_comparator);\n    }\n\n    table = malloc(std::mem::size_of::<Hash_table>() as libc::c_ulong) as *mut Hash_table;\n    if table.is_null() {\n        return std::ptr::null_mut();\n    }\n\n    let mut tuning = tuning;\n    if tuning.is_null() {\n        tuning = &default_tuning;\n    }\n\n    (*table).tuning = tuning;\n\n    if !check_tuning(table) {\n        *__errno_location() = 22;\n    } else {\n        (*table).n_buckets = compute_bucket_size(candidate, tuning);\n        if (*table).n_buckets != 0 {\n            (*table).bucket = calloc(\n                (*table).n_buckets,\n                std::mem::size_of::<hash_entry>() as libc::c_ulong,\n            ) as *mut hash_entry;\n\n            if !((*table).bucket).is_null() {\n                (*table).bucket_limit = (*table).bucket.offset((*table).n_buckets as isize);\n                (*table).n_buckets_used = 0;\n                (*table).n_entries = 0;\n                (*table).hasher = hasher;\n                (*table).comparator = comparator;\n                (*table).data_freer = data_freer;\n                (*table).free_entry_list = std::ptr::null_mut();\n                return table;\n            }\n        }\n    }\n\n    free(table as *mut libc::c_void);\n    std::ptr::null_mut()\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

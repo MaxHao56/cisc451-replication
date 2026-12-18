@@ -1,0 +1,18 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1560,13 +1560,13 @@
+     mut arg: *const libc::c_char,
+     mut argsize: size_t,
+ ) -> *mut libc::c_char {
+-    return quotearg_n_custom_mem(
++    quotearg_n_custom_mem(
+         0 as libc::c_int,
+         left_quote,
+         right_quote,
+         arg,
+         argsize,
+-    );
++    )
+ }
+ #[no_mangle]
+ pub static mut quote_quoting_options: quoting_options = {

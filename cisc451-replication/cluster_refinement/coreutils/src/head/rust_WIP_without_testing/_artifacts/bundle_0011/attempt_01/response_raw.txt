@@ -1,0 +1,30 @@
+<FUNC 1>
+pub fn xcharalloc(n: usize) -> *mut i8 {
+    if core::mem::size_of::<i8>() as u64 == 1 {
+        xmalloc(n) as *mut i8
+    } else {
+        xnmalloc(n, core::mem::size_of::<i8>() as u64) as *mut i8
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ximemdup(p: *const core::ffi::c_void, s: idx_t) -> *mut core::ffi::c_void {
+    let dest = ximalloc(s);
+    unsafe { memcpy(dest, p, s as u64) }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn locale_charset() -> *const i8 {
+    let mut codeset: *const i8 = core::ptr::null();
+    codeset = unsafe { nl_langinfo(CODESET as i32) as *const i8 };
+    if codeset.is_null() {
+        codeset = b"\0".as_ptr() as *const i8;
+    }
+    if unsafe { *codeset.offset(0) } as i32 == 0 {
+        codeset = b"ASCII\0".as_ptr() as *const i8;
+    }
+    codeset
+}
+</FUNC 3>

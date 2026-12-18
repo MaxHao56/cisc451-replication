@@ -1,0 +1,21 @@
+{
+  "bundle": 37,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:56:30.024508",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:4337:1: 4375:2 (#0)",
+    "lil.rs:4376:1: 4387:2 (#0)",
+    "lil.rs:4388:1: 4399:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn real_trim(str_: *const i8, chars: *const i8, left: i32, right: i32) -> lil_value_t {\n    let mut base: i32 = 0;\n    let mut r: lil_value_t = 0;\n\n    if left != 0 {\n        while unsafe { *str_.offset(base as isize) != 0 }\n            && unsafe { !strchr(chars, *str_.offset(base as isize) as i32).is_null() }\n        {\n            base += 1;\n        }\n\n        if right == 0 {\n            r = unsafe {\n                lil_alloc_string(if *str_.offset(base as isize) != 0 {\n                    str_.offset(base as isize)\n                } else {\n                    0 as *const i8\n                })\n            };\n        }\n    }\n\n    if right != 0 {\n        let mut len: usize = 0;\n        let mut s: *mut i8 = 0 as *mut i8;\n        unsafe {\n            s = strclone(str_.offset(base as isize));\n            len = strlen(s);\n\n            while len != 0\n                && !strchr(\n                    chars,\n                    *s.offset(len.wrapping_sub(1) as isize) as i32,\n                )\n                .is_null()\n            {\n                len = len.wrapping_sub(1);\n            }\n\n            *s.offset(len as isize) = 0;\n            r = lil_alloc_string(s);\n            free(s as *mut std::ffi::c_void);\n        }\n    }\n\n    r\n}",
+    "fn fnc_trim(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 0 {\n        return 0;\n    }\n\n    let chars = if argc < 2 {\n        unsafe { b\" \\x0c\\n\\r\\t\\x0b\\x00\".as_ptr() as *const i8 }\n    } else {\n        unsafe { lil_to_string(*argv.offset(1)) }\n    };\n\n    unsafe {\n        real_trim(lil_to_string(*argv.offset(0)), chars, 1, 1)\n    }\n}",
+    "fn fnc_ltrim(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 0 {\n        return 0;\n    }\n\n    let chars = if argc < 2 {\n        unsafe { b\" \\x0c\\n\\r\\t\\x0b\\x00\".as_ptr() as *const i8 }\n    } else {\n        unsafe { lil_to_string(*argv.offset(1)) }\n    };\n\n    unsafe {\n        real_trim(lil_to_string(*argv.offset(0)), chars, 1, 0)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

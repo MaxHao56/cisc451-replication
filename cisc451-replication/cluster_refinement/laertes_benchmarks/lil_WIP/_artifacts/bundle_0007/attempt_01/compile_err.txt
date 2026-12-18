@@ -1,0 +1,37 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_to_string` is private
+    --> main.rs:87:21
+     |
+87   | pub use crate::lil::lil_to_string;
+     |                     ^^^^^^^^^^^^^ private function
+     |
+note: the function `lil_to_string` is defined here
+    --> lil.rs:2818:1
+     |
+2818 | fn lil_to_string(val: lil_value_t) -> *const std::os::raw::c_char {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_reflect}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4689:23
+     |
+4689 |                    Some(fnc_reflect as
+     |  _______________________^
+4690 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4691 | |                                                _: *mut lil_value_t)
+4692 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_func}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4694:23
+     |
+4694 |                    Some(fnc_func as
+     |  _______________________^
+4695 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4696 | |                                                _: *mut lil_value_t)
+4697 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0603, E0605.
+For more information about an error, try `rustc --explain E0603`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

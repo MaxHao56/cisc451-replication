@@ -1,0 +1,21 @@
+{
+  "bundle": 25,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:40:58.103946",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:1095:1: 1101:2 (#0)",
+    "bzip2.rs:1239:1: 1249:2 (#0)",
+    "bzip2.rs:1230:1: 1237:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn cadvise() {\n    if noisy != 0 {\n        eprintln!(\"\\nIt is possible that the compressed file(s) have become corrupted.\\nYou can use the -tvv option to test integrity of such files.\\n\\nYou can use the `bzip2recover\\' program to attempt to recover\\ndata from undamaged sections of corrupted files.\\n\");\n    };\n}",
+    "fn compressedStreamEOF() -> ! {\n    if noisy != 0 {\n        eprintln!(\"\\n{}: Compressed file ends unexpectedly;\\n\\tperhaps it is corrupted?  *Possible* reason follows.\\n\", unsafe { std::ffi::CStr::from_ptr(progName).to_str().unwrap() });\n        perror(progName);\n        showFileNames();\n        cadvise();\n    }\n    cleanUpAndFail(2);\n}",
+    "fn crcError() -> ! {\n    eprintln!(\"\\n{}: Data integrity error when decompressing.\\n\", unsafe { std::ffi::CStr::from_ptr(progName).to_str().unwrap() });\n    showFileNames();\n    cadvise();\n    cleanUpAndFail(2);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

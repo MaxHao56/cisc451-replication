@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0384]: cannot assign to immutable argument `argv`
+    --> src/head.rs:2213:13
+     |
+2116 | fn main_0(argc: libc::c_int, argv: *mut *mut libc::c_char) -> libc::c_int {
+     |                              ---- help: consider making this binding mutable: `mut argv`
+...
+2213 |             argv = argv.offset(1);
+     |             ^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `argc`
+    --> src/head.rs:2214:13
+     |
+2116 | fn main_0(argc: libc::c_int, argv: *mut *mut libc::c_char) -> libc::c_int {
+     |           ---- help: consider making this binding mutable: `mut argc`
+...
+2214 |             argc -= 1;
+     |             ^^^^^^^^^ cannot assign to immutable argument
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rust` due to 2 previous errors
+

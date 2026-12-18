@@ -1,0 +1,94 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:111:14
+    |
+111 |     unsafe { (*ann).weight[0] = 0.0 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:112:14
+    |
+112 |     unsafe { (*ann).weight[1] = 0.0 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:155:14
+    |
+155 |     unsafe { (*ann).weight[0] = 1.0 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:156:14
+    |
+156 |     unsafe { (*ann).weight[1] = 1.0 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:171:14
+    |
+171 |     unsafe { (*ann).weight[0] = 1.0 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:172:14
+    |
+172 |     unsafe { (*ann).weight[1] = 1.0 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:221:14
+    |
+221 |     unsafe { (*ann).weight[0] = 0.5f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:222:14
+    |
+222 |     unsafe { (*ann).weight[1] = 1 as i32 as f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:223:14
+    |
+223 |     unsafe { (*ann).weight[2] = 1 as i32 as f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:225:14
+    |
+225 |     unsafe { (*ann).weight[3] = 1 as i32 as f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:226:14
+    |
+226 |     unsafe { (*ann).weight[4] = 1 as i32 as f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:227:14
+    |
+227 |     unsafe { (*ann).weight[5] = 1 as i32 as f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:229:14
+    |
+229 |     unsafe { (*ann).weight[6] = 0.5f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:230:14
+    |
+230 |     unsafe { (*ann).weight[7] = 1 as i32 as f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*mut f64`
+   --> test.rs:231:14
+    |
+231 |     unsafe { (*ann).weight[8] = -(1 as i32) as f64 };
+    |              ^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0608`.
+error: could not compile `c2rust_out` due to 15 previous errors
+

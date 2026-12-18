@@ -1,0 +1,17 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: this arithmetic operation will overflow
+   --> src/split.rs:616:16
+    |
+616 |     return (if (usize::MAX / 2) as idx_t + 1 < blocksize {
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ attempt to compute `i64::MAX + 1_i64`, which would overflow
+    |
+    = note: `#[deny(arithmetic_overflow)]` on by default
+
+error: this arithmetic operation will overflow
+   --> src/split.rs:617:9
+    |
+617 |         (usize::MAX / 2) as idx_t + 1
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ attempt to compute `i64::MAX + 1_i64`, which would overflow
+
+error: could not compile `rust` due to 2 previous errors
+

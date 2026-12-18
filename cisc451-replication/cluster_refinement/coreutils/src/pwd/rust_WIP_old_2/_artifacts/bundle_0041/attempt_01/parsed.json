@@ -1,0 +1,19 @@
+{
+  "bundle": 41,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:03:14.765790",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:102:1: 104:2 (#0)",
+    "src/quotearg.rs:1594:1: 1599:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ximalloc(s: idx_t) -> *mut libc::c_void {\n    check_nonnull(imalloc(s))\n}",
+    "pub unsafe extern \"C\" fn quote_n(\n    n: libc::c_int,\n    arg: *const libc::c_char,\n) -> *const libc::c_char {\n    quote_n_mem(n, arg, u64::MAX)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

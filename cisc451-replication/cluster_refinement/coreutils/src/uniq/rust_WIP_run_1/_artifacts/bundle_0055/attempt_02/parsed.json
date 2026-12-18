@@ -1,0 +1,21 @@
+{
+  "bundle": 55,
+  "attempt": 2,
+  "timestamp": "2026-02-09T04:31:57.219438",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:86:1: 89:2 (#0)",
+    "src/ialloc.rs:61:1: 71:2 (#0)",
+    "src/ialloc.rs:75:1: 81:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn _gl_alloc_nomem() -> *mut libc::c_void {\n    unsafe {\n        *__errno_location() = 12;\n    }\n    std::ptr::null_mut()\n}",
+    "pub fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    if s as u64 <= u64::MAX {\n        let size = (s | (if s == 0 { 1 } else { 0 })) as usize;\n        unsafe {\n            realloc(p, size.try_into().unwrap())\n        }\n    } else {\n        _gl_alloc_nomem()\n    }\n}",
+    "pub fn imalloc(s: idx_t) -> *mut libc::c_void {\n    if (s as u64) <= u64::MAX {\n        unsafe {\n            malloc((s as usize).try_into().unwrap())\n        }\n    } else {\n        _gl_alloc_nomem()\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

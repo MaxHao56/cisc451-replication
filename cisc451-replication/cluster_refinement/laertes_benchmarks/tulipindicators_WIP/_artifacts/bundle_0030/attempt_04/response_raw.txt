@@ -1,0 +1,50 @@
+The issue is that `outputs` is a `&mut [&mut f64]`, so `output` is a `&mut f64`. We need to dereference `output` to assign to it. Also, we need to get the length of the slice that `output` points to, not the length of the mutable reference.
+
+<FUNC 1>
+pub fn ti_ema(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut f64],
+) -> i32 {
+    let input = inputs[0];
+    let period = options[0] as i32;
+    let output_slice = outputs[0];
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_ema_start(options) {
+        return 0;
+    }
+
+    let per = 2.0 / (period as f64 + 1.0);
+    let mut val = input[0];
+    output_slice[0] = val;
+
+    let mut i = 1;
+    while i < size {
+        val = (input[i as usize] - val) * per + val;
+        output_slice[i as usize] = val;
+        i += 1;
+    }
+
+    if output_slice.len() != (size - ti_ema_start(options)) as usize {
+        panic!("output - outputs[0] == size - ti_ema_start(options)");
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_apo_start(options: &[f64]) -> i32 {
+    1
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_ema_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 3>

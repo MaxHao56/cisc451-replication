@@ -1,0 +1,21 @@
+{
+  "bundle": 44,
+  "attempt": 3,
+  "timestamp": "2026-03-06T05:52:47.520362",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:1301:1: 1314:2 (#0)",
+    "bzip2.rs:2174:1: 2214:2 (#0)",
+    "bzip2.rs:1283:1: 1290:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fopen_output_safely(name: *mut Char, mode: *const std::os::raw::c_char) -> *mut FILE {\n    let mut fp: *mut FILE = std::ptr::null_mut();\n    let mut fh: IntNative = 0;\n    unsafe {\n        fh = open(\n            name,\n            0x1 | 0x200 | 0x800,\n            0o200 | 0o400,\n        );\n    }\n    if fh == -1 {\n        return std::ptr::null_mut();\n    }\n    unsafe {\n        fp = fdopen(fh, mode);\n    }\n    if fp.is_null() {\n        unsafe { close(fh); }\n    }\n    fp\n}",
+    "fn addFlagsFromEnvVar(argList: *mut *mut Cell, varName: *mut Char) {\n    let mut i: Int32 = 0;\n    let mut j: Int32 = 0;\n    let mut k: Int32 = 0;\n    let mut envbase: *mut Char = std::ptr::null_mut();\n    let mut p: *mut Char = std::ptr::null_mut();\n    unsafe {\n        envbase = getenv(varName);\n    }\n    if !envbase.is_null() {\n        p = envbase;\n        i = 0;\n        loop {\n            if unsafe { *p.offset(i as isize) } == 0 {\n                break;\n            }\n            p = unsafe { p.offset(i as isize) };\n            i = 0;\n            while isspace(unsafe { *p.offset(0 as isize) } as Int32) != 0 {\n                p = unsafe { p.offset(1) };\n            }\n            while unsafe { *p.offset(i as isize) } != 0 && isspace(unsafe { *p.offset(i as isize) } as Int32) == 0 {\n                i += 1;\n            }\n            if i > 0 {\n                k = i;\n                if k > 1024 {\n                    k = 1024;\n                }\n                j = 0;\n                while j < k {\n                    unsafe { tmpName[j as usize] = *p.offset(j as isize) };\n                    j += 1;\n                }\n                unsafe { tmpName[k as usize] = 0 };\n                unsafe { *argList = snocString(*argList, tmpName.as_mut_ptr()) };\n            }\n        }\n    };\n}",
+    "fn fileExists(name: *mut Char) -> Bool {\n    let tmp: *mut FILE = unsafe { fopen(name, b\"rb\\x00\" as *const u8 as *const std::os::raw::c_char) };\n    let exists: Bool = (!(tmp.is_null())) as i32 as Bool;\n    if !tmp.is_null() {\n        unsafe { fclose(tmp); }\n    }\n    exists\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

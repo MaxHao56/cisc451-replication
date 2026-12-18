@@ -1,0 +1,17 @@
+<FUNC 1>
+pub fn quotearg_mem(arg: *const i8, argsize: usize) -> *mut i8 {
+    quotearg_n_mem(0, arg, argsize)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg(arg: *const i8) -> *mut i8 {
+    quotearg_n(0, arg)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_style_mem(s: quoting_style, arg: *const i8, argsize: usize) -> *mut i8 {
+    quotearg_n_style_mem(0, s, arg, argsize)
+}
+</FUNC 3>

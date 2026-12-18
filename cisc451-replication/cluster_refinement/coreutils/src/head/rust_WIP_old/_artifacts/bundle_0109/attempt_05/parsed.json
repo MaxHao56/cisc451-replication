@@ -1,0 +1,17 @@
+{
+  "bundle": 109,
+  "attempt": 5,
+  "timestamp": "2026-01-15T04:35:11.843957",
+  "imports_block": "",
+  "spans": [
+    "src/xdectoumax.rs:39:1: 134:2 (#0)"
+  ],
+  "func_blocks": [
+    "```rust\npub unsafe extern \"C\" fn xnumtoumax(\n    mut n_str: *const libc::c_char,\n    mut base: libc::c_int,\n    mut min: uintmax_t,\n    mut max: uintmax_t,\n    mut suffixes: *const libc::c_char,\n    mut err: *const libc::c_char,\n    mut err_exit: libc::c_int,\n) -> uintmax_t {\n    let mut s_err: strtol_error = LONGINT_OK;\n    let mut tnum: uintmax_t = 0;\n    s_err = xstrtoumax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);\n    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {\n        if tnum < min || max < tnum {\n            s_err = LONGINT_OVERFLOW;\n            if tnum > (i32::MAX / 2) as uintmax_t {\n                *__errno_location() = 75;\n            } else {\n                *__errno_location() = 34;\n            }\n        }\n    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {\n        *__errno_location() = 75;\n    } else if s_err as libc::c_uint\n        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint\n    {\n        *__errno_location() = 0;\n    }\n    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {\n        let err_exit_val = if err_exit != 0 { err_exit } else { 1 };\n        error(\n            err_exit_val,\n            if *__errno_location() == 22 {\n                0\n            } else {\n                *__errno_location()\n            },\n            b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n            err,\n            quote(n_str),\n        );\n        if err_exit_val != 0 {\n            std::process::exit(1);\n        }\n    }\n    return tnum;\n}\n```"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

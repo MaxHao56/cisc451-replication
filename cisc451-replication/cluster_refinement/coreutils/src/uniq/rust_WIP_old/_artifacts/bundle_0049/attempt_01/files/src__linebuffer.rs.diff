@@ -1,0 +1,11 @@
+--- src/linebuffer.rs.old
++++ src/linebuffer.rs
+@@ -78,7 +78,7 @@
+     mut linebuffer: *mut linebuffer,
+     mut stream: *mut FILE,
+ ) -> *mut linebuffer {
+-    return readlinebuffer_delim(linebuffer, stream, '\n' as i32 as libc::c_char);
++    readlinebuffer_delim(linebuffer, stream, '\n' as i32 as libc::c_char)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn readlinebuffer_delim(

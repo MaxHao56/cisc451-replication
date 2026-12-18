@@ -1,0 +1,13 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:131:20
+    |
+131 |     while bucket < (*table).bucket_limit {
+    |                    ^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut hash_entry`
+               found raw pointer `*const hash_entry`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

@@ -1,0 +1,21 @@
+{
+  "bundle": 27,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:26:15.432979",
+  "imports_block": "",
+  "spans": [
+    "indicators/fisher.rs:32:1: 36:2 (#0)",
+    "indicators/asin.rs:47:1: 50:2 (#0)",
+    "indicators/asin.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_fisher_start(options: *const f64) -> i32 {\n    (*options.offset(0)) as i32 - 1\n}",
+    "pub extern \"C\" fn ti_asin_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_asin(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    let in1 = *inputs.offset(0);\n    let output = *outputs.offset(0) as *mut f64;\n    let mut i = 0;\n    while i < size {\n        *output.offset(i as isize) = asin(*in1.offset(i as isize));\n        i += 1;\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

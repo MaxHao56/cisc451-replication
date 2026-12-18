@@ -1,0 +1,46 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0618]: expected function, found `Option<unsafe extern "C" fn(*mut _lil_t, *const i8, *const i8)>`
+    --> lil.rs:4095:13
+     |
+4092 |             let proc_0: lil_store_callback_proc_t = std::mem::transmute(callback);
+     |                 ------ `proc_0` has type `Option<unsafe extern "C" fn(*mut _lil_t, *const i8, *const i8)>`
+...
+4095 |             proc_0(lil, filename, buffer);
+     |             ^^^^^^-----------------------
+     |             |
+     |             call expression requires function
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_set}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4744:23
+     |
+4744 |                    Some(fnc_set as
+     |  _______________________^
+4745 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4746 | |                                                _: *mut lil_value_t)
+4747 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_local}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4749:23
+     |
+4749 |                    Some(fnc_local as
+     |  _______________________^
+4750 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4751 | |                                                _: *mut lil_value_t)
+4752 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_store}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4874:23
+     |
+4874 |                    Some(fnc_store as
+     |  _______________________^
+4875 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4876 | |                                                _: *mut lil_value_t)
+4877 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0605, E0618.
+For more information about an error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

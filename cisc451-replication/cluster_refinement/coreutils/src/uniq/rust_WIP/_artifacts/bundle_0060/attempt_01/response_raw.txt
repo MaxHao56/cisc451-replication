@@ -1,0 +1,37 @@
+<FUNC 1>
+fn c32isprint(wc: wint_t) -> libc::c_int {
+    iswprint(wc)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mbszero(ps: *mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn close_stream(stream: *mut FILE) -> libc::c_int {
+    unsafe {
+        let some_pending: bool = __fpending(stream) != 0;
+        let prev_fail: bool = ferror_unlocked(stream) != 0;
+        let fclose_fail: bool = rpl_fclose(stream) != 0;
+        if prev_fail
+            || fclose_fail
+                && (some_pending || *__errno_location() != 9)
+        {
+            if !fclose_fail {
+                *__errno_location() = 0;
+            }
+            return -1;
+        }
+        0
+    }
+}
+</FUNC 3>

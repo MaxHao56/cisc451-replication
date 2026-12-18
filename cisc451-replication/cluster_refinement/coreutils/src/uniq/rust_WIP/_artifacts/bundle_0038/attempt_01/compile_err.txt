@@ -1,0 +1,43 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/argmatch.rs:262:17
+    |
+258 |             memcmp(
+    |             ------ arguments to this function are incorrect
+...
+262 |                 valsize,
+    |                 ^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/argmatch.rs:12:8
+    |
+12  |     fn memcmp(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+262 |                 valsize.try_into().unwrap(),
+    |                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbszero.rs:30:13
+   |
+27 |         memset(
+   |         ------ arguments to this function are incorrect
+...
+30 |             std::mem::size_of::<mbstate_t>(),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |
+note: function defined here
+  --> src/mbszero.rs:3:8
+   |
+3  |     fn memset(
+   |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+30 |             std::mem::size_of::<mbstate_t>().try_into().unwrap(),
+   |                                             ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

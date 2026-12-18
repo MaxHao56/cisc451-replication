@@ -1,0 +1,19 @@
+{
+  "bundle": 33,
+  "attempt": 3,
+  "timestamp": "2026-03-06T04:54:34.828041",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:1534:1: 1544:2 (#0)",
+    "lil.rs:1546:1: 1556:2 (#0)"
+  ],
+  "func_blocks": [
+    "use std::ffi::CStr;\n\npub fn lil_set_error(lil: &mut lil_t, msg: Option<&CStr>) {\n    if unsafe { (*lil).error } != 0 {\n        return;\n    }\n\n    unsafe {\n        free((*lil).err_msg as *mut std::ffi::c_void);\n    }\n\n    unsafe { (*lil).error = 2 };\n    unsafe { (*lil).err_head = 0 };\n\n    let msg_ptr = msg.map_or(CStr::from_bytes_with_nul(b\"\\x00\").unwrap(), |cstr| cstr);\n\n    unsafe { (*lil).err_msg = strclone(msg_ptr.as_ptr()) };\n}",
+    "use std::ffi::CStr;\n\npub fn lil_set_error_at(lil: &mut lil_t, pos: usize, msg: Option<&CStr>) {\n    if unsafe { (*lil).error } != 0 {\n        return;\n    }\n\n    unsafe {\n        free((*lil).err_msg as *mut std::ffi::c_void);\n    }\n\n    unsafe { (*lil).error = 1 };\n    unsafe { (*lil).err_head = pos };\n\n    let msg_ptr = msg.map_or(CStr::from_bytes_with_nul(b\"\\x00\").unwrap(), |cstr| cstr);\n\n    unsafe { (*lil).err_msg = strclone(msg_ptr.as_ptr()) };\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

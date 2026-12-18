@@ -1,0 +1,25 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0599]: no method named `is_null` found for mutable reference `&mut blocksort::bz_stream` in the current scope
+    --> bzlib.rs:1572:13
+     |
+1572 |     if strm.is_null() {
+     |             ^^^^^^^ method not found in `&mut blocksort::bz_stream`
+
+error[E0308]: mismatched types
+    --> bzlib.rs:1664:5
+     |
+1664 | /     {
+1665 | |         BZ2_bz__AssertH__fail(6001 as std::os::raw::c_int);
+1666 | |     }
+     | |_____^ expected `i32`, found `()`
+
+error[E0599]: no method named `is_null` found for mutable reference `&mut blocksort::bz_stream` in the current scope
+    --> bzlib.rs:1671:13
+     |
+1671 |     if strm.is_null() {
+     |             ^^^^^^^ method not found in `&mut blocksort::bz_stream`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

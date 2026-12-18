@@ -1,0 +1,56 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0061]: this function takes 2 arguments but 4 arguments were supplied
+    --> src/uniq.rs:1087:20
+     |
+1087 |                 || different(thisfield, prevfield, thislen, prevlen) as libc::c_int != 0;
+     |                    ^^^^^^^^^ ---------  ---------  -------  ------- argument of type `i64` unexpected
+     |                              |          |          |
+     |                              |          |          argument of type `i64` unexpected
+     |                              |          expected `&[u8]`, found *-ptr
+     |                              expected `&[u8]`, found *-ptr
+     |
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> src/uniq.rs:904:4
+     |
+904  | fn different(old: &[u8], new: &[u8]) -> bool {
+     |    ^^^^^^^^^ ----------  ----------
+help: remove the extra arguments
+     |
+1087 |                 || different(/* &[u8] */, /* &[u8] */) as libc::c_int != 0;
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0061]: this function takes 2 arguments but 4 arguments were supplied
+    --> src/uniq.rs:1148:42
+     |
+1148 |                 let mut match_0: bool = !different(
+     |                                          ^^^^^^^^^
+1149 |                     thisfield_0,
+     |                     ----------- expected `&[u8]`, found *-ptr
+1150 |                     prevfield_0,
+     |                     ----------- expected `&[u8]`, found *-ptr
+1151 |                     thislen_0,
+     |                     --------- argument of type `i64` unexpected
+1152 |                     prevlen_0,
+     |                     --------- argument of type `i64` unexpected
+     |
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> src/uniq.rs:904:4
+     |
+904  | fn different(old: &[u8], new: &[u8]) -> bool {
+     |    ^^^^^^^^^ ----------  ----------
+help: remove the extra arguments
+     |
+1148 |                 let mut match_0: bool = !different(/* &[u8] */, /* &[u8] */);
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `rust` due to 2 previous errors
+

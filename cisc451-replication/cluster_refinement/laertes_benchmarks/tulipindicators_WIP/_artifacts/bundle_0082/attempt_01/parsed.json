@@ -1,0 +1,21 @@
+{
+  "bundle": 82,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:51:24.795994",
+  "imports_block": "",
+  "spans": [
+    "indicators/todeg.rs:45:1: 48:2 (#0)",
+    "indicators/aroon.rs:35:1: 124:2 (#0)",
+    "indicators/aroon.rs:30:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_todeg_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub fn ti_aroon(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let high: *const f64 = *inputs.offset(0);\n        let low: *const f64 = *inputs.offset(1);\n        let adown: *mut f64 = *outputs.offset(0);\n        let aup: *mut f64 = *outputs.offset(1);\n        let period: i32 = *options.offset(0) as i32;\n\n        if period < 1 {\n            return 1;\n        }\n        if size <= ti_aroon_start(options) {\n            return 0;\n        }\n\n        let scale: f64 = 100.0 / period as f64;\n        let mut trail: i32 = 0;\n        let mut maxi: i32 = -1;\n        let mut mini: i32 = -1;\n        let mut max: f64 = *high.offset(0);\n        let mut min: f64 = *low.offset(0);\n        let mut bar: f64 = 0.0;\n        let mut i: i32 = 0;\n        let mut j: i32 = 0;\n\n        i = period;\n        while i < size {\n            /* Maintain highest. */\n            bar = *high.offset(i as isize);\n            if maxi < trail {\n                maxi = trail;\n                max = *high.offset(maxi as isize);\n                j = trail;\n                loop {\n                    j += 1;\n                    if !(j <= i) {\n                        break;\n                    }\n                    bar = *high.offset(j as isize);\n                    if bar >= max {\n                        max = bar;\n                        maxi = j;\n                    }\n                }\n            } else if bar >= max {\n                maxi = i;\n                max = bar;\n            }\n            /* Maintain lowest. */\n            bar = *low.offset(i as isize);\n            if mini < trail {\n                mini = trail;\n                min = *low.offset(mini as isize);\n                j = trail;\n                loop {\n                    j += 1;\n                    if !(j <= i) {\n                        break;\n                    }\n                    bar = *low.offset(j as isize);\n                    if bar <= min {\n                        min = bar;\n                        mini = j;\n                    }\n                }\n            } else if bar <= min {\n                mini = i;\n                min = bar;\n            }\n            /* Calculate the indicator. */\n            *adown.offset(i as isize - period as isize) =\n                (period as f64 - (i - mini) as f64) * scale;\n            *aup.offset(i as isize - period as isize) =\n                (period as f64 - (i - maxi) as f64) * scale;\n            i += 1;\n            trail += 1;\n        }\n\n        if adown.offset_from(*outputs.offset(0)) != (size - ti_aroon_start(options)) as isize {\n            __assert_rtn(\n                (*::std::mem::transmute::<&[u8; 9], &[std::os::raw::c_char; 9]>(b\"ti_aroon\\x00\"))\n                    .as_ptr(),\n                b\"indicators/aroon.c\\x00\" as *const u8 as *const std::os::raw::c_char,\n                96,\n                b\"adown - outputs[0] == size - ti_aroon_start(options)\\x00\" as *const u8\n                    as *const std::os::raw::c_char,\n            );\n        }\n        if aup.offset_from(*outputs.offset(1)) != (size - ti_aroon_start(options)) as isize {\n            __assert_rtn(\n                (*::std::mem::transmute::<&[u8; 9], &[std::os::raw::c_char; 9]>(b\"ti_aroon\\x00\"))\n                    .as_ptr(),\n                b\"indicators/aroon.c\\x00\" as *const u8 as *const std::os::raw::c_char,\n                97,\n                b\"aup - outputs[1] == size - ti_aroon_start(options)\\x00\" as *const u8\n                    as *const std::os::raw::c_char,\n            );\n        }\n        0\n    }\n}",
+    "pub fn ti_aroon_start(options: *const f64) -> i32 {\n    unsafe { *options.offset(0) as i32 }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

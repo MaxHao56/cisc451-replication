@@ -1,0 +1,10 @@
+--- src/version_etc.rs.old
++++ src/version_etc.rs
+@@ -102,6 +102,7 @@
+         b"https://gnu.org/licenses/gpl.html\0" as *const u8 as *const libc::c_char,
+     );
+     fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
++
+     match n_authors {
+         0 => {}
+         1 => {

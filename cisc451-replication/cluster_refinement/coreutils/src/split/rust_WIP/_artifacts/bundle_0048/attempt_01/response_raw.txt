@@ -1,0 +1,179 @@
+<FUNC 1>
+fn xalloc_die() -> ! {
+    if false {
+        error(
+            exit_failure,
+            0,
+            b"%s\0".as_ptr() as *const libc::c_char,
+            gettext(b"memory exhausted\0".as_ptr() as *const libc::c_char),
+        );
+        if exit_failure != 0 {
+            unreachable!();
+        }
+    } else {
+        let __errstatus: libc::c_int = exit_failure;
+        error(
+            __errstatus,
+            0,
+            b"%s\0".as_ptr() as *const libc::c_char,
+            gettext(b"memory exhausted\0".as_ptr() as *const libc::c_char),
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+
+        let __errstatus: libc::c_int = exit_failure;
+        error(
+            __errstatus,
+            0,
+            b"%s\0".as_ptr() as *const libc::c_char,
+            gettext(b"memory exhausted\0".as_ptr() as *const libc::c_char),
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+    };
+    abort();
+}
+</FUNC 1>
+
+<FUNC 2>
+fn close_stream(mut stream: *mut FILE) -> libc::c_int {
+    let some_pending: bool = unsafe { __fpending(stream) != 0 } ;
+    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };
+    let fclose_fail: bool = unsafe { rpl_fclose(stream) != 0 };
+    if prev_fail
+        || fclose_fail
+            && (some_pending
+                || unsafe { *__errno_location() != 9 })
+    {
+        if !fclose_fail {
+            unsafe { *__errno_location() = 0 };
+        }
+        return -(1 as libc::c_int);
+    }
+    return 0 as libc::c_int;
+}
+</FUNC 2>
+
+<FUNC 3>
+fn bytes_split(
+    mut n_bytes: intmax_t,
+    mut rem_bytes: intmax_t,
+    mut buf: *mut libc::c_char,
+    mut bufsize: idx_t,
+    mut initial_read: ssize_t,
+    mut max_files: intmax_t,
+) {
+    let mut new_file_flag: bool = true;
+    let mut filter_ok: bool = true;
+    let mut opened: intmax_t = 0;
+    let mut to_write: intmax_t = n_bytes + (rem_bytes > 0) as intmax_t;
+    let mut eof: bool = to_write == 0;
+    while !eof {
+        let mut n_read: ssize_t = 0;
+        if initial_read >= 0 {
+            n_read = initial_read;
+            initial_read = -1;
+            eof = n_read < bufsize as ssize_t;
+        } else {
+            if !filter_ok
+                && unsafe { lseek(0, to_write, 1) } >= 0
+            {
+                to_write = n_bytes + ((opened + 1) < rem_bytes) as intmax_t;
+                new_file_flag = true;
+            }
+            n_read = unsafe { read(0, buf as *mut libc::c_void, bufsize as size_t) };
+            if n_read < 0 {
+                if false {
+                    error(
+                        1,
+                        unsafe { *__errno_location() },
+                        b"%s\0".as_ptr() as *const libc::c_char,
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            infile,
+                        ),
+                    );
+                    if 1 != 0 {
+                        unreachable!();
+                    }
+                } else {
+                    let __errstatus: libc::c_int = 1;
+                    error(
+                        __errstatus,
+                        unsafe { *__errno_location() },
+                        b"%s\0".as_ptr() as *const libc::c_char,
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            infile,
+                        ),
+                    );
+                    if __errstatus != 0 {
+                        unreachable!();
+                    }
+
+                    let __errstatus: libc::c_int = 1;
+                    error(
+                        __errstatus,
+                        unsafe { *__errno_location() },
+                        b"%s\0".as_ptr() as *const libc::c_char,
+                        quotearg_n_style_colon(
+                            0,
+                            shell_escape_quoting_style,
+                            infile,
+                        ),
+                    );
+                    if __errstatus != 0 {
+                        unreachable!();
+                    }
+                };
+            }
+            eof = n_read == 0;
+        }
+        let mut bp_out: *mut libc::c_char = buf;
+        while to_write > 0 && to_write <= n_read {
+            if filter_ok || new_file_flag {
+                filter_ok = cwrite(new_file_flag, bp_out, to_write as idx_t);
+            }
+            opened += new_file_flag as intmax_t;
+            new_file_flag = max_files == 0 || opened < max_files;
+            if !filter_ok && !new_file_flag {
+                n_read = 0;
+                eof = true;
+                break;
+            } else {
+                bp_out = unsafe { bp_out.offset(to_write as isize) };
+                n_read -= to_write;
+                to_write = n_bytes + (opened < rem_bytes) as intmax_t;
+            }
+        }
+        if n_read <= 0 {
+            continue;
+        }
+        if filter_ok || new_file_flag {
+            filter_ok = cwrite(new_file_flag, bp_out, n_read as idx_t);
+        }
+        opened += new_file_flag as intmax_t;
+        new_file_flag = false;
+        if !filter_ok && opened == max_files {
+            break;
+        }
+        to_write -= n_read;
+    }
+    loop {
+        let fresh16 = opened;
+        opened = opened + 1;
+        if !(fresh16 < max_files) {
+            break;
+        }
+        cwrite(
+            true,
+            0 as *const libc::c_char,
+            0 as idx_t,
+        );
+    };
+}
+</FUNC 3>

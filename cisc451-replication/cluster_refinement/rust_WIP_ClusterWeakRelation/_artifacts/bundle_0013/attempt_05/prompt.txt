@@ -1,0 +1,61 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn ximemdup(
+    mut p: *const libc::c_void,
+    mut s: idx_t,
+) -> *mut libc::c_void {
+    return memcpy(ximalloc(s), p, s as libc::c_ulong);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xalloc_die() {
+    if 0 != 0 {
+        error(
+            exit_failure,
+            0 as libc::c_int,
+            b"%s\0" as *const u8 as *const libc::c_char,
+            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+        );
+        if exit_failure != 0 as libc::c_int {
+            unreachable!();
+        } else {};
+    } else {
+        ({
+            let __errstatus: libc::c_int = exit_failure;
+            error(
+                __errstatus,
+                0 as libc::c_int,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if __errstatus != 0 as libc::c_int {
+                unreachable!();
+            } else {};
+            
+        });
+        ({
+            let __errstatus: libc::c_int = exit_failure;
+            error(
+                __errstatus,
+                0 as libc::c_int,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if __errstatus != 0 as libc::c_int {
+                unreachable!();
+            } else {};
+            
+        });
+    };
+    abort();
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

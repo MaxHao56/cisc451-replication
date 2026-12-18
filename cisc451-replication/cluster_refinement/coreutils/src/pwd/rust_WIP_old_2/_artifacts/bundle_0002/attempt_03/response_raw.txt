@@ -1,0 +1,15 @@
+<FUNC 1>
+pub unsafe extern "C" fn c_isupper(c: libc::c_int) -> bool {
+    (65..=90).contains(&c)
+}
+</FUNC 1>
+
+<FUNC 2>
+extern "C" {
+    static mut file_name: *const libc::c_char;
+}
+
+pub unsafe extern "C" fn close_stdout_set_file_name(mut file: *const libc::c_char) {
+    file_name = file;
+}
+</FUNC 2>

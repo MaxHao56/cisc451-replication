@@ -1,0 +1,10 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0599]: no method named `wrapping_abs` found for type `u64` in the current scope
+  --> src/umaxtostr.rs:32:19
+   |
+32 |             i = i.wrapping_abs();
+   |                   ^^^^^^^^^^^^ help: there is an associated function with a similar name: `wrapping_add`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rust` due to previous error
+

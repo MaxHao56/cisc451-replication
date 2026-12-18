@@ -1,0 +1,47 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn __gl_stdbit_ctzll(mut n: libc::c_ulonglong) -> libc::c_int {
+    return (if n != 0 {
+        n.trailing_zeros() as i32 as libc::c_ulong
+    } else {
+        (8 as libc::c_int as libc::c_ulong)
+            .wrapping_mul(::core::mem::size_of::<libc::c_ulonglong>() as libc::c_ulong)
+    }) as libc::c_int;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn base_len(mut name: *const libc::c_char) -> size_t {
+    let mut len: size_t = 0;
+    let mut prefix_len: size_t = 0 as libc::c_int as size_t;
+    len = strlen(name);
+    while (1 as libc::c_int as libc::c_ulong) < len
+        && *name.offset(len.wrapping_sub(1 as libc::c_int as libc::c_ulong) as isize)
+            as libc::c_int == '/' as i32
+    {
+        len = len.wrapping_sub(1);
+        len;
+    }
+    if 0 as libc::c_int != 0 && len == 1 as libc::c_int as libc::c_ulong
+        && *name.offset(0 as libc::c_int as isize) as libc::c_int == '/' as i32
+        && *name.offset(1 as libc::c_int as isize) as libc::c_int == '/' as i32
+        && *name.offset(2 as libc::c_int as isize) == 0
+    {
+        return 2 as libc::c_int as size_t;
+    }
+    if 0 as libc::c_int != 0 && prefix_len != 0 && len == prefix_len
+        && *name.offset(prefix_len as isize) as libc::c_int == '/' as i32
+    {
+        return prefix_len.wrapping_add(1 as libc::c_int as libc::c_ulong);
+    }
+    return len;
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

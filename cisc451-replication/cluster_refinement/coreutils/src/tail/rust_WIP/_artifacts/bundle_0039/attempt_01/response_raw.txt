@@ -1,0 +1,35 @@
+<FUNC 1>
+pub fn __gl_setmode(fd: i32, mode: i32) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn set_binary_mode(fd: i32, mode: i32) -> i32 {
+    __gl_setmode(fd, mode)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn emit_bug_reporting_address() {
+    unsafe {
+        fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stdout);
+        printf(
+            gettext(b"Report bugs to: %s\n\0" as *const u8 as *const libc::c_char),
+            b"bug-coreutils@gnu.org\0" as *const u8 as *const libc::c_char,
+        );
+        printf(
+            gettext(b"%s home page: <%s>\n\0" as *const u8 as *const libc::c_char),
+            b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+            b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+        );
+        printf(
+            gettext(
+                b"General help using GNU software: <%s>\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            b"https://www.gnu.org/gethelp/\0" as *const u8 as *const libc::c_char,
+        );
+    }
+}
+</FUNC 3>

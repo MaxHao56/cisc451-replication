@@ -1,0 +1,71 @@
+The error "the name `CStr` is defined multiple times" indicates that the `use std::ffi::CStr;` statement is repeated in the same module. This is unnecessary and causes a conflict. The error "no method named `as_bytes` found for reference `&[u8]` in the current scope" means that you're trying to call `as_bytes` on a slice of bytes (`&[u8]`), but `as_bytes` is a method of `CStr`, not a slice. You already have the bytes from `result.to_bytes()`, so you don't need to call `as_bytes` again.
+
+<FUNC 1>
+use std::ffi::CStr;
+
+pub fn locale_charset() -> &'static str {
+    let codeset_ptr = unsafe { nl_langinfo(CODESET as libc::c_int) };
+
+    if codeset_ptr.is_null() {
+        return "";
+    }
+
+    let codeset = unsafe { CStr::from_ptr(codeset_ptr).to_str().unwrap_or("") };
+
+    if codeset.is_empty() {
+        return "ASCII";
+    }
+
+    codeset
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::ffi::CStr;
+
+pub fn setlocale_null_unlocked(category: libc::c_int) -> Option<&'static CStr> {
+    let result = unsafe { setlocale(category, std::ptr::null()) };
+    if result.is_null() {
+        None
+    } else {
+        unsafe { Some(CStr::from_ptr(result)) }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+use std::ffi::CStr;
+
+pub fn setlocale_null_r_unlocked(
+    category: libc::c_int,
+    buf: &mut [libc::c_char],
+) -> libc::c_int {
+    let bufsize = buf.len();
+    match setlocale_null_unlocked(category) {
+        None => {
+            if bufsize > 0 {
+                buf[0] = 0;
+            }
+            22
+        }
+        Some(result) => {
+            let bytes = result.to_bytes();
+            let length = bytes.len();
+
+            if length < bufsize {
+                buf[..length].copy_from_slice(bytes as & [libc::c_char]);
+                if length < bufsize {
+                    buf[length] = 0;
+                }
+                0
+            } else {
+                if bufsize > 0 {
+                    buf[..bufsize - 1].copy_from_slice(&bytes[..bufsize - 1] as &[libc::c_char]);
+                    buf[bufsize - 1] = 0;
+                }
+                34
+            }
+        }
+    }
+}
+</FUNC 3>

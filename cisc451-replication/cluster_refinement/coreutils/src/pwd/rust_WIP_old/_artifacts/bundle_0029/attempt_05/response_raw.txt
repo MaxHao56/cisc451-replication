@@ -1,0 +1,19 @@
+<FUNC 1>
+pub unsafe extern "C" fn emit_bug_reporting_address() {
+    let newline = b"\n\0".as_ptr() as *const libc::c_char;
+    fputs_unlocked(newline, stdout);
+
+    let report_bugs_to = gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char);
+    let bug_email = b"bug-coreutils@gnu.org\0".as_ptr() as *const libc::c_char;
+    printf(report_bugs_to, bug_email);
+
+    let home_page = gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char);
+    let gnu_coreutils = b"GNU coreutils\0".as_ptr() as *const libc::c_char;
+    let coreutils_url = b"https://www.gnu.org/software/coreutils/\0".as_ptr() as *const libc::c_char;
+    printf(home_page, gnu_coreutils, coreutils_url);
+
+    let general_help = gettext(b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char);
+    let gethelp_url = b"https://www.gnu.org/gethelp/\0".as_ptr() as *const libc::c_char;
+    printf(general_help, gethelp_url);
+}
+</FUNC 1>

@@ -1,0 +1,50 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0599]: no associated item named `COPY_FD_READ_ERROR` found for type `u32` in the current scope
+   --> src/head.rs:597:25
+    |
+597 |         Copy_fd_status::COPY_FD_READ_ERROR => {
+    |                         ^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0599]: no associated item named `COPY_FD_UNEXPECTED_EOF` found for type `u32` in the current scope
+   --> src/head.rs:605:25
+    |
+605 |         Copy_fd_status::COPY_FD_UNEXPECTED_EOF => {
+    |                         ^^^^^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0308]: mismatched types
+   --> src/head.rs:672:13
+    |
+672 | /             safe_read(
+673 | |                 src_fd,
+674 | |                 buf.as_mut_ptr() as *mut libc::c_void,
+675 | |                 n_to_read.try_into().unwrap(),
+676 | |             )
+    | |_____________^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+676 |             ).try_into().unwrap()
+    |              ++++++++++++++++++++
+
+error[E0599]: no associated item named `COPY_FD_READ_ERROR` found for type `u32` in the current scope
+   --> src/head.rs:680:36
+    |
+680 |             return Copy_fd_status::COPY_FD_READ_ERROR;
+    |                                    ^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0599]: no associated item named `COPY_FD_UNEXPECTED_EOF` found for type `u32` in the current scope
+   --> src/head.rs:686:36
+    |
+686 |             return Copy_fd_status::COPY_FD_UNEXPECTED_EOF;
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^ associated item not found in `u32`
+
+error[E0599]: no associated item named `COPY_FD_OK` found for type `u32` in the current scope
+   --> src/head.rs:692:21
+    |
+692 |     Copy_fd_status::COPY_FD_OK
+    |                     ^^^^^^^^^^ associated item not found in `u32`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

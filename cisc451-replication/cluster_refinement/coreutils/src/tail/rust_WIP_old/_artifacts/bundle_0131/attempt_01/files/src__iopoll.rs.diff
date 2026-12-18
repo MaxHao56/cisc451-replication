@@ -1,0 +1,27 @@
+--- src/iopoll.rs.old
++++ src/iopoll.rs
+@@ -231,7 +231,7 @@
+     iopoll_internal(fdin, fdout, block, true)
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn iopoll_input_ok(mut fdin: libc::c_int) -> bool {
++pub unsafe extern "C" fn iopoll_input_ok(fdin: libc::c_int) -> bool {
+     let mut st: stat = stat {
+         st_dev: 0,
+         st_ino: 0,
+@@ -250,12 +250,9 @@
+         st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },
+         __glibc_reserved: [0; 2],
+     };
+-    let mut always_ready: bool = fstat(fdin, &mut st) == 0 as libc::c_int
+-        && (st.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o100000 as libc::c_int as libc::c_uint
+-            || st.st_mode & 0o170000 as libc::c_int as libc::c_uint
+-                == 0o60000 as libc::c_int as libc::c_uint);
+-    return !always_ready;
++    let always_ready: bool = fstat(fdin, &mut st) == 0
++        && (st.st_mode & 0o170000 == 0o100000 || st.st_mode & 0o170000 == 0o60000);
++    !always_ready
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn iopoll_output_ok(fdout: libc::c_int) -> bool {

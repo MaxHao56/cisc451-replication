@@ -1,0 +1,19 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn rpl_fcntl_DUPFD(
+    mut fd: libc::c_int,
+    mut target: libc::c_int,
+) -> libc::c_int {
+    let mut result: libc::c_int = 0;
+    result = fcntl(fd, 0 as libc::c_int, target);
+    return result;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

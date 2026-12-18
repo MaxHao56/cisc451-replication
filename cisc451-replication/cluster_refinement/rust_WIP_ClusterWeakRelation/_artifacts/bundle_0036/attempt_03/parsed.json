@@ -1,0 +1,19 @@
+{
+  "bundle": 36,
+  "attempt": 3,
+  "timestamp": "2026-01-18T22:12:16.025968",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1235:1: 1241:2 (#0)",
+    "src/setlocale_null_unlocked.rs:23:1: 58:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_alloc(\n    mut arg: *const libc::c_char,\n    mut argsize: size_t,\n    mut o: *const quoting_options,\n) -> *mut libc::c_char {\n    quotearg_alloc_mem(arg, argsize, std::ptr::null_mut(), o)\n}",
+    "pub unsafe extern \"C\" fn setlocale_null_r_unlocked(\n    mut category: libc::c_int,\n    mut buf: *mut libc::c_char,\n    mut bufsize: size_t,\n) -> libc::c_int {\n    let result: *const libc::c_char = setlocale_null_unlocked(category);\n    if result.is_null() {\n        if bufsize > 0 {\n            *buf = 0;\n        }\n        22\n    } else {\n        let length: size_t = strlen(result);\n        if length < bufsize {\n            memcpy(\n                buf as *mut libc::c_void,\n                result as *const libc::c_void,\n                length.wrapping_add(1),\n            );\n            0\n        } else {\n            if bufsize > 0 {\n                memcpy(\n                    buf as *mut libc::c_void,\n                    result as *const libc::c_void,\n                    bufsize.wrapping_sub(1),\n                );\n                *buf.offset(bufsize.wrapping_sub(1) as isize) = 0;\n            }\n            34\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

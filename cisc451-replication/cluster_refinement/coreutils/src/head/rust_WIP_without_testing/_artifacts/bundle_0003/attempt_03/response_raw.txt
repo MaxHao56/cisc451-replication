@@ -1,0 +1,36 @@
+<FUNC 1>
+pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+    let r = unsafe { reallocarray(p, n as u64, s as u64) };
+    if r.is_null() && (p.is_null() || n != 0 && s != 0) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn x2nrealloc(mut p: *mut libc::c_void, pn: &mut usize, s: usize) -> *mut libc::c_void {
+    let mut n: usize = *pn;
+    if p.is_null() {
+        if n == 0 {
+            n = (DEFAULT_MXFAST as usize).wrapping_div(s);
+            n = n.wrapping_add((n == 0) as usize);
+        }
+    } else {
+        let (sum, overflow) = n.overflowing_add((n >> 1).wrapping_add(1));
+        if overflow {
+            xalloc_die();
+        }
+        n = sum;
+    }
+    p = xreallocarray(p, n as usize, s as usize);
+    *pn = n;
+    p
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn x2realloc(p: *mut libc::c_void, ps: &mut usize) -> *mut libc::c_void {
+    x2nrealloc(p, ps, 1)
+}
+</FUNC 3>

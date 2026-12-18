@@ -1,0 +1,84 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+   --> bzip2recover.rs:291:18
+    |
+291 |         bsPutBit(bs,
+    |         -------- ^^ expected `&mut BitStream`, found *-ptr
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut BitStream`
+                     found raw pointer `*mut BitStream`
+note: function defined here
+   --> bzip2recover.rs:221:4
+    |
+221 | fn bsPutBit(bs: &mut BitStream, bit: i32) {
+    |    ^^^^^^^^ ------------------  --------
+
+error[E0308]: mismatched types
+   --> bzip2recover.rs:302:18
+    |
+302 |         bsPutBit(bs, (c >> i & 0x1 as std::os::raw::c_int as std::os::raw::c_uint) as Int32);
+    |         -------- ^^ expected `&mut BitStream`, found *-ptr
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut BitStream`
+                     found raw pointer `*mut BitStream`
+note: function defined here
+   --> bzip2recover.rs:221:4
+    |
+221 | fn bsPutBit(bs: &mut BitStream, bit: i32) {
+    |    ^^^^^^^^ ------------------  --------
+
+error[E0308]: mismatched types
+   --> bzip2recover.rs:404:31
+    |
+404 |         b = unsafe { bsGetBit(bs_in) };
+    |                      -------- ^^^^^ expected `&mut BitStream`, found *-ptr
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut BitStream`
+                     found raw pointer `*mut BitStream`
+note: function defined here
+   --> bzip2recover.rs:239:4
+    |
+239 | fn bsGetBit(bs: &mut BitStream) -> i32 {
+    |    ^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+   --> bzip2recover.rs:472:31
+    |
+472 |         b = unsafe { bsGetBit(bs_in) };
+    |                      -------- ^^^^^ expected `&mut BitStream`, found *-ptr
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut BitStream`
+                     found raw pointer `*mut BitStream`
+note: function defined here
+   --> bzip2recover.rs:239:4
+    |
+239 | fn bsGetBit(bs: &mut BitStream) -> i32 {
+    |    ^^^^^^^^ ------------------
+
+error[E0308]: mismatched types
+   --> bzip2recover.rs:485:31
+    |
+485 |             unsafe { bsPutBit(bs_wr, b) };
+    |                      -------- ^^^^^ expected `&mut BitStream`, found *-ptr
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut BitStream`
+                     found raw pointer `*mut BitStream`
+note: function defined here
+   --> bzip2recover.rs:221:4
+    |
+221 | fn bsPutBit(bs: &mut BitStream, bit: i32) {
+    |    ^^^^^^^^ ------------------  --------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

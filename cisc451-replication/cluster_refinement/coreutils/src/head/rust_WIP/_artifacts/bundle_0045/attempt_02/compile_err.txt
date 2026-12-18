@@ -1,0 +1,90 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/head.rs:1343:22
+     |
+1343 |         if n_read == usize::MAX {
+     |                      ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1343 |         if n_read == usize::MAX.try_into().unwrap() {
+     |                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1378:25
+     |
+1374 |                     memcpy(
+     |                     ------ arguments to this function are incorrect
+...
+1378 |                         (*tmp).nbytes as usize,
+     |                         ^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/head.rs:39:8
+     |
+39   |     fn memcpy(
+     |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1378 |                         ((*tmp).nbytes as usize).try_into().unwrap(),
+     |                         +                      +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1402:18
+     |
+1402 |     if n_read == usize::MAX {
+     |                  ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1402 |     if n_read == usize::MAX.try_into().unwrap() {
+     |                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1496:74
+     |
+1496 |     bytes_read = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_read);
+     |                  --------- arguments to this function are incorrect      ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/head.rs:110:8
+     |
+110  |     fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, count: size_t) -> size_t;
+     |        ^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1496 |     bytes_read = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_read.try_into().unwrap());
+     |                                                                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1496:18
+     |
+1482 |     let mut bytes_read: usize;
+     |                         ----- expected due to this type
+...
+1496 |     bytes_read = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_read);
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1566:22
+     |
+1482 |       let mut bytes_read: usize;
+     |                           ----- expected due to this type
+...
+1566 |           bytes_read = safe_read(
+     |  ______________________^
+1567 | |             fd,
+1568 | |             buffer.as_mut_ptr() as *mut libc::c_void,
+1569 | |             8192,
+1570 | |         );
+     | |_________^ expected `usize`, found `u64`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1599:30
+     |
+1599 |     if presume_input_pipe != 0
+     |                              ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 7 previous errors
+

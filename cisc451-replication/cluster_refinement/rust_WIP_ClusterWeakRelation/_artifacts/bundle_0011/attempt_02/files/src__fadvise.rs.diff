@@ -1,0 +1,11 @@
+--- src/fadvise.rs.old
++++ src/fadvise.rs
+@@ -67,7 +67,7 @@
+     posix_fadvise(fd, offset, len, advice as libc::c_int);
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn fadvise(mut fp: *mut FILE, mut advice: fadvice_t) {
++pub unsafe extern "C" fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+     if !fp.is_null() {
+         fdadvise(
+             fileno(fp),

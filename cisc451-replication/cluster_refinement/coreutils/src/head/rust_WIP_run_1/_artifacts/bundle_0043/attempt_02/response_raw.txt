@@ -1,0 +1,24 @@
+<FUNC 1>
+pub fn locale_charset() -> &'static str {
+    use std::ffi::CStr;
+
+    let codeset_ptr = unsafe { nl_langinfo(CODESET as i32) };
+    let codeset = if codeset_ptr.is_null() {
+        ""
+    } else {
+        unsafe {
+            let bytes = CStr::from_ptr(codeset_ptr).to_bytes();
+            if bytes.is_empty() {
+                "ASCII"
+            } else {
+                CStr::from_ptr(codeset_ptr).to_str().unwrap_or("ASCII")
+            }
+        }
+    };
+    if codeset.is_empty() {
+        "ASCII"
+    } else {
+        codeset
+    }
+}
+</FUNC 1>

@@ -1,0 +1,224 @@
+<FUNC 1>
+pub fn basic() {
+    let mut ann = genann_init(1, 0, 0, 1);
+    ltests += 1;
+    if unsafe { (*ann).total_weights } != 2 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                37,
+                (*ann).total_weights,
+                2,
+            );
+        }
+    }
+    let mut a: f64 = 0.0;
+    a = 0 as i32 as f64;
+    unsafe { (*ann).weight[0] = 0.0 };
+    unsafe { (*ann).weight[1] = 0.0 };
+    ltests += 1;
+    if (0.5f64 - unsafe { *genann_run(ann, &mut a) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                44,
+                0.5f64,
+                *genann_run(ann, &mut a),
+            );
+        }
+    }
+    a = 1 as i32 as f64;
+    ltests += 1;
+    if (0.5f64 - unsafe { *genann_run(ann, &mut a) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                47,
+                0.5f64,
+                *genann_run(ann, &mut a),
+            );
+        }
+    }
+    a = 11 as i32 as f64;
+    ltests += 1;
+    if (0.5f64 - unsafe { *genann_run(ann, &mut a) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                50,
+                0.5f64,
+                *genann_run(ann, &mut a),
+            );
+        }
+    }
+    a = 1 as i32 as f64;
+    unsafe { (*ann).weight[0] = 1.0 };
+    unsafe { (*ann).weight[1] = 1.0 };
+    ltests += 1;
+    if (0.5f64 - unsafe { *genann_run(ann, &mut a) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                55,
+                0.5f64,
+                *genann_run(ann, &mut a),
+            );
+        }
+    }
+    a = 10 as i32 as f64;
+    unsafe { (*ann).weight[0] = 1.0 };
+    unsafe { (*ann).weight[1] = 1.0 };
+    ltests += 1;
+    if (1.0f64 - unsafe { *genann_run(ann, &mut a) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                60,
+                1.0f64,
+                *genann_run(ann, &mut a),
+            );
+        }
+    }
+    a = -(10 as i32) as f64;
+    ltests += 1;
+    if (0.0f64 - unsafe { *genann_run(ann, &mut a) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                63,
+                0.0f64,
+                *genann_run(ann, &mut a),
+            );
+        }
+    }
+    genann_free(ann);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xor() {
+    let mut ann = genann_init(2, 1, 2, 1);
+    unsafe { (*ann).activation_hidden = Some(genann_act_threshold) };
+    unsafe { (*ann).activation_output = Some(genann_act_threshold) };
+    ltests += 1;
+    if unsafe { (*ann).total_weights } != 9 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%d != %d)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                74,
+                (*ann).total_weights,
+                9,
+            );
+        }
+    }
+    /* First hidden. */
+    unsafe { (*ann).weight[0] = 0.5f64 };
+    unsafe { (*ann).weight[1] = 1 as i32 as f64 };
+    unsafe { (*ann).weight[2] = 1 as i32 as f64 };
+    /* Second hidden. */
+    unsafe { (*ann).weight[3] = 1 as i32 as f64 };
+    unsafe { (*ann).weight[4] = 1 as i32 as f64 };
+    unsafe { (*ann).weight[5] = 1 as i32 as f64 };
+    /* Output. */
+    unsafe { (*ann).weight[6] = 0.5f64 };
+    unsafe { (*ann).weight[7] = 1 as i32 as f64 };
+    unsafe { (*ann).weight[8] = -(1 as i32) as f64 };
+    let input: [[f64; 2]; 4] = [
+        [0 as i32 as f64, 0 as i32 as f64],
+        [0 as i32 as f64, 1 as i32 as f64],
+        [1 as i32 as f64, 0 as i32 as f64],
+        [1 as i32 as f64, 1 as i32 as f64],
+    ];
+    let output: [f64; 4] = [
+        0 as i32 as f64,
+        1 as i32 as f64,
+        1 as i32 as f64,
+        0 as i32 as f64,
+    ];
+    ltests += 1;
+    if (output[0] - unsafe { *genann_run(ann, &mut input[0][0]) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                95,
+                output[0],
+                *genann_run(ann, &mut input[0][0]),
+            );
+        }
+    }
+    ltests += 1;
+    if (output[1] - unsafe { *genann_run(ann, &mut input[1][0]) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                96,
+                output[1],
+                *genann_run(ann, &mut input[1][0]),
+            );
+        }
+    }
+    ltests += 1;
+    if (output[2] - unsafe { *genann_run(ann, &mut input[2][0]) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                97,
+                output[2],
+                *genann_run(ann, &mut input[2][0]),
+            );
+        }
+    }
+    ltests += 1;
+    if (output[3] - unsafe { *genann_run(ann, &mut input[3][0]) }).abs() > 0.001f64 {
+        lfails += 1;
+        unsafe {
+            printf(
+                b"%s:%d (%f != %f)\n\x00" as *const u8 as *const std::os::raw::c_char,
+                b"test.c\x00" as *const u8 as *const std::os::raw::c_char,
+                98,
+                output[3],
+                *genann_run(ann, &mut input[3][0]),
+            );
+        }
+    }
+    genann_free(ann);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() {
+    let mut args: Vec<*mut std::os::raw::c_char> = Vec::new();
+    for arg in ::std::env::args() {
+        args.push(::std::ffi::CString::new(arg).expect("Failed to convert argument into CString.").into_raw());
+    };
+    args.push(::std::ptr::null_mut());
+    let return_code = unsafe {
+        main_0((args.len() - 1) as std::os::raw::c_int,
+                                    args.as_mut_ptr() as
+                                        *mut *mut std::os::raw::c_char)
+    };
+    std::process::exit(return_code as i32);
+}
+</FUNC 3>

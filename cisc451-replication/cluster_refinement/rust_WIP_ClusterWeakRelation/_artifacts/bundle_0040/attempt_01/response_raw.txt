@@ -1,0 +1,14 @@
+<FUNC 1>
+pub unsafe extern "C" fn dup_safer(fd: libc::c_int) -> libc::c_int {
+    rpl_fcntl(fd, 0, 2 + 1)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn mkostemp_safer(
+    templ: *mut libc::c_char,
+    flags: libc::c_int,
+) -> libc::c_int {
+    fd_safer_flag(mkostemp(templ, flags), flags)
+}
+</FUNC 2>

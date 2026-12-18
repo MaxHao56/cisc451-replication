@@ -1,0 +1,62 @@
+<FUNC 1>
+fn fnc_eval(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc == 1 {
+        unsafe {
+            return lil_parse_value(lil, *argv.offset(0), 0);
+        }
+    }
+    if argc > 1 {
+        let mut val: lil_value_t = alloc_value(std::ptr::null());
+        let mut r: lil_value_t = std::ptr::null_mut();
+        let mut i: usize = 0;
+        while i < argc {
+            if i != 0 {
+                unsafe { lil_append_char(val, ' ' as i32 as std::os::raw::c_char) };
+            }
+            unsafe { lil_append_val(val, *argv.offset(i as isize)) };
+            i = i.wrapping_add(1);
+        }
+        unsafe {
+            r = lil_parse_value(lil, val, 0);
+            lil_free_value(val);
+        }
+        return r;
+    }
+    std::ptr::null_mut()
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_topeval(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    unsafe {
+        let thisenv: lil_env_t = (*lil).env;
+        let thisdownenv: lil_env_t = (*lil).downenv;
+        let mut r: lil_value_t = std::ptr::null_mut();
+        (*lil).env = (*lil).rootenv;
+        (*lil).downenv = thisenv;
+        r = fnc_eval(lil, argc, argv);
+        (*lil).downenv = thisdownenv;
+        (*lil).env = thisenv;
+        r
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_upeval(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    unsafe {
+        let thisenv: lil_env_t = (*lil).env;
+        let thisdownenv: lil_env_t = (*lil).downenv;
+        let mut r: lil_value_t = std::ptr::null_mut();
+        if (*lil).rootenv == thisenv {
+            return fnc_eval(lil, argc, argv);
+        }
+        (*lil).env = (*thisenv).parent;
+        (*lil).downenv = thisenv;
+        r = fnc_eval(lil, argc, argv);
+        (*lil).env = thisenv;
+        (*lil).downenv = thisdownenv;
+        r
+    }
+}
+</FUNC 3>

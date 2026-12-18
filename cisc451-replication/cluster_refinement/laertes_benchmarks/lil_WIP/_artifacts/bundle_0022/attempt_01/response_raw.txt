@@ -1,0 +1,58 @@
+<FUNC 1>
+fn lil_alloc_integer(num: lilint_t) -> lil_value_t {
+    let mut buff = [0i8; 128];
+    let format_str = b"%lli\x00";
+    let len = format_str.len();
+
+    let result = unsafe {
+        snprintf(
+            buff.as_mut_ptr(),
+            buff.len() as size_t,
+            format_str as *const u8 as *const i8,
+            num,
+        )
+    };
+
+    if result < 0 {
+        panic!("snprintf failed");
+    }
+
+    alloc_value(buff.as_mut_ptr())
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_streq(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 2 {
+        return 0 as lil_value_t;
+    }
+
+    let arg0 = unsafe { *argv.offset(0) };
+    let arg1 = unsafe { *argv.offset(1) };
+
+    let str0 = lil_to_string(arg0);
+    let str1 = lil_to_string(arg1);
+
+    let result = unsafe { strcmp(str0, str1) };
+
+    lil_alloc_integer(if result != 0 { 0 } else { 1 })
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_strcmp(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 2 {
+        return 0 as lil_value_t;
+    }
+
+    let arg0 = unsafe { *argv.offset(0) };
+    let arg1 = unsafe { *argv.offset(1) };
+
+    let str0 = lil_to_string(arg0);
+    let str1 = lil_to_string(arg1);
+
+    let result = unsafe { strcmp(str0, str1) };
+
+    lil_alloc_integer(result as lilint_t)
+}
+</FUNC 3>

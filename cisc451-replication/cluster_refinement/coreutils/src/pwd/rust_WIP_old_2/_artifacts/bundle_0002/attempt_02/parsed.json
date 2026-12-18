@@ -1,0 +1,19 @@
+{
+  "bundle": 2,
+  "attempt": 2,
+  "timestamp": "2026-01-12T16:53:39.464348",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:136:1: 142:2 (#0)",
+    "src/closeout.rs:63:1: 65:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn c_isupper(c: libc::c_int) -> bool {\n    (65..=90).contains(&c)\n}",
+    "static mut file_name: *const libc::c_char = std::ptr::null();\n\npub unsafe extern \"C\" fn close_stdout_set_file_name(file: *const libc::c_char) {\n    file_name = file;\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

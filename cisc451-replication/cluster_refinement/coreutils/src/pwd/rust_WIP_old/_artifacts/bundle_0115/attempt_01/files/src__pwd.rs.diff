@@ -1,0 +1,162 @@
+--- src/pwd.rs.old
++++ src/pwd.rs
+@@ -849,44 +849,39 @@
+                 unreachable!();
+             } else {};
+         } else {
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"failed to get attributes of %s\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                    quotearg_style(
+-                        shell_escape_always_quoting_style,
+-                        b"/\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    *__errno_location(),
+-                    gettext(
+-                        b"failed to get attributes of %s\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                    quotearg_style(
+-                        shell_escape_always_quoting_style,
+-                        b"/\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
++            let __errstatus: libc::c_int = 1 as libc::c_int;
++            error(
++                __errstatus,
++                *__errno_location(),
++                gettext(
++                    b"failed to get attributes of %s\0" as *const u8
++                        as *const libc::c_char,
++                ),
++                quotearg_style(
++                    shell_escape_always_quoting_style,
++                    b"/\0" as *const u8 as *const libc::c_char,
++                ),
++            );
++            if __errstatus != 0 as libc::c_int {
++                unreachable!();
++            }
++
++            let __errstatus: libc::c_int = 1 as libc::c_int;
++            error(
++                __errstatus,
++                *__errno_location(),
++                gettext(
++                    b"failed to get attributes of %s\0" as *const u8
++                        as *const libc::c_char,
++                ),
++                quotearg_style(
++                    shell_escape_always_quoting_style,
++                    b"/\0" as *const u8 as *const libc::c_char,
++                ),
++            );
++            if __errstatus != 0 as libc::c_int {
++                unreachable!();
++            }
+         };
+     }
+     if stat(b".\0" as *const u8 as *const libc::c_char, &mut dot_sb) < 0 as libc::c_int {
+@@ -904,50 +899,41 @@
+                 unreachable!();
+             } else {};
+         } else {
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    *__errno_location(),
+-                    gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+-                    quotearg_style(
+-                        shell_escape_always_quoting_style,
+-                        b".\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 1 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    *__errno_location(),
+-                    gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
+-                    quotearg_style(
+-                        shell_escape_always_quoting_style,
+-                        b".\0" as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-        };
+-    }
+-    while !(dot_sb.st_dev ^ (*root_dev_ino).st_dev
+-        | dot_sb.st_ino ^ (*root_dev_ino).st_ino == 0)
+-    {
++            let __errstatus: libc::c_int = 1 as libc::c_int;
++            error(
++                __errstatus,
++                *__errno_location(),
++                gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
++                quotearg_style(
++                    shell_escape_always_quoting_style,
++                    b".\0" as *const u8 as *const libc::c_char,
++                ),
++            );
++            if __errstatus != 0 as libc::c_int {
++                unreachable!();
++            }
++
++            let __errstatus: libc::c_int = 1 as libc::c_int;
++            error(
++                __errstatus,
++                *__errno_location(),
++                gettext(b"failed to stat %s\0" as *const u8 as *const libc::c_char),
++                quotearg_style(
++                    shell_escape_always_quoting_style,
++                    b".\0" as *const u8 as *const libc::c_char,
++                ),
++            );
++            if __errstatus != 0 as libc::c_int {
++                unreachable!();
++            }
++        };
++    }
++    while dot_sb.st_dev ^ (*root_dev_ino).st_dev | dot_sb.st_ino ^ (*root_dev_ino).st_ino != 0 {
+         let fresh0 = height;
+         height = height.wrapping_add(1);
+         find_dir_entry(&mut dot_sb, file_name, fresh0);
+     }
+-    if *((*file_name).start).offset(0 as libc::c_int as isize) as libc::c_int
+-        == '\0' as i32
+-    {
++    if *((*file_name).start).offset(0 as libc::c_int as isize) as libc::c_int == '\0' as i32 {
+         file_name_prepend(
+             file_name,
+             b"\0" as *const u8 as *const libc::c_char,

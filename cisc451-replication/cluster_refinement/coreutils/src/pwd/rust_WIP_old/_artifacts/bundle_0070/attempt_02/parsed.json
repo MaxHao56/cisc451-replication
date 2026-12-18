@@ -1,0 +1,17 @@
+{
+  "bundle": 70,
+  "attempt": 2,
+  "timestamp": "2026-01-12T18:29:38.921674",
+  "imports_block": "",
+  "spans": [
+    "src/xgetcwd.rs:9:1: 18:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xgetcwd() -> *mut libc::c_char {\n    let cwd = unsafe {\n        libc::getcwd(\n            std::ptr::null_mut(),\n            0,\n        )\n    };\n    if cwd.is_null() {\n        if unsafe { *libc::__errno_location() } == libc::ENOMEM as libc::c_int {\n            unsafe { xalloc_die() };\n        }\n    }\n    cwd\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

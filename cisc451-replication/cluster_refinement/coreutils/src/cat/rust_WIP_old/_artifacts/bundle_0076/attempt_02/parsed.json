@@ -1,0 +1,17 @@
+{
+  "bundle": 76,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:08:29.993855",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:104:1: 106:2 (#0)"
+  ],
+  "func_blocks": [
+    "extern \"C\" fn c32isprint(wc: wint_t) -> libc::c_int {\n    unsafe { iswprint(wc) }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

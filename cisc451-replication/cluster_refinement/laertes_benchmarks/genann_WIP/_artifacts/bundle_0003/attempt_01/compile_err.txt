@@ -1,0 +1,25 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> example2.rs:126:21
+    |
+126 |     let exit_code = main_0(args.clone());
+    |                     ^^^^^^--------------
+    |                           ||
+    |                           |expected `i32`, found struct `Vec`
+    |                           an argument of type `*mut *mut i8` is missing
+    |
+    = note: expected type `i32`
+             found struct `Vec<String>`
+note: function defined here
+   --> example2.rs:31:4
+    |
+31  | fn main_0(argc: i32, argv: *mut *mut i8) -> i32 {
+    |    ^^^^^^ ---------  ------------------
+help: provide the argument
+    |
+126 |     let exit_code = main_0(/* i32 */, /* *mut *mut i8 */);
+    |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `c2rust_out` due to previous error
+

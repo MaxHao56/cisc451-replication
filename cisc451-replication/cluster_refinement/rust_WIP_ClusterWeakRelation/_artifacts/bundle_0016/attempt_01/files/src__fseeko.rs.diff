@@ -1,0 +1,32 @@
+--- src/fseeko.rs.old
++++ src/fseeko.rs
+@@ -47,15 +47,17 @@
+ pub type FILE = _IO_FILE;
+ pub type off_t = __off_t;
+ #[no_mangle]
++#[no_mangle]
+ pub unsafe extern "C" fn rpl_fseeko(
+-    mut fp: *mut FILE,
+-    mut offset: off_t,
+-    mut whence: libc::c_int,
++    fp: *mut FILE,
++    offset: off_t,
++    whence: libc::c_int,
+ ) -> libc::c_int {
+     if (*fp)._IO_read_end == (*fp)._IO_read_ptr
+-        && (*fp)._IO_write_ptr == (*fp)._IO_write_base && ((*fp)._IO_save_base).is_null()
++        && (*fp)._IO_write_ptr == (*fp)._IO_write_base
++        && ((*fp)._IO_save_base).is_null()
+     {
+-        let mut pos: off_t = lseek(fileno(fp), offset, whence);
++        let pos: off_t = lseek(fileno(fp), offset, whence);
+         if pos == -(1 as libc::c_int) as libc::c_long {
+             return -(1 as libc::c_int);
+         }
+@@ -63,5 +65,5 @@
+         (*fp)._offset = pos;
+         return 0 as libc::c_int;
+     }
+-    return fseeko(fp, offset, whence);
++    fseeko(fp, offset, whence)
+ }

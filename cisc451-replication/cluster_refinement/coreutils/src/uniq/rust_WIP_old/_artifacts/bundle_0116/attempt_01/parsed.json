@@ -1,0 +1,17 @@
+{
+  "bundle": 116,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:46:30.036854",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:912:1: 917:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xmemdup(p: *const libc::c_void, s: size_t) -> *mut libc::c_void {\n    memcpy(xmalloc(s), p, s)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

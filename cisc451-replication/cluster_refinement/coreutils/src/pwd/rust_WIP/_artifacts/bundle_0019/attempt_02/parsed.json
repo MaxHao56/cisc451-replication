@@ -1,0 +1,21 @@
+{
+  "bundle": 19,
+  "attempt": 2,
+  "timestamp": "2026-02-13T04:44:22.931289",
+  "imports_block": "",
+  "spans": [
+    "src/mbszero.rs:25:1: 31:2 (#0)",
+    "src/c_ctype.rs:65:1: 70:2 (#0)",
+    "src/fseeko.rs:50:1: 67:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn mbszero(ps: &mut mbstate_t) {\n    unsafe { std::ptr::write_bytes(ps, 0, std::mem::size_of::<mbstate_t>()) };\n}",
+    "pub fn c_isdigit(c: i32) -> bool {\n    matches!(c, 48..=57)\n}",
+    "pub fn rpl_fseeko(fp: &mut FILE, offset: off_t, whence: libc::c_int) -> libc::c_int {\n    if fp._IO_read_end == fp._IO_read_ptr\n        && fp._IO_write_ptr == fp._IO_write_base\n        && fp._IO_save_base.is_null()\n    {\n        let pos = unsafe { lseek(fileno(fp), offset, whence) };\n        if pos == -1 {\n            return -1;\n        }\n        fp._flags &= !(0x10);\n        fp._offset = pos;\n        return 0;\n    }\n    unsafe { fseeko(fp, offset, whence) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

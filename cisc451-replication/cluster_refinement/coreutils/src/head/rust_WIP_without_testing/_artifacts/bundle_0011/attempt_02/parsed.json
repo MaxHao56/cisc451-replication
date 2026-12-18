@@ -1,0 +1,21 @@
+{
+  "bundle": 11,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:20:53.399292",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:106:1: 114:2 (#0)",
+    "src/xmalloc.rs:920:1: 925:2 (#0)",
+    "src/localcharset.rs:391:1: 401:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xcharalloc(n: usize) -> *mut i8 {\n    if core::mem::size_of::<i8>() as u64 == 1 {\n        xmalloc(n.try_into().unwrap()) as *mut i8\n    } else {\n        xnmalloc(n.try_into().unwrap(), core::mem::size_of::<i8>() as u64) as *mut i8\n    }\n}",
+    "pub fn ximemdup(p: *const core::ffi::c_void, s: idx_t) -> *mut core::ffi::c_void {\n    let dest = ximalloc(s.try_into().unwrap());\n    unsafe { memcpy(dest, p, s as u64) }\n}",
+    "pub fn locale_charset() -> *const i8 {\n    let mut codeset: *const i8 = core::ptr::null();\n    codeset = unsafe { nl_langinfo(CODESET as i32) as *const i8 };\n    if codeset.is_null() {\n        codeset = b\"\\0\".as_ptr() as *const i8;\n    }\n    if unsafe { *codeset.offset(0) } as i32 == 0 {\n        codeset = b\"ASCII\\0\".as_ptr() as *const i8;\n    }\n    codeset\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

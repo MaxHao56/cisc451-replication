@@ -1,0 +1,6 @@
+<FUNC 1>
+pub unsafe extern "C" fn mbszero(mut ps: *mut mbstate_t) {
+    (*ps)._unused = [0; 8];
+    (*ps)._wch = 0;
+}
+</FUNC 1>

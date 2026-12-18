@@ -1,0 +1,40 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_vosc}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+     --> indicators_index.rs:10190:45
+      |
+10190 |   ...                   Some(ti_vosc as
+      |  ____________________________^
+10191 | | ...                            unsafe extern "C" fn(_:
+10192 | | ...                                                     std::os::raw::c_int,
+10193 | | ...                                                 _:
+...     |
+10198 | | ...                                                     *const *mut std::os::raw::c_double)
+10199 | | ...                                -> std::os::raw::c_int),
+      | |_________________________________________________________^ invalid cast
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/vosc.rs:70:5
+   |
+70 |     output[0] = 100.0 * (savg - lavg) / lavg;
+   |     ^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/vosc.rs:81:9
+   |
+81 |         output[(i - unsafe { ti_vosc_start(options.as_ptr()) }) as usize] = 100.0 * (savg_0 - lavg_0) / lavg_0;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: the method `len` exists for mutable reference `&mut f64`, but its trait bounds were not satisfied
+  --> indicators/vosc.rs:84:16
+   |
+84 |     if (output.len() as i32) != size - unsafe { ti_vosc_start(options.as_ptr()) } {
+   |                ^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `f64: ExactSizeIterator`
+           which is required by `&mut f64: ExactSizeIterator`
+
+Some errors have detailed explanations: E0599, E0605, E0608.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

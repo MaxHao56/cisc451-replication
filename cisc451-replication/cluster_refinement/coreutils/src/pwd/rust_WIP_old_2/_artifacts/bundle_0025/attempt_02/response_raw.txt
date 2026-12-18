@@ -1,0 +1,17 @@
+<FUNC 1>
+pub unsafe extern "C" fn setlocale_null(
+    category: libc::c_int,
+) -> *const libc::c_char {
+    setlocale_null_unlocked(category)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn mbszero(ps: *mut mbstate_t) {
+    memset(
+        ps as *mut libc::c_void,
+        0,
+        (::core::mem::size_of::<mbstate_t>() as libc::size_t).try_into().unwrap(),
+    );
+}
+</FUNC 2>

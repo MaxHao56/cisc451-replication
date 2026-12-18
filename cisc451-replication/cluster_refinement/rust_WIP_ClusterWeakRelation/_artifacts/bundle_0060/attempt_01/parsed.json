@@ -1,0 +1,19 @@
+{
+  "bundle": 60,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:19:26.279765",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:871:1: 873:2 (#0)",
+    "src/split.rs:530:1: 570:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn ignorable(err: libc::c_int) -> bool {\n    !filter_command.is_null() && err == 32\n}",
+    "unsafe extern \"C\" fn write_error() {\n    let saved_errno: libc::c_int = *__errno_location();\n    fflush_unlocked(stdout);\n    fpurge(stdout);\n    clearerr_unlocked(stdout);\n    if false {\n        error(\n            1,\n            saved_errno,\n            gettext(b\"write error\\0\" as *const u8 as *const libc::c_char),\n        );\n        if 1 != 0 {\n            unreachable!();\n        }\n    } else {\n        let __errstatus: libc::c_int = 1;\n        error(\n            __errstatus,\n            saved_errno,\n            gettext(b\"write error\\0\" as *const u8 as *const libc::c_char),\n        );\n        if __errstatus != 0 {\n            unreachable!();\n        }\n\n        let __errstatus: libc::c_int = 1;\n        error(\n            __errstatus,\n            saved_errno,\n            gettext(b\"write error\\0\" as *const u8 as *const libc::c_char),\n        );\n        if __errstatus != 0 {\n            unreachable!();\n        }\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

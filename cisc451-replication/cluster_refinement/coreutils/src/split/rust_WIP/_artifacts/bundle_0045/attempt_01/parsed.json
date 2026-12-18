@@ -1,0 +1,17 @@
+{
+  "bundle": 45,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:43:14.881691",
+  "imports_block": "",
+  "spans": [
+    "src/stdc_leading_zeros.rs:3:1: 10:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn __gl_stdbit_clz(n: u32) -> i32 {\n    if n != 0 {\n        n.leading_zeros() as i32\n    } else {\n        (8 * std::mem::size_of::<u32>()) as i32\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

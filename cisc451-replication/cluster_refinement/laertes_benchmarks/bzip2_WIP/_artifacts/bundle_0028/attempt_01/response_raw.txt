@@ -1,0 +1,40 @@
+<FUNC 1>
+fn applySavedFileAttrToOutputFile(fd: IntNative) {
+    let ret_val = fchmod(fd, fileMetaInfo.st_mode);
+    if ret_val != 0 {
+        ioError();
+    }
+    fchown(fd, fileMetaInfo.st_uid, fileMetaInfo.st_gid);
+    /* chown() will in many cases return with EPERM, which can
+      be safely ignored.
+   */
+}
+</FUNC 1>
+
+<FUNC 2>
+fn uInt64_to_double(n: &mut UInt64) -> f64 {
+    let mut i: i32 = 0;
+    let mut base: f64 = 1.0;
+    let mut sum: f64 = 0.0;
+    i = 0;
+    while i < 8 {
+        sum += base * n.b[i as usize] as f64;
+        base *= 256.0;
+        i += 1;
+    }
+    sum
+}
+</FUNC 2>
+
+<FUNC 3>
+fn uInt64_from_UInt32s(n: &mut UInt64, lo32: UInt32, hi32: UInt32) {
+    n.b[7] = (hi32 >> 24 & 0xff) as UChar;
+    n.b[6] = (hi32 >> 16 & 0xff) as UChar;
+    n.b[5] = (hi32 >> 8 & 0xff) as UChar;
+    n.b[4] = (hi32 & 0xff) as UChar;
+    n.b[3] = (lo32 >> 24 & 0xff) as UChar;
+    n.b[2] = (lo32 >> 16 & 0xff) as UChar;
+    n.b[1] = (lo32 >> 8 & 0xff) as UChar;
+    n.b[0] = (lo32 & 0xff) as UChar;
+}
+</FUNC 3>

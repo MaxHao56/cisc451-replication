@@ -1,0 +1,31 @@
+<FUNC 1>
+pub fn dup_safer_flag(fd: libc::c_int, flag: libc::c_int) -> libc::c_int {
+    rpl_fcntl(
+        fd,
+        if flag & 0o2000000 != 0 {
+            1030
+        } else {
+            0
+        },
+        2 + 1,
+    )
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_toupper(c: libc::c_int) -> libc::c_int {
+    match c {
+        97..=122 => c - 'a' as i32 + 'A' as i32,
+        _ => c,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_tolower(c: libc::c_int) -> libc::c_int {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 3>

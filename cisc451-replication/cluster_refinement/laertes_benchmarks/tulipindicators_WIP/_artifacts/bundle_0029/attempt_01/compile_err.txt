@@ -1,0 +1,105 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_apo}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:1492:45
+     |
+1492 |   ...                   Some(ti_apo as
+     |  ____________________________^
+1493 | | ...                            unsafe extern "C" fn(_:
+1494 | | ...                                                     std::os::raw::c_int,
+1495 | | ...                                                 _:
+...    |
+1500 | | ...                                                     *const *mut std::os::raw::c_double)
+1501 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_lag_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:4855:45
+     |
+4855 |   ...                   Some(ti_lag_start as
+     |  ____________________________^
+4856 | | ...                            unsafe extern "C" fn(_:
+4857 | | ...                                                     *const std::os::raw::c_double)
+4858 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_lag}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:4860:45
+     |
+4860 |   ...                   Some(ti_lag as
+     |  ____________________________^
+4861 | | ...                            unsafe extern "C" fn(_:
+4862 | | ...                                                     std::os::raw::c_int,
+4863 | | ...                                                 _:
+...    |
+4868 | | ...                                                     *const *mut std::os::raw::c_double)
+4869 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/apo.rs:55:29
+   |
+55 |     if size <= ti_apo_start(options) {
+   |                ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/apo.rs:30:19
+   |
+30 | pub extern "C" fn ti_apo_start(mut options: *const std::os::raw::c_double)
+   |                   ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/apo.rs:68:28
+   |
+68 |         short_ema = (input[i] - short_ema) * short_per + short_ema;
+   |                            ^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/apo.rs:69:27
+   |
+69 |         long_ema = (input[i] - long_ema) * long_per + long_ema;
+   |                           ^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0608]: cannot index into a value of type `&mut &mut f64`
+  --> indicators/apo.rs:70:9
+   |
+70 |         apo[apo_index] = short_ema - long_ema;
+   |         ^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> indicators/apo.rs:77:29
+   |
+77 |         size - ti_apo_start(options),
+   |                ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/apo.rs:30:19
+   |
+30 | pub extern "C" fn ti_apo_start(mut options: *const std::os::raw::c_double)
+   |                   ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0608]: cannot index into a value of type `&mut &mut f64`
+  --> indicators/lag.rs:54:9
+   |
+54 |         output[output_index] = input[(i - period) as usize];
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0605, E0608.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

@@ -1,0 +1,22 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -114,14 +114,14 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xrealloc(
+-    mut p: *mut libc::c_void,
+-    mut s: size_t,
+-) -> *mut libc::c_void {
+-    let mut r: *mut libc::c_void = realloc(p, s);
++    p: *mut libc::c_void,
++    s: size_t,
++) -> *mut libc::c_void {
++    let r = realloc(p, s);
+     if r.is_null() && (p.is_null() || s != 0) {
+         xalloc_die();
+     }
+-    return r;
++    r
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xirealloc(

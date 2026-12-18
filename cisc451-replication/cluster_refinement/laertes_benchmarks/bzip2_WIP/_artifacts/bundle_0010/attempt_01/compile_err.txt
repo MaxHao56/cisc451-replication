@@ -1,0 +1,13 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0425]: cannot find function `maskrune` in this scope
+   --> bzip2.rs:299:10
+    |
+76  |     fn __maskrune(_: __darwin_ct_rune_t, _: std::os::raw::c_ulong) -> std::os::raw::c_int;
+    |     -------------------------------------------------------------------------------------- similarly named function `__maskrune` defined here
+...
+299 |         (maskrune(_c, _f) != 0) as i32
+    |          ^^^^^^^^ help: a function with a similar name exists: `__maskrune`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `c2rust_out` due to previous error
+

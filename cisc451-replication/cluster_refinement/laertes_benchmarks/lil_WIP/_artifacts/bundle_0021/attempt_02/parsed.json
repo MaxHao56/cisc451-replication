@@ -1,0 +1,21 @@
+{
+  "bundle": 21,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:50:34.445749",
+  "imports_block": "",
+  "spans": [
+    "main.rs:342:1: 393:2 (#0)",
+    "main.rs:283:1: 341:2 (#0)",
+    "main.rs:394:1: 399:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn nonint(argc: i32, argv: *mut *const i8) -> i32 {\n    let mut lil = lil_new();\n    let filename = unsafe { *argv.offset(1) };\n    let mut err_msg: *const i8 = std::ptr::null();\n    let mut pos: usize = 0;\n    let mut arglist = lil_alloc_list();\n    let mut args: lil_value_t = std::ptr::null_mut();\n    let mut result: lil_value_t = std::ptr::null_mut();\n    let mut tmpcode: *mut i8 = std::ptr::null_mut();\n    let mut i: i32 = 0;\n\n    lil_register(\n        lil,\n        b\"writechar\\x00\".as_ptr() as *const i8,\n        Some(fnc_writechar),\n    );\n    lil_register(\n        lil,\n        b\"system\\x00\".as_ptr() as *const i8,\n        Some(fnc_system),\n    );\n\n    i = 2;\n    while i < argc {\n        unsafe {\n            lil_list_append(arglist, lil_alloc_string(*argv.offset(i as isize)));\n        }\n        i += 1;\n    }\n\n    args = lil_list_to_value(arglist, 1);\n    lil_free_list(arglist);\n    lil_set_var(lil, b\"argv\\x00\".as_ptr() as *const i8, args, 0);\n    lil_free_value(args);\n\n    unsafe {\n        tmpcode = malloc(strlen(filename).wrapping_add(256)) as *mut i8;\n        sprintf(\n            tmpcode,\n            b\"set __lilmain:code__ [read {%s}]\\nif [streq $__lilmain:code__ \\'\\'] {print There is no code in the file or the file does not exist} {eval $__lilmain:code__}\\n\\x00\".as_ptr()\n                as *const i8,\n            filename,\n        );\n    }\n\n    result = lil_parse(lil, tmpcode, 0, 1);\n    unsafe {\n        free(tmpcode as *mut std::ffi::c_void);\n    }\n    lil_free_value(result);\n\n    if lil_error(lil, &mut err_msg, &mut pos as *mut usize) != 0 {\n        unsafe {\n            fprintf(\n                __stderrp,\n                b\"lil: error at %i: %s\\n\\x00\".as_ptr() as *const i8,\n                pos as i32,\n                err_msg,\n            );\n        }\n    }\n\n    lil_free(lil);\n    exit_code\n}",
+    "fn repl() -> i32 {\n    let mut buffer: [i8; 16384] = [0; 16384];\n    let mut lil = lil_new();\n\n    lil_register(\n        lil,\n        b\"writechar\\x00\".as_ptr() as *const i8,\n        Some(fnc_writechar),\n    );\n    lil_register(\n        lil,\n        b\"system\\x00\".as_ptr() as *const i8,\n        Some(fnc_system),\n    );\n    lil_register(\n        lil,\n        b\"readline\\x00\".as_ptr() as *const i8,\n        Some(fnc_readline),\n    );\n\n    unsafe {\n        printf(\n            b\"Little Interpreted Language Interactive Shell\\n\\x00\".as_ptr() as *const i8,\n        );\n    }\n\n    lil_callback(\n        lil,\n        0,\n        Some(do_exit),\n    );\n\n    while running != 0 {\n        let mut result: lil_value_t = std::ptr::null_mut();\n        let mut strres: *const i8 = std::ptr::null();\n        let mut err_msg: *const i8 = std::ptr::null();\n        let mut pos: usize = 0;\n\n        buffer[0] = 0;\n        unsafe {\n            printf(b\"# \\x00\".as_ptr() as *const i8);\n            if fgets(buffer.as_mut_ptr(), 16384, __stdinp).is_null() {\n                break;\n            }\n        }\n\n        result = lil_parse(lil, buffer.as_mut_ptr(), 0, 0);\n        strres = lil_to_string(result);\n\n        unsafe {\n            if *strres.offset(0) != 0 {\n                printf(b\"%s\\n\\x00\".as_ptr() as *const i8, strres);\n            }\n        }\n\n        lil_free_value(result);\n\n        if lil_error(lil, &mut err_msg, &mut pos as *mut usize) != 0 {\n            unsafe {\n                printf(b\"error at %i: %s\\n\\x00\".as_ptr() as *const i8, pos as i32, err_msg);\n            }\n        }\n    }\n\n    lil_free(lil);\n    exit_code\n}",
+    "fn main_0(argc: i32, argv: *mut *const i8) -> i32 {\n    if argc < 2 {\n        repl()\n    } else {\n        nonint(argc, argv)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

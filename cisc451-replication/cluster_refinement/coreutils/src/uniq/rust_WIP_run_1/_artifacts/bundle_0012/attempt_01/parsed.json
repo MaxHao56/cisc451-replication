@@ -1,0 +1,21 @@
+{
+  "bundle": 12,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:14:06.612022",
+  "imports_block": "",
+  "spans": [
+    "src/mcel.rs:158:1: 176:2 (#0)",
+    "src/mcel.rs:75:1: 101:2 (#0)",
+    "src/mcel.rs:52:1: 71:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn mcel_ch(ch: char32_t, len: size_t) -> mcel_t {\n    assert!(len > 0);\n    assert!(len <= MCEL_LEN_MAX as size_t);\n    assert!(ch <= MCEL_CHAR_MAX as char32_t);\n\n    mcel_t {\n        ch,\n        err: 0,\n        len: len as u8,\n    }\n}",
+    "pub fn mcel_scan(p: *const libc::c_char, lim: *const libc::c_char) -> mcel_t {\n    let c = unsafe { *p };\n    if mcel_isbasic(c) {\n        return mcel_ch(c as char32_t, 1);\n    }\n\n    let mut mbs = mbstate_t {\n        __count: 0,\n        __value: C2RustUnnamed { __wch: 0 },\n    };\n\n    let mut ch: char32_t = 0;\n    let len = unsafe {\n        mbrtoc32(\n            &mut ch,\n            p,\n            lim.offset_from(p) as libc::c_long as size_t,\n            &mut mbs,\n        )\n    };\n\n    if (usize::MAX / 2) < len {\n        return mcel_err(c as u8);\n    }\n\n    mcel_ch(ch, len)\n}",
+    "pub fn mcel_scant(p: *const libc::c_char, terminator: libc::c_char) -> mcel_t {\n    let c = unsafe { *p };\n    if mcel_isbasic(c) {\n        return mcel_ch(c as char32_t, 1);\n    }\n\n    let mut lim = unsafe { p.offset(1) };\n    let mut i = 0;\n    while i < MCEL_LEN_MAX - 1 {\n        lim = unsafe { lim.offset(((*lim as libc::c_int != terminator as libc::c_int) as isize)) };\n        i += 1;\n    }\n\n    mcel_scan(p, lim)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

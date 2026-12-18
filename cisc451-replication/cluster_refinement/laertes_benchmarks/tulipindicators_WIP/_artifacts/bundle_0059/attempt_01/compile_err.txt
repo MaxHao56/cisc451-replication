@@ -1,0 +1,73 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_dema_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:3271:45
+     |
+3271 |   ...                   Some(ti_dema_start as
+     |  ____________________________^
+3272 | | ...                            unsafe extern "C" fn(_:
+3273 | | ...                                                     *const std::os::raw::c_double)
+3274 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_dema}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:3276:45
+     |
+3276 |   ...                   Some(ti_dema as
+     |  ____________________________^
+3277 | | ...                            unsafe extern "C" fn(_:
+3278 | | ...                                                     std::os::raw::c_int,
+3279 | | ...                                                 _:
+...    |
+3284 | | ...                                                     *const *mut std::os::raw::c_double)
+3285 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_dpo}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:3674:45
+     |
+3674 |   ...                   Some(ti_dpo as
+     |  ____________________________^
+3675 | | ...                            unsafe extern "C" fn(_:
+3676 | | ...                                                     std::os::raw::c_int,
+3677 | | ...                                                 _:
+...    |
+3682 | | ...                                                     *const *mut std::os::raw::c_double)
+3683 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/dpo.rs:51:29
+   |
+51 |     if size <= ti_dpo_start(options) {
+   |                ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/dpo.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_dpo_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+  --> indicators/dpo.rs:78:89
+   |
+78 |     if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_dpo_start(options)) as isize {
+   |                                                                            ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                                                                            |
+   |                                                                            arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/dpo.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_dpo_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

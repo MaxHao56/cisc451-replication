@@ -1,0 +1,247 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:6
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |      ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:6
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |      ^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:27
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                           ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:27
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                           ^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:48
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:48
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                ^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:69
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                                     ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:69
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                                     ^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:90
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                                                          ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:90
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                                                          ^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:111
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                                                                               ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:111
+    |
+948 |     (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as ...
+    |                                                                                                               ^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:132
+    |
+948 | ...ar == '[' || ch as char == ']' || ch as char == '"' || ch as char == '\'' || ch as char == ';') as i32
+    |                                                           ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:132
+    |
+948 | ...h as char == '[' || ch as char == ']' || ch as char == '"' || ch as char == '\'' || ch as char == ';') as i32
+    |                                                                  ^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+   --> lil.rs:948:154
+    |
+948 | ...r == ']' || ch as char == '"' || ch as char == '\'' || ch as char == ';') as i32
+    |                                                           ^^^^^^^^^^ invalid cast
+    |
+help: try casting from `u8` instead
+   --> lil.rs:948:154
+    |
+948 | ... as char == ']' || ch as char == '"' || ch as char == '\'' || ch as char == ';') as i32
+    |                                                                  ^^^^^^^^^^
+
+error[E0609]: no field `ignoreeol` on type `&mut *mut _lil_t`
+   --> lil.rs:952:14
+    |
+952 |         (lil.ignoreeol == 0 &&
+    |          ----^^^^^^^^^
+    |          |
+    |          help: `lil` is a raw pointer; try dereferencing it: `(*lil).ignoreeol`
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+   --> lil.rs:953:18
+    |
+953 |             (lil.code.add(lil.head as usize).read() as char == '\n' ||
+    |              ----^^^^
+    |              |
+    |              help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+   --> lil.rs:953:31
+    |
+953 |             (lil.code.add(lil.head as usize).read() as char == '\n' ||
+    |                           ----^^^^
+    |                           |
+    |                           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+   --> lil.rs:954:18
+    |
+954 |              lil.code.add(lil.head as usize).read() as char == '\r' ||
+    |              ----^^^^
+    |              |
+    |              help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+   --> lil.rs:954:31
+    |
+954 |              lil.code.add(lil.head as usize).read() as char == '\r' ||
+    |                           ----^^^^
+    |                           |
+    |                           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0609]: no field `code` on type `&mut *mut _lil_t`
+   --> lil.rs:955:18
+    |
+955 |              lil.code.add(lil.head as usize).read() as char == ';')) as i32
+    |              ----^^^^
+    |              |
+    |              help: `lil` is a raw pointer; try dereferencing it: `(*lil).code`
+
+error[E0609]: no field `head` on type `&mut *mut _lil_t`
+   --> lil.rs:955:31
+    |
+955 |              lil.code.add(lil.head as usize).read() as char == ';')) as i32
+    |                           ----^^^^
+    |                           |
+    |                           help: `lil` is a raw pointer; try dereferencing it: `(*lil).head`
+
+error[E0308]: mismatched types
+    --> lil.rs:1003:58
+     |
+1003 |                 while (*lil).head < (*lil).clen && ateol(lil) == 0 {
+     |                                                    ----- ^^^
+     |                                                    |     |
+     |                                                    |     expected `&mut *mut _lil_t`, found *-ptr
+     |                                                    |     help: consider mutably borrowing here: `&mut lil`
+     |                                                    arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:950:4
+     |
+950  | fn ateol(lil: &mut lil_t) -> i32 {
+     |    ^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1022:54
+     |
+1022 |             while (*lil).head < (*lil).clen && ateol(lil) != 0 {
+     |                                                ----- ^^^
+     |                                                |     |
+     |                                                |     expected `&mut *mut _lil_t`, found *-ptr
+     |                                                |     help: consider mutably borrowing here: `&mut lil`
+     |                                                arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:950:4
+     |
+950  | fn ateol(lil: &mut lil_t) -> i32 {
+     |    ^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1202:46
+     |
+1202 |     while (*lil).head < (*lil).clen && ateol(lil) == 0 && (*lil).error == 0 {
+     |                                        ----- ^^^
+     |                                        |     |
+     |                                        |     expected `&mut *mut _lil_t`, found *-ptr
+     |                                        |     help: consider mutably borrowing here: `&mut lil`
+     |                                        arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:950:4
+     |
+950  | fn ateol(lil: &mut lil_t) -> i32 {
+     |    ^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1216:53
+     |
+1216 |             if !((*lil).head < (*lil).clen && ateol(lil) == 0 &&
+     |                                               ----- ^^^
+     |                                               |     |
+     |                                               |     expected `&mut *mut _lil_t`, found *-ptr
+     |                                               |     help: consider mutably borrowing here: `&mut lil`
+     |                                               arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:950:4
+     |
+950  | fn ateol(lil: &mut lil_t) -> i32 {
+     |    ^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1421:21
+     |
+1421 |         while ateol(lil) != 0 { (*lil).head = (*lil).head.wrapping_add(1) }
+     |               ----- ^^^
+     |               |     |
+     |               |     expected `&mut *mut _lil_t`, found *-ptr
+     |               |     help: consider mutably borrowing here: `&mut lil`
+     |               arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:950:4
+     |
+950  | fn ateol(lil: &mut lil_t) -> i32 {
+     |    ^^^^^ ---------------
+
+Some errors have detailed explanations: E0308, E0604, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 20 previous errors
+

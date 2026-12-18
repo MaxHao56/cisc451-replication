@@ -1,0 +1,37 @@
+<FUNC 1>
+pub fn hash_table_ok(table: &Hash_table) -> bool {
+    let mut n_buckets_used: size_t = 0;
+    let mut n_entries: size_t = 0;
+
+    for i in 0..table.n_buckets {
+        let bucket = unsafe { table.bucket.add(i.try_into().unwrap()) };
+        if !unsafe { (*bucket).data }.is_null() {
+            let mut cursor: *const hash_entry = bucket;
+            n_buckets_used = n_buckets_used.wrapping_add(1);
+            n_entries = n_entries.wrapping_add(1);
+            loop {
+                let next_ptr = unsafe { (*cursor).next };
+                if next_ptr.is_null() {
+                    break;
+                }
+                cursor = next_ptr;
+                n_entries = n_entries.wrapping_add(1);
+            }
+        }
+    }
+
+    n_buckets_used == table.n_buckets_used && n_entries == table.n_entries
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn hash_get_n_buckets(table: &Hash_table) -> size_t {
+    table.n_buckets
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn hash_get_n_buckets_used(table: &Hash_table) -> size_t {
+    table.n_buckets_used
+}
+</FUNC 3>

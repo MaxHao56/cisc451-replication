@@ -1,0 +1,15 @@
+<FUNC 1>
+fn fnc_downeval(mut lil: *mut lil_t, mut argc: usize,
+                                  mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut r: lil_value_t = std::ptr::null_mut();
+    let mut upenv: lil_env_t = unsafe { (*lil).env };
+    let mut downenv: lil_env_t = unsafe { (*lil).downenv };
+    if downenv.is_null() { return fnc_eval(lil, argc.try_into().unwrap(), argv) }
+    unsafe { (*lil).downenv = std::ptr::null_mut() };
+    unsafe { (*lil).env = downenv };
+    r = fnc_eval(lil, argc.try_into().unwrap(), argv);
+    unsafe { (*lil).downenv = downenv };
+    unsafe { (*lil).env = upenv };
+    return r;
+}
+</FUNC 1>

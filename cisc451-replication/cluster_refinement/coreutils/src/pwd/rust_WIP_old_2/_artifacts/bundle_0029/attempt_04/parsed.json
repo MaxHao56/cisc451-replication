@@ -1,0 +1,19 @@
+{
+  "bundle": 29,
+  "attempt": 4,
+  "timestamp": "2026-01-12T17:00:27.727605",
+  "imports_block": "",
+  "spans": [
+    "src/closeout.rs:68:1: 70:2 (#0)",
+    "src/close_stream.rs:50:1: 65:2 (#0)"
+  ],
+  "func_blocks": [
+    "static mut ignore_EPIPE: bool = false;\n\npub unsafe extern \"C\" fn close_stdout_set_ignore_EPIPE(ignore: bool) {\n    unsafe { ignore_EPIPE = ignore; }\n}",
+    "pub unsafe extern \"C\" fn close_stream(stream: *mut FILE) -> libc::c_int {\n    let some_pending: bool = unsafe { __fpending(stream) != 0 };\n    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };\n    let fclose_fail: bool = unsafe { rpl_fclose(stream) != 0 };\n    if prev_fail\n        || fclose_fail\n            && (some_pending\n                || unsafe { *__errno_location() != 9 })\n    {\n        if !fclose_fail {\n            unsafe { *__errno_location() = 0 };\n        }\n        return -1;\n    }\n    return 0;\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

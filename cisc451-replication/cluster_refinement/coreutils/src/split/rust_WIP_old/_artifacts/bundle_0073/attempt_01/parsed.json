@@ -1,0 +1,17 @@
+{
+  "bundle": 73,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:18:04.010522",
+  "imports_block": "",
+  "spans": [
+    "src/stdbit.rs:36:1: 43:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn __gl_stdbit_ctz(n: u32) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * std::mem::size_of::<u32>()) as libc::c_int\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

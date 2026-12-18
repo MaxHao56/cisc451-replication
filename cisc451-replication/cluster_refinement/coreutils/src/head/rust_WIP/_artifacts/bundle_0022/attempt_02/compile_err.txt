@@ -1,0 +1,1272 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error: unknown start of token: `
+ --> src/full_read.rs:8:1
+  |
+8 | ```text
+  | ^
+  |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+  |
+8 | '``text
+  | ~
+
+error: unknown start of token: `
+ --> src/full_read.rs:8:2
+  |
+8 | ```text
+  |  ^
+  |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+  |
+8 | `'`text
+  |  ~
+
+error: unknown start of token: `
+ --> src/full_read.rs:8:3
+  |
+8 | ```text
+  |   ^
+  |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+  |
+8 | ``'text
+  |   ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:13:90
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                                                                                          ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected 'u64`, found `usize`
+   |                                                                                          ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:13:94
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                                                                                              ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64', found `usize`
+   |                                                                                              ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:13:103
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                                                                                                       ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found 'usize`
+   |                                                                                                       ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:13:109
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                                                                                                             ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+13 |    |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize'
+   |                                                                                                             ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:22:25
+   |
+22 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                         ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+22 | help: you can convert a 'usize` to a `u64` and panic if the converted value doesn't fit
+   |                         ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:22:31
+   |
+22 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                               ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+22 | help: you can convert a `usize' to a `u64` and panic if the converted value doesn't fit
+   |                               ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:22:38
+   |
+22 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+22 | help: you can convert a `usize` to a 'u64` and panic if the converted value doesn't fit
+   |                                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:22:42
+   |
+22 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                                          ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+22 | help: you can convert a `usize` to a `u64' and panic if the converted value doesn't fit
+   |                                          ~
+
+error: prefix `doesn` is unknown
+  --> src/full_read.rs:22:77
+   |
+22 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                                                                             ^^^^^ unknown prefix
+   |
+   = note: prefixed identifiers and literals are reserved since Rust 2021
+help: consider inserting whitespace here
+   |
+22 - help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+22 + help: you can convert a `usize` to a `u64` and panic if the converted value doesn 't fit
+   |
+
+error: unknown start of token: `
+  --> src/full_read.rs:31:45
+   |
+31 |    |                    ^^^^^^^^^^ expected `u64`, found `usize`
+   |                                             ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+31 |    |                    ^^^^^^^^^^ expected 'u64`, found `usize`
+   |                                             ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:31:49
+   |
+31 |    |                    ^^^^^^^^^^ expected `u64`, found `usize`
+   |                                                 ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+31 |    |                    ^^^^^^^^^^ expected `u64', found `usize`
+   |                                                 ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:31:58
+   |
+31 |    |                    ^^^^^^^^^^ expected `u64`, found `usize`
+   |                                                          ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+31 |    |                    ^^^^^^^^^^ expected `u64`, found 'usize`
+   |                                                          ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:31:64
+   |
+31 |    |                    ^^^^^^^^^^ expected `u64`, found `usize`
+   |                                                                ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+31 |    |                    ^^^^^^^^^^ expected `u64`, found `usize'
+   |                                                                ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:33:25
+   |
+33 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                         ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+33 | help: you can convert a 'usize` to a `u64` and panic if the converted value doesn't fit
+   |                         ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:33:31
+   |
+33 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                               ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+33 | help: you can convert a `usize' to a `u64` and panic if the converted value doesn't fit
+   |                               ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:33:38
+   |
+33 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+33 | help: you can convert a `usize` to a 'u64` and panic if the converted value doesn't fit
+   |                                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:33:42
+   |
+33 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                                          ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+33 | help: you can convert a `usize` to a `u64' and panic if the converted value doesn't fit
+   |                                          ~
+
+error: prefix `doesn` is unknown
+  --> src/full_read.rs:33:77
+   |
+33 | help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |                                                                             ^^^^^ unknown prefix
+   |
+   = note: prefixed identifiers and literals are reserved since Rust 2021
+help: consider inserting whitespace here
+   |
+33 - help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+33 + help: you can convert a `usize` to a `u64` and panic if the converted value doesn 't fit
+   |
+
+error: unknown start of token: `
+  --> src/full_read.rs:42:41
+   |
+42 |    |                      ^^^^ expected `usize`, found `u64`
+   |                                         ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+42 |    |                      ^^^^ expected 'usize`, found `u64`
+   |                                         ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:42:47
+   |
+42 |    |                      ^^^^ expected `usize`, found `u64`
+   |                                               ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+42 |    |                      ^^^^ expected `usize', found `u64`
+   |                                               ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:42:56
+   |
+42 |    |                      ^^^^ expected `usize`, found `u64`
+   |                                                        ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+42 |    |                      ^^^^ expected `usize`, found 'u64`
+   |                                                        ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:42:60
+   |
+42 |    |                      ^^^^ expected `usize`, found `u64`
+   |                                                            ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+42 |    |                      ^^^^ expected `usize`, found `u64'
+   |                                                            ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:44:33
+   |
+44 | error[E0277]: cannot add-assign `u64` to `usize`
+   |                                 ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+44 | error[E0277]: cannot add-assign 'u64` to `usize`
+   |                                 ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:44:37
+   |
+44 | error[E0277]: cannot add-assign `u64` to `usize`
+   |                                     ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+44 | error[E0277]: cannot add-assign `u64' to `usize`
+   |                                     ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:44:42
+   |
+44 | error[E0277]: cannot add-assign `u64` to `usize`
+   |                                          ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+44 | error[E0277]: cannot add-assign `u64` to 'usize`
+   |                                          ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:44:48
+   |
+44 | error[E0277]: cannot add-assign `u64` to `usize`
+   |                                                ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+44 | error[E0277]: cannot add-assign `u64` to `usize'
+   |                                                ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:48:49
+   |
+48 |    |                   ^^ no implementation for `usize += u64`
+   |                                                 ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+48 |    |                   ^^ no implementation for 'usize += u64`
+   |                                                 ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:48:62
+   |
+48 |    |                   ^^ no implementation for `usize += u64`
+   |                                                              ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+48 |    |                   ^^ no implementation for `usize += u64'
+   |                                                              ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:50:22
+   |
+50 |    = help: the trait `AddAssign<u64>` is not implemented for `usize`
+   |                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+50 |    = help: the trait 'AddAssign<u64>` is not implemented for `usize`
+   |                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:50:37
+   |
+50 |    = help: the trait `AddAssign<u64>` is not implemented for `usize`
+   |                                     ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+50 |    = help: the trait `AddAssign<u64>' is not implemented for `usize`
+   |                                     ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:50:62
+   |
+50 |    = help: the trait `AddAssign<u64>` is not implemented for `usize`
+   |                                                              ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+50 |    = help: the trait `AddAssign<u64>` is not implemented for 'usize`
+   |                                                              ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:50:68
+   |
+50 |    = help: the trait `AddAssign<u64>` is not implemented for `usize`
+   |                                                                    ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+50 |    = help: the trait `AddAssign<u64>` is not implemented for `usize'
+   |                                                                    ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:51:54
+   |
+51 |    = help: the following other types implement trait `AddAssign<Rhs>`:
+   |                                                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+51 |    = help: the following other types implement trait 'AddAssign<Rhs>`:
+   |                                                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:51:69
+   |
+51 |    = help: the following other types implement trait `AddAssign<Rhs>`:
+   |                                                                     ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+51 |    = help: the following other types implement trait `AddAssign<Rhs>':
+   |                                                                     ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:66:56
+   |
+66 |     |                                --- ^^^^ expected `usize`, found `u64`
+   |                                                        ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+66 |     |                                --- ^^^^ expected 'usize`, found `u64`
+   |                                                        ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:66:62
+   |
+66 |     |                                --- ^^^^ expected `usize`, found `u64`
+   |                                                              ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+66 |     |                                --- ^^^^ expected `usize', found `u64`
+   |                                                              ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:66:71
+   |
+66 |     |                                --- ^^^^ expected `usize`, found `u64`
+   |                                                                       ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+66 |     |                                --- ^^^^ expected `usize`, found 'u64`
+   |                                                                       ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:66:75
+   |
+66 |     |                                --- ^^^^ expected `usize`, found `u64`
+   |                                                                           ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+66 |     |                                --- ^^^^ expected `usize`, found `u64'
+   |                                                                           ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:75:25
+   |
+75 | help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |                         ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+75 | help: you can convert a 'u64` to a `usize` and panic if the converted value doesn't fit
+   |                         ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:75:29
+   |
+75 | help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |                             ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+75 | help: you can convert a `u64' to a `usize` and panic if the converted value doesn't fit
+   |                             ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:75:36
+   |
+75 | help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |                                    ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+75 | help: you can convert a `u64` to a 'usize` and panic if the converted value doesn't fit
+   |                                    ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:75:42
+   |
+75 | help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |                                          ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+75 | help: you can convert a `u64` to a `usize' and panic if the converted value doesn't fit
+   |                                          ~
+
+error: prefix `doesn` is unknown
+  --> src/full_read.rs:75:77
+   |
+75 | help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |                                                                             ^^^^^ unknown prefix
+   |
+   = note: prefixed identifiers and literals are reserved since Rust 2021
+help: consider inserting whitespace here
+   |
+75 - help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+75 + help: you can convert a `u64` to a `usize` and panic if the converted value doesn 't fit
+   |
+
+error: unknown start of token: `
+  --> src/full_read.rs:84:51
+   |
+84 |    |                                ^^^^ expected `usize`, found `u64`
+   |                                                   ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+84 |    |                                ^^^^ expected 'usize`, found `u64`
+   |                                                   ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:84:57
+   |
+84 |    |                                ^^^^ expected `usize`, found `u64`
+   |                                                         ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+84 |    |                                ^^^^ expected `usize', found `u64`
+   |                                                         ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:84:66
+   |
+84 |    |                                ^^^^ expected `usize`, found `u64`
+   |                                                                  ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+84 |    |                                ^^^^ expected `usize`, found 'u64`
+   |                                                                  ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:84:70
+   |
+84 |    |                                ^^^^ expected `usize`, found `u64`
+   |                                                                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+84 |    |                                ^^^^ expected `usize`, found `u64'
+   |                                                                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:86:38
+   |
+86 | error[E0277]: cannot subtract-assign `u64` from `usize`
+   |                                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+86 | error[E0277]: cannot subtract-assign 'u64` from `usize`
+   |                                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:86:42
+   |
+86 | error[E0277]: cannot subtract-assign `u64` from `usize`
+   |                                          ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+86 | error[E0277]: cannot subtract-assign `u64' from `usize`
+   |                                          ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:86:49
+   |
+86 | error[E0277]: cannot subtract-assign `u64` from `usize`
+   |                                                 ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+86 | error[E0277]: cannot subtract-assign `u64` from 'usize`
+   |                                                 ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:86:55
+   |
+86 | error[E0277]: cannot subtract-assign `u64` from `usize`
+   |                                                       ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+86 | error[E0277]: cannot subtract-assign `u64` from `usize'
+   |                                                       ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:90:59
+   |
+90 |    |                             ^^ no implementation for `usize -= u64`
+   |                                                           ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+90 |    |                             ^^ no implementation for 'usize -= u64`
+   |                                                           ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:90:72
+   |
+90 |    |                             ^^ no implementation for `usize -= u64`
+   |                                                                        ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+90 |    |                             ^^ no implementation for `usize -= u64'
+   |                                                                        ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:92:22
+   |
+92 |    = help: the trait `SubAssign<u64>` is not implemented for `usize`
+   |                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+92 |    = help: the trait 'SubAssign<u64>` is not implemented for `usize`
+   |                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:92:37
+   |
+92 |    = help: the trait `SubAssign<u64>` is not implemented for `usize`
+   |                                     ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+92 |    = help: the trait `SubAssign<u64>' is not implemented for `usize`
+   |                                     ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:92:62
+   |
+92 |    = help: the trait `SubAssign<u64>` is not implemented for `usize`
+   |                                                              ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+92 |    = help: the trait `SubAssign<u64>` is not implemented for 'usize`
+   |                                                              ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:92:68
+   |
+92 |    = help: the trait `SubAssign<u64>` is not implemented for `usize`
+   |                                                                    ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+92 |    = help: the trait `SubAssign<u64>` is not implemented for `usize'
+   |                                                                    ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:93:54
+   |
+93 |    = help: the following other types implement trait `SubAssign<Rhs>`:
+   |                                                      ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+93 |    = help: the following other types implement trait 'SubAssign<Rhs>`:
+   |                                                      ~
+
+error: unknown start of token: `
+  --> src/full_read.rs:93:69
+   |
+93 |    = help: the following other types implement trait `SubAssign<Rhs>`:
+   |                                                                     ^
+   |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+   |
+93 |    = help: the following other types implement trait `SubAssign<Rhs>':
+   |                                                                     ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:104:1
+    |
+104 | ```
+    | ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+104 | '``
+    | ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:104:2
+    |
+104 | ```
+    |  ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+104 | `'`
+    |  ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:104:3
+    |
+104 | ```
+    |   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+104 | ``'
+    |   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:35
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize...
+    |                                   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type 'size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:42
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize...
+    |                                          ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t' in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                          ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:51
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize...
+    |                                                   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the 'safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:61
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize...
+    |                                                             ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read' function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                             ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:96
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize...
+    |                                                                                                ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as 'u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:100
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize...
+    |                                                                                                    ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64', while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                    ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:132
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize...
+    |                                                                                                                                    ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using 'usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                    ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:138
+    |
+106 | ...is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, w...
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize'. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                          ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:228
+    |
+106 | ...mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle...
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that 'n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                    ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:233
+    |
+106 | ...tches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle pote...
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw' is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                         ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:251
+    |
+106 | ...laces. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion e...
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a 'usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                                           ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:257
+    |
+106 | ... To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors....
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize' after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                                                 ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:273
+    |
+106 | ... need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::M...
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling 'safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                                                                 ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:283
+    |
+106 | ...nsure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should...
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read', and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                                                                           ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:332
+    |
+106 | ...alling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, 'usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                                                                                                                            ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:343
+    |
+106 | ...e_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX' should be converted to `size_t` before comparison.
+    |                                                                                                                                                                                                                                                                                                                                                       ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:368
+    |
+106 | ...tial conversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to 'size_t` before comparison.
+    |                                                                                                                                                                                                                                                                                                                                                                                ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:106:375
+    |
+106 | ...nversion errors. Also, `usize::MAX` should be converted to `size_t` before comparison.
+    |                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+106 | The errors indicate that the type `size_t` in the `safe_read` function is being interpreted as `u64`, while the Rust code is using `usize`. This is causing type mismatches in several places. To fix this, we need to ensure that `n_rw` is treated as a `usize` after calling `safe_read`, and handle potential conversion errors. Also, `usize::MAX` should be converted to `size_t' before comparison.
+    |                                                                                                                                                                                                                                                                                                                                                                                       ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:108:1
+    |
+108 | ```
+    | ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+108 | '``
+    | ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:108:2
+    |
+108 | ```
+    |  ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+108 | `'`
+    |  ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:108:3
+    |
+108 | ```
+    |   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+108 | ``'
+    |   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:52
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                    ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign 'u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                    ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:56
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                        ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign `u64' to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                        ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:61
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                             ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to 'usize`, cannot subtract-assign `u64` from `usize`
+    |                                                             ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:67
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                                   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize', cannot subtract-assign `u64` from `usize`
+    |                                                                   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:93
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                                                             ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign 'u64` from `usize`
+    |                                                                                             ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:97
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                                                                 ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64' from `usize`
+    |                                                                                                 ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:104
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                                                                        ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from 'usize`
+    |                                                                                                        ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:109:110
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize`
+    |                                                                                                              ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+109 | error_message: mismatched types, cannot add-assign `u64` to `usize`, cannot subtract-assign `u64` from `usize'
+    |                                                                                                              ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:110:1
+    |
+110 | ```
+    | ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+110 | '``
+    | ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:110:2
+    |
+110 | ```
+    |  ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+110 | `'`
+    |  ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:110:3
+    |
+110 | ```
+    |   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+110 | ``'
+    |   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:112:1
+    |
+112 | ```
+    | ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+112 | '``
+    | ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:112:2
+    |
+112 | ```
+    |  ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+112 | `'`
+    |  ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:112:3
+    |
+112 | ```
+    |   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+112 | ``'
+    |   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:19
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert 'n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` before comparison.
+    |                   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:24
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                        ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw' to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` before comparison.
+    |                        ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:29
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                             ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to 'usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` before comparison.
+    |                             ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:35
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                                   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to `usize' after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` before comparison.
+    |                                   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:51
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                                                   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to `usize` after calling 'safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` before comparison.
+    |                                                   ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:61
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                                                             ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read' and handle potential conversion errors. Convert `usize::MAX` to `size_t` before comparison.
+    |                                                             ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:111
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                                                                                                               ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert 'usize::MAX` to `size_t` before comparison.
+    |                                                                                                               ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:122
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                                                                                                                          ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX' to `size_t` before comparison.
+    |                                                                                                                          ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:127
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                                                                                                                               ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to 'size_t` before comparison.
+    |                                                                                                                               ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:113:134
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t` be...
+    |                                                                                                                                      ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+113 | solution: Convert `n_rw` to `usize` after calling `safe_read` and handle potential conversion errors. Convert `usize::MAX` to `size_t' before comparison.
+    |                                                                                                                                      ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:114:1
+    |
+114 | ```
+    | ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+114 | '``
+    | ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:114:2
+    |
+114 | ```
+    |  ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+114 | `'`
+    |  ~
+
+error: unknown start of token: `
+   --> src/full_read.rs:114:3
+    |
+114 | ```
+    |   ^
+    |
+help: Unicode character '`' (Grave Accent) looks like ''' (Single Quote), but it is not
+    |
+114 | ``'
+    |   ~
+
+error: this file contains an unclosed delimiter
+   --> src/full_read.rs:114:5
+    |
+30  | 16 |         if n_rw == usize::MAX {
+    |                                    - unclosed delimiter
+...
+35  | 16 |         if n_rw == usize::MAX.try_into().unwrap() {
+    |                                                        - unclosed delimiter
+...
+114 | ```
+    |     ^
+
+error: expected one of `!` or `::`, found `error`
+ --> src/full_read.rs:9:1
+  |
+8 | ```text
+  |        - expected one of `!` or `::`
+9 | error[E0308]: mismatched types
+  | ^^^^^ unexpected token
+
+error: could not compile `rust` due to 115 previous errors
+

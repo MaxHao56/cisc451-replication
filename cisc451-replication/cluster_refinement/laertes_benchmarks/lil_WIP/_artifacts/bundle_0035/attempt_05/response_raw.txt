@@ -1,0 +1,146 @@
+<FUNC 1>
+fn register_stdcmds(mut lil: *mut lil_t) {
+    unsafe {
+        lil_register(lil, b"reflect\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_reflect));
+        lil_register(lil, b"func\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_func));
+        lil_register(lil, b"rename\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_rename));
+        lil_register(lil, b"unusedname\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_unusedname));
+        lil_register(lil, b"quote\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_quote));
+        lil_register(lil, b"set\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_set));
+        lil_register(lil, b"local\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_local));
+        lil_register(lil, b"write\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_write));
+        lil_register(lil, b"print\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_print));
+        lil_register(lil, b"eval\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_eval));
+        lil_register(lil, b"topeval\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_topeval));
+        lil_register(lil, b"upeval\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_upeval));
+        lil_register(lil, b"downeval\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_downeval));
+        lil_register(lil, b"enveval\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_enveval));
+        lil_register(lil, b"jaileval\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_jaileval));
+        lil_register(lil, b"count\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_count));
+        lil_register(lil, b"index\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_index));
+        lil_register(lil, b"indexof\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_indexof));
+        lil_register(lil, b"filter\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_filter));
+        lil_register(lil, b"list\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_list));
+        lil_register(lil, b"append\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_append));
+        lil_register(lil, b"slice\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_slice));
+        lil_register(lil, b"subst\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_subst));
+        lil_register(lil, b"concat\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_concat));
+        lil_register(lil, b"foreach\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_foreach));
+        lil_register(lil, b"return\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_return));
+        lil_register(lil, b"result\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_result));
+        lil_register(lil, b"expr\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_expr));
+        lil_register(lil, b"inc\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_inc));
+        lil_register(lil, b"dec\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_dec));
+        lil_register(lil, b"read\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_read));
+        lil_register(lil, b"store\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_store));
+        lil_register(lil, b"if\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_if));
+        lil_register(lil, b"while\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_while));
+        lil_register(lil, b"for\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_for));
+        lil_register(lil, b"char\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_char));
+        lil_register(lil, b"charat\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_charat));
+        lil_register(lil, b"codeat\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_codeat));
+        lil_register(lil, b"substr\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_substr));
+        lil_register(lil, b"strpos\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_strpos));
+        lil_register(lil, b"length\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_length));
+        lil_register(lil, b"trim\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_trim));
+        lil_register(lil, b"ltrim\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_ltrim));
+        lil_register(lil, b"rtrim\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_rtrim));
+        lil_register(lil, b"strcmp\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_strcmp));
+        lil_register(lil, b"streq\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_streq));
+        lil_register(lil, b"repstr\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_repstr));
+        lil_register(lil, b"split\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_split));
+        lil_register(lil, b"try\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_try));
+        lil_register(lil, b"error\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_error));
+        lil_register(lil, b"exit\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_exit));
+        lil_register(lil, b"source\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_source));
+        lil_register(lil, b"lmap\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_lmap));
+        lil_register(lil, b"rand\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_rand));
+        lil_register(lil, b"catcher\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_catcher));
+        lil_register(lil, b"watch\x00" as *const u8 as *const std::os::raw::c_char,
+                     Some(fnc_watch));
+        (*lil).syscmds = (*lil).cmds;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn hm_init(hm: *mut hashmap_t) {
+    unsafe {
+        memset(hm as *mut std::os::raw::c_void, 0,
+               ::std::mem::size_of::<hashmap_t>().try_into().unwrap());
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_new() -> *mut lil_t {
+    unsafe {
+        let mut lil: *mut lil_t =
+            calloc(1,
+                   ::std::mem::size_of::<_lil_t>().try_into().unwrap()) as *mut lil_t;
+        (*lil).env = lil_alloc_env(std::ptr::null_mut());
+        (*lil).rootenv = (*lil).env;
+        (*lil).empty = alloc_value(0 as *const std::os::raw::c_char);
+        (*lil).dollarprefix =
+            strclone(b"set \x00" as *const u8 as *const std::os::raw::c_char);
+        hm_init(&mut (*lil).cmdmap);
+        register_stdcmds(lil);
+        return lil;
+    }
+}
+</FUNC 3>

@@ -1,0 +1,22 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: expected `{`, found `;`
+   --> src/xstrtoimax.rs:350:16
+    |
+350 |         }) != 0;
+    |                ^ expected `{`
+    |
+note: the `if` expression is missing a block after this condition
+   --> src/xstrtoimax.rs:44:23
+    |
+44  |       let overflow = if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t
+    |  _______________________^
+45  | |         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int as libc::c_long } else { *x })
+46  | |             - 1 as libc::c_int as libc::c_long) < 0 as libc::c_int as libc::c_long
+47  | |         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int } else { scale_factor })
+...   |
+349 | |             }
+350 | |         }) != 0;
+    | |_______________^
+
+error: could not compile `rust` due to previous error
+

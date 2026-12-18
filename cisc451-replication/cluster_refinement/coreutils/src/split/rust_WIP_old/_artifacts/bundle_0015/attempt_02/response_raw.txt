@@ -1,0 +1,35 @@
+<FUNC 1>
+pub unsafe extern "C" fn setlocale_null_r_unlocked(
+    mut category: libc::c_int,
+    mut buf: *mut libc::c_char,
+    mut bufsize: size_t,
+) -> libc::c_int {
+    let mut result: *const libc::c_char = setlocale_null_unlocked(category);
+    if result.is_null() {
+        if bufsize > 0 {
+            *buf.offset(0) = 0;
+        }
+        return 22;
+    } else {
+        let length: size_t = strlen(result);
+        if length < bufsize {
+            memcpy(
+                buf as *mut libc::c_void,
+                result as *const libc::c_void,
+                length.wrapping_add(1),
+            );
+            return 0;
+        } else {
+            if bufsize > 0 {
+                memcpy(
+                    buf as *mut libc::c_void,
+                    result as *const libc::c_void,
+                    bufsize.wrapping_sub(1),
+                );
+                *buf.offset(bufsize.wrapping_sub(1) as isize) = 0;
+            }
+            return 34;
+        }
+    };
+}
+</FUNC 1>

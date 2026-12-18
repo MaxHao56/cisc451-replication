@@ -1,0 +1,101 @@
+<FUNC 1>
+fn lil_free_value(val: *mut LilValue) {
+    if val.is_null() {
+        return;
+    }
+
+    unsafe {
+        let val_ptr = *val;
+        free(val_ptr.d as *mut std::ffi::c_void);
+        free(val as *mut std::ffi::c_void);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {
+    let mut ee = Expreval {
+        code: std::ptr::null(),
+        len: 0,
+        head: 0,
+        ival: 0,
+        dval: 0.0,
+        type_0: 0,
+        error: 0,
+    };
+
+    let mut code = lil_subst_to_value(lil, code);
+    if unsafe { (*lil).error != 0 } {
+        return std::ptr::null_mut();
+    }
+
+    ee.code = lil_to_string(code);
+
+    if unsafe { *ee.code.offset(0) == 0 } {
+        lil_free_value(code);
+        return lil_alloc_integer(0);
+    }
+
+    ee.head = 0;
+    ee.len = unsafe { (*code).l };
+    ee.ival = 0;
+    ee.dval = 0.0;
+    ee.type_0 = 0;
+    ee.error = 0;
+
+    ee_expr(&mut ee);
+    lil_free_value(code);
+
+    if ee.error != 0 {
+        unsafe {
+            match ee.error {
+                3 => {
+                    lil_set_error(lil, b"division by zero in expression\x00".as_ptr() as *const i8);
+                }
+                2 => {
+                    lil_set_error(lil, b"mixing invalid types in expression\x00".as_ptr() as *const i8);
+                }
+                1 => {
+                    lil_set_error(lil, b"expression syntax error\x00".as_ptr() as *const i8);
+                }
+                _ => {}
+            }
+        }
+        return std::ptr::null_mut();
+    }
+
+    if ee.type_0 == 0 {
+        return lil_alloc_integer(ee.ival);
+    } else {
+        return lil_alloc_double(ee.dval);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {
+    if argc == 1 {
+        return lil_eval_expr(lil, unsafe { *argv.offset(0) });
+    }
+
+    if argc > 1 {
+        let val = alloc_value(std::ptr::null());
+        let mut r: *mut LilValue = std::ptr::null_mut();
+        let mut i: usize = 0;
+
+        while i < argc {
+            if i != 0 {
+                lil_append_char(val, ' ' as i32 as i8);
+            }
+            lil_append_val(val, unsafe { *argv.offset(i as isize) });
+            i += 1;
+        }
+
+        r = lil_eval_expr(lil, val);
+        lil_free_value(val);
+        return r;
+    }
+
+    std::ptr::null_mut()
+}
+</FUNC 3>

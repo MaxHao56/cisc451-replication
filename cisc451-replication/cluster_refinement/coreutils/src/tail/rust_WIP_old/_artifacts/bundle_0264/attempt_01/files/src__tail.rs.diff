@@ -1,0 +1,13 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -615,8 +615,8 @@
+     };
+ }
+ #[inline]
+-unsafe extern "C" fn get_stat_mtime(mut st: *const stat) -> timespec {
+-    return (*st).st_mtim;
++unsafe extern "C" fn get_stat_mtime(st: *const stat) -> timespec {
++    (*st).st_mtim
+ }
+ #[inline]
+ unsafe extern "C" fn xset_binary_mode_error() {}

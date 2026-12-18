@@ -1,0 +1,13 @@
+--- src/mkstemp_safer.rs.old
++++ src/mkstemp_safer.rs
+@@ -6,8 +6,8 @@
+     fn fd_safer_flag(_: libc::c_int, _: libc::c_int) -> libc::c_int;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn mkstemp_safer(mut templ: *mut libc::c_char) -> libc::c_int {
+-    return fd_safer(mkstemp(templ));
++pub unsafe extern "C" fn mkstemp_safer(templ: *mut libc::c_char) -> libc::c_int {
++    fd_safer(mkstemp(templ))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn mkostemp_safer(

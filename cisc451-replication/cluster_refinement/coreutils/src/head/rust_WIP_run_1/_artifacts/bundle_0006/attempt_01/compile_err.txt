@@ -1,0 +1,110 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0412]: cannot find type `MaybeUninit` in this scope
+  --> src/mbrtoc32.rs:51:15
+   |
+51 |     pwc: &mut MaybeUninit<char32_t>,
+   |               ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::mem::MaybeUninit;
+   |
+1  | use std::mem::MaybeUninit;
+   |
+
+error[E0412]: cannot find type `MaybeUninit` in this scope
+  --> src/mbrtoc32.rs:56:35
+   |
+56 |     let mut pwc_ptr = pwc as *mut MaybeUninit<char32_t>;
+   |                                   ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::mem::MaybeUninit;
+   |
+1  | use std::mem::MaybeUninit;
+   |
+
+error[E0412]: cannot find type `MaybeUninit` in this scope
+  --> src/mbrtoc32.rs:62:29
+   |
+62 |         pwc_ptr = 0 as *mut MaybeUninit<char32_t>;
+   |                             ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::mem::MaybeUninit;
+   |
+1  | use std::mem::MaybeUninit;
+   |
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:70:66
+   |
+70 |     let ret = unsafe { mbrtoc32(pwc_ptr as *mut char32_t, s_ptr, n_val, ps_ptr) };
+   |                        --------                                  ^^^^^ expected `u64`, found `usize`
+   |                        |
+   |                        arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/mbrtoc32.rs:8:8
+   |
+8  |     fn mbrtoc32(
+   |        ^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+70 |     let ret = unsafe { mbrtoc32(pwc_ptr as *mut char32_t, s_ptr, n_val.try_into().unwrap(), ps_ptr) };
+   |                                                                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:72:14
+   |
+72 |     if ret < (-(3 as libc::c_int) as usize) && mbsinit(ps_ptr) == 0 {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+72 |     if ret < ((-(3 as libc::c_int) as usize)).try_into().unwrap() && mbsinit(ps_ptr) == 0 {
+   |              +                              +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:75:15
+   |
+75 |     if ret == (-(3 as libc::c_int) as usize) {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+75 |     if ret == ((-(3 as libc::c_int) as usize)).try_into().unwrap() {
+   |               +                              +++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:78:42
+   |
+78 |     if (-(2 as libc::c_int) as usize) <= ret && n_val != 0 && !hard_locale(0) {
+   |                                          ^^^ expected `usize`, found `u64`
+   |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |
+78 |     if (-(2 as libc::c_int) as usize) <= ret.try_into().unwrap() && n_val != 0 && !hard_locale(0) {
+   |                                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/mbrtoc32.rs:86:12
+   |
+55 | ) -> usize {
+   |      ----- expected `usize` because of return type
+...
+86 |     return ret;
+   |            ^^^ expected `usize`, found `u64`
+   |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+   |
+86 |     return ret.try_into().unwrap();
+   |               ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0412.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 8 previous errors
+

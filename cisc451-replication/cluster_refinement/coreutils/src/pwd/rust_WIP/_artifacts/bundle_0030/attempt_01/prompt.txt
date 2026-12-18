@@ -1,0 +1,29 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn psame_inode(mut a: *const stat, mut b: *const stat) -> bool {
+    return (*a).st_dev ^ (*b).st_dev | (*a).st_ino ^ (*b).st_ino == 0;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xgetcwd() -> *mut libc::c_char {
+    let mut cwd: *mut libc::c_char = getcwd(
+        0 as *mut libc::c_char,
+        0 as libc::c_int as size_t,
+    );
+    if cwd.is_null() && *__errno_location() == 12 as libc::c_int {
+        xalloc_die();
+    }
+    return cwd;
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

@@ -1,0 +1,39 @@
+<FUNC 1>
+pub fn lil_write(lil: &mut LilT, msg: *const std::os::raw::c_char) {
+    if lil.callback[1].is_some() {
+        let proc_0: Option<LilWriteCallbackProcT> =
+            unsafe { std::mem::transmute(lil.callback[1]) };
+        if let Some(callback) = proc_0 {
+            callback(lil, msg);
+        }
+    } else {
+        unsafe { printf(b"%s\x00" as *const u8 as *const std::os::raw::c_char, msg) };
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_write(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+    let mut i: usize = 0;
+    let mut msg: LilValueT = lil_alloc_string(std::ptr::null());
+    i = 0;
+    while i < argc {
+        if i != 0 {
+            lil_append_char(msg, ' ' as i32 as std::os::raw::c_char);
+        }
+        unsafe { lil_append_val(msg, *argv.offset(i as isize)) };
+        i = i.wrapping_add(1);
+    }
+    lil_write(lil, lil_to_string(msg));
+    lil_free_value(msg);
+    0 as LilValueT
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_print(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+    fnc_write(lil, argc, argv);
+    lil_write(lil, b"\n\x00" as *const u8 as *const std::os::raw::c_char);
+    0 as LilValueT
+}
+</FUNC 3>

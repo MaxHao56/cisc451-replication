@@ -1,0 +1,21 @@
+{
+  "bundle": 46,
+  "attempt": 3,
+  "timestamp": "2026-02-13T22:08:07.493610",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:461:1: 465:2 (#0)",
+    "src/uniq.rs:852:1: 854:2 (#0)",
+    "src/uniq.rs:790:1: 851:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mcel_isbasic(c: i8) -> bool {\n    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)\n}",
+    "fn newline_or_blank(g: mcel_t) -> bool {\n    g.ch == '\\n' as i32 as u32 || c32isblank(g.ch) != 0\n}",
+    "use std::ffi::CStr;\n\nfn size_opt(opt: *const libc::c_char, msgid: *const libc::c_char) -> idx_t {\n    let mut size: i64 = 0;\n    let opt_str = unsafe { CStr::from_ptr(opt).to_str().unwrap() };\n    if (LONGINT_OVERFLOW as u32)\n        < xstrtoimax(\n            opt,\n            std::ptr::null_mut(),\n            10,\n            &mut size,\n            b\"\\0\" as *const u8 as *const libc::c_char,\n        ) as u32 || size < 0\n    {\n        if false {\n            error(\n                1,\n                0,\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                opt,\n                gettext(msgid),\n            );\n            if 1 != 0 {\n                unreachable!();\n            }\n        } else {\n            let __errstatus: libc::c_int = 1;\n            error(\n                __errstatus,\n                0,\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                opt,\n                gettext(msgid),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        };\n    }\n    if size < i64::MAX {\n        size\n    } else {\n        i64::MAX\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": 112,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:37:35.237314",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:243:1: 261:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn quoting_options_from_style(\n    style: quoting_style,\n) -> quoting_options {\n    let mut o: quoting_options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: std::ptr::null(),\n        right_quote: std::ptr::null(),\n    };\n\n    if style as u32 == custom_quoting_style as i32 as u32 {\n        abort();\n    }\n\n    o.style = style;\n    o\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

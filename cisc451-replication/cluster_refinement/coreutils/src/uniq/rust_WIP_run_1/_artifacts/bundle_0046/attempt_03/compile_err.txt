@@ -1,0 +1,80 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0252]: the name `CStr` is defined multiple times
+   --> src/version_etc.rs:302:5
+    |
+65  | use std::ffi::CStr;
+    |     -------------- previous import of the type `CStr` here
+...
+302 | use std::ffi::CStr;
+    |     ^^^^^^^^^^^^^^ `CStr` reimported here
+    |
+    = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `CStr` is defined multiple times
+   --> src/version_etc.rs:324:5
+    |
+65  | use std::ffi::CStr;
+    |     -------------- previous import of the type `CStr` here
+...
+324 | use std::ffi::CStr;
+    |     ^^^^^^^^^^^^^^ `CStr` reimported here
+    |
+    = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0599]: no method named `is_null` found for type `i8` in the current scope
+   --> src/version_etc.rs:318:31
+    |
+318 |         .map(|&ptr| if (*ptr).is_null() { None } else { Some(unsafe { CStr::from_ptr(*ptr) }) })
+    |                               ^^^^^^^ method not found in `i8`
+
+error[E0308]: mismatched types
+   --> src/version_etc.rs:318:86
+    |
+318 |         .map(|&ptr| if (*ptr).is_null() { None } else { Some(unsafe { CStr::from_ptr(*ptr) }) })
+    |                                                                       -------------- ^^^^ expected *-ptr, found `i8`
+    |                                                                       |
+    |                                                                       arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const i8`
+                      found type `i8`
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ffi/c_str.rs:248:19
+    |
+248 |     pub unsafe fn from_ptr<'a>(ptr: *const c_char) -> &'a CStr {
+    |                   ^^^^^^^^
+
+error[E0308]: arguments to this function are incorrect
+   --> src/version_etc.rs:362:5
+    |
+362 |     version_etc_va(stream, command_name, package, version, authors.as_va_list());
+    |     ^^^^^^^^^^^^^^         ------------  -------  ------- expected `&CStr`, found *-ptr
+    |                            |             |
+    |                            |             expected `&CStr`, found *-ptr
+    |                            expected enum `Option`, found *-ptr
+    |
+    = note:     expected enum `Option<&CStr>`
+            found raw pointer `*const i8`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+    = note: expected reference `&CStr`
+             found raw pointer `*const i8`
+note: function defined here
+   --> src/version_etc.rs:327:4
+    |
+327 | fn version_etc_va(
+    |    ^^^^^^^^^^^^^^
+328 |     stream: *mut FILE,
+    |     -----------------
+329 |     command_name: Option<&CStr>,
+    |     ---------------------------
+330 |     package: &CStr,
+    |     --------------
+331 |     version: &CStr,
+    |     --------------
+332 |     authors: VaList,
+    |     ---------------
+
+Some errors have detailed explanations: E0252, E0308, E0599.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `rust` due to 5 previous errors
+

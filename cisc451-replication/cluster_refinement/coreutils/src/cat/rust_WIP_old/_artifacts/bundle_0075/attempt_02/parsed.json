@@ -1,0 +1,17 @@
+{
+  "bundle": 75,
+  "attempt": 2,
+  "timestamp": "2026-01-28T05:08:18.101313",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:304:1: 322:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn emit_bug_reporting_address() {\n    let bug_report_address = \"bug-coreutils@gnu.org\\0\";\n    let coreutils_homepage = \"https://www.gnu.org/software/coreutils/\\0\";\n    let general_help_page = \"https://www.gnu.org/gethelp/\\0\";\n    let gnu_coreutils = \"GNU coreutils\\0\";\n\n    unsafe {\n        let stdout = libc::stdout;\n        fputs_unlocked(b\"\\n\\0\".as_ptr() as *const libc::c_char, stdout);\n        let fmt_str = gettext(b\"Report bugs to: %s\\n\\0\".as_ptr() as *const libc::c_char);\n        printf(fmt_str, bug_report_address.as_ptr() as *const libc::c_char);\n\n        let fmt_str = gettext(b\"%s home page: <%s>\\n\\0\".as_ptr() as *const libc::c_char);\n        printf(fmt_str, gnu_coreutils.as_ptr() as *const libc::c_char, coreutils_homepage.as_ptr() as *const libc::c_char);\n\n        let fmt_str = gettext(b\"General help using GNU software: <%s>\\n\\0\".as_ptr() as *const libc::c_char);\n        printf(fmt_str, general_help_page.as_ptr() as *const libc::c_char);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

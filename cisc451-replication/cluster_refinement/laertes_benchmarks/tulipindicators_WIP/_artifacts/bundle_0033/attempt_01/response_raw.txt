@@ -1,0 +1,154 @@
+<FUNC 1>
+pub fn ti_qstick(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let open = inputs[0];
+    let close = inputs[1];
+    let output = &mut outputs[0];
+    let period = options[0] as i32;
+    let scale = 1.0 / period as f64;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_qstick_start(options) {
+        return 0;
+    }
+
+    let mut sum = 0.0;
+    for i in 0..period {
+        sum += close[i as usize] - open[i as usize];
+    }
+
+    output[0] = sum * scale;
+
+    for i in period..size {
+        sum += close[i as usize] - open[i as usize];
+        sum -= close[(i - period) as usize] - open[(i - period) as usize];
+        output[(i - period + 1) as usize] = sum * scale;
+    }
+
+    assert_eq!(
+        output.len(),
+        (size - ti_qstick_start(options)) as usize,
+        "output - outputs[0] == size - ti_qstick_start(options)"
+    );
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_psar_start(options: &[f64]) -> i32 {
+    1
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_psar(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let accel_step = options[0];
+    let accel_max = options[1];
+    let output = &mut outputs[0];
+
+    if accel_step <= 0.0 {
+        return 1;
+    }
+    if accel_max <= accel_step {
+        return 1;
+    }
+    if size < 2 {
+        return 0;
+    }
+
+    // Try to choose if we start as short or long.
+    // There is really no right answer here.
+    let lng = if high[0] + low[0] <= high[1] + low[1] {
+        1
+    } else {
+        0
+    };
+
+    let mut sar;
+    let mut extreme;
+    if lng != 0 {
+        extreme = high[0];
+        sar = low[0];
+    } else {
+        extreme = low[0];
+        sar = high[0];
+    }
+
+    let mut accel = accel_step;
+
+    for i in 1..size {
+        sar = (extreme - sar) * accel + sar;
+
+        if lng != 0 {
+            if i >= 2 && sar > low[(i - 2) as usize] {
+                sar = low[(i - 2) as usize];
+            }
+            if sar > low[(i - 1) as usize] {
+                sar = low[(i - 1) as usize];
+            }
+            if accel < accel_max && high[i as usize] > extreme {
+                accel += accel_step;
+                if accel > accel_max {
+                    accel = accel_max;
+                }
+            }
+            if high[i as usize] > extreme {
+                extreme = high[i as usize];
+            }
+        } else {
+            if i >= 2 && sar < high[(i - 2) as usize] {
+                sar = high[(i - 2) as usize];
+            }
+            if sar < high[(i - 1) as usize] {
+                sar = high[(i - 1) as usize];
+            }
+            if accel < accel_max && low[i as usize] < extreme {
+                accel += accel_step;
+                if accel > accel_max {
+                    accel = accel_max;
+                }
+            }
+            if low[i as usize] < extreme {
+                extreme = low[i as usize];
+            }
+        }
+
+        if lng != 0 && low[i as usize] < sar || lng == 0 && high[i as usize] > sar {
+            accel = accel_step;
+            sar = extreme;
+            let lng_bool = lng == 0;
+            let lng = if lng_bool { 1 } else { 0 };
+
+            if lng == 0 {
+                extreme = low[i as usize];
+            } else {
+                extreme = high[i as usize];
+            }
+        }
+
+        output[i as usize] = sar;
+    }
+
+    assert_eq!(
+        output.len(),
+        (size - ti_psar_start(options)) as usize,
+        "output - outputs[0] == size - ti_psar_start(options)"
+    );
+
+    0
+}
+</FUNC 3>

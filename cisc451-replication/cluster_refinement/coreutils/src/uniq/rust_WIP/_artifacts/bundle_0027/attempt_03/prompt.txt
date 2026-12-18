@@ -1,0 +1,223 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn quotearg_mem(
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *mut libc::c_char {
+    return quotearg_n_mem(0 as libc::c_int, arg, argsize);
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn version_etc_arn(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    mut authors: *const *const libc::c_char,
+    mut n_authors: size_t,
+) {
+    if !command_name.is_null() {
+        fprintf(
+            stream,
+            b"%s (%s) %s\n\0" as *const u8 as *const libc::c_char,
+            command_name,
+            package,
+            version,
+        );
+    } else {
+        fprintf(
+            stream,
+            b"%s %s\n\0" as *const u8 as *const libc::c_char,
+            package,
+            version,
+        );
+    }
+    fprintf(
+        stream,
+        version_etc_copyright.as_ptr(),
+        gettext(b"(C)\0" as *const u8 as *const libc::c_char),
+        COPYRIGHT_YEAR as libc::c_int,
+    );
+    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+    fprintf(
+        stream,
+        gettext(
+            b"License GPLv3+: GNU GPL version 3 or later <%s>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\0"
+                as *const u8 as *const libc::c_char,
+        ),
+        b"https://gnu.org/licenses/gpl.html\0" as *const u8 as *const libc::c_char,
+    );
+    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+    match n_authors {
+        0 => {}
+        1 => {
+            fprintf(
+                stream,
+                gettext(b"Written by %s.\n\0" as *const u8 as *const libc::c_char),
+                *authors.offset(0 as libc::c_int as isize),
+            );
+        }
+        2 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s and %s.\n\0" as *const u8 as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+            );
+        }
+        3 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, and %s.\n\0" as *const u8 as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+            );
+        }
+        4 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\nand %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+                *authors.offset(3 as libc::c_int as isize),
+            );
+        }
+        5 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, and %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+                *authors.offset(3 as libc::c_int as isize),
+                *authors.offset(4 as libc::c_int as isize),
+            );
+        }
+        6 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, and %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+                *authors.offset(3 as libc::c_int as isize),
+                *authors.offset(4 as libc::c_int as isize),
+                *authors.offset(5 as libc::c_int as isize),
+            );
+        }
+        7 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, and %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+                *authors.offset(3 as libc::c_int as isize),
+                *authors.offset(4 as libc::c_int as isize),
+                *authors.offset(5 as libc::c_int as isize),
+                *authors.offset(6 as libc::c_int as isize),
+            );
+        }
+        8 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, %s,\nand %s.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+                *authors.offset(3 as libc::c_int as isize),
+                *authors.offset(4 as libc::c_int as isize),
+                *authors.offset(5 as libc::c_int as isize),
+                *authors.offset(6 as libc::c_int as isize),
+                *authors.offset(7 as libc::c_int as isize),
+            );
+        }
+        9 => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, and %s.\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+                *authors.offset(3 as libc::c_int as isize),
+                *authors.offset(4 as libc::c_int as isize),
+                *authors.offset(5 as libc::c_int as isize),
+                *authors.offset(6 as libc::c_int as isize),
+                *authors.offset(7 as libc::c_int as isize),
+                *authors.offset(8 as libc::c_int as isize),
+            );
+        }
+        _ => {
+            fprintf(
+                stream,
+                gettext(
+                    b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, %s, and others.\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                *authors.offset(0 as libc::c_int as isize),
+                *authors.offset(1 as libc::c_int as isize),
+                *authors.offset(2 as libc::c_int as isize),
+                *authors.offset(3 as libc::c_int as isize),
+                *authors.offset(4 as libc::c_int as isize),
+                *authors.offset(5 as libc::c_int as isize),
+                *authors.offset(6 as libc::c_int as isize),
+                *authors.offset(7 as libc::c_int as isize),
+                *authors.offset(8 as libc::c_int as isize),
+            );
+        }
+    };
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn version_etc_ar(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    mut authors: *const *const libc::c_char,
+) {
+    let mut n_authors: size_t = 0;
+    n_authors = 0 as libc::c_int as size_t;
+    while !(*authors.offset(n_authors as isize)).is_null() {
+        n_authors = n_authors.wrapping_add(1);
+        n_authors;
+    }
+    version_etc_arn(stream, command_name, package, version, authors, n_authors);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

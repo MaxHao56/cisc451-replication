@@ -1,0 +1,26 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0282]: type annotations needed
+   --> lil.rs:602:71
+    |
+602 |                         (std::mem::size_of::<lil_value_t>() as usize).try_into().unwrap().wrapping_mul(cap)) as
+    |                                                                       ^^^^^^^^
+    |
+help: try using a fully qualified path to specify the expected types
+    |
+602 |                         <usize as TryInto<T>>::try_into((std::mem::size_of::<lil_value_t>() as usize)).unwrap().wrapping_mul(cap)) as
+    |                         ++++++++++++++++++++++++++++++++                                             ~
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_split}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4951:23
+     |
+4951 |                    Some(fnc_split as
+     |  _______________________^
+4952 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4953 | |                                                _: *mut lil_value_t)
+4954 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0282, E0605.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

@@ -1,0 +1,41 @@
+<FUNC 1>
+use std::ffi::CStr;
+
+pub fn lil_set_error(lil: &mut lil_t, msg: Option<&CStr>) {
+    unsafe {
+        if (*lil).error != 0 {
+            return;
+        }
+
+        free((*lil).err_msg as *mut std::ffi::c_void);
+
+        (*lil).error = 2;
+        (*lil).err_head = 0;
+
+        let msg_ptr = msg.map_or(CStr::from_bytes_with_nul(b"\x00").unwrap(), |cstr| cstr);
+
+        (*lil).err_msg = strclone(msg_ptr.as_ptr());
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::ffi::CStr;
+
+pub fn lil_set_error_at(lil: &mut lil_t, pos: usize, msg: Option<&CStr>) {
+    unsafe {
+        if (*lil).error != 0 {
+            return;
+        }
+
+        free((*lil).err_msg as *mut std::ffi::c_void);
+
+        (*lil).error = 1;
+        (*lil).err_head = pos;
+
+        let msg_ptr = msg.map_or(CStr::from_bytes_with_nul(b"\x00").unwrap(), |cstr| cstr);
+
+        (*lil).err_msg = strclone(msg_ptr.as_ptr());
+    }
+}
+</FUNC 2>

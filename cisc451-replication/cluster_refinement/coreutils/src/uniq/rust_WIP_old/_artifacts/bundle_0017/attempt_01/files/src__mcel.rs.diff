@@ -1,0 +1,14 @@
+--- src/mcel.rs.old
++++ src/mcel.rs
+@@ -43,8 +43,9 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn mcel_scanz(mut p: *const libc::c_char) -> mcel_t {
+-    return mcel_scant(p, '\0' as i32 as libc::c_char);
++#[no_mangle]
++pub unsafe extern "C" fn mcel_scanz(p: *const libc::c_char) -> mcel_t {
++    mcel_scant(p, 0)
+ }
+ #[no_mangle]
+ #[inline]

@@ -1,0 +1,78 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0412]: cannot find type `CString` in this scope
+    --> src/uniq.rs:2058:19
+     |
+2058 |     let args: Vec<CString> = ::std::env::args()
+     |                   ^^^^^^^
+     |
+    ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/string.rs:366:1
+     |
+366  | pub struct String {
+     | ----------------- similarly named struct `String` defined here
+     |
+help: a struct with a similar name exists
+     |
+2058 |     let args: Vec<String> = ::std::env::args()
+     |                   ~~~~~~
+help: consider importing this struct
+     |
+3    | use std::ffi::CString;
+     |
+
+error[E0061]: this function takes 2 arguments but 4 arguments were supplied
+    --> src/uniq.rs:1087:20
+     |
+1087 |                 || different(thisfield, prevfield, thislen, prevlen) as libc::c_int != 0;
+     |                    ^^^^^^^^^ ---------  ---------  -------  ------- argument of type `i64` unexpected
+     |                              |          |          |
+     |                              |          |          argument of type `i64` unexpected
+     |                              |          expected `&[u8]`, found *-ptr
+     |                              expected `&[u8]`, found *-ptr
+     |
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> src/uniq.rs:904:4
+     |
+904  | fn different(old: &[u8], new: &[u8]) -> bool {
+     |    ^^^^^^^^^ ----------  ----------
+help: remove the extra arguments
+     |
+1087 |                 || different(/* &[u8] */, /* &[u8] */) as libc::c_int != 0;
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0061]: this function takes 2 arguments but 4 arguments were supplied
+    --> src/uniq.rs:1148:42
+     |
+1148 |                 let mut match_0: bool = !different(
+     |                                          ^^^^^^^^^
+1149 |                     thisfield_0,
+     |                     ----------- expected `&[u8]`, found *-ptr
+1150 |                     prevfield_0,
+     |                     ----------- expected `&[u8]`, found *-ptr
+1151 |                     thislen_0,
+     |                     --------- argument of type `i64` unexpected
+1152 |                     prevlen_0,
+     |                     --------- argument of type `i64` unexpected
+     |
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+     = note: expected reference `&[u8]`
+              found raw pointer `*mut i8`
+note: function defined here
+    --> src/uniq.rs:904:4
+     |
+904  | fn different(old: &[u8], new: &[u8]) -> bool {
+     |    ^^^^^^^^^ ----------  ----------
+help: remove the extra arguments
+     |
+1148 |                 let mut match_0: bool = !different(/* &[u8] */, /* &[u8] */);
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some errors have detailed explanations: E0061, E0412.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `rust` due to 3 previous errors
+

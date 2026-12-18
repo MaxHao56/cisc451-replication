@@ -1,0 +1,17 @@
+{
+  "bundle": 33,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:05:01.175507",
+  "imports_block": "",
+  "spans": [
+    "src/alignalloc.rs:12:1: 23:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {\n    let mut alignment = alignment;\n    let mut size = size;\n\n    if usize::MAX < alignment as usize {\n        alignment = usize::MAX as idx_t;\n    }\n    if usize::MAX < size as usize {\n        size = usize::MAX as idx_t;\n    }\n\n    aligned_alloc(alignment as libc::c_ulong, size as libc::c_ulong)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

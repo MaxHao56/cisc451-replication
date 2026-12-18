@@ -1,0 +1,38 @@
+<FUNC 1>
+pub fn freebuffer(mut linebuffer: *mut linebuffer) {
+    unsafe {
+        free((*linebuffer).buffer as *mut libc::c_void);
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn proper_name_lite(
+    name_ascii: *const libc::c_char,
+    name_utf8: *const libc::c_char,
+) -> *const libc::c_char {
+    unsafe {
+        let translation: *const libc::c_char = gettext(name_ascii);
+        if translation != name_ascii {
+            translation
+        } else if c_strcasecmp(
+            locale_charset(),
+            b"UTF-8\0" as *const u8 as *const libc::c_char,
+        ) == 0
+        {
+            name_utf8
+        } else {
+            name_ascii
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn fpurge(mut fp: *mut FILE) -> libc::c_int {
+    unsafe {
+        __fpurge(fp);
+    }
+    0
+}
+</FUNC 3>

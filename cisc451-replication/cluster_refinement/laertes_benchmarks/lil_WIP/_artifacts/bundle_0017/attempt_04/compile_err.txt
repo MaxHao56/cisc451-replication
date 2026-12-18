@@ -1,0 +1,148 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+    --> lil.rs:2083:14
+     |
+2083 |     ee_shift(ee);
+     |     -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2163:34
+     |
+2163 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2183:34
+     |
+2183 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2209:34
+     |
+2209 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2229:34
+     |
+2229 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2254:34
+     |
+2254 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2274:34
+     |
+2274 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2299:34
+     |
+2299 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2319:34
+     |
+2319 |                         ee_shift(ee);
+     |                         -------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1993:4
+     |
+1993 | fn ee_shift(ee: &mut expreval_t) {
+     |    ^^^^^^^^ -------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

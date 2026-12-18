@@ -1,0 +1,45 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: arguments to this function are incorrect
+  --> src/xmalloc.rs:65:13
+   |
+65 |             reallocarray(p, nx, sx)
+   |             ^^^^^^^^^^^^    --  -- expected `u64`, found `usize`
+   |                             |
+   |                             expected `u64`, found `usize`
+   |
+note: function defined here
+  --> src/xmalloc.rs:6:8
+   |
+6  |     fn reallocarray(
+   |        ^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+65 |             reallocarray(p, nx.try_into().unwrap(), sx)
+   |                               ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+65 |             reallocarray(p, nx, sx.try_into().unwrap())
+   |                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+  --> src/xmalloc.rs:84:20
+   |
+84 |             malloc(s_usize)
+   |             ------ ^^^^^^^ expected `u64`, found `usize`
+   |             |
+   |             arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/xmalloc.rs:3:8
+   |
+3  |     fn malloc(_: libc::c_ulong) -> *mut libc::c_void;
+   |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+84 |             malloc(s_usize.try_into().unwrap())
+   |                           ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

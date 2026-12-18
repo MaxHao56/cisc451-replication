@@ -1,0 +1,117 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:736:47
+    |
+736 |     let new_size: usize = compute_bucket_size(candidate, table.tuning);
+    |                           ------------------- ^^^^^^^^^ expected `u64`, found `usize`
+    |                           |
+    |                           arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:433:22
+    |
+433 | unsafe extern "C" fn compute_bucket_size(
+    |                      ^^^^^^^^^^^^^^^^^^^
+434 |     mut candidate: size_t,
+    |     ---------------------
+435 |     mut tuning: *const Hash_tuning,
+    |     ------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+736 |     let new_size: usize = compute_bucket_size(candidate.try_into().unwrap(), table.tuning);
+    |                                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:736:27
+    |
+736 |     let new_size: usize = compute_bucket_size(candidate, table.tuning);
+    |                   -----   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                   |
+    |                   expected due to this
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+736 |     let new_size: usize = compute_bucket_size(candidate, table.tuning).try_into().unwrap();
+    |                                                                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:740:20
+    |
+740 |     if new_size == table.n_buckets {
+    |                    ^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+740 |     if new_size == table.n_buckets.try_into().unwrap() {
+    |                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:745:38
+    |
+745 |         (*new_table).bucket = calloc(new_size, std::mem::size_of::<hash_entry>() as u64) as *mut hash_entry;
+    |                               ------ ^^^^^^^^ expected `u64`, found `usize`
+    |                               |
+    |                               arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:9:8
+    |
+9   |     fn calloc(_: libc::c_ulong, _: libc::c_ulong) -> *mut libc::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+745 |         (*new_table).bucket = calloc(new_size.try_into().unwrap(), std::mem::size_of::<hash_entry>() as u64) as *mut hash_entry;
+    |                                              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/hash.rs:749:34
+    |
+749 |         (*new_table).n_buckets = new_size;
+    |         ----------------------   ^^^^^^^^ expected `u64`, found `usize`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hash.rs:819:17
+    |
+819 |             if !hash_rehash(table, candidate as size_t) {
+    |                 ^^^^^^^^^^^ -----  ------------------- expected `usize`, found `u64`
+    |                             |
+    |                             expected `&mut hash_table`, found *-ptr
+    |
+    = note: expected mutable reference `&mut hash_table`
+                     found raw pointer `*mut hash_table`
+note: function defined here
+   --> src/hash.rs:722:4
+    |
+722 | fn hash_rehash(table: &mut Hash_table, candidate: usize) -> bool {
+    |    ^^^^^^^^^^^ ----------------------  ----------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+819 |             if !hash_rehash(table, (candidate as size_t).try_into().unwrap()) {
+    |                                    +                   +++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/hash.rs:894:21
+    |
+894 |                 if !hash_rehash(table, candidate) {
+    |                     ^^^^^^^^^^^ -----  --------- expected `usize`, found `u64`
+    |                                 |
+    |                                 expected `&mut hash_table`, found *-ptr
+    |
+    = note: expected mutable reference `&mut hash_table`
+                     found raw pointer `*mut hash_table`
+note: function defined here
+   --> src/hash.rs:722:4
+    |
+722 | fn hash_rehash(table: &mut Hash_table, candidate: usize) -> bool {
+    |    ^^^^^^^^^^^ ----------------------  ----------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+894 |                 if !hash_rehash(table, candidate.try_into().unwrap()) {
+    |                                                 ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 7 previous errors
+

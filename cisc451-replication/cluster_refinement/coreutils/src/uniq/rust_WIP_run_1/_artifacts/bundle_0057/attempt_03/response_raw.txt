@@ -1,0 +1,66 @@
+<FUNC 1>
+#[no_mangle]
+pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if (u64::MAX) < n as u64 {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        let n = 0 as idx_t;
+    }
+    if (u64::MAX) < s as u64 {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        let s = 0 as idx_t;
+    }
+    let n_usize = n as usize;
+    let s_usize = s as usize;
+    unsafe { calloc(n_usize.try_into().unwrap(), s_usize.try_into().unwrap()) }
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub fn xalloc_die() {
+    if false {
+        unsafe {
+            error(
+                exit_failure,
+                0,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if exit_failure != 0 {
+                unreachable!();
+            }
+        }
+    } else {
+        let __errstatus: libc::c_int = exit_failure;
+        unsafe {
+            error(
+                __errstatus,
+                0,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if __errstatus != 0 {
+                unreachable!();
+            }
+        }
+
+        let __errstatus: libc::c_int = exit_failure;
+        unsafe {
+            error(
+                __errstatus,
+                0,
+                b"%s\0" as *const u8 as *const libc::c_char,
+                gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+            );
+            if __errstatus != 0 {
+                unreachable!();
+            }
+        }
+    };
+    unsafe { abort() };
+}
+</FUNC 2>

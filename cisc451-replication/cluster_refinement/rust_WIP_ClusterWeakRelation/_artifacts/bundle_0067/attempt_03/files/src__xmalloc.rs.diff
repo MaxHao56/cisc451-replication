@@ -1,0 +1,31 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -149,8 +149,8 @@
+     return check_nonnull(ireallocarray(p, n, s));
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xnmalloc(mut n: size_t, mut s: size_t) -> *mut libc::c_void {
+-    return xreallocarray(0 as *mut libc::c_void, n, s);
++pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
++    unsafe { xreallocarray(core::ptr::null_mut(), n as u64, s as u64) }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xinmalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+@@ -912,11 +912,12 @@
+     return check_nonnull(icalloc(n, s));
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xmemdup(
+-    mut p: *const libc::c_void,
+-    mut s: size_t,
+-) -> *mut libc::c_void {
+-    return memcpy(xmalloc(s), p, s);
++pub fn xmemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {
++    unsafe {
++        let new_ptr = xmalloc(s as u64);
++        memcpy(new_ptr, p, s as u64);
++        new_ptr
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn ximemdup(

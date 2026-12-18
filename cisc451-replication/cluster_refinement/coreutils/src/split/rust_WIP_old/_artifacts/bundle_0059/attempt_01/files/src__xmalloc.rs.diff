@@ -1,0 +1,16 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -922,10 +922,10 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn ximemdup(
+-    mut p: *const libc::c_void,
+-    mut s: idx_t,
++    p: *const libc::c_void,
++    s: idx_t,
+ ) -> *mut libc::c_void {
+-    return memcpy(ximalloc(s), p, s as libc::c_ulong);
++    memcpy(ximalloc(s), p, s as libc::c_ulong)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn ximemdup0(

@@ -1,0 +1,11 @@
+<FUNC 1>
+fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if s as u64 <= u64::MAX {
+        let size = (s | (s == 0) as i32 as i64) as u64;
+        let p = unsafe { realloc(p, size) };
+        return p;
+    } else {
+        return _gl_alloc_nomem();
+    }
+}
+</FUNC 1>

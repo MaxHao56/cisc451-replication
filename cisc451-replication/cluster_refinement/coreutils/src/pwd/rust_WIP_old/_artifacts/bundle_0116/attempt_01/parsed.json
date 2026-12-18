@@ -1,0 +1,17 @@
+{
+  "bundle": 116,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:38:21.271972",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:487:1: 505:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn file_name_init() -> *mut file_name {\n    let mut p: *mut file_name = xmalloc(\n        ::core::mem::size_of::<file_name>() as libc::c_ulong,\n    ) as *mut file_name;\n    (*p).n_alloc = if 2 * 4096 < 32 * 1024 {\n        2 * 4096\n    } else {\n        32 * 1024\n    } as size_t;\n    (*p).buf = xmalloc((*p).n_alloc) as *mut libc::c_char;\n    (*p).start = (*p).buf.offset(((*p).n_alloc).wrapping_sub(1) as isize);\n    *((*p).start) = 0;\n    return p;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

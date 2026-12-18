@@ -1,0 +1,641 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `d` on type `*mut _lil_value_t`
+   --> lil.rs:507:20
+    |
+507 |             (*val).d as *mut std::ffi::c_void,
+    |             -------^
+    |             |
+    |             help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).d`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:508:21
+    |
+508 |             ((*val).l).wrapping_add(2) as _,
+    |             --------^- help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:517:29
+    |
+517 |         let fresh4 = (*val).l;
+    |                      -------^
+    |                      |
+    |                      help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:518:16
+    |
+518 |         (*val).l = ((*val).l).wrapping_add(1);
+    |         -------^
+    |         |
+    |         help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:518:28
+    |
+518 |         (*val).l = ((*val).l).wrapping_add(1);
+    |                    --------^- help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:520:28
+    |
+520 |         *new.offset((*val).l as isize) = 0;
+    |                     -------^
+    |                     |
+    |                     help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `d` on type `*mut _lil_value_t`
+   --> lil.rs:523:21
+    |
+523 |     unsafe { (*val).d = new as *mut std::ffi::c_void };
+    |              -------^
+    |              |
+    |              help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).d`
+
+error[E0609]: no field `d` on type `*mut _lil_value_t`
+   --> lil.rs:534:20
+    |
+534 |             (*val).d as *mut std::ffi::c_void,
+    |             -------^
+    |             |
+    |             help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).d`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:535:21
+    |
+535 |             ((*val).l).wrapping_add(len as u64).wrapping_add(1) as _,
+    |             --------^- help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:545:31
+    |
+545 |             new.offset((*val).l as isize) as *mut std::ffi::c_void,
+    |                        -------^
+    |                        |
+    |                        help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `d` on type `*mut _lil_value_t`
+   --> lil.rs:551:21
+    |
+551 |     unsafe { (*val).d = new as *mut std::ffi::c_void };
+    |              -------^
+    |              |
+    |              help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).d`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:552:21
+    |
+552 |     unsafe { (*val).l = ((*val).l).wrapping_add(len as u64) };
+    |              -------^
+    |              |
+    |              help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:552:33
+    |
+552 |     unsafe { (*val).l = ((*val).l).wrapping_add(len as u64) };
+    |                         --------^- help: `(*val)` is a raw pointer; try dereferencing it: `(*(*val)).l`
+
+error[E0308]: mismatched types
+   --> lil.rs:672:37
+    |
+672 |         if i != 0 { lil_append_char(val, ' ' as i32 as std::os::raw::c_char); }
+    |                     --------------- ^^^
+    |                     |               |
+    |                     |               expected mutable reference, found *-ptr
+    |                     |               help: consider mutably borrowing here: `&mut val`
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_value_t`
+                     found raw pointer `*mut _lil_value_t`
+note: function defined here
+   --> lil.rs:504:8
+    |
+504 | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+    |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+   --> lil.rs:674:29
+    |
+674 |             lil_append_char(val, '{' as i32 as std::os::raw::c_char);
+    |             --------------- ^^^
+    |             |               |
+    |             |               expected mutable reference, found *-ptr
+    |             |               help: consider mutably borrowing here: `&mut val`
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_value_t`
+                     found raw pointer `*mut _lil_value_t`
+note: function defined here
+   --> lil.rs:504:8
+    |
+504 | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+    |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+   --> lil.rs:679:39
+    |
+679 |                     lil_append_string(val,
+    |                     ----------------- ^^^
+    |                     |                 |
+    |                     |                 expected mutable reference, found *-ptr
+    |                     |                 help: consider mutably borrowing here: `&mut val`
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_value_t`
+                     found raw pointer `*mut _lil_value_t`
+note: function defined here
+   --> lil.rs:556:8
+    |
+556 | pub fn lil_append_string(mut val: &mut lil_value_t, s: *const i8) -> i32 {
+    |        ^^^^^^^^^^^^^^^^^ -------------------------  ------------
+
+error[E0308]: mismatched types
+   --> lil.rs:686:39
+    |
+686 |                     lil_append_string(val,
+    |                     ----------------- ^^^
+    |                     |                 |
+    |                     |                 expected mutable reference, found *-ptr
+    |                     |                 help: consider mutably borrowing here: `&mut val`
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_value_t`
+                     found raw pointer `*mut _lil_value_t`
+note: function defined here
+   --> lil.rs:556:8
+    |
+556 | pub fn lil_append_string(mut val: &mut lil_value_t, s: *const i8) -> i32 {
+    |        ^^^^^^^^^^^^^^^^^ -------------------------  ------------
+
+error[E0308]: mismatched types
+   --> lil.rs:690:37
+    |
+690 |                     lil_append_char(val,
+    |                     --------------- ^^^
+    |                     |               |
+    |                     |               expected mutable reference, found *-ptr
+    |                     |               help: consider mutably borrowing here: `&mut val`
+    |                     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_value_t`
+                     found raw pointer `*mut _lil_value_t`
+note: function defined here
+   --> lil.rs:504:8
+    |
+504 | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+    |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+   --> lil.rs:698:29
+    |
+698 |             lil_append_char(val, '}' as i32 as std::os::raw::c_char);
+    |             --------------- ^^^
+    |             |               |
+    |             |               expected mutable reference, found *-ptr
+    |             |               help: consider mutably borrowing here: `&mut val`
+    |             arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut *mut _lil_value_t`
+                     found raw pointer `*mut _lil_value_t`
+note: function defined here
+   --> lil.rs:504:8
+    |
+504 | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+    |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1073:29
+     |
+1073 |             lil_append_char(cmd, '[' as i32 as std::os::raw::c_char);
+     |             --------------- ^^^
+     |             |               |
+     |             |               expected mutable reference, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut cmd`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1079:29
+     |
+1079 |             lil_append_char(cmd, ']' as i32 as std::os::raw::c_char);
+     |             --------------- ^^^
+     |             |               |
+     |             |               expected mutable reference, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut cmd`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1083:29
+     |
+1083 |             lil_append_char(cmd, *(*lil).code.offset(fresh16 as isize));
+     |             --------------- ^^^
+     |             |               |
+     |             |               expected mutable reference, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut cmd`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1125:37
+     |
+1125 |                     lil_append_char(val, '{' as i32 as std::os::raw::c_char);
+     |                     --------------- ^^^
+     |                     |               |
+     |                     |               expected mutable reference, found *-ptr
+     |                     |               help: consider mutably borrowing here: `&mut val`
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1132:37
+     |
+1132 |                     lil_append_char(val, '}' as i32 as std::os::raw::c_char);
+     |                     --------------- ^^^
+     |                     |               |
+     |                     |               expected mutable reference, found *-ptr
+     |                     |               help: consider mutably borrowing here: `&mut val`
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1136:37
+     |
+1136 |                     lil_append_char(val, *(*lil).code.offset(fresh17 as isize));
+     |                     --------------- ^^^
+     |                     |               |
+     |                     |               expected mutable reference, found *-ptr
+     |                     |               help: consider mutably borrowing here: `&mut val`
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1164:45
+     |
+1164 | ...                   lil_append_char(val, '\u{8}' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1167:45
+     |
+1167 | ...                   lil_append_char(val, '\t' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1170:45
+     |
+1170 | ...                   lil_append_char(val, '\n' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1173:45
+     |
+1173 | ...                   lil_append_char(val, '\u{b}' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1176:45
+     |
+1176 | ...                   lil_append_char(val, '\u{c}' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1179:45
+     |
+1179 | ...                   lil_append_char(val, '\r' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1182:45
+     |
+1182 | ...                   lil_append_char(val, 0 as std::os::raw::c_int as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1185:45
+     |
+1185 | ...                   lil_append_char(val, '\u{7}' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1188:45
+     |
+1188 | ...                   lil_append_char(val, '}' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1191:45
+     |
+1191 | ...                   lil_append_char(val, '{' as i32 as std::os::raw::c_char);
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1194:45
+     |
+1194 | ...                   lil_append_char(val, *(*lil).code.offset((*lil).head as isize));
+     |                       --------------- ^^^
+     |                       |               |
+     |                       |               expected mutable reference, found *-ptr
+     |                       |               help: consider mutably borrowing here: `&mut val`
+     |                       arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:1201:37
+     |
+1201 |                     lil_append_char(val, *(*lil).code.offset((*lil).head as isize));
+     |                     --------------- ^^^
+     |                     |               |
+     |                     |               expected mutable reference, found *-ptr
+     |                     |               help: consider mutably borrowing here: `&mut val`
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:3478:29
+     |
+3478 |             lil_append_char(r, ' ' as i32 as std::os::raw::c_char);
+     |             --------------- ^
+     |             |               |
+     |             |               expected mutable reference, found *-ptr
+     |             |               help: consider mutably borrowing here: `&mut r`
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:3537:37
+     |
+3537 |         if i != 0 { lil_append_char(msg, ' ' as i32 as std::os::raw::c_char); }
+     |                     --------------- ^^^
+     |                     |               |
+     |                     |               expected mutable reference, found *-ptr
+     |                     |               help: consider mutably borrowing here: `&mut msg`
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:3563:41
+     |
+3563 |             if i != 0 { lil_append_char(val, ' ' as i32 as std::os::raw::c_char); }
+     |                         --------------- ^^^
+     |                         |               |
+     |                         |               expected mutable reference, found *-ptr
+     |                         |               help: consider mutably borrowing here: `&mut val`
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:4005:41
+     |
+4005 |             if i != 0 { lil_append_char(val, ' ' as i32 as std::os::raw::c_char); }
+     |                         --------------- ^^^
+     |                         |               |
+     |                         |               expected mutable reference, found *-ptr
+     |                         |               help: consider mutably borrowing here: `&mut val`
+     |                         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:4327:25
+     |
+4327 |         lil_append_char(r, *str.offset(i as isize));
+     |         --------------- ^
+     |         |               |
+     |         |               expected mutable reference, found *-ptr
+     |         |               help: consider mutably borrowing here: `&mut r`
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+error[E0308]: mismatched types
+    --> lil.rs:4558:34
+     |
+4558 |         } else { lil_append_char(val, *str.offset(i as isize)); }
+     |                  --------------- ^^^
+     |                  |               |
+     |                  |               expected mutable reference, found *-ptr
+     |                  |               help: consider mutably borrowing here: `&mut val`
+     |                  arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_value_t`
+                      found raw pointer `*mut _lil_value_t`
+note: function defined here
+    --> lil.rs:504:8
+     |
+504  | pub fn lil_append_char(mut val: &mut lil_value_t, ch: i8) -> i32 {
+     |        ^^^^^^^^^^^^^^^ -------------------------  ------
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 43 previous errors
+

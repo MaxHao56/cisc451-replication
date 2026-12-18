@@ -1,0 +1,100 @@
+<FUNC 1>
+pub fn ti_dm_start(options: &[f64]) -> i32 {
+    options[0] as i32 - 1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_dm(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let period = options[0] as i32;
+    let plus_dm = &mut outputs[0];
+    let minus_dm = &mut outputs[1];
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_dm_start(options) {
+        return 0;
+    }
+
+    let per = (period as f64 - 1.0) / period as f64;
+    let mut dmup = 0.0;
+    let mut dmdown = 0.0;
+
+    for i in 1..period {
+        let mut dp = 0.0;
+        let mut dm = 0.0;
+        dp = high[i as usize] - high[(i - 1) as usize];
+        dm = low[(i - 1) as usize] - low[i as usize];
+
+        if dp < 0.0 {
+            dp = 0.0;
+        } else if dp > dm {
+            dm = 0.0;
+        }
+
+        if dm < 0.0 {
+            dm = 0.0;
+        } else if dm > dp {
+            dp = 0.0;
+        }
+
+        dmup += dp;
+        dmdown += dm;
+    }
+
+    plus_dm[0] = dmup;
+    minus_dm[0] = dmdown;
+
+    for i in period..size {
+        let mut dp = 0.0;
+        let mut dm = 0.0;
+        dp = high[i as usize] - high[(i - 1) as usize];
+        dm = low[(i - 1) as usize] - low[i as usize];
+
+        if dp < 0.0 {
+            dp = 0.0;
+        } else if dp > dm {
+            dm = 0.0;
+        }
+
+        if dm < 0.0 {
+            dm = 0.0;
+        } else if dm > dp {
+            dp = 0.0;
+        }
+
+        dmup = dmup * per + dp;
+        dmdown = dmdown * per + dm;
+
+        plus_dm[(i - ti_dm_start(options)) as usize] = dmup;
+        minus_dm[(i - ti_dm_start(options)) as usize] = dmdown;
+    }
+
+    assert_eq!(
+        plus_dm.len() as i32,
+        (size - ti_dm_start(options)),
+        "plus_dm - outputs[0] == size - ti_dm_start(options)"
+    );
+    assert_eq!(
+        minus_dm.len() as i32,
+        (size - ti_dm_start(options)),
+        "minus_dm - outputs[1] == size - ti_dm_start(options)"
+    );
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_cos_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 3>

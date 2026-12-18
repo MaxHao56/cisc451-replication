@@ -1,0 +1,17 @@
+{
+  "bundle": 109,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:34:57.137787",
+  "imports_block": "",
+  "spans": [
+    "src/xdectoumax.rs:39:1: 134:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xnumtoumax(\n    mut n_str: *const libc::c_char,\n    mut base: libc::c_int,\n    mut min: uintmax_t,\n    mut max: uintmax_t,\n    mut suffixes: *const libc::c_char,\n    mut err: *const libc::c_char,\n    mut err_exit: libc::c_int,\n) -> uintmax_t {\n    let mut s_err: strtol_error = LONGINT_OK;\n    let mut tnum: uintmax_t = 0;\n    s_err = xstrtoumax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);\n    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {\n        if tnum < min || max < tnum {\n            s_err = LONGINT_OVERFLOW;\n            if tnum > (i32::MAX / 2) as uintmax_t {\n                *__errno_location() = 75;\n            } else {\n                *__errno_location() = 34;\n            }\n        }\n    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {\n        *__errno_location() = 75;\n    } else if s_err as libc::c_uint\n        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint\n    {\n        *__errno_location() = 0;\n    }\n    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {\n        if 0 != 0 {\n            error(\n                if err_exit != 0 { err_exit } else { 1 },\n                if *__errno_location() == 22 {\n                    0\n                } else {\n                    *__errno_location()\n                },\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                err,\n                quote(n_str),\n            );\n            if (if err_exit != 0 { err_exit } else { 1 }) != 0 {\n                unreachable!();\n            }\n        } else {\n            let __errstatus: libc::c_int = if err_exit != 0 {\n                err_exit\n            } else {\n                1\n            };\n            error(\n                __errstatus,\n                if *__errno_location() == 22 {\n                    0\n                } else {\n                    *__errno_location()\n                },\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                err,\n                quote(n_str),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n            let __errstatus: libc::c_int = if err_exit != 0 {\n                err_exit\n            } else {\n                1\n            };\n            error(\n                __errstatus,\n                if *__errno_location() == 22 {\n                    0\n                } else {\n                    *__errno_location()\n                },\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                err,\n                quote(n_str),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        };\n        unreachable!();\n    }\n    return tnum;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

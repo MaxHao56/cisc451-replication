@@ -1,0 +1,19 @@
+{
+  "bundle": 31,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:58:56.918893",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1559:1: 1572:2 (#0)",
+    "src/progname.rs:59:1: 96:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_custom_mem(\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *mut libc::c_char {\n    quotearg_n_custom_mem(\n        0,\n        left_quote,\n        right_quote,\n        arg,\n        argsize,\n    )\n}",
+    "pub fn set_program_name(argv0: *const libc::c_char) {\n    if argv0.is_null() {\n        unsafe {\n            fputs(\n                b\"A NULL argv[0] was passed through an exec system call.\\n\\0\" as *const u8\n                    as *const libc::c_char,\n                stderr,\n            );\n            abort();\n        }\n    }\n\n    let slash = unsafe { strrchr(argv0, '/' as i32) };\n    let base = if !slash.is_null() {\n        unsafe { slash.offset(1) }\n    } else {\n        argv0\n    };\n\n    if unsafe { base.offset_from(argv0) } >= 7\n        && unsafe {\n            strncmp(\n                base.offset(-7),\n                b\"/.libs/\\0\" as *const u8 as *const libc::c_char,\n                7,\n            ) == 0\n        }\n    {\n        let mut argv0_mut = argv0;\n        argv0_mut = base;\n        if unsafe {\n            strncmp(\n                base,\n                b\"lt-\\0\" as *const u8 as *const libc::c_char,\n                3,\n            ) == 0\n        } {\n            argv0_mut = unsafe { base.offset(3) };\n            unsafe {\n                program_invocation_short_name = argv0_mut as *mut libc::c_char;\n            }\n        }\n        unsafe {\n            program_name = argv0_mut;\n            program_invocation_name = argv0_mut as *mut libc::c_char;\n        }\n    } else {\n        unsafe {\n            program_name = argv0;\n            program_invocation_name = argv0 as *mut libc::c_char;\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

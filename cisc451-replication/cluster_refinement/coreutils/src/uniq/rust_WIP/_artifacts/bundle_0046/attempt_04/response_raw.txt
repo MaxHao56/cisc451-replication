@@ -1,0 +1,59 @@
+<FUNC 1>
+fn mcel_isbasic(c: i8) -> bool {
+    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn newline_or_blank(g: mcel_t) -> bool {
+    g.ch == '\n' as i32 as u32 || c32isblank(g.ch) != 0
+}
+</FUNC 2>
+
+<FUNC 3>
+use std::ffi::CStr;
+
+fn size_opt(opt: *const libc::c_char, msgid: *const libc::c_char) -> idx_t {
+    let mut size: i64 = 0;
+    let opt_str = unsafe { CStr::from_ptr(opt).to_str().unwrap() };
+    if (LONGINT_OVERFLOW as u32)
+        < xstrtoimax(
+            opt,
+            std::ptr::null_mut(),
+            10,
+            &mut size,
+            b"\0" as *const u8 as *const libc::c_char,
+        ) as u32 || size < 0
+    {
+        if false {
+            error(
+                1,
+                0,
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                opt,
+                gettext(msgid),
+            );
+            if 1 != 0 {
+                unreachable!();
+            }
+        } else {
+            let __errstatus: libc::c_int = 1;
+            error(
+                __errstatus,
+                0,
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                opt,
+                gettext(msgid),
+            );
+            if __errstatus != 0 {
+                unreachable!();
+            }
+        };
+    }
+    if size < i64::MAX {
+        size
+    } else {
+        i64::MAX
+    }
+}
+</FUNC 3>

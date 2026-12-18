@@ -1,0 +1,5 @@
+<FUNC 1>
+pub extern "C" fn ti_trima_start(options: *const f64) -> i32 {
+    unsafe { *options.offset(0) as i32 - 1 }
+}
+</FUNC 1>

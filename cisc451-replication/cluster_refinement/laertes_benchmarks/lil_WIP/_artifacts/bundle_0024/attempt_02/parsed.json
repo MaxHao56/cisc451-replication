@@ -1,0 +1,21 @@
+{
+  "bundle": 24,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:51:37.439397",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:1528:1: 1532:2 (#0)",
+    "lil.rs:4294:1: 4319:2 (#0)",
+    "lil.rs:4320:1: 4336:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_callback(lil: *mut lil_t, cb: i32, proc_0: lil_callback_proc_t) {\n    if cb < 0 || cb > 8 {\n        return;\n    }\n    unsafe {\n        (*lil).callback[cb as usize] = proc_0;\n    }\n}",
+    "fn fnc_strpos(lil: *mut lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 {\n        return unsafe { lil_alloc_integer(-1) };\n    }\n\n    unsafe {\n        let hay = lil_to_string(*argv.offset(0));\n        let mut min: usize = 0;\n\n        if argc > 2 {\n            min = atoll(lil_to_string(*argv.offset(2))) as usize;\n            if min >= strlen(hay).try_into().unwrap() {\n                return lil_alloc_integer(-1);\n            }\n        }\n\n        let str_ptr = strstr(hay.offset(min as isize), lil_to_string(*argv.offset(1)));\n\n        if str_ptr.is_null() {\n            return lil_alloc_integer(-1);\n        }\n\n        let result = str_ptr.offset_from(hay) as lilint_t;\n        lil_alloc_integer(result)\n    }\n}",
+    "fn fnc_length(lil: *mut lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let mut i: usize = 0;\n    let mut total: usize = 0;\n\n    while i < argc {\n        if i != 0 {\n            total += 1;\n        }\n        unsafe {\n            total = total.wrapping_add(strlen(lil_to_string(*argv.offset(i as isize))).try_into().unwrap());\n        }\n        i += 1;\n    }\n\n    unsafe { lil_alloc_integer(total as lilint_t) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

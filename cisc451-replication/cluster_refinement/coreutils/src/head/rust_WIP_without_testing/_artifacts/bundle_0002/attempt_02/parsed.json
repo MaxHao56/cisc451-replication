@@ -1,0 +1,21 @@
+{
+  "bundle": 2,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:18:16.968302",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1235:1: 1282:2 (#0)",
+    "src/propername_lite.rs:8:1: 24:2 (#0)",
+    "src/quotearg.rs:1227:1: 1233:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_alloc_mem(\n    arg: *const libc::c_char,\n    argsize: usize,\n    size: *mut usize,\n    o: *const quoting_options,\n) -> *mut libc::c_char {\n    let p: *const quoting_options = if !o.is_null() {\n        o\n    } else {\n        unsafe { &default_quoting_options }\n    };\n    let mut e: libc::c_int = unsafe { *__errno_location() };\n    let flags: libc::c_int = unsafe {\n        (*p).flags\n            | (if !size.is_null() {\n                0\n            } else {\n                QA_ELIDE_NULL_BYTES as libc::c_int\n            })\n    };\n    let bufsize: usize = unsafe {\n        quotearg_buffer_restyled(\n            0 as *mut libc::c_char,\n            0,\n            arg,\n            argsize.try_into().unwrap(),\n            (*p).style,\n            flags,\n            ((*p).quote_these_too).as_ptr(),\n            (*p).left_quote,\n            (*p).right_quote,\n        )\n    }\n    .wrapping_add(1);\n    let buf: *mut libc::c_char = unsafe { xcharalloc(bufsize.try_into().unwrap()) };\n    unsafe {\n        quotearg_buffer_restyled(\n            buf,\n            bufsize.try_into().unwrap(),\n            arg,\n            argsize.try_into().unwrap(),\n            (*p).style,\n            flags,\n            ((*p).quote_these_too).as_ptr(),\n            (*p).left_quote,\n            (*p).right_quote,\n        );\n    }\n    unsafe { *__errno_location() = e };\n    if !size.is_null() {\n        unsafe { *size = bufsize.wrapping_sub(1) };\n    }\n    buf\n}",
+    "pub fn proper_name_lite(\n    name_ascii: *const libc::c_char,\n    name_utf8: *const libc::c_char,\n) -> *const libc::c_char {\n    let translation: *const libc::c_char = unsafe { gettext(name_ascii) };\n    if translation != name_ascii {\n        translation\n    } else if unsafe {\n        c_strcasecmp(\n            locale_charset(),\n            b\"UTF-8\\0\" as *const u8 as *const libc::c_char,\n        )\n    } == 0\n    {\n        name_utf8\n    } else {\n        name_ascii\n    }\n}",
+    "pub fn quotearg_alloc(\n    arg: *const libc::c_char,\n    argsize: usize,\n    o: *const quoting_options,\n) -> *mut libc::c_char {\n    quotearg_alloc_mem(arg, argsize, 0 as *mut usize, o)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

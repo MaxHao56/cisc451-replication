@@ -1,0 +1,187 @@
+--- src/version_etc.rs.old
++++ src/version_etc.rs
+@@ -102,13 +102,14 @@
+         b"https://gnu.org/licenses/gpl.html\0" as *const u8 as *const libc::c_char,
+     );
+     fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
++
+     match n_authors {
+         0 => {}
+         1 => {
+             fprintf(
+                 stream,
+                 gettext(b"Written by %s.\n\0" as *const u8 as *const libc::c_char),
+-                *authors.offset(0 as libc::c_int as isize),
++                *authors.offset(0),
+             );
+         }
+         2 => {
+@@ -117,8 +118,8 @@
+                 gettext(
+                     b"Written by %s and %s.\n\0" as *const u8 as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
+             );
+         }
+         3 => {
+@@ -127,9 +128,9 @@
+                 gettext(
+                     b"Written by %s, %s, and %s.\n\0" as *const u8 as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
+             );
+         }
+         4 => {
+@@ -139,10 +140,10 @@
+                     b"Written by %s, %s, %s,\nand %s.\n\0" as *const u8
+                         as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
+-                *authors.offset(3 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
++                *authors.offset(3),
+             );
+         }
+         5 => {
+@@ -152,11 +153,11 @@
+                     b"Written by %s, %s, %s,\n%s, and %s.\n\0" as *const u8
+                         as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
+-                *authors.offset(3 as libc::c_int as isize),
+-                *authors.offset(4 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
++                *authors.offset(3),
++                *authors.offset(4),
+             );
+         }
+         6 => {
+@@ -166,12 +167,12 @@
+                     b"Written by %s, %s, %s,\n%s, %s, and %s.\n\0" as *const u8
+                         as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
+-                *authors.offset(3 as libc::c_int as isize),
+-                *authors.offset(4 as libc::c_int as isize),
+-                *authors.offset(5 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
++                *authors.offset(3),
++                *authors.offset(4),
++                *authors.offset(5),
+             );
+         }
+         7 => {
+@@ -181,13 +182,13 @@
+                     b"Written by %s, %s, %s,\n%s, %s, %s, and %s.\n\0" as *const u8
+                         as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
+-                *authors.offset(3 as libc::c_int as isize),
+-                *authors.offset(4 as libc::c_int as isize),
+-                *authors.offset(5 as libc::c_int as isize),
+-                *authors.offset(6 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
++                *authors.offset(3),
++                *authors.offset(4),
++                *authors.offset(5),
++                *authors.offset(6),
+             );
+         }
+         8 => {
+@@ -197,14 +198,14 @@
+                     b"Written by %s, %s, %s,\n%s, %s, %s, %s,\nand %s.\n\0" as *const u8
+                         as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
+-                *authors.offset(3 as libc::c_int as isize),
+-                *authors.offset(4 as libc::c_int as isize),
+-                *authors.offset(5 as libc::c_int as isize),
+-                *authors.offset(6 as libc::c_int as isize),
+-                *authors.offset(7 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
++                *authors.offset(3),
++                *authors.offset(4),
++                *authors.offset(5),
++                *authors.offset(6),
++                *authors.offset(7),
+             );
+         }
+         9 => {
+@@ -214,15 +215,15 @@
+                     b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, and %s.\n\0"
+                         as *const u8 as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
+-                *authors.offset(3 as libc::c_int as isize),
+-                *authors.offset(4 as libc::c_int as isize),
+-                *authors.offset(5 as libc::c_int as isize),
+-                *authors.offset(6 as libc::c_int as isize),
+-                *authors.offset(7 as libc::c_int as isize),
+-                *authors.offset(8 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
++                *authors.offset(3),
++                *authors.offset(4),
++                *authors.offset(5),
++                *authors.offset(6),
++                *authors.offset(7),
++                *authors.offset(8),
+             );
+         }
+         _ => {
+@@ -232,15 +233,15 @@
+                     b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, %s, and others.\n\0"
+                         as *const u8 as *const libc::c_char,
+                 ),
+-                *authors.offset(0 as libc::c_int as isize),
+-                *authors.offset(1 as libc::c_int as isize),
+-                *authors.offset(2 as libc::c_int as isize),
+-                *authors.offset(3 as libc::c_int as isize),
+-                *authors.offset(4 as libc::c_int as isize),
+-                *authors.offset(5 as libc::c_int as isize),
+-                *authors.offset(6 as libc::c_int as isize),
+-                *authors.offset(7 as libc::c_int as isize),
+-                *authors.offset(8 as libc::c_int as isize),
++                *authors.offset(0),
++                *authors.offset(1),
++                *authors.offset(2),
++                *authors.offset(3),
++                *authors.offset(4),
++                *authors.offset(5),
++                *authors.offset(6),
++                *authors.offset(7),
++                *authors.offset(8),
+             );
+         }
+     };

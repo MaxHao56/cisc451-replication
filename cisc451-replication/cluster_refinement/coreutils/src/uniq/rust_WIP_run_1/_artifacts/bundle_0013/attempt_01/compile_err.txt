@@ -1,0 +1,19 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+  --> src/mcel.rs:47:19
+   |
+47 |     mcel_scant(p, '\0')
+   |     ----------    ^^^^ expected `i8`, found `char`
+   |     |
+   |     arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/mcel.rs:52:8
+   |
+52 | pub fn mcel_scant(p: *const libc::c_char, terminator: libc::c_char) -> mcel_t {
+   |        ^^^^^^^^^^ ----------------------  ------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

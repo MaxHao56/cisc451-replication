@@ -1,0 +1,88 @@
+```text
+error[E0425]: cannot find value `SIZE_MAX` in crate `libc`
+  --> src/full_read.rs:16:26
+   |
+16 |         if n_rw == libc::SIZE_MAX {
+   |                          ^^^^^^^^ not found in `libc`
+
+error[E0308]: mismatched types
+  --> src/full_read.rs:14:60
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count);
+   |                    ---------                               ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+   |                    |
+   |                    arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/full_read.rs:3:8
+   |
+3  |     fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, count: size_t) -> size_t;
+   |        ^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+14 |         let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count.try_into().unwrap());
+   |                                                                           ++++++++++++++++++++
+
+```
+
+The errors indicate two issues:
+
+1.  `libc::SIZE_MAX` is not found. The correct constant to use for the maximum value of `size_t` in `libc` is `libc::SIZE_MAX`.
+2.  There's still a type mismatch between `usize` and `size_t` (which is likely `u64` on the target platform) when calling `safe_read`.
+
+To fix this, we need to:
+
+1.  Use `libc::SIZE_MAX` for the maximum size.
+2.  Convert `remaining_count` to `size_t` before passing it to `safe_read`.
+
+```
+error_message: `libc::SIZE_MAX` not found, type mismatch between `usize` and `size_t` in `safe_read` call.
+solution: Use `libc::SIZE_MAX` and convert `remaining_count` to `size_t` before calling `safe_read`.
+```
+
+<FUNC 1>
+pub fn full_read(fd: i32, buf: *mut libc::c_void, count: usize) -> usize {
+    let mut total: usize = 0;
+    let mut ptr: *mut libc::c_char = buf as *mut libc::c_char;
+    let mut remaining_count = count;
+
+    while remaining_count > 0 {
+        let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining_count as size_t);
+
+        if n_rw == libc::SIZE_MAX {
+            break;
+        }
+
+        if n_rw == 0 {
+            unsafe { *__errno_location() = 0 };
+            break;
+        } else {
+            let n_rw_usize = n_rw as usize;
+            total += n_rw_usize;
+            ptr = unsafe { ptr.add(n_rw_usize) };
+            remaining_count -= n_rw_usize;
+        }
+    }
+    total
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_ispunct(c: i32) -> bool {
+    match c {
+        33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58
+        | 59 | 60 | 61 | 62 | 63 | 64 | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125
+        | 126 => true,
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isspace(c: i32) -> bool {
+    match c {
+        32 | 9 | 10 | 11 | 12 | 13 => true,
+        _ => false,
+    }
+}
+</FUNC 3>

@@ -1,0 +1,52 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/skipchars.rs:80:25
+    |
+80  |         if mcel_isbasic(*p) {
+    |            ------------ ^^ expected `u8`, found `i8`
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/skipchars.rs:123:4
+    |
+123 | fn mcel_isbasic(c: u8) -> bool {
+    |    ^^^^^^^^^^^^ -----
+help: you can convert an `i8` to a `u8` and panic if the converted value doesn't fit
+    |
+80  |         if mcel_isbasic((*p).try_into().unwrap()) {
+    |                         +  +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/skipchars.rs:98:25
+    |
+98  |         if mcel_isbasic(c) {
+    |            ------------ ^ expected `u8`, found `i8`
+    |            |
+    |            arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/skipchars.rs:123:4
+    |
+123 | fn mcel_isbasic(c: u8) -> bool {
+    |    ^^^^^^^^^^^^ -----
+help: you can convert an `i8` to a `u8` and panic if the converted value doesn't fit
+    |
+98  |         if mcel_isbasic(c.try_into().unwrap()) {
+    |                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/skipchars.rs:128:29
+    |
+128 |     assert!(MCEL_ERR_MIN <= err);
+    |                             ^^^ expected `u32`, found `u8`
+    |
+help: you can convert a `u8` to a `u32`
+    |
+128 |     assert!(MCEL_ERR_MIN <= err.into());
+    |                                +++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

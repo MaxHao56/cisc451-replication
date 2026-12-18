@@ -1,0 +1,151 @@
+<FUNC 1>
+fn fnc_if(mut lil: lil_t, mut argc: size_t, mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut val: lil_value_t = std::ptr::null_mut();
+    let mut r: lil_value_t = std::ptr::null_mut();
+    let mut base: i32 = 0;
+    let mut not: i32 = 0;
+    let mut v: i32 = 0;
+
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        if strcmp(lil_to_string(*argv.offset(0)), b"not\x00" as *const u8 as *const i8) == 0 {
+            not = 1;
+            base = not;
+        }
+    }
+
+    if argc < (base as size_t).wrapping_add(2) {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        val = lil_eval_expr(lil, *argv.offset(base as isize));
+    }
+
+    if val.is_null() || unsafe { (*lil).error != 0 } {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        v = lil_to_boolean(val);
+    }
+
+    if not != 0 {
+        v = (v == 0) as i32;
+    }
+
+    if v != 0 {
+        unsafe {
+            r = lil_parse_value(lil, *argv.offset((base + 1) as isize), 0);
+        }
+    } else if argc > (base as size_t).wrapping_add(2) {
+        unsafe {
+            r = lil_parse_value(lil, *argv.offset((base + 2) as isize), 0);
+        }
+    }
+
+    unsafe {
+        lil_free_value(val);
+    }
+
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_for(mut lil: lil_t, mut argc: size_t, mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut val: lil_value_t = std::ptr::null_mut();
+    let mut r: lil_value_t = std::ptr::null_mut();
+
+    if argc < 4 {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        lil_free_value(lil_parse_value(lil, *argv.offset(0), 0));
+    }
+
+    unsafe {
+        while (*lil).error == 0 && (*(*lil).env).breakrun == 0 {
+            val = lil_eval_expr(lil, *argv.offset(1));
+
+            if val.is_null() || (*lil).error != 0 {
+                return std::ptr::null_mut();
+            }
+
+            if lil_to_boolean(val) == 0 {
+                lil_free_value(val);
+                break;
+            } else {
+                if !r.is_null() {
+                    lil_free_value(r);
+                }
+
+                r = lil_parse_value(lil, *argv.offset(3), 0);
+                lil_free_value(val);
+                lil_free_value(lil_parse_value(lil, *argv.offset(2), 0));
+            }
+        }
+    }
+
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_while(mut lil: lil_t, mut argc: size_t, mut argv: *mut lil_value_t) -> lil_value_t {
+    let mut val: lil_value_t = std::ptr::null_mut();
+    let mut r: lil_value_t = std::ptr::null_mut();
+    let mut base: i32 = 0;
+    let mut not: i32 = 0;
+    let mut v: i32 = 0;
+
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        if strcmp(lil_to_string(*argv.offset(0)), b"not\x00" as *const u8 as *const i8) == 0 {
+            not = 1;
+            base = not;
+        }
+    }
+
+    if argc < (base as size_t).wrapping_add(2) {
+        return std::ptr::null_mut();
+    }
+
+    unsafe {
+        while (*lil).error == 0 && (*(*lil).env).breakrun == 0 {
+            val = lil_eval_expr(lil, *argv.offset(base as isize));
+
+            if val.is_null() || (*lil).error != 0 {
+                return std::ptr::null_mut();
+            }
+
+            v = lil_to_boolean(val);
+
+            if not != 0 {
+                v = (v == 0) as i32;
+            }
+
+            if v == 0 {
+                lil_free_value(val);
+                break;
+            } else {
+                if !r.is_null() {
+                    lil_free_value(r);
+                }
+
+                r = lil_parse_value(lil, *argv.offset((base + 1) as isize), 0);
+                lil_free_value(val);
+            }
+        }
+    }
+
+    r
+}
+</FUNC 3>

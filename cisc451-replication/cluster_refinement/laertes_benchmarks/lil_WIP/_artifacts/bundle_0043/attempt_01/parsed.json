@@ -1,0 +1,21 @@
+{
+  "bundle": 43,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:58:46.968677",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:644:1: 687:2 (#0)",
+    "lil.rs:3771:1: 3800:2 (#0)",
+    "lil.rs:3801:1: 3835:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_list_to_value(list: lil_list_t, do_escape: i32) -> lil_value_t {\n    let mut val: lil_value_t = alloc_value(std::ptr::null());\n    let mut i: usize = 0;\n    let mut j: usize = 0;\n\n    while i < list.c {\n        let escape: i32 = if do_escape != 0 {\n            needs_escape(lil_to_string(*list.v.offset(i as isize)))\n        } else {\n            0\n        };\n\n        if i != 0 {\n            lil_append_char(val, ' ' as i32 as std::os::raw::c_char);\n        }\n\n        if escape != 0 {\n            lil_append_char(val, '{' as i32 as std::os::raw::c_char);\n            j = 0;\n            while j < unsafe { (*(*list.v.offset(i as isize))).l } {\n                let char_code = unsafe { *(*(*list.v.offset(i as isize))).d.offset(j as isize) as i32 };\n                if char_code == '{' as i32 {\n                    lil_append_string(val, b\"}\\\"\\\\o\\\"{\\x00\" as *const u8 as *const std::os::raw::c_char);\n                } else if char_code == '}' as i32 {\n                    lil_append_string(val, b\"}\\\"\\\\c\\\"{\\x00\" as *const u8 as *const std::os::raw::c_char);\n                } else {\n                    lil_append_char(val, unsafe { *(*(*list.v.offset(i as isize))).d.offset(j as isize) });\n                }\n                j = j.wrapping_add(1);\n            }\n            lil_append_char(val, '}' as i32 as std::os::raw::c_char);\n        } else {\n            lil_append_val(val, *list.v.offset(i as isize));\n        }\n        i = i.wrapping_add(1);\n    }\n    val\n}",
+    "fn fnc_append(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let mut list: lil_list_t = std::ptr::null_mut();\n    let mut r: lil_value_t = std::ptr::null_mut();\n    let mut i: usize = 0;\n    let mut base: usize = 1;\n    let mut access: i32 = 1;\n    let mut varname: *const std::os::raw::c_char = std::ptr::null();\n\n    if argc < 2 {\n        return std::ptr::null_mut();\n    }\n\n    varname = lil_to_string(unsafe { *argv.offset(0) });\n\n    if unsafe { strcmp(varname, b\"global\\x00\" as *const u8 as *const std::os::raw::c_char) == 0 } {\n        if argc < 3 {\n            return std::ptr::null_mut();\n        }\n        varname = lil_to_string(unsafe { *argv.offset(1) });\n        base = 2;\n        access = 0;\n    }\n\n    list = lil_subst_to_list(lil, lil_get_var(lil, varname));\n\n    i = base;\n    while i < argc {\n        lil_list_append(list, lil_clone_value(unsafe { *argv.offset(i as isize) }));\n        i = i.wrapping_add(1);\n    }\n\n    r = lil_list_to_value(list, 1);\n    lil_free_list(list);\n    lil_set_var(lil, varname, r, access);\n\n    r\n}",
+    "fn fnc_slice(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let mut list: lil_list_t = std::ptr::null_mut();\n    let mut slice: lil_list_t = std::ptr::null_mut();\n    let mut i: usize = 0;\n    let mut from: lilint_t = 0;\n    let mut to: lilint_t = 0;\n    let mut r: lil_value_t = std::ptr::null_mut();\n\n    if argc < 1 {\n        return std::ptr::null_mut();\n    }\n\n    if argc < 2 {\n        return lil_clone_value(unsafe { *argv.offset(0) });\n    }\n\n    from = lil_to_integer(unsafe { *argv.offset(1) });\n    if from < 0 {\n        from = 0;\n    }\n\n    list = lil_subst_to_list(lil, unsafe { *argv.offset(0) });\n\n    to = if argc > 2 {\n        lil_to_integer(unsafe { *argv.offset(2) })\n    } else {\n        list.c as lilint_t\n    };\n\n    if to > list.c as lilint_t {\n        to = list.c as lilint_t;\n    }\n    if to < from {\n        to = from;\n    }\n\n    slice = lil_alloc_list();\n    i = from as usize;\n    while i < to as usize {\n        lil_list_append(slice, lil_clone_value(unsafe { *list.v.offset(i as isize) }));\n        i = i.wrapping_add(1);\n    }\n\n    lil_free_list(list);\n    r = lil_list_to_value(slice, 1);\n    lil_free_list(slice);\n\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

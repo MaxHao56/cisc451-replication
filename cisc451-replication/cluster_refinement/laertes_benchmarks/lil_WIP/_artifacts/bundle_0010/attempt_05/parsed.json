@@ -1,0 +1,21 @@
+{
+  "bundle": 10,
+  "attempt": 5,
+  "timestamp": "2026-03-06T04:42:46.655768",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:2834:1: 2852:2 (#0)",
+    "lil.rs:4656:1: 4689:2 (#0)",
+    "lil.rs:4640:1: 4655:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn lil_to_boolean(mut val: lil_value_t) -> std::os::raw::c_int {\n    let s: *const std::os::raw::c_char = lil_to_string(val);\n    let mut i: size_t = 0;\n    let mut dots: size_t = 0 as std::os::raw::c_int as size_t;\n    if *s.offset(0 as std::os::raw::c_int as isize) == 0 { return 0 as std::os::raw::c_int }\n    i = 0 as std::os::raw::c_int as size_t;\n    while *s.offset(i as isize) != 0 {\n        if *s.offset(i as isize) as std::os::raw::c_int != '0' as i32 &&\n               *s.offset(i as isize) as std::os::raw::c_int != '.' as i32 {\n            return 1 as std::os::raw::c_int\n        }\n        if *s.offset(i as isize) as std::os::raw::c_int == '.' as i32 {\n            if dots != 0 { return 1 as std::os::raw::c_int }\n            dots = 1 as std::os::raw::c_int as size_t\n        }\n        i = i.wrapping_add(1)\n    }\n    return 0 as std::os::raw::c_int;\n}",
+    "unsafe extern \"C\" fn fnc_watch(mut lil: lil_t, mut argc: size_t,\n                               mut argv: *mut lil_value_t) -> lil_value_t {\n    let mut i: size_t = 0;\n    let mut wcode: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;\n    if argc < 2 as std::os::raw::c_int as std::os::raw::c_ulong { return 0 as lil_value_t }\n    wcode =\n        lil_to_string(*argv.offset(argc.wrapping_sub(1 as std::os::raw::c_int as\n                                                         std::os::raw::c_ulong) as\n                                       isize));\n    i = 0 as std::os::raw::c_int as size_t;\n    while i.wrapping_add(1 as std::os::raw::c_int as std::os::raw::c_ulong) < argc {\n        let mut vname: *const std::os::raw::c_char =\n            lil_to_string(*argv.offset(i as isize));\n        let mut v: lil_var_t = 0 as *mut _lil_var_t;\n        if !(*vname.offset(0 as std::os::raw::c_int as isize) == 0) {\n            v =\n                lil_find_var(lil, (*lil).env,\n                             lil_to_string(*argv.offset(i as isize)));\n            if v.is_null() {\n                v =\n                    lil_set_var(lil, vname, 0 as lil_value_t,\n                                2 as std::os::raw::c_int)\n            }\n            free((*v).w as *mut std::os::raw::c_void);\n            (*v).w =\n                if *wcode.offset(0 as std::os::raw::c_int as isize) as std::os::raw::c_int !=\n                       0 {\n                    strclone(wcode)\n                } else { 0 as *mut std::os::raw::c_char }\n        }\n        i = i.wrapping_add(1)\n    }\n    return 0 as lil_value_t;\n}",
+    "unsafe extern \"C\" fn fnc_catcher(mut lil: lil_t, mut argc: size_t,\n                                 mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc == 0 as std::os::raw::c_int as std::os::raw::c_ulong {\n        return lil_alloc_string((*lil).catcher)\n    } else {\n        let mut catcher: *const std::os::raw::c_char =\n            lil_to_string(*argv.offset(0 as std::os::raw::c_int as isize));\n        free((*lil).catcher as *mut std::os::raw::c_void);\n        (*lil).catcher =\n            if *catcher.offset(0 as std::os::raw::c_int as isize) as std::os::raw::c_int != 0\n               {\n                strclone(catcher)\n            } else { 0 as *mut std::os::raw::c_char }\n    }\n    return 0 as lil_value_t;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,211 @@
+<FUNC 1>
+pub fn ti_mfi(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let high = unsafe { *inputs.get_unchecked(0) };
+    let low = unsafe { *inputs.get_unchecked(1) };
+    let close = unsafe { *inputs.get_unchecked(2) };
+    let volume = unsafe { *inputs.get_unchecked(3) };
+    let period = options[0] as i32;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_mfi_start(options) {
+        return 0;
+    }
+
+    let mut output = unsafe { *outputs.get_unchecked(0) };
+    let mut ytyp = unsafe {
+        (*high.offset(0) + *low.offset(0) + *close.offset(0)) * (1.0 / 3.0)
+    };
+
+    let mut up = ti_buffer_new(period);
+    let mut down = ti_buffer_new(period);
+
+    for i in 1..size {
+        let typ = unsafe {
+            (*high.offset(i as isize) + *low.offset(i as isize) + *close.offset(i as isize)) * (1.0 / 3.0)
+        };
+        let bar = typ * unsafe { *volume.offset(i as isize) };
+
+        if typ > ytyp {
+            if unsafe { (*up).pushes >= (*up).size } {
+                unsafe {
+                    (*up).sum -= *(*up).vals.as_mut_ptr().offset((*up).index as isize);
+                }
+            }
+            unsafe {
+                (*up).sum += bar;
+                *(*up).vals.as_mut_ptr().offset((*up).index as isize) = bar;
+                (*up).pushes += 1;
+                (*up).index += 1;
+                if (*up).index >= (*up).size {
+                    (*up).index = 0;
+                }
+            }
+
+            if unsafe { (*down).pushes >= (*down).size } {
+                unsafe {
+                    (*down).sum -= *(*down).vals.as_mut_ptr().offset((*down).index as isize);
+                }
+            }
+            unsafe {
+                (*down).sum += 0.0;
+                *(*down).vals.as_mut_ptr().offset((*down).index as isize) = 0.0;
+                (*down).pushes += 1;
+                (*down).index += 1;
+                if (*down).index >= (*down).size {
+                    (*down).index = 0;
+                }
+            }
+        } else if typ < ytyp {
+            if unsafe { (*down).pushes >= (*down).size } {
+                unsafe {
+                    (*down).sum -= *(*down).vals.as_mut_ptr().offset((*down).index as isize);
+                }
+            }
+            unsafe {
+                (*down).sum += bar;
+                *(*down).vals.as_mut_ptr().offset((*down).index as isize) = bar;
+                (*down).pushes += 1;
+                (*down).index += 1;
+                if (*down).index >= (*down).size {
+                    (*down).index = 0;
+                }
+            }
+
+            if unsafe { (*up).pushes >= (*up).size } {
+                unsafe {
+                    (*up).sum -= *(*up).vals.as_mut_ptr().offset((*up).index as isize);
+                }
+            }
+            unsafe {
+                (*up).sum += 0.0;
+                *(*up).vals.as_mut_ptr().offset((*up).index as isize) = 0.0;
+                (*up).pushes += 1;
+                (*up).index += 1;
+                if (*up).index >= (*up).size {
+                    (*up).index = 0;
+                }
+            }
+        } else {
+            if unsafe { (*up).pushes >= (*up).size } {
+                unsafe {
+                    (*up).sum -= *(*up).vals.as_mut_ptr().offset((*up).index as isize);
+                }
+            }
+            unsafe {
+                (*up).sum += 0.0;
+                *(*up).vals.as_mut_ptr().offset((*up).index as isize) = 0.0;
+                (*up).pushes += 1;
+                (*up).index += 1;
+                if (*up).index >= (*up).size {
+                    (*up).index = 0;
+                }
+            }
+
+            if unsafe { (*down).pushes >= (*down).size } {
+                unsafe {
+                    (*down).sum -= *(*down).vals.as_mut_ptr().offset((*down).index as isize);
+                }
+            }
+            unsafe {
+                (*down).sum += 0.0;
+                *(*down).vals.as_mut_ptr().offset((*down).index as isize) = 0.0;
+                (*down).pushes += 1;
+                (*down).index += 1;
+                if (*down).index >= (*down).size {
+                    (*down).index = 0;
+                }
+            }
+        }
+
+        ytyp = typ;
+
+        if i >= period {
+            unsafe {
+                *output = (*up).sum / ((*up).sum + (*down).sum) * 100.0;
+                output = output.offset(1);
+            }
+        }
+    }
+
+    ti_buffer_free(up);
+    ti_buffer_free(down);
+
+    if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_mfi_start(options)) as isize {
+        assert!(false, "output - outputs[0] == size - ti_mfi_start(options)");
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_cvi(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let high = unsafe { *inputs.get_unchecked(0) };
+    let low = unsafe { *inputs.get_unchecked(1) };
+    let period = options[0] as i32;
+
+    let mut output = unsafe { *outputs.get_unchecked(0) };
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_cvi_start(options) {
+        return 0;
+    }
+
+    let per = 2.0 / (period as f64 + 1.0);
+    let mut lag = ti_buffer_new(period);
+    let mut val = unsafe { *high.offset(0) - *low.offset(0) };
+
+    for i in 1..(period * 2 - 1) {
+        val = unsafe { (*high.offset(i as isize) - *low.offset(i as isize) - val) * per + val };
+        unsafe {
+            *(*lag).vals.as_mut_ptr().offset((*lag).index as isize) = val;
+            (*lag).index += 1;
+            if (*lag).index >= (*lag).size {
+                (*lag).index = 0;
+            }
+        }
+    }
+
+    for i in (period * 2 - 1)..size {
+        val = unsafe { (*high.offset(i as isize) - *low.offset(i as isize) - val) * per + val };
+        let old = unsafe { *(*lag).vals.as_mut_ptr().offset((*lag).index as isize) };
+        unsafe {
+            *output = 100.0 * (val - old) / old;
+            output = output.offset(1);
+            *(*lag).vals.as_mut_ptr().offset((*lag).index as isize) = val;
+            (*lag).index += 1;
+            if (*lag).index >= (*lag).size {
+                (*lag).index = 0;
+            }
+        }
+    }
+
+    ti_buffer_free(lag);
+
+    if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_cvi_start(options)) as isize {
+        assert!(false, "output - outputs[0] == size - ti_cvi_start(options)");
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_mfi_start(options: &[f64]) -> i32 {
+    options[0] as i32
+}
+</FUNC 3>

@@ -1,0 +1,15 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -113,10 +113,8 @@
+     return (*table).n_buckets;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn hash_get_n_buckets_used(
+-    mut table: *const Hash_table,
+-) -> size_t {
+-    return (*table).n_buckets_used;
++pub unsafe fn hash_get_n_buckets_used(table: *const Hash_table) -> size_t {
++    (*table).n_buckets_used
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn hash_get_n_entries(mut table: *const Hash_table) -> size_t {

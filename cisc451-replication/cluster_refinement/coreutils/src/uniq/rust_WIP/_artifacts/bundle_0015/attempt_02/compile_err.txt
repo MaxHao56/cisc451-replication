@@ -1,0 +1,54 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/uniq.rs:866:13
+    |
+863 |         lp = skip_buf_matching(
+    |              ----------------- arguments to this function are incorrect
+...
+866 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected fn pointer, found enum `Option`
+    |
+    = note: expected fn pointer `fn(mcel_t) -> bool`
+                     found enum `Option<unsafe extern "C" fn(mcel_t) -> bool>`
+note: function defined here
+   --> src/uniq.rs:497:4
+    |
+497 | fn skip_buf_matching(
+    |    ^^^^^^^^^^^^^^^^^
+498 |     buf: *const libc::c_char,
+    |     ------------------------
+499 |     lim: *const libc::c_char,
+    |     ------------------------
+500 |     predicate: fn(mcel_t) -> bool,
+    |     -----------------------------
+501 |     ok: bool,
+    |     --------
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:872:13
+    |
+869 |         lp = skip_buf_matching(
+    |              ----------------- arguments to this function are incorrect
+...
+872 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected fn pointer, found enum `Option`
+    |
+    = note: expected fn pointer `fn(mcel_t) -> bool`
+                     found enum `Option<unsafe extern "C" fn(mcel_t) -> bool>`
+note: function defined here
+   --> src/uniq.rs:497:4
+    |
+497 | fn skip_buf_matching(
+    |    ^^^^^^^^^^^^^^^^^
+498 |     buf: *const libc::c_char,
+    |     ------------------------
+499 |     lim: *const libc::c_char,
+    |     ------------------------
+500 |     predicate: fn(mcel_t) -> bool,
+    |     -----------------------------
+501 |     ok: bool,
+    |     --------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

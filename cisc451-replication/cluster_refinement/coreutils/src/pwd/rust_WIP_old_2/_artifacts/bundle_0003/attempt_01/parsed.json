@@ -1,0 +1,19 @@
+{
+  "bundle": 3,
+  "attempt": 1,
+  "timestamp": "2026-01-12T16:53:47.413515",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1199:1: 1225:2 (#0)",
+    "src/quotearg.rs:1500:1: 1520:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_buffer(\n    mut buffer: *mut libc::c_char,\n    mut buffersize: size_t,\n    mut arg: *const libc::c_char,\n    mut argsize: size_t,\n    mut o: *const quoting_options,\n) -> size_t {\n    let p: *const quoting_options = if !o.is_null() {\n        o\n    } else {\n        &default_quoting_options\n    };\n    let e: libc::c_int = *__errno_location();\n    let r: size_t = quotearg_buffer_restyled(\n        buffer,\n        buffersize,\n        arg,\n        argsize,\n        (*p).style,\n        (*p).flags,\n        ((*p).quote_these_too).as_ptr(),\n        (*p).left_quote,\n        (*p).right_quote,\n    );\n    *__errno_location() = e;\n    r\n}",
+    "pub unsafe extern \"C\" fn quotearg_n_style_colon(\n    mut n: libc::c_int,\n    mut s: quoting_style,\n    mut arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    let mut options: quoting_options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: 0 as *const libc::c_char,\n        right_quote: 0 as *const libc::c_char,\n    };\n    options = quoting_options_from_style(s);\n    set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1 as libc::c_int);\n    quotearg_n_options(\n        n,\n        arg,\n        usize::MAX,\n        &mut options,\n    )\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,26 @@
+<FUNC 1>
+fn ti_wcprice(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let close = inputs[2];
+    let output = &mut outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = (high[i as usize] + low[i as usize] + close[i as usize] + close[i as usize]) * 0.25;
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ti_wcprice_start(options: &[f64]) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ti_adosc_start(options: &[f64]) -> i32 {
+    options[1] as i32 - 1
+}
+</FUNC 3>

@@ -1,0 +1,138 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0384]: cannot assign twice to immutable variable `current_block_8`
+   --> src/freopen_safer.rs:100:13
+    |
+75  |     let current_block_8;
+    |         --------------- help: consider making this binding mutable: `mut current_block_8`
+...
+79  |             current_block_8 = 8409498848974359248;
+    |             ------------------------------------- first assignment to `current_block_8`
+...
+100 |             current_block_8 = 878006807312935268;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/freopen_safer.rs:77:11
+   |
+77 |     match fileno(f) {
+   |           ^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/freopen_safer.rs:88:16
+   |
+88 |             if dup2(2, 2) != 2 {
+   |                ^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/freopen_safer.rs:97:16
+   |
+97 |             if dup2(1, 1) != 1 {
+   |                ^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:107:16
+    |
+107 |             if dup2(0, 0) != 0 {
+    |                ^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:115:23
+    |
+115 |     if protect_in && !protect_fd(0) {
+    |                       ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:117:31
+    |
+117 |     } else if protect_out && !protect_fd(1) {
+    |                               ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:119:31
+    |
+119 |     } else if protect_err && !protect_fd(2) {
+    |                               ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:122:13
+    |
+122 |         f = freopen(name, mode, f);
+    |             ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:125:20
+    |
+125 |     saved_errno = *__errno_location();
+    |                    ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:125:19
+    |
+125 |     saved_errno = *__errno_location();
+    |                   ^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:128:9
+    |
+128 |         close(2);
+    |         ^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:131:9
+    |
+131 |         close(1);
+    |         ^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:134:9
+    |
+134 |         close(0);
+    |         ^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:138:10
+    |
+138 |         *__errno_location() = saved_errno;
+    |          ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> src/freopen_safer.rs:138:9
+    |
+138 |         *__errno_location() = saved_errno;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+Some errors have detailed explanations: E0133, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 16 previous errors
+

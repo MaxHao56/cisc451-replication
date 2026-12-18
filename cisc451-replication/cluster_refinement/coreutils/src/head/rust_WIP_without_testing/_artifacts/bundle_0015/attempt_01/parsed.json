@@ -1,0 +1,19 @@
+{
+  "bundle": 15,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:21:45.194757",
+  "imports_block": "",
+  "spans": [
+    "src/close_stream.rs:50:1: 65:2 (#0)",
+    "src/quotearg.rs:1438:1: 1443:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn close_stream(stream: *mut FILE) -> i32 {\n    let some_pending: bool = unsafe { __fpending(stream) != 0 };\n    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };\n    let fclose_fail: bool = unsafe { rpl_fclose(stream) != 0 };\n    if prev_fail\n        || fclose_fail\n            && (some_pending || unsafe { *__errno_location() != 9 })\n    {\n        if !fclose_fail {\n            unsafe { *__errno_location() = 0 };\n        }\n        return -1;\n    }\n    0\n}",
+    "fn quotearg_style(s: quoting_style, arg: *const libc::c_char) -> *mut libc::c_char {\n    unsafe { quotearg_n_style(0, s, arg) }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

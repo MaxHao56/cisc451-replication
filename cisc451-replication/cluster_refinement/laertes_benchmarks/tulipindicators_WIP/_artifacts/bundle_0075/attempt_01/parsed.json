@@ -1,0 +1,21 @@
+{
+  "bundle": 75,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:49:02.363989",
+  "imports_block": "",
+  "spans": [
+    "indicators/bop.rs:25:1: 28:2 (#0)",
+    "indicators/bop.rs:30:1: 59:2 (#0)",
+    "indicators/kvo.rs:36:1: 125:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_bop_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub fn ti_bop(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    unsafe {\n        let open = *inputs.offset(0) as *const f64;\n        let high = *inputs.offset(1) as *const f64;\n        let low = *inputs.offset(2) as *const f64;\n        let close = *inputs.offset(3) as *const f64;\n        let output = *outputs.offset(0) as *mut f64;\n\n        for i in 0..size {\n            let hl = *high.offset(i as isize) - *low.offset(i as isize);\n            *output.offset(i as isize) = if hl <= 0.0 {\n                0.0\n            } else {\n                (*close.offset(i as isize) - *open.offset(i as isize)) / hl\n            };\n        }\n    }\n    0\n}",
+    "pub fn ti_kvo(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    unsafe {\n        let high = *inputs.offset(0) as *const f64;\n        let low = *inputs.offset(1) as *const f64;\n        let close = *inputs.offset(2) as *const f64;\n        let volume = *inputs.offset(3) as *const f64;\n\n        let short_period = *options.offset(0) as i32;\n        let long_period = *options.offset(1) as i32;\n\n        if short_period < 1 {\n            return 1;\n        }\n        if long_period < short_period {\n            return 1;\n        }\n        if size <= ti_kvo_start(options) {\n            return 0;\n        }\n\n        let short_per = 2.0 / (short_period as f64 + 1.0);\n        let long_per = 2.0 / (long_period as f64 + 1.0);\n\n        let mut output = *outputs.offset(0) as *mut f64;\n        let mut cm = 0.0;\n        let mut prev_hlc = *high.offset(0) + *low.offset(0) + *close.offset(0);\n        let mut trend = -1;\n        let mut short_ema = 0.0;\n        let mut long_ema = 0.0;\n\n        for i in 1..size {\n            let hlc = *high.offset(i as isize) + *low.offset(i as isize) + *close.offset(i as isize);\n            let dm = *high.offset(i as isize) - *low.offset(i as isize);\n\n            if hlc > prev_hlc && trend != 1 {\n                trend = 1;\n                cm = *high.offset((i - 1) as isize) - *low.offset((i - 1) as isize);\n            } else if hlc < prev_hlc && trend != 0 {\n                trend = 0;\n                cm = *high.offset((i - 1) as isize) - *low.offset((i - 1) as isize);\n            }\n\n            cm += dm;\n\n            let vf = *volume.offset(i as isize) *\n                     f64::abs(dm / cm * 2.0 - 1.0) *\n                     100.0 *\n                     if trend != 0 { 1.0 } else { -1.0 };\n\n            if i == 1 {\n                short_ema = vf;\n                long_ema = vf;\n            } else {\n                short_ema = (vf - short_ema) * short_per + short_ema;\n                long_ema = (vf - long_ema) * long_per + long_ema;\n            }\n\n            *output = short_ema - long_ema;\n            output = output.offset(1);\n            prev_hlc = hlc;\n        }\n\n        if output.offset_from(*outputs.offset(0)) != (size - ti_kvo_start(options)) as isize {\n            __assert_rtn(\n                (b\"ti_kvo\\x00\").as_ptr() as *const i8,\n                b\"indicators/kvo.c\\x00\" as *const u8 as *const i8,\n                88,\n                b\"output - outputs[0] == size - ti_kvo_start(options)\\x00\" as *const u8 as *const i8,\n            );\n        }\n\n        0\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

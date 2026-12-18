@@ -1,0 +1,17 @@
+{
+  "bundle": 135,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:41:27.594571",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:407:1: 411:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn xset_binary_mode(mut fd: libc::c_int, mut mode: libc::c_int) {\n    if set_binary_mode(fd, mode) < 0 {\n        xset_binary_mode_error();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

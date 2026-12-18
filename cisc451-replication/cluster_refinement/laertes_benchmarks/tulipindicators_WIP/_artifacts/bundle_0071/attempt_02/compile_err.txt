@@ -1,0 +1,124 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_ao_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:1388:45
+     |
+1388 |   ...                   Some(ti_ao_start as
+     |  ____________________________^
+1389 | | ...                            unsafe extern "C" fn(_:
+1390 | | ...                                                     *const std::os::raw::c_double)
+1391 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_ao}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:1393:45
+     |
+1393 |   ...                   Some(ti_ao as
+     |  ____________________________^
+1394 | | ...                            unsafe extern "C" fn(_:
+1395 | | ...                                                     std::os::raw::c_int,
+1396 | | ...                                                 _:
+...    |
+1401 | | ...                                                     *const *mut std::os::raw::c_double)
+1402 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_bbands_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:2182:45
+     |
+2182 |   ...                   Some(ti_bbands_start as
+     |  ____________________________^
+2183 | | ...                            unsafe extern "C" fn(_:
+2184 | | ...                                                     *const std::os::raw::c_double)
+2185 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/ao.rs:62:5
+   |
+62 |     output[0] = per5 * sum5 - per34 * sum34;
+   |     ^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/ao.rs:70:9
+   |
+70 |         output[(i - ti_ao_start(options)) as usize] = per5 * sum5 - per34 * sum34;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: the method `len` exists for mutable reference `&mut f64`, but its trait bounds were not satisfied
+  --> indicators/ao.rs:74:17
+   |
+74 |         (output.len() as i32) == (size - ti_ao_start(options)),
+   |                 ^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `f64: ExactSizeIterator`
+           which is required by `&mut f64: ExactSizeIterator`
+
+error[E0308]: mismatched types
+  --> indicators/bbands.rs:54:32
+   |
+54 |     if size <= ti_bbands_start(options) { return 0 as std::os::raw::c_int }
+   |                --------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected reference `&[f64]`
+            found raw pointer `*const f64`
+note: function defined here
+  --> indicators/bbands.rs:32:8
+   |
+32 | pub fn ti_bbands_start(options: &[f64]) -> i32 {
+   |        ^^^^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+  --> indicators/bbands.rs:96:38
+   |
+96 |              (size - ti_bbands_start(options)) as std::os::raw::c_long) as std::os::raw::c_int
+   |                      --------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected reference `&[f64]`
+            found raw pointer `*const f64`
+note: function defined here
+  --> indicators/bbands.rs:32:8
+   |
+32 | pub fn ti_bbands_start(options: &[f64]) -> i32 {
+   |        ^^^^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+   --> indicators/bbands.rs:108:38
+    |
+108 |              (size - ti_bbands_start(options)) as std::os::raw::c_long) as std::os::raw::c_int
+    |                      --------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> indicators/bbands.rs:32:8
+    |
+32  | pub fn ti_bbands_start(options: &[f64]) -> i32 {
+    |        ^^^^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+   --> indicators/bbands.rs:120:38
+    |
+120 |              (size - ti_bbands_start(options)) as std::os::raw::c_long) as std::os::raw::c_int
+    |                      --------------- ^^^^^^^ expected `&[f64]`, found *-ptr
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> indicators/bbands.rs:32:8
+    |
+32  | pub fn ti_bbands_start(options: &[f64]) -> i32 {
+    |        ^^^^^^^^^^^^^^^ ---------------
+
+Some errors have detailed explanations: E0308, E0599, E0605, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 10 previous errors
+

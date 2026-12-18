@@ -1,0 +1,24 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error: unexpected closing delimiter: `)`
+  --> indicators/rocr.rs:39:1
+   |
+30 | pub fn ti_rocr_start(options: &[f64]) -> i32 {
+   |                                              - this opening brace...
+31 |     options[0] as i32
+32 | }
+   | - ...matches this closing brace
+...
+39 | ) -> i32 {
+   | ^ unexpected closing delimiter
+
+error: mismatched closing delimiter: `]`
+  --> indicators/rocr.rs:34:15
+   |
+34 | pub fn ti_rocr(
+   |               ^ unclosed delimiter
+...
+38 |     outputs: &mut [&mut f64]],
+   |                             ^ mismatched closing delimiter
+
+error: could not compile `c2rust_out` due to 2 previous errors
+

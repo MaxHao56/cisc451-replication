@@ -1,0 +1,17 @@
+{
+  "bundle": 8,
+  "attempt": 1,
+  "timestamp": "2026-01-28T04:54:42.455749",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:940:1: 945:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xstrdup(string: *const libc::c_char) -> *mut libc::c_char {\n    let len = unsafe { strlen(string) };\n    unsafe {\n        xmemdup(\n            string as *const libc::c_void,\n            len.wrapping_add(1),\n        ) as *mut libc::c_char\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

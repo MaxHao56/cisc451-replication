@@ -1,0 +1,19 @@
+{
+  "bundle": 13,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:20:14.407444",
+  "imports_block": "",
+  "spans": [
+    "indicators/min.rs:36:1: 86:2 (#0)",
+    "indicators/min.rs:30:1: 34:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_min(\n    size: i32,\n    inputs: &[*const f64],\n    options: &[f64],\n    outputs: &[*mut f64],\n) -> i32 {\n    let input = unsafe { *inputs.get_unchecked(0) };\n    let period = options[0] as i32;\n    let mut output = unsafe { *outputs.get_unchecked(0) };\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_min_start(options) {\n        return 0;\n    }\n\n    let mut trail: i32 = 0;\n    let mut mini: i32 = -1;\n    let mut min: f64 = unsafe { *input.offset(0) };\n    let mut i: i32 = period - 1;\n    let mut j: i32 = 0;\n\n    while i < size {\n        let bar: f64 = unsafe { *input.offset(i as isize) };\n        if mini < trail {\n            mini = trail;\n            min = unsafe { *input.offset(mini as isize) };\n            j = trail;\n            loop {\n                j += 1;\n                if !(j <= i) {\n                    break;\n                }\n                let bar = unsafe { *input.offset(j as isize) };\n                if bar <= min {\n                    min = bar;\n                    mini = j;\n                }\n            }\n        } else if bar <= min {\n            mini = i;\n            min = bar;\n        }\n\n        unsafe {\n            *output = min;\n            output = output.offset(1);\n        }\n        i += 1;\n        trail += 1;\n    }\n\n    let output_diff = unsafe { output.offset_from(*outputs.get_unchecked(0)) };\n    if output_diff != (size - ti_min_start(options)) as isize {\n        unsafe {\n            __assert_rtn(\n                (b\"ti_min\\x00\" as *const u8).cast(),\n                (b\"indicators/min.c\\x00\" as *const u8).cast(),\n                66,\n                (b\"output - outputs[0] == size - ti_min_start(options)\\x00\" as *const u8).cast(),\n            );\n        }\n    }\n\n    0\n}",
+    "pub fn ti_min_start(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

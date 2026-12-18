@@ -1,0 +1,81 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0364]: `lil_free_value` is only public within the crate, and cannot be re-exported outside
+  --> main.rs:79:9
+   |
+79 | pub use crate::lil::lil_free_value;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: consider marking `lil_free_value` as `pub` in the imported module
+  --> main.rs:79:9
+   |
+79 | pub use crate::lil::lil_free_value;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0412]: cannot find type `LilValue` in this scope
+   --> lil.rs:565:40
+    |
+565 | pub(crate) fn lil_free_value(val: *mut LilValue) {
+    |                                        ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilState` in this scope
+    --> lil.rs:2739:39
+     |
+2739 | pub(crate) fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {
+     |                                       ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:2739:60
+     |
+2739 | pub(crate) fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {
+     |                                                            ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:2739:78
+     |
+2739 | pub(crate) fn lil_eval_expr(lil: *mut LilState, code: *mut LilValue) -> *mut LilValue {
+     |                                                                              ^^^^^^^^ not found in this scope
+
+error[E0422]: cannot find struct, variant or union type `Expreval` in this scope
+    --> lil.rs:2740:18
+     |
+2740 |     let mut ee = Expreval {
+     |                  ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilState` in this scope
+    --> lil.rs:3971:34
+     |
+3971 | pub(crate) fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {
+     |                                  ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:3971:73
+     |
+3971 | pub(crate) fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {
+     |                                                                         ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:3971:91
+     |
+3971 | pub(crate) fn fnc_expr(lil: *mut LilState, argc: usize, argv: *mut *mut LilValue) -> *mut LilValue {
+     |                                                                                           ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+    --> lil.rs:3978:25
+     |
+3978 |         let mut r: *mut LilValue = std::ptr::null_mut();
+     |                         ^^^^^^^^ not found in this scope
+
+error[E0605]: non-primitive cast: `fn(*mut [type error], usize, *mut *mut [type error]) -> *mut [type error] {fnc_expr}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4820:23
+     |
+4820 |                    Some(fnc_expr as
+     |  _______________________^
+4821 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4822 | |                                                _: *mut lil_value_t)
+4823 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0364, E0412, E0422, E0605.
+For more information about an error, try `rustc --explain E0364`.
+error: could not compile `c2rust_out` due to 11 previous errors
+

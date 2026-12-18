@@ -1,0 +1,17 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -432,11 +432,9 @@
+     pub next: *mut charbuffer,
+ }
+ #[inline]
+-unsafe extern "C" fn timespec_cmp(mut a: timespec, mut b: timespec) -> libc::c_int {
+-    return 2 as libc::c_int
+-        * ((a.tv_sec > b.tv_sec) as libc::c_int - (a.tv_sec < b.tv_sec) as libc::c_int)
+-        + ((a.tv_nsec > b.tv_nsec) as libc::c_int
+-            - (a.tv_nsec < b.tv_nsec) as libc::c_int);
++unsafe extern "C" fn timespec_cmp(a: timespec, b: timespec) -> libc::c_int {
++    2 * ((a.tv_sec > b.tv_sec) as libc::c_int - (a.tv_sec < b.tv_sec) as libc::c_int)
++        + ((a.tv_nsec > b.tv_nsec) as libc::c_int - (a.tv_nsec < b.tv_nsec) as libc::c_int)
+ }
+ #[inline]
+ unsafe extern "C" fn emit_stdin_note() {

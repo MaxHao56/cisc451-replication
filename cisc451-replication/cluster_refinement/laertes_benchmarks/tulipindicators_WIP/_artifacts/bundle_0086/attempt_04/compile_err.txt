@@ -1,0 +1,37 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_sinh_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:7719:45
+     |
+7719 |   ...                   Some(ti_sinh_start as
+     |  ____________________________^
+7720 | | ...                            unsafe extern "C" fn(_:
+7721 | | ...                                                     *const std::os::raw::c_double)
+7722 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut [f64]]) -> i32 {ti_sinh}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:7724:45
+     |
+7724 |   ...                   Some(ti_sinh as
+     |  ____________________________^
+7725 | | ...                            unsafe extern "C" fn(_:
+7726 | | ...                                                     std::os::raw::c_int,
+7727 | | ...                                                 _:
+...    |
+7732 | | ...                                                     *const *mut std::os::raw::c_double)
+7733 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_sub_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:8410:45
+     |
+8410 |   ...                   Some(ti_sub_start as
+     |  ____________________________^
+8411 | | ...                            unsafe extern "C" fn(_:
+8412 | | ...                                                     *const std::os::raw::c_double)
+8413 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

@@ -1,0 +1,19 @@
+{
+  "bundle": 55,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:06:30.769053",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:40:1: 54:2 (#0)",
+    "src/xmalloc.rs:134:1: 144:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {\n    if usize::MAX < n as usize {\n        if s != 0 {\n            return _gl_alloc_nomem();\n        }\n        n = 0;\n    }\n    if usize::MAX < s as usize {\n        if n != 0 {\n            return _gl_alloc_nomem();\n        }\n        s = 0;\n    }\n    calloc(n as libc::c_ulong, s as libc::c_ulong)\n}",
+    "pub unsafe extern \"C\" fn xreallocarray(\n    mut p: *mut libc::c_void,\n    mut n: size_t,\n    mut s: size_t,\n) -> *mut libc::c_void {\n    let mut r: *mut libc::c_void = reallocarray(p, n, s);\n    if r.is_null() && (p.is_null() || n != 0 && s != 0) {\n        xalloc_die();\n    }\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

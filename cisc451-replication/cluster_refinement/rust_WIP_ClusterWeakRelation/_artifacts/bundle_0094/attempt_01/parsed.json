@@ -1,0 +1,19 @@
+{
+  "bundle": 94,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:36:21.745308",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:230:1: 244:2 (#0)",
+    "src/xmalloc.rs:86:1: 91:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn set_custom_quoting(\n    mut o: *mut quoting_options,\n    mut left_quote: *const libc::c_char,\n    mut right_quote: *const libc::c_char,\n) {\n    let o = if o.is_null() {\n        &mut default_quoting_options\n    } else {\n        o\n    };\n\n    (*o).style = custom_quoting_style;\n\n    if left_quote.is_null() || right_quote.is_null() {\n        abort();\n    }\n\n    (*o).left_quote = left_quote;\n    (*o).right_quote = right_quote;\n}",
+    "unsafe extern \"C\" fn check_nonnull(mut p: *mut libc::c_void) -> *mut libc::c_void {\n    if p.is_null() {\n        xalloc_die();\n    }\n    return p;\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

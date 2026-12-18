@@ -1,0 +1,17 @@
+--- src/mbrtoc32.rs.old
++++ src/mbrtoc32.rs
+@@ -33,12 +33,8 @@
+ pub type mbstate_t = __mbstate_t;
+ pub type char32_t = __uint_least32_t;
+ #[inline]
+-unsafe extern "C" fn mbszero(mut ps: *mut mbstate_t) {
+-    memset(
+-        ps as *mut libc::c_void,
+-        0 as libc::c_int,
+-        ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+-    );
++unsafe fn mbszero(ps: *mut mbstate_t) {
++    ps.write_bytes(0, 1);
+ }
+ static mut internal_state: mbstate_t = mbstate_t {
+     __count: 0,

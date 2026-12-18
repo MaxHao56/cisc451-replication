@@ -1,0 +1,17 @@
+{
+  "bundle": 86,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:51:24.728120",
+  "imports_block": "",
+  "spans": [
+    "src/stat_time.rs:51:1: 61:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn get_stat_birthtime(_st: *const stat) -> timespec {\n    timespec {\n        tv_sec: -1,\n        tv_nsec: -1,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

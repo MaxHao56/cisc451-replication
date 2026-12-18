@@ -1,0 +1,17 @@
+<FUNC 1>
+pub unsafe extern "C" fn c_isspace(c: libc::c_int) -> bool {
+    [32, 9, 10, 11, 12, 13].contains(&c)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn get_root_dev_ino(root_d_i: *mut dev_ino) -> *mut dev_ino {
+    let mut statbuf: stat = std::mem::zeroed();
+    if lstat("/\0".as_ptr() as *const libc::c_char, &mut statbuf) != 0 {
+        return std::ptr::null_mut();
+    }
+    (*root_d_i).st_ino = statbuf.st_ino;
+    (*root_d_i).st_dev = statbuf.st_dev;
+    root_d_i
+}
+</FUNC 2>

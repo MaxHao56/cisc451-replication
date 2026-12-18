@@ -1,0 +1,17 @@
+{
+  "bundle": 46,
+  "attempt": 2,
+  "timestamp": "2026-01-17T04:40:58.127632",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:153:1: 155:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    unsafe {\n        xireallocarray(std::ptr::null_mut(), n, s)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

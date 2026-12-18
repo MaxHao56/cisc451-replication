@@ -1,0 +1,17 @@
+{
+  "bundle": 161,
+  "attempt": 3,
+  "timestamp": "2026-01-17T05:12:04.173279",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:2924:1: 2946:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn any_live_files(\n    f: *const File_spec,\n    n_files: size_t,\n) -> bool {\n    if reopen_inaccessible_files != 0\n        && follow_mode as libc::c_uint == Follow_name as libc::c_int as libc::c_uint\n    {\n        return true;\n    }\n    let mut i: size_t = 0;\n    while i < n_files {\n        if 0 <= (*f.offset(i as isize)).fd {\n            return true;\n        } else if !(*f.offset(i as isize)).ignore\n            && reopen_inaccessible_files != 0\n        {\n            return true;\n        }\n        i = i.wrapping_add(1);\n    }\n    false\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

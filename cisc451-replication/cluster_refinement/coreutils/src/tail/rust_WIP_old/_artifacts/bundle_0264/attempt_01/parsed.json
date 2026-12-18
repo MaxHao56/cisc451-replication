@@ -1,0 +1,17 @@
+{
+  "bundle": 264,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:48:32.519326",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:618:1: 620:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn get_stat_mtime(st: *const stat) -> timespec {\n    (*st).st_mtim\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

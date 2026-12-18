@@ -1,0 +1,21 @@
+{
+  "bundle": 48,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:28:40.998553",
+  "imports_block": "",
+  "spans": [
+    "src/skipchars.rs:123:1: 127:2 (#0)",
+    "src/skipchars.rs:129:1: 141:2 (#0)",
+    "src/skipchars.rs:74:1: 76:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mcel_isbasic(c: u8) -> bool {\n    (0..MCEL_ERR_MIN).contains(&(c as u32))\n}",
+    "fn mcel_err(err: u8) -> mcel_t {\n    assert!(MCEL_ERR_MIN <= err);\n    mcel_t {\n        ch: 0,\n        err,\n        len: 1,\n    }\n}",
+    "fn mcel_scanz(p: *const i8) -> mcel_t {\n    mcel_scant(p, 0)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

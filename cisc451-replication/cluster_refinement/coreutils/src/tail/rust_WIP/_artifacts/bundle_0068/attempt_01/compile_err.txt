@@ -1,0 +1,39 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:2321:17
+     |
+2317 |             __assert_fail(
+     |             ------------- arguments to this function are incorrect
+...
+2321 |                 (b"void recheck(struct File_spec *, _Bool)\0").as_ptr(),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |
+     = note: expected raw pointer `*const i8`
+                found raw pointer `*const u8`
+note: function defined here
+    --> src/tail.rs:9:8
+     |
+9    |     fn __assert_fail(
+     |        ^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2429:21
+     |
+2425 |                 __assert_fail(
+     |                 ------------- arguments to this function are incorrect
+...
+2429 |                     (b"void recheck(struct File_spec *, _Bool)\0").as_ptr(),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+     |
+     = note: expected raw pointer `*const i8`
+                found raw pointer `*const u8`
+note: function defined here
+    --> src/tail.rs:9:8
+     |
+9    |     fn __assert_fail(
+     |        ^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

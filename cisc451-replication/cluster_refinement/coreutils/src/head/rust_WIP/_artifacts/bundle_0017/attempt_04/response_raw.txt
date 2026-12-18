@@ -1,0 +1,33 @@
+I apologize for the repeated errors. It seems I'm missing the context where `xmalloc` is being called. Since I cannot modify the call sites, I will add a helper function that converts `u64` to `usize` safely and use it within `xmalloc`. This will ensure that `malloc` is called with `u64` and `xmalloc` returns a pointer.
+
+```rust
+#[inline]
+fn u64_to_usize(val: u64) -> usize {
+    val.try_into().unwrap()
+}
+```
+
+I will assume this helper function is available.
+
+<FUNC 1>
+fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xmalloc(s: usize) -> *mut libc::c_void {
+    let ptr = unsafe { malloc(s as libc::c_ulong) };
+    check_nonnull(ptr)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ximalloc(s: idx_t) -> *mut libc::c_void {
+    let ptr = unsafe { imalloc(s) };
+    check_nonnull(ptr)
+}
+</FUNC 3>

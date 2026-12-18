@@ -1,0 +1,21 @@
+{
+  "bundle": 2,
+  "attempt": 4,
+  "timestamp": "2026-03-06T06:14:50.583292",
+  "imports_block": "",
+  "spans": [
+    "indicators/medprice.rs:25:1: 28:2 (#0)",
+    "indicators/di.rs:38:1: 163:2 (#0)",
+    "indicators/medprice.rs:30:1: 49:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub extern \"C\" fn ti_medprice_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub extern \"C\" fn ti_di(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let high = *inputs.offset(0);\n        let low = *inputs.offset(1);\n        let close = *inputs.offset(2);\n        let period = *options.offset(0) as i32;\n        let plus_di = *outputs.offset(0);\n        let minus_di = *outputs.offset(1);\n\n        if period < 1 {\n            return 1;\n        }\n        if size <= ti_di_start(options) {\n            return 0;\n        }\n\n        let per = (period as f64 - 1.0) / period as f64;\n        let mut atr = 0.0;\n        let mut dmup = 0.0;\n        let mut dmdown = 0.0;\n\n        for i in 1..period {\n            let i_usize = i as usize;\n            let l = *low.offset(i as isize);\n            let h = *high.offset(i as isize);\n            let c = *close.offset((i - 1) as isize);\n            let ych = f64::abs(h - c);\n            let ycl = f64::abs(l - c);\n            let mut v = h - l;\n            if ych > v {\n                v = ych;\n            }\n            if ycl > v {\n                v = ycl;\n            }\n            let truerange = v;\n            atr += truerange;\n\n            let mut dp = 0.0;\n            let mut dm = 0.0;\n            dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);\n            dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);\n\n            if dp < 0.0 {\n                dp = 0.0;\n            } else if dp > dm {\n                dm = 0.0;\n            }\n            if dm < 0.0 {\n                dm = 0.0;\n            } else if dm > dp {\n                dp = 0.0;\n            }\n\n            dmup += dp;\n            dmdown += dm;\n        }\n\n        *plus_di.offset(0) = 100.0 * dmup / atr;\n        *minus_di.offset(0) = 100.0 * dmdown / atr;\n\n        for i in period..size {\n            let i_usize = i as usize;\n            let l = *low.offset(i as isize);\n            let h = *high.offset(i as isize);\n            let c = *close.offset((i - 1) as isize);\n            let ych = f64::abs(h - c);\n            let ycl = f64::abs(l - c);\n            let mut v = h - l;\n            if ych > v {\n                v = ych;\n            }\n            if ycl > v {\n                v = ycl;\n            }\n            let truerange = v;\n            atr = atr * per + truerange;\n\n            let mut dp = 0.0;\n            let mut dm = 0.0;\n            dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);\n            dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);\n\n            if dp < 0.0 {\n                dp = 0.0;\n            } else if dp > dm {\n                dm = 0.0;\n            }\n            if dm < 0.0 {\n                dm = 0.0;\n            } else if dm > dp {\n                dp = 0.0;\n            }\n\n            dmup = dmup * per + dp;\n            dmdown = dmdown * per + dm;\n\n            *plus_di.offset((i - ti_di_start(options)) as isize) = 100.0 * dmup / atr;\n            *minus_di.offset((i - ti_di_start(options)) as isize) = 100.0 * dmdown / atr;\n        }\n\n        0\n    }\n}",
+    "pub extern \"C\" fn ti_medprice(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let high = *inputs.offset(0);\n        let low = *inputs.offset(1);\n        let output = *outputs.offset(0);\n\n        for i in 0..size {\n            let i_usize = i as usize;\n            *output.offset(i as isize) = (*high.offset(i as isize) + *low.offset(i as isize)) * 0.5;\n        }\n\n        0\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

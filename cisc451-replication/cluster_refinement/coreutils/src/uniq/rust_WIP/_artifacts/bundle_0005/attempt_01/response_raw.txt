@@ -1,0 +1,57 @@
+<FUNC 1>
+pub fn set_quoting_flags(mut o: Option<&mut quoting_options>, i: i32) -> i32 {
+    let mut r: i32 = 0;
+    let mut options = match o {
+        Some(opt) => opt,
+        None => &mut default_quoting_options,
+    };
+    r = options.flags;
+    options.flags = i;
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn set_char_quoting(mut o: Option<&mut quoting_options>, c: char, i: i32) -> i32 {
+    let uc = c as u8;
+    let options = match o {
+        Some(opt) => opt,
+        None => &mut default_quoting_options,
+    };
+    let p = &mut options.quote_these_too[
+        (uc as usize) / (std::mem::size_of::<u32>() * 8)
+    ];
+    let shift = (uc as usize) % (std::mem::size_of::<u32>() * 8) as usize;
+    let r = ((*p >> shift) & 1) as i32;
+    *p ^= ((i & 1 ^ r) << shift) as u32;
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_n_style_colon(
+    n: i32,
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    let mut options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+    options = quoting_options_from_style(s);
+    set_char_quoting(
+        Some(&mut options),
+        ':' as char,
+        1 as i32,
+    );
+    quotearg_n_options(
+        n,
+        arg,
+        u64::MAX,
+        &mut options,
+    )
+}
+</FUNC 3>

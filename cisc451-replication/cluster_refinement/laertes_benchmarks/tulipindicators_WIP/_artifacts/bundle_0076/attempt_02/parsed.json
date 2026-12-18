@@ -1,0 +1,21 @@
+{
+  "bundle": 76,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:49:26.249466",
+  "imports_block": "",
+  "spans": [
+    "indicators/wilders.rs:30:1: 34:2 (#0)",
+    "indicators/wilders.rs:36:1: 79:2 (#0)",
+    "indicators/crossany.rs:25:1: 28:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub extern \"C\" fn ti_wilders_start(mut options: *const f64)\n -> i32 {\n    unsafe {*options.offset(0 as i32 as isize) as i32 -\n               1 as i32}\n}",
+    "pub extern \"C\" fn ti_wilders(mut size: i32,\n                                    mut inputs: *const *const f64,\n                                    mut options: *const f64,\n                                    mut outputs: *const *mut f64)\n -> i32 {\n    unsafe {\n    let mut input: *const f64 =\n        *inputs.offset(0 as i32 as isize);\n    let period: i32 =\n        *options.offset(0 as i32 as isize) as i32;\n    let mut output: *mut f64 =\n        *outputs.offset(0 as i32 as isize);\n    if period < 1 as i32 { return 1 as i32 }\n    if size <= ti_wilders_start(options) { return 0 as i32 }\n    let per: f64 = 1.0f64 / period as f64;\n    let mut sum: f64 = 0 as i32 as f64;\n    let mut i: i32 = 0;\n    i = 0 as i32;\n    while i < period { sum += *input.offset(i as isize); i += 1 }\n    let mut val: f64 = sum / period as f64;\n    let fresh0 = output;\n    output = output.offset(1);\n    *fresh0 = val;\n    i = period;\n    while i < size {\n        val = (*input.offset(i as isize) - val) * per + val;\n        let fresh1 = output;\n        output = output.offset(1);\n        *fresh1 = val;\n        i += 1\n    }\n    if !(output.offset_from(*outputs.offset(0 as i32 as\n                                                         isize)) as\n             i64 ==\n             (size - ti_wilders_start(options)) as i64) as\n           i32 as i64 != 0 {\n        __assert_rtn((*::std::mem::transmute::<&[u8; 11],\n                                               &[i8; 11]>(b\"ti_wilders\\x00\")).as_ptr(),\n                     b\"indicators/wilders.c\\x00\" as *const u8 as\n                         *const i8, 60 as i32,\n                     b\"output - outputs[0] == size - ti_wilders_start(options)\\x00\"\n                         as *const u8 as *const i8);\n    } else { };\n    return 0 as i32;\n    }\n}",
+    "pub extern \"C\" fn ti_crossany_start(mut options: *const f64)\n -> i32 {\n    1 as i32\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

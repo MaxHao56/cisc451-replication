@@ -1,0 +1,13 @@
+--- src/open_safer.rs.old
++++ src/open_safer.rs
+@@ -18,8 +18,8 @@
+ pub type va_list = __builtin_va_list;
+ #[no_mangle]
+ pub unsafe extern "C" fn open_safer(
+-    mut file: *const libc::c_char,
+-    mut flags: libc::c_int,
++    file: *const libc::c_char,
++    flags: libc::c_int,
+     mut args: ...
+ ) -> libc::c_int {
+     let mut mode: mode_t = 0 as libc::c_int as mode_t;

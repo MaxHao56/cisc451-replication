@@ -1,0 +1,21 @@
+{
+  "bundle": 26,
+  "attempt": 2,
+  "timestamp": "2026-02-13T20:00:22.891003",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:127:1: 132:2 (#0)",
+    "src/xalloc_die.rs:14:1: 54:2 (#0)",
+    "src/xmalloc.rs:106:1: 114:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    unsafe { check_nonnull(irealloc(p, s)) }\n}",
+    "pub fn xalloc_die() {\n    unsafe {\n        if exit_failure != 0 {\n            error(\n                exit_failure,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if exit_failure != 0 {\n                unreachable!();\n            }\n        } else {\n            let __errstatus: libc::c_int = exit_failure;\n            error(\n                __errstatus,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n\n            let __errstatus: libc::c_int = exit_failure;\n            error(\n                __errstatus,\n                0,\n                b\"%s\\0\" as *const u8 as *const libc::c_char,\n                gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        };\n        abort();\n    }\n}",
+    "pub fn xcharalloc(n: size_t) -> *mut libc::c_char {\n    unsafe {\n        if core::mem::size_of::<libc::c_char>() as libc::c_ulong == 1 {\n            xmalloc(n) as *mut libc::c_char\n        } else {\n            xnmalloc(n, core::mem::size_of::<libc::c_char>() as libc::c_ulong) as *mut libc::c_char\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

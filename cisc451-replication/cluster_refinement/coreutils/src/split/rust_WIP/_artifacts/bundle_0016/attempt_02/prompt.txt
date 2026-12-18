@@ -1,0 +1,177 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn strtoint_die(
+    mut msgid: *const libc::c_char,
+    mut arg: *const libc::c_char,
+) {
+    if 0 != 0 {
+        error(
+            1 as libc::c_int,
+            if *__errno_location() == 22 as libc::c_int {
+                0 as libc::c_int
+            } else {
+                *__errno_location()
+            },
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            gettext(msgid),
+            quote(arg),
+        );
+        if 1 as libc::c_int != 0 as libc::c_int {
+            unreachable!();
+        } else {};
+    } else {
+        ({
+            let __errstatus: libc::c_int = 1 as libc::c_int;
+            error(
+                __errstatus,
+                if *__errno_location() == 22 as libc::c_int {
+                    0 as libc::c_int
+                } else {
+                    *__errno_location()
+                },
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                gettext(msgid),
+                quote(arg),
+            );
+            if __errstatus != 0 as libc::c_int {
+                unreachable!();
+            } else {};
+            
+        });
+        ({
+            let __errstatus: libc::c_int = 1 as libc::c_int;
+            error(
+                __errstatus,
+                if *__errno_location() == 22 as libc::c_int {
+                    0 as libc::c_int
+                } else {
+                    *__errno_location()
+                },
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                gettext(msgid),
+                quote(arg),
+            );
+            if __errstatus != 0 as libc::c_int {
+                unreachable!();
+            } else {};
+            
+        });
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn parse_n_units(
+    mut arg: *const libc::c_char,
+    mut multipliers: *const libc::c_char,
+    mut msgid: *const libc::c_char,
+) -> intmax_t {
+    let mut n: intmax_t = 0;
+    if (LONGINT_OVERFLOW as libc::c_int as libc::c_uint)
+        < xstrtoimax(
+            arg,
+            0 as *mut *mut libc::c_char,
+            10 as libc::c_int,
+            &mut n,
+            multipliers,
+        ) as libc::c_uint || n < 1 as libc::c_int as libc::c_long
+    {
+        strtoint_die(msgid, arg);
+    }
+    return n;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn parse_chunk(
+    mut k_units: *mut intmax_t,
+    mut n_units: *mut intmax_t,
+    mut arg: *const libc::c_char,
+) {
+    let mut argend: *mut libc::c_char = 0 as *mut libc::c_char;
+    let mut e: strtol_error = xstrtoimax(
+        arg,
+        &mut argend,
+        10 as libc::c_int,
+        n_units,
+        b"\0" as *const u8 as *const libc::c_char,
+    );
+    if e as libc::c_uint == LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint
+        && *argend as libc::c_int == '/' as i32
+    {
+        *k_units = *n_units;
+        *n_units = parse_n_units(
+            argend.offset(1 as libc::c_int as isize),
+            b"\0" as *const u8 as *const libc::c_char,
+            b"invalid number of chunks\0" as *const u8 as *const libc::c_char,
+        );
+        if !((0 as libc::c_int as libc::c_long) < *k_units && *k_units <= *n_units) {
+            if 0 != 0 {
+                error(
+                    1 as libc::c_int,
+                    0 as libc::c_int,
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    gettext(
+                        b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+                    ),
+                    quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t),
+                );
+                if 1 as libc::c_int != 0 as libc::c_int {
+                    unreachable!();
+                } else {};
+            } else {
+                ({
+                    let __errstatus: libc::c_int = 1 as libc::c_int;
+                    error(
+                        __errstatus,
+                        0 as libc::c_int,
+                        b"%s: %s\0" as *const u8 as *const libc::c_char,
+                        gettext(
+                            b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+                        ),
+                        quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    } else {};
+                    
+                });
+                ({
+                    let __errstatus: libc::c_int = 1 as libc::c_int;
+                    error(
+                        __errstatus,
+                        0 as libc::c_int,
+                        b"%s: %s\0" as *const u8 as *const libc::c_char,
+                        gettext(
+                            b"invalid chunk number\0" as *const u8 as *const libc::c_char,
+                        ),
+                        quote_mem(arg, argend.offset_from(arg) as libc::c_long as size_t),
+                    );
+                    if __errstatus != 0 as libc::c_int {
+                        unreachable!();
+                    } else {};
+                    
+                });
+            };
+        }
+    } else if !(e as libc::c_uint <= LONGINT_OVERFLOW as libc::c_int as libc::c_uint
+        && (0 as libc::c_int as libc::c_long) < *n_units)
+    {
+        strtoint_die(
+            b"invalid number of chunks\0" as *const u8 as *const libc::c_char,
+            arg,
+        );
+    }
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+make sure to use other the function blocks to have the correct types.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

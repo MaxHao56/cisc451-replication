@@ -1,0 +1,17 @@
+{
+  "bundle": 115,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:33:10.078656",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:478:1: 481:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn file_name_free(mut p: *mut file_name) {\n    if !p.is_null() {\n        let file_name = *p;\n        if !file_name.buf.is_null() {\n            free(file_name.buf as *mut libc::c_void);\n        }\n        free(p as *mut libc::c_void);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

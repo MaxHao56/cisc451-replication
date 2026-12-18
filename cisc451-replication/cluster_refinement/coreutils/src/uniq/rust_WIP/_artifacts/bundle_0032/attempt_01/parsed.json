@@ -1,0 +1,21 @@
+{
+  "bundle": 32,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:59:14.932787",
+  "imports_block": "",
+  "spans": [
+    "src/argmatch.rs:206:1: 245:2 (#0)",
+    "src/argmatch.rs:151:1: 204:2 (#0)",
+    "src/argmatch.rs:247:1: 270:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn argmatch_valid(\n    arglist: &[*const libc::c_char],\n    vallist: *const libc::c_void,\n    valsize: usize,\n) {\n    let mut i: usize = 0;\n    let mut last_val: *const libc::c_char = std::ptr::null();\n\n    unsafe {\n        fputs_unlocked(\n            gettext(b\"Valid arguments are:\\0\" as *const u8 as *const libc::c_char),\n            stderr,\n        );\n    }\n\n    i = 0;\n    while !arglist[i].is_null() {\n        unsafe {\n            if i == 0\n                || memcmp(\n                    last_val as *const libc::c_void,\n                    (vallist as *const libc::c_char).add(valsize.wrapping_mul(i))\n                        as *const libc::c_void,\n                    valsize,\n                ) != 0\n            {\n                fprintf(\n                    stderr,\n                    b\"\\n  - %s\\0\" as *const u8 as *const libc::c_char,\n                    quote(arglist[i]),\n                );\n                last_val = (vallist as *const libc::c_char).add(valsize.wrapping_mul(i));\n            } else {\n                fprintf(\n                    stderr,\n                    b\", %s\\0\" as *const u8 as *const libc::c_char,\n                    quote(arglist[i]),\n                );\n            }\n        }\n        i = i.wrapping_add(1);\n    }\n    unsafe {\n        putc_unlocked('\\n' as i32, stderr);\n    }\n}",
+    "pub fn argmatch_invalid(\n    context: *const libc::c_char,\n    value: *const libc::c_char,\n    problem: ptrdiff_t,\n) {\n    let format: *const libc::c_char = if problem == -1 {\n        unsafe { gettext(b\"invalid argument %s for %s\\0\" as *const u8 as *const libc::c_char) }\n    } else {\n        unsafe { gettext(b\"ambiguous argument %s for %s\\0\" as *const u8 as *const libc::c_char) }\n    };\n\n    unsafe {\n        let __errstatus: libc::c_int = 0 as libc::c_int;\n        error(\n            __errstatus,\n            0 as libc::c_int,\n            format,\n            quotearg_n_style(0 as libc::c_int, locale_quoting_style, value),\n            quote_n(1 as libc::c_int, context),\n        );\n        if __errstatus != 0 as libc::c_int {\n            unreachable!();\n        }\n    };\n}",
+    "pub fn __xargmatch_internal(\n    context: *const libc::c_char,\n    arg: *const libc::c_char,\n    arglist: &[*const libc::c_char],\n    vallist: *const libc::c_void,\n    valsize: usize,\n    exit_fn: argmatch_exit_fn,\n    allow_abbreviation: bool,\n) -> ptrdiff_t {\n    let res: ptrdiff_t = if allow_abbreviation {\n        argmatch(arg, arglist.as_ptr(), vallist, valsize)\n    } else {\n        argmatch_exact(arg, arglist.as_ptr())\n    };\n\n    if res >= 0 {\n        return res;\n    }\n\n    argmatch_invalid(context, arg, res);\n    argmatch_valid(arglist, vallist, valsize);\n    exit_fn();\n    return -1;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

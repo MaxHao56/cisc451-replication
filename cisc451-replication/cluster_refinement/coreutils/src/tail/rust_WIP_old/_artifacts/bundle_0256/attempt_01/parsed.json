@@ -1,0 +1,17 @@
+{
+  "bundle": 256,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:46:08.168454",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1312:1: 1523:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn xlseek(\n    fd: libc::c_int,\n    offset: off_t,\n    whence: libc::c_int,\n    filename: *const libc::c_char,\n) -> off_t {\n    let new_offset = lseek(fd, offset, whence);\n    let mut buf: [libc::c_char; 21] = [0; 21];\n    let s: *mut libc::c_char;\n\n    if new_offset >= 0 {\n        return new_offset;\n    }\n\n    s = offtostr(offset, buf.as_mut_ptr());\n\n    match whence {\n        0 => {\n            error(\n                1,\n                *__errno_location(),\n                gettext(\n                    b\"%s: cannot seek to offset %s\\0\" as *const u8\n                        as *const libc::c_char,\n                ),\n                quotearg_n_style_colon(\n                    0,\n                    shell_escape_quoting_style,\n                    filename,\n                ),\n                s,\n            );\n        }\n        1 => {\n            error(\n                1,\n                *__errno_location(),\n                gettext(\n                    b\"%s: cannot seek to relative offset %s\\0\" as *const u8\n                        as *const libc::c_char,\n                ),\n                quotearg_n_style_colon(\n                    0,\n                    shell_escape_quoting_style,\n                    filename,\n                ),\n                s,\n            );\n        }\n        2 => {\n            error(\n                1,\n                *__errno_location(),\n                gettext(\n                    b\"%s: cannot seek to end-relative offset %s\\0\" as *const u8\n                        as *const libc::c_char,\n                ),\n                quotearg_n_style_colon(\n                    0,\n                    shell_escape_quoting_style,\n                    filename,\n                ),\n                s,\n            );\n        }\n        _ => {\n            unreachable!();\n        }\n    }\n    -1\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

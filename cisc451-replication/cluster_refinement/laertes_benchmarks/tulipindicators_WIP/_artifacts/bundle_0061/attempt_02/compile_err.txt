@@ -1,0 +1,58 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32 {ti_stoch}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:8214:45
+     |
+8214 |   ...                   Some(ti_stoch as
+     |  ____________________________^
+8215 | | ...                            unsafe extern "C" fn(_:
+8216 | | ...                                                     std::os::raw::c_int,
+8217 | | ...                                                 _:
+...    |
+8222 | | ...                                                     *const *mut std::os::raw::c_double)
+8223 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+   --> indicators/stoch.rs:151:63
+    |
+151 |                 (*k_sum).sum -= (*(*k_sum).vals.as_mut_ptr()).offset((*k_sum).index as isize);
+    |                                                               ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+   --> indicators/stoch.rs:154:43
+    |
+154 |             (*(*k_sum).vals.as_mut_ptr()).offset((*k_sum).index as isize) = kfast;
+    |                                           ^^^^^^ method not found in `f64`
+
+error[E0070]: invalid left-hand side of assignment
+   --> indicators/stoch.rs:154:75
+    |
+154 |             (*(*k_sum).vals.as_mut_ptr()).offset((*k_sum).index as isize) = kfast;
+    |             ------------------------------------------------------------- ^
+    |             |
+    |             cannot assign to this expression
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+   --> indicators/stoch.rs:165:67
+    |
+165 |                     (*d_sum).sum -= (*(*d_sum).vals.as_mut_ptr()).offset((*d_sum).index as isize);
+    |                                                                   ^^^^^^ method not found in `f64`
+
+error[E0599]: no method named `offset` found for type `f64` in the current scope
+   --> indicators/stoch.rs:168:47
+    |
+168 |                 (*(*d_sum).vals.as_mut_ptr()).offset((*d_sum).index as isize) = k;
+    |                                               ^^^^^^ method not found in `f64`
+
+error[E0070]: invalid left-hand side of assignment
+   --> indicators/stoch.rs:168:79
+    |
+168 |                 (*(*d_sum).vals.as_mut_ptr()).offset((*d_sum).index as isize) = k;
+    |                 ------------------------------------------------------------- ^
+    |                 |
+    |                 cannot assign to this expression
+
+Some errors have detailed explanations: E0070, E0599, E0605.
+For more information about an error, try `rustc --explain E0070`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

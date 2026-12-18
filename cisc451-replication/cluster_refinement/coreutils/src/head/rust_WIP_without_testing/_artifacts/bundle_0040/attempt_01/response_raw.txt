@@ -1,0 +1,27 @@
+<FUNC 1>
+pub fn ireallocarray(p: *mut libc::c_void, n: i64, s: i64) -> *mut libc::c_void {
+    if n as u64 <= u64::MAX && s as u64 <= u64::MAX {
+        let mut nx = n as usize;
+        let mut sx = s as usize;
+        if n == 0 || s == 0 {
+            sx = 1;
+            nx = sx;
+        }
+        reallocarray(p, nx, sx)
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn __gl_setmode(_fd: i32, _mode: i32) -> i32 {
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn set_binary_mode(fd: i32, mode: i32) -> i32 {
+    __gl_setmode(fd, mode)
+}
+</FUNC 3>

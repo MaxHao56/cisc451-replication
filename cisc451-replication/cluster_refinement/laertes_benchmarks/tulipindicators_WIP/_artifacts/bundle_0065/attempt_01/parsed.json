@@ -1,0 +1,21 @@
+{
+  "bundle": 65,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:44:35.816210",
+  "imports_block": "",
+  "spans": [
+    "indicators/mass.rs:49:1: 121:2 (#0)",
+    "indicators/avgprice.rs:30:1: 55:2 (#0)",
+    "indicators/avgprice.rs:25:1: 28:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_mass(\n    size: i32,\n    inputs: &[*const f64],\n    options: &[f64],\n    outputs: &[*mut f64],\n) -> i32 {\n    let high = unsafe { *inputs.get_unchecked(0) };\n    let low = unsafe { *inputs.get_unchecked(1) };\n    let period = options[0] as i32;\n    let mut output = unsafe { *outputs.get_unchecked(0) };\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_mass_start(options.as_ptr()) {\n        return 0;\n    }\n\n    /*mass uses a hard-coded 9 period for the ema*/\n    let per = 2.0 / (9.0 + 1.0);\n    let per1 = 1.0 - per;\n\n    /*Calculate EMA(h-l)*/\n    let mut ema = unsafe { *high.offset(0) - *low.offset(0) };\n\n    /*Calculate EMA(EMA(h-l))*/\n    let mut ema2 = ema;\n    let mut sum = ti_buffer_new(period);\n    let mut i = 0;\n\n    while i < size {\n        let hl = unsafe { *high.offset(i as isize) - *low.offset(i as isize) };\n        ema = ema * per1 + hl * per;\n        if i == 8 {\n            ema2 = ema;\n        }\n        if i >= 8 {\n            ema2 = ema2 * per1 + ema * per;\n            if i >= 16 {\n                if sum.pushes >= sum.size {\n                    sum.sum -= unsafe { *sum.vals.as_mut_ptr().offset(sum.index as isize) };\n                }\n                sum.sum += ema / ema2;\n                unsafe { *sum.vals.as_mut_ptr().offset(sum.index as isize) = ema / ema2 };\n                sum.pushes += 1;\n                sum.index = sum.index + 1;\n                if sum.index >= sum.size {\n                    sum.index = 0;\n                }\n                if i >= 16 + period - 1 {\n                    unsafe {\n                        *output = sum.sum;\n                        output = output.offset(1);\n                    }\n                }\n            }\n        }\n        i += 1;\n    }\n    ti_buffer_free(sum);\n\n    let diff = unsafe { output.offset_from(*outputs.get_unchecked(0)) };\n    if diff != (size - ti_mass_start(options.as_ptr())) as isize {\n        __assert_rtn(\n            (b\"ti_mass\\x00\").as_ptr() as *const i8,\n            b\"indicators/mass.c\\x00\" as *const u8 as *const i8,\n            80,\n            b\"output - outputs[0] == size - ti_mass_start(options)\\x00\" as *const u8 as *const i8,\n        );\n    }\n\n    0\n}",
+    "pub fn ti_avgprice(\n    size: i32,\n    inputs: &[*const f64],\n    options: &[f64],\n    outputs: &[*mut f64],\n) -> i32 {\n    let open = unsafe { *inputs.get_unchecked(0) };\n    let high = unsafe { *inputs.get_unchecked(1) };\n    let low = unsafe { *inputs.get_unchecked(2) };\n    let close = unsafe { *inputs.get_unchecked(3) };\n    let mut output = unsafe { *outputs.get_unchecked(0) };\n\n    let mut i = 0;\n    while i < size {\n        unsafe {\n            *output.offset(i as isize) =\n                (*open.offset(i as isize) + *high.offset(i as isize) + *low.offset(i as isize) + *close.offset(i as isize))\n                    * 0.25;\n        }\n        i += 1;\n    }\n\n    0\n}",
+    "pub fn ti_avgprice_start(options: *const f64) -> i32 {\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

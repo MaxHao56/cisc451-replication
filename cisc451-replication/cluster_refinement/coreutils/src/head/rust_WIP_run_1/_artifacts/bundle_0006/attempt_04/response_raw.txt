@@ -1,0 +1,66 @@
+<FUNC 1>
+fn mbszero(ps: &mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut mbstate_t as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_iscntrl(c: i32) -> bool {
+    match c {
+        7 | 8 | 12 | 10 | 13 | 9 | 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 14 | 15 | 16 | 17
+        | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 127 => {
+            true
+        }
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+use core::mem::MaybeUninit;
+
+pub fn rpl_mbrtoc32(
+    pwc: &mut MaybeUninit<char32_t>,
+    s: *const libc::c_char,
+    n: usize,
+    ps: &mut mbstate_t,
+) -> usize {
+    let mut pwc_ptr = pwc as *mut MaybeUninit<char32_t>;
+    let mut s_ptr = s;
+    let mut n_val = n;
+    let mut ps_ptr = ps;
+
+    if s.is_null() {
+        pwc_ptr = core::ptr::null_mut();
+        s_ptr = b"\0" as *const u8 as *const libc::c_char;
+        n_val = 1;
+    }
+    if ps as *mut mbstate_t == core::ptr::null_mut() {
+        ps_ptr = unsafe { &mut internal_state };
+    }
+
+    let ret = unsafe { mbrtoc32(pwc_ptr as *mut char32_t, s_ptr, n_val as u64, ps_ptr) };
+
+    if ret < (-(3 as libc::c_int) as usize) as u64 && mbsinit(ps_ptr) == 0 {
+        mbszero(ps_ptr);
+    }
+    if ret == (-(3 as libc::c_int) as usize) as u64 {
+        abort();
+    }
+    if (-(2 as libc::c_int) as usize) as u64 <= ret && n_val != 0 && !hard_locale(0) {
+        if pwc_ptr != core::ptr::null_mut() {
+            unsafe {
+                (*pwc_ptr).write(char32_t::from(*s_ptr as libc::c_uchar));
+            }
+        }
+        return 1;
+    }
+    return ret.try_into().unwrap();
+}
+</FUNC 3>

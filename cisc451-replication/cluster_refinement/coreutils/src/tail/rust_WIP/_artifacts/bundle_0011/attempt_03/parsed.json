@@ -1,0 +1,21 @@
+{
+  "bundle": 11,
+  "attempt": 3,
+  "timestamp": "2026-02-09T05:37:10.116883",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1085:1: 1088:2 (#0)",
+    "src/tail.rs:1071:1: 1074:2 (#0)",
+    "src/tail.rs:1075:1: 1084:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn valid_file_spec(f: &File_spec) -> bool {\n    (f.fd == -1) ^ (f.errnum == 0)\n}",
+    "fn die_pipe() {\n    unsafe {\n        raise(13);\n        exit(1);\n    }\n}",
+    "fn check_output_alive() {\n    if !monitor_output {\n        return;\n    }\n    unsafe {\n        if iopoll(-1, 1, false) == -2 {\n            die_pipe();\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

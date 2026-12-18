@@ -1,0 +1,119 @@
+<FUNC 1>
+fn prepare_new_block(s: &mut EState) {
+    let mut i: i32 = 0;
+    s.nblock = 0;
+    s.numZ = 0;
+    s.state_out_pos = 0;
+    s.blockCRC = 0xffffffff;
+    i = 0;
+    while i < 256 {
+        s.inUse[i as usize] = 0;
+        i += 1;
+    }
+    s.blockNo += 1;
+}
+</FUNC 1>
+
+<FUNC 2>
+fn init_RL(s: &mut EState) {
+    s.state_in_ch = 256;
+    s.state_in_len = 0;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn BZ2_bzCompressInit(
+    strm: &mut bz_stream,
+    blockSize100k: i32,
+    verbosity: i32,
+    workFactor: i32,
+) -> i32 {
+    let mut n: i32 = 0;
+    let mut s: *mut EState;
+
+    if bz_config_ok() == 0 {
+        return -9;
+    }
+
+    if strm.bzalloc.is_none() || strm.bzfree.is_none() {
+        return -2;
+    }
+
+    if blockSize100k < 1 || blockSize100k > 9 || workFactor < 0 || workFactor > 250 {
+        return -2;
+    }
+
+    let bzalloc = strm.bzalloc.unwrap();
+    let bzfree = strm.bzfree.unwrap();
+
+    let opaque = strm.opaque;
+
+    let e_state_size = std::mem::size_of::<EState>() as i32;
+
+    if workFactor == 0 {
+        let mut workFactor = 30;
+    }
+
+    s = bzalloc(opaque, e_state_size, 1) as *mut EState;
+
+    if s.is_null() {
+        return -3;
+    }
+
+    let s_ref: &mut EState = unsafe { &mut *s };
+
+    s_ref.strm = strm;
+    s_ref.arr1 = std::ptr::null_mut();
+    s_ref.arr2 = std::ptr::null_mut();
+    s_ref.ftab = std::ptr::null_mut();
+
+    n = 100000 * blockSize100k;
+
+    let arr1_size = (n as usize * std::mem::size_of::<u32>()) as i32;
+    s_ref.arr1 = bzalloc(opaque, arr1_size, 1) as *mut u32;
+
+    let arr2_size = ((n + (2 + 12 + 18 + 2)) as usize * std::mem::size_of::<u32>()) as i32;
+    s_ref.arr2 = bzalloc(opaque, arr2_size, 1) as *mut u32;
+
+    let ftab_size = (65537 as usize * std::mem::size_of::<u32>()) as i32;
+    s_ref.ftab = bzalloc(opaque, ftab_size, 1) as *mut u32;
+
+    if s_ref.arr1.is_null() || s_ref.arr2.is_null() || s_ref.ftab.is_null() {
+        if !s_ref.arr1.is_null() {
+            bzfree(opaque, s_ref.arr1 as *mut std::ffi::c_void);
+        }
+        if !s_ref.arr2.is_null() {
+            bzfree(opaque, s_ref.arr2 as *mut std::ffi::c_void);
+        }
+        if !s_ref.ftab.is_null() {
+            bzfree(opaque, s_ref.ftab as *mut std::ffi::c_void);
+        }
+        bzfree(opaque, s as *mut std::ffi::c_void);
+        return -3;
+    }
+
+    s_ref.blockNo = 0;
+    s_ref.state = 2;
+    s_ref.mode = 2;
+    s_ref.combinedCRC = 0;
+    s_ref.blockSize100k = blockSize100k;
+    s_ref.nblockMAX = 100000 * blockSize100k - 19;
+    s_ref.verbosity = verbosity;
+    s_ref.workFactor = workFactor;
+    s_ref.block = s_ref.arr2 as *mut u8;
+    s_ref.mtfv = s_ref.arr1 as *mut u16;
+    s_ref.zbits = std::ptr::null_mut();
+    s_ref.ptr = s_ref.arr1;
+
+    strm.state = s as *mut std::ffi::c_void;
+    strm.total_in_lo32 = 0;
+    strm.total_in_hi32 = 0;
+    strm.total_out_lo32 = 0;
+    strm.total_out_hi32 = 0;
+
+    init_RL(s_ref);
+    prepare_new_block(s_ref);
+
+    0
+}
+</FUNC 3>

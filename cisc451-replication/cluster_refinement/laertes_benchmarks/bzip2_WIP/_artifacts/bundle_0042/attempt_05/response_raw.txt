@@ -1,0 +1,355 @@
+<FUNC 1>
+fn setExit(v: i32) {
+    unsafe {
+        if v > exitValue {
+            exitValue = v;
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn copyFileName(to: &mut [i8], from: *mut i8) {
+    unsafe {
+        let from_len = strlen(from);
+        if from_len > (1034 - 10) as u64 {
+            fprintf(
+                __stderrp,
+                b"bzip2: file name\n`%s\'\nis suspiciously (more than %d chars) long.\nTry using a reasonable file name instead.  Sorry! :-)\n\x00"
+                    as *const u8 as *const i8,
+                from,
+                1034 - 10,
+            );
+            setExit(1);
+            exit(exitValue);
+        }
+        strncpy(to.as_mut_ptr() as *mut i8, from, (1034 - 10) as u64);
+        to[(1034 - 10) as usize] = 0;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn compress(name: *mut i8) {
+    unsafe {
+        let mut in_str: *mut FILE = std::ptr::null_mut();
+        let mut out_str: *mut FILE = std::ptr::null_mut();
+        let mut n: i32 = 0;
+        let mut i: i32 = 0;
+        let mut stat_buf: stat = stat {
+            st_dev: 0,
+            st_mode: 0,
+            st_nlink: 0,
+            st_ino: 0,
+            st_uid: 0,
+            st_gid: 0,
+            st_rdev: 0,
+            st_atimespec: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_mtimespec: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_ctimespec: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_birthtimespec: timespec { tv_sec: 0, tv_nsec: 0 },
+            st_size: 0,
+            st_blocks: 0,
+            st_blksize: 0,
+            st_flags: 0,
+            st_gen: 0,
+            st_lspare: 0,
+            st_qspare: [0; 2],
+        };
+        deleteOutputOnInterrupt = 0;
+
+        if name.is_null() && srcMode != 1 {
+            panic!("compress: bad modes");
+        }
+
+        match srcMode {
+            1 => {
+                copyFileName(
+                    inName.as_mut_slice(),
+                    b"(stdin)\x00" as *const u8 as *const i8 as *mut i8,
+                );
+                copyFileName(
+                    outName.as_mut_slice(),
+                    b"(stdout)\x00" as *const u8 as *const i8 as *mut i8,
+                );
+            }
+            3 => {
+                let len = strlen(name) as usize;
+                let name_slice = std::slice::from_raw_parts_mut(name, len);
+                let iname_slice = std::slice::from_raw_parts_mut(inName.as_mut_ptr(), inName.len());
+                let oname_slice = std::slice::from_raw_parts_mut(outName.as_mut_ptr(), outName.len());
+                copyFileName(iname_slice, name);
+                copyFileName(oname_slice, name);
+                strcat(
+                    outName.as_mut_ptr(),
+                    b".bz2\x00" as *const u8 as *const i8,
+                );
+            }
+            2 => {
+                let len = strlen(name) as usize;
+                let name_slice = std::slice::from_raw_parts_mut(name, len);
+                let iname_slice = std::slice::from_raw_parts_mut(inName.as_mut_ptr(), inName.len());
+                let oname_slice = std::slice::from_raw_parts_mut(outName.as_mut_ptr(), outName.len());
+                copyFileName(iname_slice, name);
+                copyFileName(
+                    outName.as_mut_slice(),
+                    b"(stdout)\x00" as *const u8 as *const i8 as *mut i8,
+                );
+            }
+            _ => {}
+        }
+
+        if srcMode != 1 && containsDubiousChars(inName.as_mut_ptr()) != 0 {
+            if noisy != 0 {
+                fprintf(
+                    __stderrp,
+                    b"%s: There are no files matching `%s\'.\n\x00" as *const u8
+                        as *const i8,
+                    progName,
+                    inName.as_mut_ptr(),
+                );
+            }
+            setExit(1);
+            return;
+        }
+
+        if srcMode != 1 && fileExists(inName.as_mut_ptr()) == 0 {
+            fprintf(
+                __stderrp,
+                b"%s: Can\'t open input file %s: %s.\n\x00" as *const u8 as *const i8,
+                progName,
+                inName.as_mut_ptr(),
+                strerror(*__error()),
+            );
+            setExit(1);
+            return;
+        }
+
+        i = 0;
+        while i < 4 {
+            if hasSuffix(inName.as_mut_ptr(), zSuffix[i as usize]) != 0 {
+                if noisy != 0 {
+                    fprintf(
+                        __stderrp,
+                        b"%s: Input file %s already has %s suffix.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                        inName.as_mut_ptr(),
+                        zSuffix[i as usize],
+                    );
+                }
+                setExit(1);
+                return;
+            }
+            i += 1;
+        }
+
+        if srcMode == 3 || srcMode == 2 {
+            stat(inName.as_mut_ptr(), &mut stat_buf);
+            if stat_buf.st_mode as i32 & 0o170000 == 0o40000 {
+                fprintf(
+                    __stderrp,
+                    b"%s: Input file %s is a directory.\n\x00" as *const u8 as *const i8,
+                    progName,
+                    inName.as_mut_ptr(),
+                );
+                setExit(1);
+                return;
+            }
+        }
+
+        if srcMode == 3 && forceOverwrite == 0 && notAStandardFile(inName.as_mut_ptr()) != 0 {
+            if noisy != 0 {
+                fprintf(
+                    __stderrp,
+                    b"%s: Input file %s is not a normal file.\n\x00" as *const u8
+                        as *const i8,
+                    progName,
+                    inName.as_mut_ptr(),
+                );
+            }
+            setExit(1);
+            return;
+        }
+
+        if srcMode == 3 && fileExists(outName.as_mut_ptr()) != 0 {
+            if forceOverwrite != 0 {
+                remove(outName.as_mut_ptr());
+            } else {
+                fprintf(
+                    __stderrp,
+                    b"%s: Output file %s already exists.\n\x00" as *const u8 as *const i8,
+                    progName,
+                    outName.as_mut_ptr(),
+                );
+                setExit(1);
+                return;
+            }
+        }
+
+        if srcMode == 3
+            && forceOverwrite == 0
+            && {
+                n = countHardLinks(inName.as_mut_ptr());
+                (n) > 0
+            }
+        {
+            fprintf(
+                __stderrp,
+                b"%s: Input file %s has %d other link%s.\n\x00" as *const u8 as *const i8,
+                progName,
+                inName.as_mut_ptr(),
+                n,
+                if n > 1 {
+                    b"s\x00" as *const u8 as *const i8
+                } else {
+                    b"\x00" as *const u8 as *const i8
+                },
+            );
+            setExit(1);
+            return;
+        }
+
+        if srcMode == 3 {
+            /* Save the file's meta-info before we open it.  Doing it later
+             means we mess up the access times. */
+            saveInputFileMetaInfo(inName.as_mut_ptr());
+        }
+
+        match srcMode {
+            1 => {
+                in_str = __stdinp;
+                out_str = __stdoutp;
+                if isatty(fileno(__stdoutp)) != 0 {
+                    fprintf(
+                        __stderrp,
+                        b"%s: I won\'t write compressed data to a terminal.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                    );
+                    fprintf(
+                        __stderrp,
+                        b"%s: For help, type: `%s --help\'.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                        progName,
+                    );
+                    setExit(1);
+                    return;
+                }
+            }
+            2 => {
+                in_str = fopen(
+                    inName.as_mut_ptr(),
+                    b"rb\x00" as *const u8 as *const i8,
+                );
+                out_str = __stdoutp;
+                if isatty(fileno(__stdoutp)) != 0 {
+                    fprintf(
+                        __stderrp,
+                        b"%s: I won\'t write compressed data to a terminal.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                    );
+                    fprintf(
+                        __stderrp,
+                        b"%s: For help, type: `%s --help\'.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                        progName,
+                    );
+                    if !in_str.is_null() {
+                        fclose(in_str);
+                    }
+                    setExit(1);
+                    return;
+                }
+                if in_str.is_null() {
+                    fprintf(
+                        __stderrp,
+                        b"%s: Can\'t open input file %s: %s.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                        inName.as_mut_ptr(),
+                        strerror(*__error()),
+                    );
+                    setExit(1);
+                    return;
+                }
+            }
+            3 => {
+                in_str = fopen(
+                    inName.as_mut_ptr(),
+                    b"rb\x00" as *const u8 as *const i8,
+                );
+                out_str = fopen_output_safely(
+                    outName.as_mut_ptr(),
+                    b"wb\x00" as *const u8 as *const i8,
+                );
+                if out_str.is_null() {
+                    fprintf(
+                        __stderrp,
+                        b"%s: Can\'t create output file %s: %s.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                        outName.as_mut_ptr(),
+                        strerror(*__error()),
+                    );
+                    if !in_str.is_null() {
+                        fclose(in_str);
+                    }
+                    setExit(1);
+                    return;
+                }
+                if in_str.is_null() {
+                    fprintf(
+                        __stderrp,
+                        b"%s: Can\'t open input file %s: %s.\n\x00" as *const u8
+                            as *const i8,
+                        progName,
+                        inName.as_mut_ptr(),
+                        strerror(*__error()),
+                    );
+                    if !out_str.is_null() {
+                        fclose(out_str);
+                    }
+                    setExit(1);
+                    return;
+                }
+            }
+            _ => {
+                panic!("compress: bad srcMode");
+            }
+        }
+
+        if verbosity >= 1 {
+            fprintf(
+                __stderrp,
+                b"  %s: \x00" as *const u8 as *const i8,
+                inName.as_mut_ptr(),
+            );
+            pad(inName.as_mut_ptr());
+            fflush(__stderrp);
+        }
+
+        /*--- Now the input and output handles are sane.  Do the Biz. ---*/
+        outputHandleJustInCase = out_str;
+        deleteOutputOnInterrupt = 1;
+        compressStream(in_str, out_str);
+        outputHandleJustInCase = std::ptr::null_mut();
+
+        /*--- If there was an I/O error, we won't get here. ---*/
+        if srcMode == 3 {
+            applySavedTimeInfoToOutputFile(outName.as_mut_ptr());
+            deleteOutputOnInterrupt = 0;
+            if keepInputFiles == 0 {
+                let ret_val: i32 = remove(inName.as_mut_ptr());
+                if ret_val != 0 {
+                    ioError();
+                }
+            }
+        }
+        deleteOutputOnInterrupt = 0;
+    }
+}
+</FUNC 3>

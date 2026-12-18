@@ -1,0 +1,22 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/uniq.rs:930:26
+    |
+930 |         output_unique != 0
+    |                          ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:932:34
+    |
+932 |         output_first_repeated != 0
+    |                                  ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:934:34
+    |
+934 |         output_later_repeated != 0
+    |                                  ^ expected `bool`, found integer
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

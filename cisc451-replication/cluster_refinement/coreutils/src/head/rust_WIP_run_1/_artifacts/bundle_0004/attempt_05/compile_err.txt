@@ -1,0 +1,37 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error: expected mut or const in raw pointer type
+  --> src/c_strcasecmp.rs:33:103
+   |
+33 |         unsafe { ((*p1.offset(-1) as i32 > *p2.offset(-1) as i32) as i32) - ((*p1.offset(-1) as i32 < *p2.offset(-1) as i32) as i32) }
+   |                                                                                                       ^ expected mut or const in raw pointer type
+   |
+   = help: use `*mut T` or `*const T` as appropriate
+
+error: `<` is interpreted as a start of generic arguments for `i32`, not a comparison
+  --> src/c_strcasecmp.rs:33:101
+   |
+33 |         unsafe { ((*p1.offset(-1) as i32 > *p2.offset(-1) as i32) as i32) - ((*p1.offset(-1) as i32 < *p2.offset(-1) as i32) as i32) }
+   |                                                                                                     ^ ---- interpreted as generic arguments
+   |                                                                                                     |
+   |                                                                                                     not interpreted as comparison
+   |
+help: try comparing the cast value
+   |
+33 |         unsafe { ((*p1.offset(-1) as i32 > *p2.offset(-1) as i32) as i32) - (((*p1.offset(-1) as i32) < *p2.offset(-1) as i32) as i32) }
+   |                                                                               +                     +
+
+error[E0614]: type `u8` cannot be dereferenced
+  --> src/c_strcasecmp.rs:17:37
+   |
+17 |         let c1 = c_tolower(unsafe { *p1.read_unaligned() as i32 }) as u8;
+   |                                     ^^^^^^^^^^^^^^^^^^^^
+
+error[E0614]: type `u8` cannot be dereferenced
+  --> src/c_strcasecmp.rs:18:37
+   |
+18 |         let c2 = c_tolower(unsafe { *p2.read_unaligned() as i32 }) as u8;
+   |                                     ^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0614`.
+error: could not compile `rust` due to 4 previous errors
+

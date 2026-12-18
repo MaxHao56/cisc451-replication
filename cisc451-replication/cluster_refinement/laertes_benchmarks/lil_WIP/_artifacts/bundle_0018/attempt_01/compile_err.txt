@@ -1,0 +1,200 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error: expected identifier, found `1`
+    --> lil.rs:2158:71
+     |
+2158 | ...                   ee.ival = if oival as f64 < ee.dval { 1 } else { 0 };
+     |                                                      ----   ^ expected identifier
+     |                                                      |
+     |                                                      while parsing this struct
+
+error: `<` is interpreted as a start of generic arguments for `f64`, not a comparison
+    --> lil.rs:2158:59
+     |
+2158 | ...                   ee.ival = if oival as f64 < ee.dval { 1 } else { 0 };
+     |                                                 ^ --- interpreted as generic arguments
+     |                                                 |
+     |                                                 not interpreted as comparison
+     |
+help: try comparing the cast value
+     |
+2158 |                                 ee.ival = if (oival as f64) < ee.dval { 1 } else { 0 };
+     |                                              +            +
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2111:11
+     |
+2111 |         ((ee.code[ee.head] as char == '<' &&
+     |           ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2112:29
+     |
+2112 |             ee_invalidpunct(ee.code[ee.head + 1] as i32) == 0) ||
+     |                             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2113:11
+     |
+2113 |          (ee.code[ee.head] as char == '>' &&
+     |           ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2114:29
+     |
+2114 |             ee_invalidpunct(ee.code[ee.head + 1] as i32) == 0) ||
+     |                             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2115:11
+     |
+2115 |          (ee.code[ee.head] as char == '<' &&
+     |           ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2116:13
+     |
+2116 |             ee.code[ee.head + 1] as char == '=') ||
+     |             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2117:11
+     |
+2117 |          (ee.code[ee.head] as char == '>' &&
+     |           ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2118:13
+     |
+2118 |             ee.code[ee.head + 1] as char == '='))
+     |             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2123:12
+     |
+2123 |         if ee.code[ee.head] as char == '<' &&
+     |            ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2124:29
+     |
+2124 |             ee_invalidpunct(ee.code[ee.head + 1] as i32) == 0 {
+     |                             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2126:19
+     |
+2126 |         } else if ee.code[ee.head] as char == '>' &&
+     |                   ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2127:29
+     |
+2127 |             ee_invalidpunct(ee.code[ee.head + 1] as i32) == 0 {
+     |                             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2129:19
+     |
+2129 |         } else if ee.code[ee.head] as char == '<' &&
+     |                   ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2130:13
+     |
+2130 |             ee.code[ee.head + 1] as char == '=' {
+     |             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2278:11
+     |
+2278 |         ((ee.code[ee.head] as char == '=' && ee.code[ee.head + 1] as char == '=') ||
+     |           ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2278:46
+     |
+2278 |         ((ee.code[ee.head] as char == '=' && ee.code[ee.head + 1] as char == '=') ||
+     |                                              ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2279:11
+     |
+2279 |          (ee.code[ee.head] as char == '!' && ee.code[ee.head + 1] as char == '='))
+     |           ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2279:46
+     |
+2279 |          (ee.code[ee.head] as char == '!' && ee.code[ee.head + 1] as char == '='))
+     |                                              ^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2283:21
+     |
+2283 |         let op = if ee.code[ee.head] as char == '=' { 1 } else { 2 };
+     |                     ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2362:10
+     |
+2362 |         (ee.code[ee.head] as char == '&' && ee_invalidpunct(ee.code[ee.head + 1] as i32) == 0)
+     |          ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:2362:61
+     |
+2362 |         (ee.code[ee.head] as char == '&' && ee_invalidpunct(ee.code[ee.head + 1] as i32) == 0)
+     |                                                             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> lil.rs:2398:15
+     |
+2398 |     ee_bitand(ee);
+     |     --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2415:27
+     |
+2415 |                 ee_bitand(ee);
+     |                 --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2428:27
+     |
+2428 |                 ee_bitand(ee);
+     |                 --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+Some errors have detailed explanations: E0308, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 26 previous errors
+

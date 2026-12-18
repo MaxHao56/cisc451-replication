@@ -1,0 +1,17 @@
+{
+  "bundle": 182,
+  "attempt": 4,
+  "timestamp": "2026-01-15T05:54:15.738233",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:1073:1: 1143:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn input_file_size(\n    mut fd: libc::c_int,\n    mut st: *const stat,\n    mut buf: *mut libc::c_char,\n    mut bufsize: idx_t,\n) -> off_t {\n    let mut size: off_t = 0;\n    loop {\n        let n_read: ssize_t = read(\n            fd,\n            buf.offset(size as isize) as *mut libc::c_void,\n            (bufsize - size) as size_t,\n        );\n        if n_read <= 0 {\n            return if n_read < 0 { n_read } else { size };\n        }\n        size += n_read;\n        if !(size < bufsize) {\n            break;\n        }\n    }\n\n    let mut cur: off_t = 0;\n    let mut end: off_t = 0;\n    if usable_st_size(st) != 0 && (*st).st_size < size {\n        let mut tmpbuf: *mut libc::c_char = xmalloc(bufsize as size_t) as *mut libc::c_char;\n        end = copy_to_tmpfile(fd, tmpbuf, bufsize);\n        free(tmpbuf as *mut libc::c_void);\n        if end < 0 {\n            return end;\n        }\n        cur = 0;\n    } else if {\n        cur = lseek(fd, 0, 1);\n        cur < 0\n    } || cur < size\n        || {\n            end = lseek(fd, 0, 2);\n            end < 0\n        }\n    {\n        let mut tmpbuf: *mut libc::c_char = xmalloc(bufsize as size_t) as *mut libc::c_char;\n        end = copy_to_tmpfile(fd, tmpbuf, bufsize);\n        free(tmpbuf as *mut libc::c_void);\n        if end < 0 {\n            return end;\n        }\n        cur = 0;\n    }\n\n    if end\n        == (if (0 as libc::c_int as off_t) < -(1 as libc::c_int) as off_t {\n            -(1 as libc::c_int) as off_t\n        } else {\n            (((1 as libc::c_int as off_t)\n                << (::core::mem::size_of::<off_t>() as libc::c_ulong)\n                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)\n                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))\n                - 1 as libc::c_int as libc::c_long) * 2 as libc::c_int as libc::c_long\n                + 1 as libc::c_int as libc::c_long\n        })\n        || cur < end\n            && {\n                let (fresh4, fresh5) = size.overflowing_add(end - cur);\n                size = fresh4;\n                fresh5 as libc::c_int != 0\n            }\n    {\n        *__errno_location() = 75;\n        return -1;\n    }\n\n    if cur < end {\n        let r: off_t = lseek(fd, cur, 0);\n        if r < 0 {\n            return r;\n        }\n    }\n    return size;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

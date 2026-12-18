@@ -1,0 +1,21 @@
+{
+  "bundle": 25,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:20:23.061297",
+  "imports_block": "",
+  "spans": [
+    "src/skipchars.rs:43:1: 61:2 (#0)",
+    "src/skipchars.rs:65:1: 82:2 (#0)",
+    "src/uniq.rs:526:1: 533:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn skip_buf_matching(\n    buf: *const libc::c_char,\n    lim: *const libc::c_char,\n    predicate: fn(mcel_t) -> bool,\n    ok: bool,\n) -> *mut libc::c_char {\n    let mut s = buf;\n    let mut g = mcel_t { ch: 0, err: 0, len: 0 };\n    while s < lim && predicate(g) == ok {\n        g = unsafe { mcel_scan(s, lim) };\n        s = unsafe { s.offset(g.len as isize) };\n    }\n    s as *mut libc::c_char\n}",
+    "fn skip_str_matching(\n    str: *const libc::c_char,\n    predicate: fn(mcel_t) -> bool,\n    ok: bool,\n) -> *mut libc::c_char {\n    let mut s = str;\n    let mut g = mcel_t { ch: 0, err: 0, len: 0 };\n    while unsafe { *s as libc::c_int != 0 } && predicate(g) == ok {\n        g = unsafe { mcel_scanz(s) };\n        s = unsafe { s.offset(g.len as isize) };\n    }\n    s as *mut libc::c_char\n}",
+    "fn swap_lines(a: *mut *mut linebuffer, b: *mut *mut linebuffer) {\n    unsafe {\n        let tmp: *mut linebuffer = *a;\n        *a = *b;\n        *b = tmp;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

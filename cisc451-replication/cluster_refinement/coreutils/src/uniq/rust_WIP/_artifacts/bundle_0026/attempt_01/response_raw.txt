@@ -1,0 +1,69 @@
+<FUNC 1>
+fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_strcasecmp(s1: *const i8, s2: *const i8) -> i32 {
+    unsafe {
+        let mut p1 = s1 as *const u8;
+        let mut p2 = s2 as *const u8;
+        let mut c1: u8 = 0;
+        let mut c2: u8 = 0;
+
+        if p1 == p2 {
+            return 0;
+        }
+
+        loop {
+            c1 = c_tolower(*p1 as i32) as u8;
+            c2 = c_tolower(*p2 as i32) as u8;
+
+            if c1 as i32 == '\0' as i32 {
+                break;
+            }
+
+            p1 = p1.offset(1);
+            p2 = p2.offset(1);
+
+            if c1 as i32 != c2 as i32 {
+                break;
+            }
+        }
+
+        if 127 * 2 + 1 <= i32::MAX {
+            return c1 as i32 - c2 as i32;
+        } else {
+            return (c1 as i32 > c2 as i32) as i32 - ((c1 as i32) < c2 as i32) as i32;
+        }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_free() {
+    unsafe {
+        let mut sv: *mut slotvec = slotvec;
+        let mut i: i32 = 0;
+        i = 1;
+        while i < nslots {
+            free((*sv.offset(i as isize)).val as *mut libc::c_void);
+            i += 1;
+        }
+        if (*sv.offset(0 as isize)).val != slot0.as_mut_ptr() {
+            free((*sv.offset(0 as isize)).val as *mut libc::c_void);
+            slotvec0.size = ::core::mem::size_of::<[libc::c_char; 256]>() as libc::c_ulong;
+            slotvec0.val = slot0.as_mut_ptr();
+        }
+        if sv != &mut slotvec0 as *mut slotvec {
+            free(sv as *mut libc::c_void);
+            slotvec = &mut slotvec0;
+        }
+        nslots = 1;
+    }
+}
+</FUNC 3>

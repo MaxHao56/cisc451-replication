@@ -1,0 +1,69 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/head.rs:1195:37
+     |
+1195 |         if n_read == 0 || n_read == usize::MAX {
+     |                                     ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1195 |         if n_read == 0 || n_read == usize::MAX.try_into().unwrap() {
+     |                                               ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1256:18
+     |
+1256 |     if n_read == usize::MAX {
+     |                  ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1256 |     if n_read == usize::MAX.try_into().unwrap() {
+     |                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1360:22
+     |
+1360 |     if bytes_read == usize::MAX {
+     |                      ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1360 |     if bytes_read == usize::MAX.try_into().unwrap() {
+     |                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1447:26
+     |
+1447 |         if bytes_read == usize::MAX {
+     |                          ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1447 |         if bytes_read == usize::MAX.try_into().unwrap() {
+     |                                    ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1484:30
+     |
+1484 |     if presume_input_pipe != 0
+     |                              ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/head.rs:1489:24
+     |
+1489 |                       <= (usize::MAX)
+     |  ________________________^
+1490 | |                         .wrapping_div(8)
+1491 | |                         .wrapping_add(1)
+     | |________________________________________^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1491 |                         .wrapping_add(1).try_into().unwrap()
+     |                                         ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

@@ -1,0 +1,20 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -575,12 +575,11 @@
+     );
+ }
+ #[inline]
+-unsafe extern "C" fn usable_st_size(mut sb: *const stat) -> bool {
+-    return (*sb).st_mode & 0o170000 as libc::c_int as libc::c_uint
+-        == 0o100000 as libc::c_int as libc::c_uint
+-        || (*sb).st_mode & 0o170000 as libc::c_int as libc::c_uint
+-            == 0o120000 as libc::c_int as libc::c_uint
+-        || ((*sb).st_mode).wrapping_sub((*sb).st_mode) != 0 || 0 as libc::c_int != 0;
++unsafe extern "C" fn usable_st_size(sb: *const stat) -> bool {
++    let sb = &*sb;
++    sb.st_mode & 0o170000 == 0o100000
++        || sb.st_mode & 0o170000 == 0o120000
++        || sb.st_mode.wrapping_sub(sb.st_mode) != 0 || false
+ }
+ #[inline]
+ unsafe extern "C" fn write_error() {

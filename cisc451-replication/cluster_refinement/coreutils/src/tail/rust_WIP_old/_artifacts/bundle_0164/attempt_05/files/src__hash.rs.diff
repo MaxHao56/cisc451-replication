@@ -1,0 +1,18 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -90,13 +90,8 @@
+     unsafe extern "C" fn(*mut libc::c_void, *mut libc::c_void) -> bool,
+ >;
+ #[inline]
+-unsafe extern "C" fn rotr_sz(mut x: size_t, mut n: libc::c_int) -> size_t {
+-    return (x >> n
+-        | x
+-            << (8 as libc::c_int as libc::c_ulong)
+-                .wrapping_mul(::core::mem::size_of::<size_t>() as libc::c_ulong)
+-                .wrapping_sub(n as libc::c_ulong))
+-        & 18446744073709551615 as libc::c_ulong;
++unsafe extern "C" fn rotr_sz(x: usize, n: libc::c_int) -> usize {
++    (x as u64).rotate_right(n as u32) as usize
+ }
+ static mut default_tuning: Hash_tuning = {
+     let mut init = hash_tuning {

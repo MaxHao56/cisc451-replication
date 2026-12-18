@@ -1,0 +1,320 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0412]: cannot find type `c_char` in this scope
+   --> lil.rs:338:23
+    |
+338 | fn strclone(s: *const c_char) -> *mut c_char {
+    |                       ^^^^^^
+    |
+help: a builtin type with a similar name exists
+    |
+338 | fn strclone(s: *const char) -> *mut c_char {
+    |                       ~~~~
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_char;
+    |
+2   | use std::ffi::c_char;
+    |
+2   | use std::os::raw::c_char;
+    |
+
+error[E0412]: cannot find type `c_char` in this scope
+   --> lil.rs:338:39
+    |
+338 | fn strclone(s: *const c_char) -> *mut c_char {
+    |                                       ^^^^^^
+    |
+help: a builtin type with a similar name exists
+    |
+338 | fn strclone(s: *const c_char) -> *mut char {
+    |                                       ~~~~
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_char;
+    |
+2   | use std::ffi::c_char;
+    |
+2   | use std::os::raw::c_char;
+    |
+
+error[E0412]: cannot find type `c_char` in this scope
+   --> lil.rs:340:43
+    |
+340 |     let ns = unsafe { malloc(len) as *mut c_char };
+    |                                           ^^^^^^
+    |
+help: a builtin type with a similar name exists
+    |
+340 |     let ns = unsafe { malloc(len) as *mut char };
+    |                                           ~~~~
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_char;
+    |
+2   | use std::ffi::c_char;
+    |
+2   | use std::os::raw::c_char;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> lil.rs:345:31
+    |
+345 |             memcpy(ns as *mut c_void, s as *const c_void, len);
+    |                               ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_void;
+    |
+2   | use std::ffi::c_void;
+    |
+2   | use std::os::raw::c_void;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> lil.rs:345:51
+    |
+345 |             memcpy(ns as *mut c_void, s as *const c_void, len);
+    |                                                   ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_void;
+    |
+2   | use std::ffi::c_void;
+    |
+2   | use std::os::raw::c_void;
+    |
+
+error[E0412]: cannot find type `c_char` in this scope
+   --> lil.rs:382:43
+    |
+382 | fn hm_put(hm: *mut hashmap_t, key: *const c_char, value: *mut c_void) {
+    |                                           ^^^^^^
+    |
+help: a builtin type with a similar name exists
+    |
+382 | fn hm_put(hm: *mut hashmap_t, key: *const char, value: *mut c_void) {
+    |                                           ~~~~
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_char;
+    |
+2   | use std::ffi::c_char;
+    |
+2   | use std::os::raw::c_char;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> lil.rs:382:63
+    |
+382 | fn hm_put(hm: *mut hashmap_t, key: *const c_char, value: *mut c_void) {
+    |                                                               ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_void;
+    |
+2   | use std::ffi::c_void;
+    |
+2   | use std::os::raw::c_void;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> lil.rs:394:31
+    |
+394 |             (*cell).e as *mut c_void,
+    |                               ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_void;
+    |
+2   | use std::ffi::c_void;
+    |
+2   | use std::os::raw::c_void;
+    |
+
+error[E0412]: cannot find type `c_char` in this scope
+   --> lil.rs:728:38
+    |
+728 | fn add_func(lil: lil_t, name: *const c_char) -> lil_func_t {
+    |                                      ^^^^^^
+    |
+help: a builtin type with a similar name exists
+    |
+728 | fn add_func(lil: lil_t, name: *const char) -> lil_func_t {
+    |                                      ~~~~
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_char;
+    |
+2   | use std::ffi::c_char;
+    |
+2   | use std::os::raw::c_char;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> lil.rs:747:32
+    |
+747 |             (*lil).cmd as *mut c_void,
+    |                                ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_void;
+    |
+2   | use std::ffi::c_void;
+    |
+2   | use std::os::raw::c_void;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> lil.rs:752:30
+    |
+752 |             free(cmd as *mut c_void);
+    |                              ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_void;
+    |
+2   | use std::ffi::c_void;
+    |
+2   | use std::os::raw::c_void;
+    |
+
+error[E0412]: cannot find type `c_void` in this scope
+   --> lil.rs:760:54
+    |
+760 |         hm_put(&mut (*lil).cmdmap, name, cmd as *mut c_void);
+    |                                                      ^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+2   | use core::ffi::c_void;
+    |
+2   | use std::ffi::c_void;
+    |
+2   | use std::os::raw::c_void;
+    |
+
+error[E0308]: mismatched types
+   --> lil.rs:386:19
+    |
+386 |         while i < (*cell).c {
+    |                   ^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+386 |         while i < (*cell).c.try_into().unwrap() {
+    |                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:395:72
+    |
+395 |             (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1)),
+    |                                                           ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                           |
+    |                                                           arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+395 |             (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1).try_into().unwrap()),
+    |                                                                                                 ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:395:13
+    |
+393 |         (*cell).e = realloc(
+    |                     ------- arguments to this function are incorrect
+394 |             (*cell).e as *mut c_void,
+395 |             (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1)),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> lil.rs:17:8
+    |
+17  |     fn realloc(_: *mut std::os::raw::c_void, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+395 |             (std::mem::size_of::<hashentry_t>() as usize).wrapping_mul((*cell).c.wrapping_add(1)).try_into().unwrap(),
+    |                                                                                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:743:25
+    |
+743 |         cmd = calloc(1, std::mem::size_of::<_lil_func_t>() as usize) as lil_func_t;
+    |               ------    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |               |
+    |               arguments to this function are incorrect
+    |
+note: function defined here
+   --> lil.rs:13:8
+    |
+13  |     fn calloc(_: std::os::raw::c_ulong, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+743 |         cmd = calloc(1, (std::mem::size_of::<_lil_func_t>() as usize).try_into().unwrap()) as lil_func_t;
+    |                         +                                           +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:748:71
+    |
+748 |             (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1)),
+    |                                                          ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |                                                          |
+    |                                                          arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+748 |             (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1).try_into().unwrap()),
+    |                                                                                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:748:13
+    |
+746 |         let ncmd = realloc(
+    |                    ------- arguments to this function are incorrect
+747 |             (*lil).cmd as *mut c_void,
+748 |             (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1)),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> lil.rs:17:8
+    |
+17  |     fn realloc(_: *mut std::os::raw::c_void, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+748 |             (std::mem::size_of::<lil_func_t>() as usize).wrapping_mul((*lil).cmds.wrapping_add(1)).try_into().unwrap(),
+    |                                                                                                   ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0412.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 18 previous errors
+

@@ -1,0 +1,85 @@
+<FUNC 1>
+pub fn mcel_err(err: u8) -> mcel_t {
+    assert!(MCEL_ERR_MIN as i32 <= err as i32);
+    mcel_t {
+        ch: 0,
+        err,
+        len: 1,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mbszero(ps: &mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut mbstate_t as *mut libc::c_void,
+            0,
+            std::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn rpl_mbrtoc32(
+    pwc: Option<&mut char32_t>,
+    s: Option<&libc::c_char>,
+    n: size_t,
+    ps: Option<&mut mbstate_t>,
+) -> size_t {
+    let mut s = s;
+    let mut n = n;
+    let mut ps = ps;
+    if s.is_none() {
+        let null_char: *const libc::c_char = b"\0" as *const u8 as *const libc::c_char;
+        s = Some(unsafe { &*null_char });
+        n = 1;
+    }
+
+    let mut internal_state_val: mbstate_t;
+    let ps_mut = match ps {
+        Some(p) => p,
+        None => {
+            internal_state_val = unsafe { std::mem::zeroed() };
+            &mut internal_state_val
+        }
+    };
+
+    let pwc_ptr = match pwc.as_deref_mut() {
+        Some(p) => p as *mut char32_t,
+        None => std::ptr::null_mut(),
+    };
+
+    let s_ptr = unsafe { s.unwrap() as *const libc::c_char };
+
+    let ret = unsafe { mbrtoc32(pwc_ptr, s_ptr, n, ps_mut) };
+
+    if ret < (-(3 as i32) as size_t) {
+        unsafe {
+            if mbsinit(ps_mut) == 0 {
+                mbszero(ps_mut);
+            }
+        }
+    }
+
+    if ret == (-(3 as i32) as size_t) {
+        unsafe {
+            abort();
+        }
+    }
+
+    if (-(2 as i32) as size_t) <= ret && n != 0 {
+        unsafe {
+            if !hard_locale(0) {
+                if let Some(pwc_mut) = pwc {
+                    unsafe { *pwc_mut = *s.unwrap() as libc::c_uchar as char32_t };
+                }
+                return 1;
+            }
+        }
+    }
+
+    return ret;
+}
+</FUNC 3>

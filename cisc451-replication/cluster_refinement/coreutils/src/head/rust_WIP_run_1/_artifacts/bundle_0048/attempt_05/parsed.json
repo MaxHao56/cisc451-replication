@@ -1,0 +1,21 @@
+{
+  "bundle": 48,
+  "attempt": 5,
+  "timestamp": "2026-02-13T20:10:41.898974",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:131:1: 141:2 (#0)",
+    "src/xmalloc.rs:166:1: 192:2 (#0)",
+    "src/xmalloc.rs:159:1: 164:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {\n    let r = unsafe { reallocarray(p, n as u64, s as u64) };\n    if r.is_null() && (p.is_null() || n != 0 && s != 0) {\n        xalloc_die();\n    }\n    r\n}",
+    "pub fn x2nrealloc(mut p: *mut libc::c_void, pn: &mut usize, s: usize) -> *mut libc::c_void {\n    let mut n: usize = *pn;\n    if p.is_null() {\n        if n == 0 {\n            n = (DEFAULT_MXFAST as usize).wrapping_div(s);\n            n = n.wrapping_add((n == 0) as usize);\n        }\n    } else {\n        let (sum, overflow) = n.overflowing_add((n >> 1).wrapping_add(1));\n        if overflow {\n            xalloc_die();\n        }\n        n = sum;\n    }\n    p = xreallocarray(p, n as usize, s as usize);\n    *pn = n;\n    p\n}",
+    "pub fn x2realloc(p: *mut libc::c_void, ps: &mut usize) -> *mut libc::c_void {\n    x2nrealloc(p, ps, 1)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,117 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_list_to_value` is private
+   --> main.rs:81:21
+    |
+81  | pub use crate::lil::lil_list_to_value;
+    |                     ^^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `lil_list_to_value` is defined here
+   --> lil.rs:644:1
+    |
+644 | fn lil_list_to_value(list: lil_list_t, do_escape: i32) -> lil_value_t {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0609]: no field `c` on type `*mut _lil_list_t`
+   --> lil.rs:649:20
+    |
+649 |     while i < list.c {
+    |               -----^
+    |               |
+    |               help: `list` is a raw pointer; try dereferencing it: `(*list).c`
+
+error[E0609]: no field `v` on type `*mut _lil_list_t`
+   --> lil.rs:651:46
+    |
+651 |             needs_escape(lil_to_string(*list.v.offset(i as isize)))
+    |                                         -----^
+    |                                         |
+    |                                         help: `list` is a raw pointer; try dereferencing it: `(*list).v`
+
+error[E0609]: no field `v` on type `*mut _lil_list_t`
+   --> lil.rs:663:41
+    |
+663 |             while j < unsafe { (*(*list.v.offset(i as isize))).l } {
+    |                                    -----^
+    |                                    |
+    |                                    help: `list` is a raw pointer; try dereferencing it: `(*list).v`
+
+error[E0609]: no field `v` on type `*mut _lil_list_t`
+   --> lil.rs:664:52
+    |
+664 |                 let char_code = unsafe { *(*(*list.v.offset(i as isize))).d.offset(j as isize) as i32 };
+    |                                               -----^
+    |                                               |
+    |                                               help: `list` is a raw pointer; try dereferencing it: `(*list).v`
+
+error[E0609]: no field `v` on type `*mut _lil_list_t`
+   --> lil.rs:670:61
+    |
+670 |                     lil_append_char(val, unsafe { *(*(*list.v.offset(i as isize))).d.offset(j as isize) });
+    |                                                        -----^
+    |                                                        |
+    |                                                        help: `list` is a raw pointer; try dereferencing it: `(*list).v`
+
+error[E0609]: no field `v` on type `*mut _lil_list_t`
+   --> lil.rs:676:39
+    |
+676 |             lil_append_val(val, *list.v.offset(i as isize));
+    |                                  -----^
+    |                                  |
+    |                                  help: `list` is a raw pointer; try dereferencing it: `(*list).v`
+
+error[E0609]: no field `c` on type `*mut _lil_list_t`
+    --> lil.rs:3828:14
+     |
+3828 |         list.c as lilint_t
+     |         -----^
+     |         |
+     |         help: `list` is a raw pointer; try dereferencing it: `(*list).c`
+
+error[E0609]: no field `c` on type `*mut _lil_list_t`
+    --> lil.rs:3831:18
+     |
+3831 |     if to > list.c as lilint_t {
+     |             -----^
+     |             |
+     |             help: `list` is a raw pointer; try dereferencing it: `(*list).c`
+
+error[E0609]: no field `c` on type `*mut _lil_list_t`
+    --> lil.rs:3832:19
+     |
+3832 |         to = list.c as lilint_t;
+     |              -----^
+     |              |
+     |              help: `list` is a raw pointer; try dereferencing it: `(*list).c`
+
+error[E0609]: no field `v` on type `*mut _lil_list_t`
+    --> lil.rs:3841:63
+     |
+3841 |         lil_list_append(slice, lil_clone_value(unsafe { *list.v.offset(i as isize) }));
+     |                                                          -----^
+     |                                                          |
+     |                                                          help: `list` is a raw pointer; try dereferencing it: `(*list).v`
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_append}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4827:23
+     |
+4827 |                    Some(fnc_append as
+     |  _______________________^
+4828 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4829 | |                                                _: *mut lil_value_t)
+4830 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_slice}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4832:23
+     |
+4832 |                    Some(fnc_slice as
+     |  _______________________^
+4833 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4834 | |                                                _: *mut lil_value_t)
+4835 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0603, E0605, E0609.
+For more information about an error, try `rustc --explain E0603`.
+error: could not compile `c2rust_out` due to 13 previous errors
+

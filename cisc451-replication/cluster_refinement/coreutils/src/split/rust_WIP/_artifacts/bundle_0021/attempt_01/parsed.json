@@ -1,0 +1,21 @@
+{
+  "bundle": 21,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:24:23.183297",
+  "imports_block": "",
+  "spans": [
+    "src/fflush.rs:49:1: 53:2 (#0)",
+    "src/fflush.rs:55:1: 61:2 (#0)",
+    "src/fpurge.rs:47:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn clear_ungetc_buffer_preserving_position(fp: *mut FILE) {\n    if unsafe { (*fp)._flags & 0x100 != 0 } {\n        unsafe { rpl_fseeko(fp, 0, 1) };\n    }\n}",
+    "pub fn rpl_fflush(stream: *mut FILE) -> libc::c_int {\n    if stream.is_null() || unsafe { __freading(stream) != 0 } {\n        return unsafe { fflush(stream) };\n    }\n    clear_ungetc_buffer_preserving_position(stream);\n    return unsafe { fflush(stream) };\n}",
+    "pub fn fpurge(fp: *mut FILE) -> libc::c_int {\n    unsafe { __fpurge(fp) };\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

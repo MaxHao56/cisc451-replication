@@ -1,0 +1,17 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -217,9 +217,11 @@
+     mut i: libc::c_int,
+ ) -> libc::c_int {
+     let mut r: libc::c_int = 0;
+-    if o.is_null() {
+-        o = &mut default_quoting_options;
+-    }
++    let mut o = if o.is_null() {
++        &mut default_quoting_options
++    } else {
++        o
++    };
+     r = (*o).flags;
+     (*o).flags = i;
+     return r;

@@ -1,0 +1,115 @@
+<FUNC 1>
+pub fn ti_aroonosc(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let high = inputs[0];
+    let low = inputs[1];
+    let output = outputs[0];
+    let period = options[0] as i32;
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_aroonosc_start(options) {
+        return 0;
+    }
+
+    let scale = 100.0 / period as f64;
+    let mut trail = 0;
+    let mut maxi = -1;
+    let mut mini = -1;
+    let mut max = high[0];
+    let mut min = low[0];
+
+    let mut i = period;
+    while i < size {
+        /* Maintain highest. */
+        let mut bar = high[i as usize];
+        if maxi < trail {
+            maxi = trail;
+            max = high[maxi as usize];
+            let mut j = trail;
+            loop {
+                j += 1;
+                if !(j <= i) {
+                    break;
+                }
+                bar = high[j as usize];
+                if bar >= max {
+                    max = bar;
+                    maxi = j;
+                }
+            }
+        } else if bar >= max {
+            maxi = i;
+            max = bar;
+        }
+        /* Maintain lowest. */
+        bar = low[i as usize];
+        if mini < trail {
+            mini = trail;
+            min = low[mini as usize];
+            let mut j = trail;
+            loop {
+                j += 1;
+                if !(j <= i) {
+                    break;
+                }
+                bar = low[j as usize];
+                if bar <= min {
+                    min = bar;
+                    mini = j;
+                }
+            }
+        } else if bar <= min {
+            mini = i;
+            min = bar;
+        }
+        /* Calculate the indicator. */
+        /*
+            const TI_REAL adown = ((TI_REAL)period - (i-mini)) * scale;
+            const TI_REAL aup = ((TI_REAL)period - (i-maxi)) * scale;
+            *output = aup - adown
+        That simplifies to:
+            (maxi-mini) * scale
+        */
+        output[i as usize - ti_aroonosc_start(options) as usize] = (maxi - mini) as f64 * scale;
+        i += 1;
+        trail += 1;
+    }
+
+    assert_eq!(
+        output.len(),
+        (size - ti_aroonosc_start(options)) as usize
+    );
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_aroonosc_start(options: &[f64]) -> i32 {
+    options[0] as i32
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_sin(
+    size: i32,
+    inputs: &[&[f64]],
+    _options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let in1 = inputs[0];
+    let output = outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = in1[i as usize].sin();
+    }
+
+    0
+}
+</FUNC 3>

@@ -1,0 +1,17 @@
+{
+  "bundle": 58,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:02:33.149621",
+  "imports_block": "",
+  "spans": [
+    "src/bitrotate.rs:14:1: 17:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn rotr8(x: u8, n: i32) -> u8 {\n    ((x as u32 >> n | (x as u32) << 8 - n) & 255) as u8\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

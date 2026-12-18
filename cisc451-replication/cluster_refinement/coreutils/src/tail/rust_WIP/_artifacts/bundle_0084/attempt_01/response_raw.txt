@@ -1,0 +1,14 @@
+<FUNC 1>
+fn any_non_regular_fifo(f: *const File_spec, n_files: usize) -> bool {
+    for i in 0..n_files {
+        let file_spec = unsafe { &*f.offset(i as isize) };
+        if 0 <= file_spec.fd
+            && file_spec.mode & 0o170000 != 0o100000
+            && file_spec.mode & 0o170000 != 0o10000
+        {
+            return true;
+        }
+    }
+    false
+}
+</FUNC 1>

@@ -1,0 +1,104 @@
+<FUNC 1>
+pub extern "C" fn ti_bop_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_bop(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let open = *inputs.offset(0) as *const f64;
+        let high = *inputs.offset(1) as *const f64;
+        let low = *inputs.offset(2) as *const f64;
+        let close = *inputs.offset(3) as *const f64;
+        let output = *outputs.offset(0) as *mut f64;
+
+        for i in 0..size {
+            let hl = *high.offset(i as isize) - *low.offset(i as isize);
+            *output.offset(i as isize) = if hl <= 0.0 {
+                0.0
+            } else {
+                (*close.offset(i as isize) - *open.offset(i as isize)) / hl
+            };
+        }
+    }
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_kvo(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let high = *inputs.offset(0) as *const f64;
+        let low = *inputs.offset(1) as *const f64;
+        let close = *inputs.offset(2) as *const f64;
+        let volume = *inputs.offset(3) as *const f64;
+
+        let short_period = *options.offset(0) as i32;
+        let long_period = *options.offset(1) as i32;
+
+        if short_period < 1 {
+            return 1;
+        }
+        if long_period < short_period {
+            return 1;
+        }
+        if size <= ti_kvo_start(options) {
+            return 0;
+        }
+
+        let short_per = 2.0 / (short_period as f64 + 1.0);
+        let long_per = 2.0 / (long_period as f64 + 1.0);
+
+        let mut output = *outputs.offset(0) as *mut f64;
+        let mut cm = 0.0;
+        let mut prev_hlc = *high.offset(0) + *low.offset(0) + *close.offset(0);
+        let mut trend = -1;
+        let mut short_ema = 0.0;
+        let mut long_ema = 0.0;
+
+        for i in 1..size {
+            let hlc = *high.offset(i as isize) + *low.offset(i as isize) + *close.offset(i as isize);
+            let dm = *high.offset(i as isize) - *low.offset(i as isize);
+
+            if hlc > prev_hlc && trend != 1 {
+                trend = 1;
+                cm = *high.offset((i - 1) as isize) - *low.offset((i - 1) as isize);
+            } else if hlc < prev_hlc && trend != 0 {
+                trend = 0;
+                cm = *high.offset((i - 1) as isize) - *low.offset((i - 1) as isize);
+            }
+
+            cm += dm;
+
+            let vf = *volume.offset(i as isize) *
+                     f64::abs(dm / cm * 2.0 - 1.0) *
+                     100.0 *
+                     if trend != 0 { 1.0 } else { -1.0 };
+
+            if i == 1 {
+                short_ema = vf;
+                long_ema = vf;
+            } else {
+                short_ema = (vf - short_ema) * short_per + short_ema;
+                long_ema = (vf - long_ema) * long_per + long_ema;
+            }
+
+            *output = short_ema - long_ema;
+            output = output.offset(1);
+            prev_hlc = hlc;
+        }
+
+        if output.offset_from(*outputs.offset(0)) != (size - ti_kvo_start(options)) as isize {
+            __assert_rtn(
+                (b"ti_kvo\x00").as_ptr() as *const i8,
+                b"indicators/kvo.c\x00" as *const u8 as *const i8,
+                88,
+                b"output - outputs[0] == size - ti_kvo_start(options)\x00" as *const u8 as *const i8,
+            );
+        }
+
+        0
+    }
+}
+</FUNC 3>

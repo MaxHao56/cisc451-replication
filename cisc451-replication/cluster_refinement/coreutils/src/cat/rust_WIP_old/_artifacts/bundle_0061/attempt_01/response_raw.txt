@@ -1,0 +1,8 @@
+<FUNC 1>
+pub fn set_quoting_flags(o: Option<&mut quoting_options>, i: libc::c_int) -> libc::c_int {
+    let mut o = o.map_or(&mut default_quoting_options, |x| x);
+    let r = o.flags;
+    o.flags = i;
+    r
+}
+</FUNC 1>

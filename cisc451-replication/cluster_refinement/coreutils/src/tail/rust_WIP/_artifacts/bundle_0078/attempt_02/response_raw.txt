@@ -1,0 +1,121 @@
+<FUNC 1>
+fn hash_reset_tuning(tuning: &mut Hash_tuning) {
+    *tuning = default_tuning;
+}
+</FUNC 1>
+
+<FUNC 2>
+fn hash_rehash(table: &mut Hash_table, candidate: usize) -> bool {
+    let mut storage = Hash_table {
+        bucket: std::ptr::null_mut(),
+        bucket_limit: std::ptr::null(),
+        n_buckets: 0,
+        n_buckets_used: 0,
+        n_entries: 0,
+        tuning: std::ptr::null(),
+        hasher: None,
+        comparator: None,
+        data_freer: None,
+        free_entry_list: std::ptr::null_mut(),
+    };
+    let new_table: *mut Hash_table = &mut storage;
+    let new_size: usize = unsafe { compute_bucket_size(candidate as size_t, table.tuning) as usize };
+    if new_size == 0 {
+        return false;
+    }
+    if new_size == table.n_buckets as usize {
+        return true;
+    }
+
+    unsafe {
+        (*new_table).bucket = calloc(new_size as u64, std::mem::size_of::<hash_entry>() as u64) as *mut hash_entry;
+        if ((*new_table).bucket).is_null() {
+            return false;
+        }
+        (*new_table).n_buckets = new_size as u64;
+        (*new_table).bucket_limit = ((*new_table).bucket).offset(new_size as isize);
+        (*new_table).n_buckets_used = 0;
+        (*new_table).n_entries = 0;
+        (*new_table).tuning = table.tuning;
+        (*new_table).hasher = table.hasher;
+        (*new_table).comparator = table.comparator;
+        (*new_table).data_freer = table.data_freer;
+        (*new_table).free_entry_list = table.free_entry_list;
+
+        if transfer_entries(&mut *new_table, table, false) {
+            free(table.bucket as *mut libc::c_void);
+            table.bucket = (*new_table).bucket;
+            table.bucket_limit = (*new_table).bucket_limit;
+            table.n_buckets = (*new_table).n_buckets;
+            table.n_buckets_used = (*new_table).n_buckets_used;
+            table.free_entry_list = (*new_table).free_entry_list;
+            return true;
+        }
+
+        let err: libc::c_int = *__errno_location();
+        table.free_entry_list = (*new_table).free_entry_list;
+
+        if !(transfer_entries(table, &mut *new_table, true) && transfer_entries(table, &mut *new_table, false)) {
+            abort();
+        }
+
+        free((*new_table).bucket as *mut libc::c_void);
+        *__errno_location() = err;
+        return false;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn transfer_entries(dst: &mut Hash_table, src: &mut Hash_table, safe: bool) -> bool {
+    let mut bucket: *mut hash_entry;
+    let mut cursor: *mut hash_entry;
+    let mut next: *mut hash_entry;
+
+    unsafe {
+        bucket = src.bucket;
+        while bucket < src.bucket_limit as *mut hash_entry {
+            if !((*bucket).data).is_null() {
+                let mut data: *mut libc::c_void = std::ptr::null_mut();
+                let mut new_bucket: *mut hash_entry = std::ptr::null_mut();
+                cursor = (*bucket).next;
+                while !cursor.is_null() {
+                    data = (*cursor).data;
+                    new_bucket = safe_hasher(dst, data);
+                    next = (*cursor).next;
+                    if !((*new_bucket).data).is_null() {
+                        (*cursor).next = (*new_bucket).next;
+                        (*new_bucket).next = cursor;
+                    } else {
+                        (*new_bucket).data = data;
+                        dst.n_buckets_used = dst.n_buckets_used.wrapping_add(1);
+                        free_entry(dst, cursor);
+                    }
+                    cursor = next;
+                }
+                data = (*bucket).data;
+                (*bucket).next = std::ptr::null_mut();
+                if !safe {
+                    new_bucket = safe_hasher(dst, data);
+                    if !((*new_bucket).data).is_null() {
+                        let mut new_entry: *mut hash_entry = allocate_entry(dst);
+                        if new_entry.is_null() {
+                            return false;
+                        }
+                        (*new_entry).data = data;
+                        (*new_entry).next = (*new_bucket).next;
+                        (*new_bucket).next = new_entry;
+                    } else {
+                        (*new_bucket).data = data;
+                        dst.n_buckets_used = dst.n_buckets_used.wrapping_add(1);
+                    }
+                    (*bucket).data = std::ptr::null_mut();
+                    src.n_buckets_used = src.n_buckets_used.wrapping_sub(1);
+                }
+            }
+            bucket = bucket.offset(1);
+        }
+    }
+    return true;
+}
+</FUNC 3>

@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0384]: cannot assign to immutable argument `i`
+  --> src/offtostr.rs:27:17
+   |
+5  | fn offtostr(i: off_t, buf: *mut libc::c_char) -> *mut libc::c_char {
+   |             - help: consider making this binding mutable: `mut i`
+...
+27 |                 i /= 10;
+   |                 ^^^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `i`
+  --> src/offtostr.rs:38:17
+   |
+5  | fn offtostr(i: off_t, buf: *mut libc::c_char) -> *mut libc::c_char {
+   |             - help: consider making this binding mutable: `mut i`
+...
+38 |                 i /= 10;
+   |                 ^^^^^^^ cannot assign to immutable argument
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `rust` due to 2 previous errors
+

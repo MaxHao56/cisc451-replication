@@ -1,0 +1,38 @@
+<FUNC 1>
+pub fn ti_crossover_start(options: *const f64) -> i32 {
+    1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_todeg(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let in1: *const f64 = *inputs.offset(0);
+        let output: *mut f64 = *outputs.offset(0);
+        for i in 0..size {
+            *output.offset(i as isize) = *in1.offset(i as isize) * (180.0 / std::f64::consts::PI);
+        }
+    }
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_crossover(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let a: *const f64 = *inputs.offset(0);
+        let b: *const f64 = *inputs.offset(1);
+        let mut output: *mut f64 = *outputs.offset(0);
+
+        for i in 1..size {
+            *output = if *a.offset(i as isize) > *b.offset(i as isize) && *a.offset((i - 1) as isize) <= *b.offset((i - 1) as isize) {
+                1.0
+            } else {
+                0.0
+            };
+            output = output.offset(1);
+        }
+    }
+    0
+}
+</FUNC 3>

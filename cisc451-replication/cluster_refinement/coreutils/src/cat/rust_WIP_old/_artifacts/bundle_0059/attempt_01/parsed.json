@@ -1,0 +1,17 @@
+{
+  "bundle": 59,
+  "attempt": 1,
+  "timestamp": "2026-01-28T05:04:56.350788",
+  "imports_block": "",
+  "spans": [
+    "src/stdc_leading_zeros.rs:68:1: 70:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn stdc_leading_zeros_ul(n: libc::c_ulong) -> libc::c_uint {\n    unsafe { __gl_stdbit_clzl(n) as libc::c_uint }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

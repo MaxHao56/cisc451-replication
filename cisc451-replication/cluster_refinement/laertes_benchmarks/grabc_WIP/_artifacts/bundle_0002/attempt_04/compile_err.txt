@@ -1,0 +1,23 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/grabc_WIP)
+error: unexpected closing delimiter: `}`
+   --> grabc.rs:858:1
+    |
+849 |     } else {
+    |            - this opening brace...
+...
+855 |     }
+    |     - ...matches this closing brace
+...
+858 | }
+    | ^ unexpected closing delimiter
+
+error: mismatched closing delimiter: `)`
+   --> grabc.rs:813:12
+    |
+813 |     unsafe {
+    |            ^ unclosed delimiter
+814 |         cmap = (*(*display as *mut _XPrivDisplay)).screens.offset(((*display as *mut _XPrivDisplay).read()).default_screen as isize)).cmap;
+    |                                                                                                                                     ^ mismatched closing delimiter
+
+error: could not compile `c2rust_out` due to 2 previous errors
+

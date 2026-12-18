@@ -1,0 +1,21 @@
+{
+  "bundle": 32,
+  "attempt": 2,
+  "timestamp": "2026-02-13T04:52:28.080614",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:167:1: 193:2 (#0)",
+    "src/setlocale_null.rs:20:1: 24:2 (#0)",
+    "src/xmalloc.rs:160:1: 165:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn x2nrealloc(\n    p: *mut libc::c_void,\n    pn: &mut size_t,\n    s: size_t,\n) -> *mut libc::c_void {\n    let mut n: size_t = *pn;\n    let mut p = p;\n    if p.is_null() {\n        if n == 0 {\n            n = (DEFAULT_MXFAST as size_t).wrapping_div(s);\n            n = n.wrapping_add((n == 0) as size_t) as size_t;\n        }\n    } else {\n        let (new_n, overflow) = n.overflowing_add(n.wrapping_shr(1).wrapping_add(1));\n        n = new_n;\n        if overflow {\n            xalloc_die();\n        }\n    }\n    p = xreallocarray(p, n, s);\n    *pn = n;\n    p\n}",
+    "pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {\n    setlocale_null_unlocked(category)\n}",
+    "pub fn x2realloc(p: *mut libc::c_void, ps: &mut size_t) -> *mut libc::c_void {\n    x2nrealloc(p, ps, 1)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,46 @@
+<FUNC 1>
+pub fn rpl_mbrtoc32(
+    pwc: *mut char32_t,
+    s: *const libc::c_char,
+    n: size_t,
+    ps: *mut mbstate_t,
+) -> size_t {
+    let mut s = s;
+    let mut n = n;
+    let mut ps = ps;
+
+    if s.is_null() {
+        unsafe {
+            if !pwc.is_null() {
+                *pwc = 0;
+            }
+        }
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1;
+    }
+    if ps.is_null() {
+        ps = &mut internal_state;
+    }
+
+    let ret: size_t = unsafe { mbrtoc32(pwc, s, n, ps) };
+
+    if ret < (-(3 as libc::c_int) as size_t) && mbsinit(ps) == 0 {
+        mbszero(ps);
+    }
+
+    if ret == (-(3 as libc::c_int) as size_t) {
+        abort();
+    }
+
+    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 && !hard_locale(0) {
+        unsafe {
+            if !pwc.is_null() {
+                *pwc = *s as libc::c_uchar as char32_t;
+            }
+        }
+        return 1;
+    }
+
+    return ret;
+}
+</FUNC 1>

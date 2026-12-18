@@ -1,0 +1,73 @@
+<FUNC 1>
+unsafe extern "C" fn xlseek(
+    fd: libc::c_int,
+    offset: off_t,
+    whence: libc::c_int,
+    filename: *const libc::c_char,
+) -> off_t {
+    let new_offset = lseek(fd, offset, whence);
+    let mut buf: [libc::c_char; 21] = [0; 21];
+    let s: *mut libc::c_char;
+
+    if new_offset >= 0 {
+        return new_offset;
+    }
+
+    s = offtostr(offset, buf.as_mut_ptr());
+
+    match whence {
+        0 => {
+            error(
+                1,
+                *__errno_location(),
+                gettext(
+                    b"%s: cannot seek to offset %s\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                quotearg_n_style_colon(
+                    0,
+                    shell_escape_quoting_style,
+                    filename,
+                ),
+                s,
+            );
+        }
+        1 => {
+            error(
+                1,
+                *__errno_location(),
+                gettext(
+                    b"%s: cannot seek to relative offset %s\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                quotearg_n_style_colon(
+                    0,
+                    shell_escape_quoting_style,
+                    filename,
+                ),
+                s,
+            );
+        }
+        2 => {
+            error(
+                1,
+                *__errno_location(),
+                gettext(
+                    b"%s: cannot seek to end-relative offset %s\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                quotearg_n_style_colon(
+                    0,
+                    shell_escape_quoting_style,
+                    filename,
+                ),
+                s,
+            );
+        }
+        _ => {
+            unreachable!();
+        }
+    }
+    -1
+}
+</FUNC 1>

@@ -1,0 +1,34 @@
+--- src/head.rs.old
++++ src/head.rs
+@@ -1249,7 +1249,7 @@
+                 512 as libc::c_int
+             }) as libc::c_long
+     {
+-        return elide_tail_bytes_pipe(filename, fd, n_elide, current_pos)
++        return elide_tail_bytes_pipe(filename, fd, n_elide, current_pos);
+     } else {
+         let mut diff: off_t = size - current_pos;
+         let mut bytes_remaining: off_t = if diff < 0 as libc::c_int as libc::c_long {
+@@ -1257,18 +1257,18 @@
+         } else {
+             diff
+         };
+-        if bytes_remaining as libc::c_ulong <= n_elide {
+-            return 1 as libc::c_int != 0;
++        if (bytes_remaining as libc::c_ulong) <= n_elide {
++            return true;
+         }
+         let mut err: Copy_fd_status = copy_fd(
+             fd,
+             (bytes_remaining as libc::c_ulong).wrapping_sub(n_elide),
+         );
+         if err as libc::c_uint == COPY_FD_OK as libc::c_int as libc::c_uint {
+-            return 1 as libc::c_int != 0;
++            return true;
+         }
+         diagnose_copy_fd_failure(err, filename);
+-        return 0 as libc::c_int != 0;
++        return false;
+     };
+ }
+ unsafe extern "C" fn elide_tail_lines_pipe(

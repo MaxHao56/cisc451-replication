@@ -1,0 +1,83 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:298:20
+    |
+298 |     while bucket < table.bucket_limit {
+    |                    ^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut hash_entry`
+               found raw pointer `*const hash_entry`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:299:20
+    |
+299 |         if !bucket.data.is_null() {
+    |             -------^^^^
+    |             |
+    |             help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).data`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:305:42
+    |
+305 |                 buffer[counter] = cursor.data;
+    |                                   -------^^^^
+    |                                   |
+    |                                   help: `cursor` is a raw pointer; try dereferencing it: `(*cursor).data`
+
+error[E0609]: no field `next` on type `*mut hash_entry`
+   --> src/hash.rs:307:33
+    |
+307 |                 cursor = cursor.next;
+    |                          -------^^^^
+    |                          |
+    |                          help: `cursor` is a raw pointer; try dereferencing it: `(*cursor).next`
+
+error[E0308]: mismatched types
+   --> src/hash.rs:322:20
+    |
+322 |     while bucket < table.bucket_limit {
+    |                    ^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut hash_entry`
+               found raw pointer `*const hash_entry`
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:323:20
+    |
+323 |         if !bucket.data.is_null() {
+    |             -------^^^^
+    |             |
+    |             help: `bucket` is a raw pointer; try dereferencing it: `(*bucket).data`
+
+error[E0618]: expected function, found `Option<unsafe extern "C" fn(*mut c_void, *mut c_void) -> bool>`
+   --> src/hash.rs:326:21
+    |
+317 |     processor: Hash_processor,
+    |     --------- `processor` has type `Option<unsafe extern "C" fn(*mut c_void, *mut c_void) -> bool>`
+...
+326 |                 if !processor(cursor.data, processor_data) {
+    |                     ^^^^^^^^^-----------------------------
+    |                     |
+    |                     call expression requires function
+
+error[E0609]: no field `data` on type `*mut hash_entry`
+   --> src/hash.rs:326:38
+    |
+326 |                 if !processor(cursor.data, processor_data) {
+    |                               -------^^^^
+    |                               |
+    |                               help: `cursor` is a raw pointer; try dereferencing it: `(*cursor).data`
+
+error[E0609]: no field `next` on type `*mut hash_entry`
+   --> src/hash.rs:330:33
+    |
+330 |                 cursor = cursor.next;
+    |                          -------^^^^
+    |                          |
+    |                          help: `cursor` is a raw pointer; try dereferencing it: `(*cursor).next`
+
+Some errors have detailed explanations: E0308, E0609, E0618.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 9 previous errors
+

@@ -1,0 +1,6 @@
+<FUNC 1>
+pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {
+    let o = o.unwrap_or(unsafe { &default_quoting_options });
+    o.style
+}
+</FUNC 1>

@@ -1,0 +1,13 @@
+<FUNC 1>
+unsafe extern "C" fn writers_are_dead() -> bool {
+    if nbpids == 0 {
+        return false;
+    }
+    for i in 0..nbpids {
+        if kill(*pids.offset(i as isize), 0) == 0 || *__errno_location() == 1 {
+            return false;
+        }
+    }
+    true
+}
+</FUNC 1>

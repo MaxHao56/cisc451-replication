@@ -1,0 +1,42 @@
+<FUNC 1>
+fn _gl_alloc_nomem() -> *mut libc::c_void {
+    unsafe {
+        *__errno_location() = 12;
+    }
+    std::ptr::null_mut()
+}
+</FUNC 1>
+
+<FUNC 2>
+fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if u64::MAX < n as u64 {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        let n = 0;
+    }
+    if u64::MAX < s as u64 {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        let s = 0;
+    }
+    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if (n as u64) <= u64::MAX && (s as u64) <= u64::MAX {
+        let mut nx: size_t = n as size_t;
+        let mut sx: size_t = s as size_t;
+        if n == 0 || s == 0 {
+            sx = 1 as size_t;
+            nx = sx;
+        }
+        unsafe { reallocarray(p, nx, sx) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 3>

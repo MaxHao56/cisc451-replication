@@ -1,0 +1,55 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1409:28
+     |
+1409 |     quotearg_n_mem(0, arg, argsize)
+     |     --------------         ^^^^^^^ expected `u64`, found `usize`
+     |     |
+     |     arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/quotearg.rs:1396:8
+     |
+1396 | pub fn quotearg_n_mem(
+     |        ^^^^^^^^^^^^^^
+1397 |     n: libc::c_int,
+     |     --------------
+1398 |     arg: *const libc::c_char,
+     |     ------------------------
+1399 |     argsize: size_t,
+     |     ---------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1409 |     quotearg_n_mem(0, arg, argsize.try_into().unwrap())
+     |                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1439:37
+     |
+1439 |     quotearg_n_style_mem(0, s, arg, argsize)
+     |     --------------------            ^^^^^^^ expected `u64`, found `usize`
+     |     |
+     |     arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/quotearg.rs:1421:8
+     |
+1421 | pub fn quotearg_n_style_mem(
+     |        ^^^^^^^^^^^^^^^^^^^^
+1422 |     n: i32,
+     |     ------
+1423 |     s: quoting_style,
+     |     ----------------
+1424 |     arg: *const libc::c_char,
+     |     ------------------------
+1425 |     argsize: size_t,
+     |     ---------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1439 |     quotearg_n_style_mem(0, s, arg, argsize.try_into().unwrap())
+     |                                            ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

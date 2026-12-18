@@ -1,0 +1,39 @@
+<FUNC 1>
+pub fn xset_binary_mode_error() {}
+</FUNC 1>
+
+<FUNC 2>
+pub fn full_read(fd: i32, buf: *mut u8, count: usize) -> usize {
+    let mut total: usize = 0;
+    let mut ptr: *mut u8 = buf;
+    let mut remaining = count;
+
+    while remaining > 0 {
+        let n_rw: usize = safe_read(fd, ptr as *mut libc::c_void, remaining);
+
+        if n_rw == usize::MAX {
+            break;
+        }
+
+        if n_rw == 0 {
+            unsafe {
+                *__errno_location() = 0;
+            }
+            break;
+        } else {
+            total = total.wrapping_add(n_rw);
+            ptr = unsafe { ptr.offset(n_rw as isize) };
+            remaining = remaining.wrapping_sub(n_rw);
+        }
+    }
+    total
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xset_binary_mode(fd: i32, mode: i32) {
+    if set_binary_mode(fd, mode) < 0 {
+        xset_binary_mode_error();
+    }
+}
+</FUNC 3>

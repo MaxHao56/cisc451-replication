@@ -1,0 +1,50 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `once_cell`
+    --> src/head.rs:1778:5
+     |
+1778 | use once_cell::sync::OnceCell;
+     |     ^^^^^^^^^ use of undeclared crate or module `once_cell`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1657:13
+     |
+1652 |           let bytes_read = match safe_read(
+     |  ________________________________-
+1653 | |             fd,
+1654 | |             buffer.as_mut_ptr() as *mut libc::c_void,
+1655 | |             8192 as libc::c_int as size_t,
+1656 | |         ) {
+     | |_________- this expression has type `u64`
+1657 |               Ok(bytes) => bytes as usize,
+     |               ^^^^^^^^^ expected `u64`, found enum `Result`
+     |
+     = note: expected type `u64`
+                found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1658:13
+     |
+1652 |           let bytes_read = match safe_read(
+     |  ________________________________-
+1653 | |             fd,
+1654 | |             buffer.as_mut_ptr() as *mut libc::c_void,
+1655 | |             8192 as libc::c_int as size_t,
+1656 | |         ) {
+     | |_________- this expression has type `u64`
+1657 |               Ok(bytes) => bytes as usize,
+1658 |               Err(e) => {
+     |               ^^^^^^ expected `u64`, found enum `Result`
+     |
+     = note: expected type `u64`
+                found enum `Result<_, _>`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1758:62
+     |
+1758 |         if !presume_input_pipe && usable_st_size(&mut st) != 0 {
+     |                                                              ^ expected `bool`, found integer
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

@@ -1,0 +1,19 @@
+{
+  "bundle": 48,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:55:08.960229",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:2111:1: 2166:2 (#0)",
+    "bzlib.rs:263:1: 266:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn BZ2_bzBuffToBuffCompress(\n    dest: *mut i8,\n    dest_len: *mut u32,\n    source: *mut i8,\n    source_len: u32,\n    block_size_100k: i32,\n    verbosity: i32,\n    work_factor: i32,\n) -> i32 {\n    if dest.is_null()\n        || dest_len.is_null()\n        || source.is_null()\n        || block_size_100k < 1\n        || block_size_100k > 9\n        || verbosity < 0\n        || verbosity > 4\n        || work_factor < 0\n        || work_factor > 250\n    {\n        return -2;\n    }\n\n    let mut work_factor = work_factor;\n    if work_factor == 0 {\n        work_factor = 30;\n    }\n\n    let mut strm = bz_stream {\n        next_in: 0 as *mut i8,\n        avail_in: 0,\n        total_in_lo32: 0,\n        total_in_hi32: 0,\n        next_out: 0 as *mut i8,\n        avail_out: 0,\n        total_out_lo32: 0,\n        total_out_hi32: 0,\n        state: 0 as *mut std::ffi::c_void,\n        bzalloc: None,\n        bzfree: None,\n        opaque: 0 as *mut std::ffi::c_void,\n    };\n\n    strm.bzalloc = None;\n    strm.bzfree = None;\n    strm.opaque = 0 as *mut std::ffi::c_void;\n\n    let ret = BZ2_bzCompressInit(&mut strm, block_size_100k, verbosity, work_factor);\n    if ret != 0 {\n        return ret;\n    }\n\n    strm.next_in = source;\n    strm.next_out = dest;\n    strm.avail_in = source_len;\n    strm.avail_out = unsafe { *dest_len };\n\n    let ret = BZ2_bzCompress(&mut strm, 2);\n\n    if ret == 3 {\n        BZ2_bzCompressEnd(&mut strm);\n        return -8;\n    } else if ret != 4 {\n        BZ2_bzCompressEnd(&mut strm);\n        return ret;\n    } else {\n        unsafe {\n            *dest_len = (*dest_len).wrapping_sub(strm.avail_out);\n        }\n        BZ2_bzCompressEnd(&mut strm);\n        return 0;\n    }\n}",
+    "fn default_bzfree(opaque: *mut std::ffi::c_void, addr: *mut std::ffi::c_void) {\n    if !addr.is_null() {\n        unsafe { free(addr) };\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

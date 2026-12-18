@@ -1,0 +1,21 @@
+{
+  "bundle": 33,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:59:45.254820",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:86:1: 91:2 (#0)",
+    "src/xmalloc.rs:135:1: 141:2 (#0)",
+    "src/xmalloc.rs:93:1: 95:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn check_nonnull(p: *mut libc::c_void) -> *mut libc::c_void {\n    if p.is_null() {\n        unsafe { xalloc_die() };\n    }\n    p\n}",
+    "pub fn xireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {\n    unsafe { check_nonnull(ireallocarray(p, n, s)) }\n}",
+    "pub fn xmalloc(s: size_t) -> *mut libc::c_void {\n    unsafe { check_nonnull(malloc(s)) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

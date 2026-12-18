@@ -1,0 +1,13 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -118,8 +118,8 @@
+     (*table).n_buckets_used
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn hash_get_n_entries(mut table: *const Hash_table) -> size_t {
+-    return (*table).n_entries;
++pub unsafe extern "C" fn hash_get_n_entries(table: *const Hash_table) -> size_t {
++    (*table).n_entries
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn hash_get_max_bucket_length(

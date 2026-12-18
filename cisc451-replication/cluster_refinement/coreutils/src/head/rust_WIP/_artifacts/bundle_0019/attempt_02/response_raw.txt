@@ -1,0 +1,29 @@
+The core issue is type mismatches between `usize` and `u64` or `i64` where the C functions expect specific sizes. We need to convert `usize` to the expected types, handling potential overflow. `try_into().unwrap()` is a simple but potentially panicking solution. A more robust approach would involve checking for potential overflows and handling them gracefully, but for brevity and following the instructions, I'll use `try_into().unwrap()`.
+
+<FUNC 1>
+fn imalloc(s: usize) -> *mut libc::c_void {
+    if s <= usize::MAX {
+        unsafe { malloc(s.try_into().unwrap()) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xcharalloc(n: usize) -> *mut libc::c_char {
+    if core::mem::size_of::<libc::c_char>() == 1 {
+        unsafe { xmalloc(n.try_into().unwrap()) as *mut libc::c_char }
+    } else {
+        unsafe { xnmalloc(n.try_into().unwrap(), core::mem::size_of::<libc::c_char>().try_into().unwrap()) as *mut libc::c_char }
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ximemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {
+    unsafe {
+        memcpy(ximalloc(s.try_into().unwrap()), p, s.try_into().unwrap())
+    }
+}
+</FUNC 3>

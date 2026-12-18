@@ -1,0 +1,17 @@
+{
+  "bundle": 51,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:26:17.256977",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:162:1: 171:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {\n    let o = o.unwrap_or(&default_quoting_options);\n    o.style\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

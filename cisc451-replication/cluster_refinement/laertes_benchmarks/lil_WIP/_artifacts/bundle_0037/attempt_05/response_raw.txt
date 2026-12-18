@@ -1,0 +1,82 @@
+<FUNC 1>
+unsafe extern "C" fn real_trim(
+    str_: *const i8,
+    chars: *const i8,
+    left: i32,
+    right: i32,
+) -> lil_value_t {
+    let mut base: i32 = 0;
+    let mut r: lil_value_t = std::ptr::null_mut();
+
+    if left != 0 {
+        while *str_.offset(base as isize) != 0
+            && !strchr(chars, *str_.offset(base as isize) as i32).is_null()
+        {
+            base += 1;
+        }
+
+        if right == 0 {
+            r = lil_alloc_string(if *str_.offset(base as isize) != 0 {
+                str_.offset(base as isize)
+            } else {
+                std::ptr::null()
+            });
+        }
+    }
+
+    if right != 0 {
+        let mut len: usize = 0;
+        let mut s: *mut i8 = std::ptr::null_mut();
+        s = strclone(str_.offset(base as isize));
+        len = strlen(s);
+
+        while len != 0
+            && !strchr(
+                chars,
+                *s.offset(len.wrapping_sub(1) as isize) as i32,
+            )
+            .is_null()
+        {
+            len = len.wrapping_sub(1);
+        }
+
+        *s.offset(len as isize) = 0;
+        r = lil_alloc_string(s);
+        free(s as *mut std::ffi::c_void);
+    }
+
+    r
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn fnc_trim(
+    lil: lil_t,
+    argc: usize,
+    argv: *mut lil_value_t,
+) -> lil_value_t {
+    let chars = if argc < 2 {
+        b" \x0c\n\r\t\x0b\x00".as_ptr() as *const i8
+    } else {
+        lil_to_string(*argv.offset(1))
+    };
+
+    real_trim(lil_to_string(*argv.offset(0)), chars, 1, 1)
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn fnc_ltrim(
+    lil: lil_t,
+    argc: usize,
+    argv: *mut lil_value_t,
+) -> lil_value_t {
+    let chars = if argc < 2 {
+        b" \x0c\n\r\t\x0b\x00".as_ptr() as *const i8
+    } else {
+        lil_to_string(*argv.offset(1))
+    };
+
+    real_trim(lil_to_string(*argv.offset(0)), chars, 1, 0)
+}
+</FUNC 3>

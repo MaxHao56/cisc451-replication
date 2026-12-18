@@ -1,0 +1,70 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:59:25
+   |
+59 |     let mut max = *high.offset(0);
+   |                         ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:60:24
+   |
+60 |     let mut min = *low.offset(0);
+   |                        ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:65:29
+   |
+65 |         let mut bar = *high.offset(i as isize);
+   |                             ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:68:25
+   |
+68 |             max = *high.offset(maxi as isize);
+   |                         ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:75:29
+   |
+75 |                 bar = *high.offset(j as isize);
+   |                             ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:86:20
+   |
+86 |         bar = *low.offset(i as isize);
+   |                    ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:89:24
+   |
+89 |             min = *low.offset(mini as isize);
+   |                        ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/aroonosc.rs:96:28
+   |
+96 |                 bar = *low.offset(j as isize);
+   |                            ^^^^^^ method not found in `&f64`
+
+error[E0599]: no method named `offset` found for mutable reference `&mut f64` in the current scope
+   --> indicators/aroonosc.rs:114:17
+    |
+114 |         *output.offset((i - ti_aroonosc_start(options)) as isize) = (maxi - mini) as f64 * scale;
+    |                 ^^^^^^ method not found in `&mut f64`
+
+error[E0599]: no method named `offset` found for mutable reference `&mut f64` in the current scope
+  --> indicators/sin.rs:39:17
+   |
+39 |         *output.offset(i as isize) = (*in1.offset(i as isize)).sin();
+   |                 ^^^^^^ method not found in `&mut f64`
+
+error[E0599]: no method named `offset` found for reference `&f64` in the current scope
+  --> indicators/sin.rs:39:44
+   |
+39 |         *output.offset(i as isize) = (*in1.offset(i as isize)).sin();
+   |                                            ^^^^^^ method not found in `&f64`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 11 previous errors
+

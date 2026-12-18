@@ -1,0 +1,11 @@
+--- src/stat_time.rs.old
++++ src/stat_time.rs
+@@ -43,7 +43,7 @@
+     mut result: libc::c_int,
+     mut _st: *mut stat,
+ ) -> libc::c_int {
+-    return result;
++    result
+ }
+ #[no_mangle]
+ #[inline]

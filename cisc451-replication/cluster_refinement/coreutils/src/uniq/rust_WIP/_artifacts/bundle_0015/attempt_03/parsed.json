@@ -1,0 +1,21 @@
+{
+  "bundle": 15,
+  "attempt": 3,
+  "timestamp": "2026-02-13T21:50:44.579328",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:497:1: 515:2 (#0)",
+    "src/uniq.rs:789:1: 792:2 (#0)",
+    "src/uniq.rs:516:1: 523:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn skip_buf_matching(\n    buf: *const libc::c_char,\n    lim: *const libc::c_char,\n    predicate: fn(mcel_t) -> bool,\n    ok: bool,\n) -> *mut libc::c_char {\n    let mut s = buf;\n    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };\n    while s < lim {\n        g = mcel_scan(s, lim);\n        if predicate(g) != ok {\n            break;\n        }\n        s = s.wrapping_add(g.len as usize);\n    }\n    s as *mut libc::c_char\n}",
+    "fn strict_posix2() -> bool {\n    let posix_ver = posix2_version();\n    200112 <= posix_ver && posix_ver < 200809\n}",
+    "fn swap_lines(a: &mut *mut linebuffer, b: &mut *mut linebuffer) {\n    let tmp = *a;\n    *a = *b;\n    *b = tmp;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

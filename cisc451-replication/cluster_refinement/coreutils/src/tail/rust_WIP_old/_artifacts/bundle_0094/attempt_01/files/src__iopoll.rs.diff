@@ -1,0 +1,43 @@
+--- src/iopoll.rs.old
++++ src/iopoll.rs
+@@ -262,26 +262,26 @@
+     (isapipe(fdout) > 0)
+ }
+ unsafe extern "C" fn fwait_for_nonblocking_write(mut f: *mut FILE) -> bool {
+-    if !(*__errno_location() == 11 as libc::c_int
+-        || *__errno_location() == 11 as libc::c_int)
++    if !(*__errno_location() == 11
++        || *__errno_location() == 11)
+     {
+-        return 0 as libc::c_int != 0;
++        return false;
+     }
+     let mut fd: libc::c_int = fileno(f);
+-    if !(fd == -(1 as libc::c_int)) {
+-        if !(iopoll_internal(
+-            -(1 as libc::c_int),
++    if fd != -1 {
++        if iopoll_internal(
++            -1,
+             fd,
+-            1 as libc::c_int != 0,
+-            0 as libc::c_int != 0,
+-        ) != 0 as libc::c_int)
++            true,
++            false,
++        ) != 0
+         {
+             clearerr_unlocked(f);
+-            return 1 as libc::c_int != 0;
+-        }
+-    }
+-    *__errno_location() = 11 as libc::c_int;
+-    return 0 as libc::c_int != 0;
++            return true;
++        }
++    }
++    *__errno_location() = 11;
++    return false;
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn fclose_wait(mut f: *mut FILE) -> bool {

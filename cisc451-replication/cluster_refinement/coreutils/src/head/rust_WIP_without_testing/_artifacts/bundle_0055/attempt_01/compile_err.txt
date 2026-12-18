@@ -1,0 +1,34 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/head.rs:719:25
+     |
+715  |                       (*::core::mem::transmute::<
+     |  _______________________-
+716  | |                         &[u8; 65],
+717  | |                         &[libc::c_char; 65],
+718  | |                     >(
+     | |_____________________- arguments to this function are incorrect
+719  |                           b"void diagnose_copy_fd_failure(enum Copy_fd_status, const char *)",
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected an array with a fixed size of 65 elements, found one with 64 elements
+     |
+note: function defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/intrinsics.rs:1469:12
+     |
+1469 |     pub fn transmute<T, U>(e: T) -> U;
+     |            ^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/head.rs:819:22
+    |
+819 |         if n_read == usize::MAX {
+    |                      ^^^^^^^^^^ expected `u64`, found `usize`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+819 |         if n_read == usize::MAX.try_into().unwrap() {
+    |                                ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

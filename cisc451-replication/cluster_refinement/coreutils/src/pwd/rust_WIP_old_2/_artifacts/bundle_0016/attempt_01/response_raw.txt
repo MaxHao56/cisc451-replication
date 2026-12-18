@@ -1,0 +1,25 @@
+<FUNC 1>
+pub unsafe extern "C" fn quotearg(arg: *const libc::c_char) -> *mut libc::c_char {
+    quotearg_n(0, arg)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn proper_name_lite(
+    name_ascii: *const libc::c_char,
+    name_utf8: *const libc::c_char,
+) -> *const libc::c_char {
+    let translation = gettext(name_ascii);
+    if translation != name_ascii {
+        translation
+    } else if c_strcasecmp(
+        locale_charset(),
+        b"UTF-8\0" as *const u8 as *const libc::c_char,
+    ) == 0
+    {
+        name_utf8
+    } else {
+        name_ascii
+    }
+}
+</FUNC 2>

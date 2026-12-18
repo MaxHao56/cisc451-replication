@@ -1,0 +1,35 @@
+<FUNC 1>
+fn pad(s: *mut i8) {
+    let len = unsafe { strlen(s) as i32 };
+    if len >= longestFileName {
+        return;
+    }
+
+    for _ in 1..=longestFileName - len {
+        unsafe { fprintf(__stderrp, b" \x00" as *const u8 as *const i8) };
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn applySavedTimeInfoToOutputFile(dstName: *mut i8) {
+    let mut uTimBuf = utimbuf {
+        actime: fileMetaInfo.st_atimespec.tv_sec,
+        modtime: fileMetaInfo.st_mtimespec.tv_sec,
+    };
+
+    let retVal = unsafe { utime(dstName, &mut uTimBuf) };
+    if retVal != 0 {
+        ioError();
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn saveInputFileMetaInfo(srcName: *mut i8) {
+    let retVal = unsafe { stat(srcName, &mut fileMetaInfo) };
+    if retVal != 0 {
+        ioError();
+    }
+}
+</FUNC 3>

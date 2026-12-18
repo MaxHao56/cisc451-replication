@@ -1,0 +1,17 @@
+{
+  "bundle": 128,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:55:24.553321",
+  "imports_block": "",
+  "spans": [
+    "src/skipchars.rs:84:1: 103:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn mcel_scant(\n    p: *const libc::c_char,\n    terminator: libc::c_char,\n) -> mcel_t {\n    if mcel_isbasic(*p) {\n        return mcel_ch(*p as char32_t, 1);\n    }\n    let mut lim: *const libc::c_char = p.offset(1);\n    let mut i: libc::c_int = 0;\n    while i < MCEL_LEN_MAX as libc::c_int - 1 {\n        lim = lim.offset(((*lim as libc::c_int != terminator as libc::c_int) as libc::c_int) as isize);\n        i += 1;\n    }\n    return mcel_scan(p, lim);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

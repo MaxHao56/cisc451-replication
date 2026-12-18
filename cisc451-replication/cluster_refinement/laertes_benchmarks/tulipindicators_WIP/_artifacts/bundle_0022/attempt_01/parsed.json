@@ -1,0 +1,21 @@
+{
+  "bundle": 22,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:24:50.081948",
+  "imports_block": "",
+  "spans": [
+    "indicators/cos.rs:29:1: 45:2 (#0)",
+    "indicators/add.rs:25:1: 44:2 (#0)",
+    "indicators/kama.rs:40:1: 114:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_cos(\n    size: i32,\n    inputs: *const *const f64,\n    _options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let in1 = unsafe { *inputs.offset(0) };\n    let output = unsafe { *outputs.offset(0) };\n\n    for i in 0..size {\n        unsafe {\n            *output.offset(i as isize) = cos(*in1.offset(i as isize));\n        }\n    }\n\n    0\n}",
+    "pub fn ti_add(\n    size: i32,\n    inputs: *const *const f64,\n    _options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let in1 = unsafe { *inputs.offset(0) };\n    let in2 = unsafe { *inputs.offset(1) };\n    let output = unsafe { *outputs.offset(0) };\n\n    for i in 0..size {\n        unsafe {\n            *output.offset(i as isize) = *in1.offset(i as isize) + *in2.offset(i as isize);\n        }\n    }\n\n    0\n}",
+    "pub fn ti_kama(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let input = unsafe { *inputs.offset(0) };\n    let period = unsafe { *options.offset(0) as i32 };\n    let outputs_ptr = unsafe { *outputs.offset(0) };\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_kama_start(options) {\n        return 0;\n    }\n\n    let short_per = 2.0 / (2.0 + 1.0);\n    let long_per = 2.0 / (30.0 + 1.0);\n\n    let mut sum = 0.0;\n    for i in 1..period {\n        unsafe {\n            sum += (unsafe { *input.offset(i as isize) } - unsafe { *input.offset((i - 1) as isize) }).abs();\n        }\n    }\n\n    let mut kama;\n    unsafe {\n        kama = *input.offset((period - 1) as isize);\n        *outputs_ptr = kama;\n    }\n    let mut output = unsafe { outputs_ptr.offset(1) };\n\n    let mut er;\n    let mut sc;\n\n    for i in period..size {\n        unsafe {\n            sum += (unsafe { *input.offset(i as isize) } - unsafe { *input.offset((i - 1) as isize) }).abs();\n            if i > period {\n                sum -= (unsafe { *input.offset((i - period) as isize) } - unsafe { *input.offset((i - period - 1) as isize) }).abs();\n            }\n\n            if sum != 0.0 {\n                er = (unsafe { *input.offset(i as isize) } - unsafe { *input.offset((i - period) as isize) }).abs() / sum;\n            } else {\n                er = 1.0;\n            }\n\n            sc = (er * (short_per - long_per) + long_per).powi(2);\n            kama += sc * (unsafe { *input.offset(i as isize) } - kama);\n            *output = kama;\n            output = output.offset(1);\n        }\n    }\n\n    unsafe {\n        assert!(\n            output.offset_from(outputs_ptr) == (size - ti_kama_start(options)) as isize,\n            \"output - outputs[0] == size - ti_kama_start(options)\"\n        );\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

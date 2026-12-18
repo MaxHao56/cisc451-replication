@@ -1,0 +1,19 @@
+{
+  "bundle": 34,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:29:52.504101",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:99:1: 106:2 (#0)",
+    "src/fpurge.rs:47:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_ispunct(c: i32) -> bool {\n    match c {\n        33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58\n        | 59 | 60 | 61 | 62 | 63 | 64 | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125\n        | 126 => true,\n        _ => false,\n    }\n}",
+    "pub fn fpurge(fp: *mut FILE) -> i32 {\n    unsafe {\n        __fpurge(fp);\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

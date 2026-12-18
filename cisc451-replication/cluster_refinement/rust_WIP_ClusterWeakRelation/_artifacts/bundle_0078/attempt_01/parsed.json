@@ -1,0 +1,19 @@
+{
+  "bundle": 78,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:25:21.930223",
+  "imports_block": "",
+  "spans": [
+    "src/stdc_leading_zeros.rs:12:1: 19:2 (#0)",
+    "src/stdc_leading_zeros.rs:21:1: 28:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn __gl_stdbit_clzl(n: libc::c_ulong) -> libc::c_int {\n    if n != 0 {\n        n.leading_zeros() as i32\n    } else {\n        (8 * ::core::mem::size_of::<libc::c_ulong>()) as libc::c_int\n    }\n}",
+    "unsafe extern \"C\" fn __gl_stdbit_clzll(n: libc::c_ulonglong) -> libc::c_int {\n    if n != 0 {\n        n.leading_zeros() as i32\n    } else {\n        (8 * ::core::mem::size_of::<libc::c_ulonglong>()) as libc::c_int\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

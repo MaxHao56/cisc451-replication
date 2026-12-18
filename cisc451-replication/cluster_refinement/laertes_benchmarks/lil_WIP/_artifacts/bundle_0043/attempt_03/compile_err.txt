@@ -1,0 +1,48 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0364]: `lil_list_to_value` is only public within the crate, and cannot be re-exported outside
+  --> main.rs:81:9
+   |
+81 | pub use crate::lil::lil_list_to_value;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: consider marking `lil_list_to_value` as `pub` in the imported module
+  --> main.rs:81:9
+   |
+81 | pub use crate::lil::lil_list_to_value;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0609]: no field `l` on type `*mut _lil_value_t`
+   --> lil.rs:663:66
+    |
+663 |             while j < unsafe { ((*(*list).v.offset(i as isize))).l.try_into().unwrap() } {
+    |                                                                  ^
+    |
+help: `((*(*list).v.offset(i as isize)))` is a raw pointer; try dereferencing it
+    |
+663 |             while j < unsafe { (*((*(*list).v.offset(i as isize)))).l.try_into().unwrap() } {
+    |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_append}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4827:23
+     |
+4827 |                    Some(fnc_append as
+     |  _______________________^
+4828 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4829 | |                                                _: *mut lil_value_t)
+4830 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_slice}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4832:23
+     |
+4832 |                    Some(fnc_slice as
+     |  _______________________^
+4833 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4834 | |                                                _: *mut lil_value_t)
+4835 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0364, E0605, E0609.
+For more information about an error, try `rustc --explain E0364`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

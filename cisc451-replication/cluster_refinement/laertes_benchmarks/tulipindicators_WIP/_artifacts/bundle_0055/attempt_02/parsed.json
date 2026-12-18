@@ -1,0 +1,21 @@
+{
+  "bundle": 55,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:38:10.870137",
+  "imports_block": "",
+  "spans": [
+    "indicators/atr.rs:32:1: 36:2 (#0)",
+    "indicators/abs.rs:47:1: 50:2 (#0)",
+    "indicators/abs.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_atr_start(options: *const f64) -> i32 {\n    (*options.offset(0)) as i32 - 1\n}",
+    "pub extern \"C\" fn ti_abs_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_abs(size: i32,\n                                inputs: *const *const f64,\n                                options: *const f64,\n                                outputs: *const *mut f64)\n                                -> i32 {\n    let in1 = *inputs.offset(0) as *const f64;\n    let output = *outputs.offset(0) as *mut f64;\n\n    for i in 0..size {\n        *output.offset(i as isize) = fabs(*in1.offset(i as isize));\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

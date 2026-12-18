@@ -1,0 +1,17 @@
+{
+  "bundle": 172,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:14:52.030410",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:126:1: 152:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_get_max_bucket_length(\n    table: *const Hash_table,\n) -> size_t {\n    let mut max_bucket_length: size_t = 0;\n    let mut bucket = (*table).bucket;\n    while bucket < (*table).bucket_limit {\n        if !((*bucket).data).is_null() {\n            let mut cursor = bucket;\n            let mut bucket_length: size_t = 1;\n            loop {\n                cursor = (*cursor).next;\n                if cursor.is_null() {\n                    break;\n                }\n                bucket_length = bucket_length.wrapping_add(1);\n            }\n            if bucket_length > max_bucket_length {\n                max_bucket_length = bucket_length;\n            }\n        }\n        bucket = bucket.offset(1);\n    }\n    max_bucket_length\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

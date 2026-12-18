@@ -1,0 +1,18 @@
+<FUNC 1>
+pub fn c_ispunct(c: libc::c_int) -> bool {
+    match c {
+        33..=47 | 58..=64 | 91..=96 | 123..=126 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn setlocale_null_r(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    unsafe { setlocale_null_r_unlocked(category, buf, bufsize) }
+}
+</FUNC 2>

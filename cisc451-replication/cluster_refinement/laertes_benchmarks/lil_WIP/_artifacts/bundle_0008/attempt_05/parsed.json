@@ -1,0 +1,21 @@
+{
+  "bundle": 8,
+  "attempt": 5,
+  "timestamp": "2026-03-06T04:41:42.968089",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:2786:1: 2809:2 (#0)",
+    "lil.rs:3426:1: 3437:2 (#0)",
+    "lil.rs:2811:1: 2816:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_unused_name(lil: lil_t, part: &str) -> lil_value_t {\n    let name_len = part.len().wrapping_add(64);\n    let mut name = vec![0u8; name_len];\n    let mut val: lil_value_t = 0 as lil_value_t;\n    let mut i: usize = 0;\n    while i < usize::MAX {\n        let formatted_name = format!(\"!!un!{}!{:09}!nu!!\", part, i);\n        if find_cmd(lil, formatted_name.as_ptr() as *const i8).is_null() {\n            if lil_find_var(lil, unsafe { (*lil).env }, formatted_name.as_ptr() as *const i8).is_null() {\n                val = lil_alloc_string(formatted_name.as_ptr() as *mut i8);\n                return val;\n            }\n        }\n        i = i.wrapping_add(1);\n    }\n    0 as lil_value_t\n}",
+    "fn fnc_unusedname(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let part = if argc > 0 {\n        let arg = unsafe { *argv };\n        let c_str = unsafe { std::ffi::CStr::from_ptr(lil_to_string(arg)) };\n        c_str.to_str().unwrap()\n    } else {\n        \"unusedname\"\n    };\n    lil_unused_name(lil, &part)\n}",
+    "fn lil_arg(argv: *mut lil_value_t, index: usize) -> lil_value_t {\n    if !argv.is_null() {\n        unsafe { *argv.add(index) }\n    } else {\n        0 as lil_value_t\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

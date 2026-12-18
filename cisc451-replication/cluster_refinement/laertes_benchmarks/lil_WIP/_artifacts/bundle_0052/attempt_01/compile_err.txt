@@ -1,0 +1,64 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_to_integer` is private
+    --> main.rs:86:21
+     |
+86   | pub use crate::lil::lil_to_integer;
+     |                     ^^^^^^^^^^^^^^ private function
+     |
+note: the function `lil_to_integer` is defined here
+    --> lil.rs:2830:1
+     |
+2830 | fn lil_to_integer(val: lil_value_t) -> lilint_t {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `parse` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:2831:24
+     |
+2831 |     lil_to_string(val).parse().unwrap_or(0)
+     |                        ^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `len` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:4263:25
+     |
+4263 |     if index >= str_ptr.len() {
+     |                         ^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `chars` found for raw pointer `*const i8` in the current scope
+    --> lil.rs:4267:22
+     |
+4267 |     let ch = str_ptr.chars().nth(index).unwrap_or('\0');
+     |                      ^^^^^ method not found in `*const i8`
+     |
+     = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+     = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_char}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4906:23
+     |
+4906 |                    Some(fnc_char as
+     |  _______________________^
+4907 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4908 | |                                                _: *mut lil_value_t)
+4909 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_charat}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4911:23
+     |
+4911 |                    Some(fnc_charat as
+     |  _______________________^
+4912 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4913 | |                                                _: *mut lil_value_t)
+4914 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0599, E0603, E0605.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

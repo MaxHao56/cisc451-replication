@@ -1,0 +1,98 @@
+--- src/split.rs.old
++++ src/split.rs
+@@ -3929,11 +3929,11 @@
+     mut msgid: *const libc::c_char,
+     mut arg: *const libc::c_char,
+ ) {
+-    if 0 != 0 {
++    if false {
+         error(
+-            1 as libc::c_int,
+-            if *__errno_location() == 22 as libc::c_int {
+-                0 as libc::c_int
++            1,
++            if *__errno_location() == 22 {
++                0
+             } else {
+                 *__errno_location()
+             },
+@@ -3941,46 +3941,41 @@
+             gettext(msgid),
+             quote(arg),
+         );
+-        if 1 as libc::c_int != 0 as libc::c_int {
++        if 1 != 0 {
+             unreachable!();
+-        } else {};
++        }
+     } else {
+-        ({
+-            let __errstatus: libc::c_int = 1 as libc::c_int;
+-            error(
+-                __errstatus,
+-                if *__errno_location() == 22 as libc::c_int {
+-                    0 as libc::c_int
+-                } else {
+-                    *__errno_location()
+-                },
+-                b"%s: %s\0" as *const u8 as *const libc::c_char,
+-                gettext(msgid),
+-                quote(arg),
+-            );
+-            if __errstatus != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-            
+-        });
+-        ({
+-            let __errstatus: libc::c_int = 1 as libc::c_int;
+-            error(
+-                __errstatus,
+-                if *__errno_location() == 22 as libc::c_int {
+-                    0 as libc::c_int
+-                } else {
+-                    *__errno_location()
+-                },
+-                b"%s: %s\0" as *const u8 as *const libc::c_char,
+-                gettext(msgid),
+-                quote(arg),
+-            );
+-            if __errstatus != 0 as libc::c_int {
+-                unreachable!();
+-            } else {};
+-            
+-        });
++        let __errstatus: libc::c_int = 1;
++        error(
++            __errstatus,
++            if *__errno_location() == 22 {
++                0
++            } else {
++                *__errno_location()
++            },
++            b"%s: %s\0" as *const u8 as *const libc::c_char,
++            gettext(msgid),
++            quote(arg),
++        );
++        if __errstatus != 0 {
++            unreachable!();
++        }
++
++        let __errstatus: libc::c_int = 1;
++        error(
++            __errstatus,
++            if *__errno_location() == 22 {
++                0
++            } else {
++                *__errno_location()
++            },
++            b"%s: %s\0" as *const u8 as *const libc::c_char,
++            gettext(msgid),
++            quote(arg),
++        );
++        if __errstatus != 0 {
++            unreachable!();
++        }
+     };
+ }
+ unsafe extern "C" fn parse_n_units(

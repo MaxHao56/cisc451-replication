@@ -1,0 +1,21 @@
+{
+  "bundle": 60,
+  "attempt": 2,
+  "timestamp": "2026-02-13T22:11:51.526323",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:104:1: 106:2 (#0)",
+    "src/quotearg.rs:108:1: 114:2 (#0)",
+    "src/close_stream.rs:50:1: 65:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn c32isprint(wc: wint_t) -> libc::c_int {\n    unsafe { iswprint(wc) }\n}",
+    "fn mbszero(ps: *mut mbstate_t) {\n    unsafe {\n        memset(\n            ps as *mut libc::c_void,\n            0,\n            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,\n        );\n    }\n}",
+    "pub fn close_stream(stream: *mut FILE) -> libc::c_int {\n    unsafe {\n        let some_pending: bool = __fpending(stream) != 0;\n        let prev_fail: bool = ferror_unlocked(stream) != 0;\n        let fclose_fail: bool = rpl_fclose(stream) != 0;\n        if prev_fail\n            || fclose_fail\n                && (some_pending || *__errno_location() != 9)\n        {\n            if !fclose_fail {\n                *__errno_location() = 0;\n            }\n            return -1;\n        }\n        0\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

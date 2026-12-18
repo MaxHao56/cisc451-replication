@@ -1,0 +1,76 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:609:57
+    |
+609 |             if s.mode == 4 && s.avail_in_expect == 0 && isempty_RL(s) != 0 {
+    |                                                         ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:612:13
+    |
+612 |             prepare_new_block(s);
+    |             ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:614:57
+    |
+614 |             if s.mode == 3 && s.avail_in_expect == 0 && isempty_RL(s) != 0 {
+    |                                                         ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:621:38
+    |
+621 |         progress_in = progress_in || copy_input_until_stop(s) != 0;
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:623:13
+    |
+623 |             flush_RL(s);
+    |             ^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:624:13
+    |
+624 |             BZ2_compressBlock(s, (s.mode == 4) as u8);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:627:13
+    |
+627 |             BZ2_compressBlock(s, 0);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:672:45
+    |
+672 |                 if s.avail_in_expect > 0 || isempty_RL(s) == 0 || s.state_out_pos < s.numZ {
+    |                                             ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:689:45
+    |
+689 |                 if s.avail_in_expect > 0 || isempty_RL(s) == 0 || s.state_out_pos < s.numZ {
+    |                                             ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

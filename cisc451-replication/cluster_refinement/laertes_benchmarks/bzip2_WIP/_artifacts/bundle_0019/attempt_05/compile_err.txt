@@ -1,0 +1,54 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzip2.rs:505:37
+     |
+505  |                         BZ2_bzWrite(&mut bzerr, bzf,
+     |                         ----------- ^^^^^^^^^^ expected enum `Option`, found `&mut i32`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note:           expected enum `Option<&mut i32>`
+             found mutable reference `&mut i32`
+note: function defined here
+    --> bzlib.rs:1737:8
+     |
+1737 | pub fn BZ2_bzWrite(
+     |        ^^^^^^^^^^^
+1738 |     bzerror: Option<&mut i32>,
+     |     -------------------------
+1739 |     b: *mut std::ffi::c_void,
+     |     ------------------------
+1740 |     buf: *mut std::ffi::c_void,
+     |     --------------------------
+1741 |     len: i32,
+     |     --------
+help: try wrapping the expression in `Some`
+     |
+505  |                         BZ2_bzWrite(Some(&mut bzerr), bzf,
+     |                                     +++++          +
+
+error[E0308]: mismatched types
+    --> bzlib.rs:2373:20
+     |
+2373 |         BZ2_bzRead(Some(&mut bzerr), b, buf, len)
+     |         ---------- ^^^^^^^^^^^^^^^^ expected *-ptr, found enum `Option`
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut i32`
+                       found enum `Option<&mut i32>`
+note: function defined here
+    --> bzlib.rs:2027:26
+     |
+2027 | pub unsafe extern "C" fn BZ2_bzRead(mut bzerror: *mut std::os::raw::c_int,
+     |                          ^^^^^^^^^^ -------------------------------------
+2028 |                                     mut b: *mut std::os::raw::c_void,
+     |                                     --------------------------------
+2029 |                                     mut buf: *mut std::os::raw::c_void,
+     |                                     ----------------------------------
+2030 |                                     mut len: std::os::raw::c_int) -> std::os::raw::c_int {
+     |                                     ----------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

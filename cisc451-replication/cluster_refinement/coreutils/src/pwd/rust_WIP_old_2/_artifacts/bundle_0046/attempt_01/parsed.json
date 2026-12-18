@@ -1,0 +1,19 @@
+{
+  "bundle": 46,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:04:08.260005",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null_unlocked.rs:16:1: 21:2 (#0)",
+    "src/quotearg.rs:1434:1: 1442:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn setlocale_null_unlocked(\n    category: libc::c_int,\n) -> *const libc::c_char {\n    setlocale(category, std::ptr::null())\n}",
+    "pub unsafe extern \"C\" fn quotearg_n_style_mem(\n    n: libc::c_int,\n    s: quoting_style,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *mut libc::c_char {\n    let o = quoting_options_from_style(s);\n    quotearg_n_options(n, arg, argsize, &o)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,42 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0530]: let bindings cannot shadow statics
+    --> src/quotearg.rs:1330:13
+     |
+1284 | static mut nslots: libc::c_int = 1 as libc::c_int;
+     | -------------------------------------------------- the static `nslots` is defined here
+...
+1330 |     let mut nslots = unsafe { nslots };
+     |             ^^^^^^ cannot be named the same as a static
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1409:9
+     |
+1406 |     quotearg_n_options(
+     |     ------------------ arguments to this function are incorrect
+...
+1409 |         usize::MAX,
+     |         ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/quotearg.rs:1318:4
+     |
+1318 | fn quotearg_n_options(
+     |    ^^^^^^^^^^^^^^^^^^
+1319 |     n: libc::c_int,
+     |     --------------
+1320 |     arg: *const libc::c_char,
+     |     ------------------------
+1321 |     argsize: size_t,
+     |     ---------------
+1322 |     options: *const quoting_options,
+     |     -------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1409 |         usize::MAX.try_into().unwrap(),
+     |                   ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0530.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

@@ -1,0 +1,13 @@
+--- src/bitrotate.rs.old
++++ src/bitrotate.rs
+@@ -61,8 +61,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn rotr32(mut x: uint32_t, mut n: libc::c_int) -> uint32_t {
+-    return (x >> n | x << 32 as libc::c_int - n) & 4294967295 as libc::c_uint;
++pub fn rotr32(x: u32, n: i32) -> u32 {
++    x.rotate_right(n as u32)
+ }
+ #[no_mangle]
+ #[inline]

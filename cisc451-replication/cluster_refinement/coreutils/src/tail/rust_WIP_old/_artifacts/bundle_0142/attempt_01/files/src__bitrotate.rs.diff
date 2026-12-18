@@ -1,0 +1,14 @@
+--- src/bitrotate.rs.old
++++ src/bitrotate.rs
+@@ -29,9 +29,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn rotl16(mut x: uint16_t, mut n: libc::c_int) -> uint16_t {
+-    return (((x as libc::c_uint) << n | x as libc::c_uint >> 16 as libc::c_int - n)
+-        & 65535 as libc::c_int as libc::c_uint) as uint16_t;
++pub fn rotl16(x: u16, n: i32) -> u16 {
++    x.rotate_left(n as u32)
+ }
+ #[no_mangle]
+ #[inline]

@@ -1,0 +1,108 @@
+<FUNC 1>
+pub fn ti_mass(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let high = unsafe { *inputs.get_unchecked(0) };
+    let low = unsafe { *inputs.get_unchecked(1) };
+    let period = options[0] as i32;
+    let mut output = unsafe { *outputs.get_unchecked(0) };
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_mass_start(options.as_ptr()) {
+        return 0;
+    }
+
+    /*mass uses a hard-coded 9 period for the ema*/
+    let per = 2.0 / (9.0 + 1.0);
+    let per1 = 1.0 - per;
+
+    /*Calculate EMA(h-l)*/
+    let mut ema = unsafe { *high.offset(0) - *low.offset(0) };
+
+    /*Calculate EMA(EMA(h-l))*/
+    let mut ema2 = ema;
+    let mut sum = ti_buffer_new(period);
+    let mut i = 0;
+
+    while i < size {
+        let hl = unsafe { *high.offset(i as isize) - *low.offset(i as isize) };
+        ema = ema * per1 + hl * per;
+        if i == 8 {
+            ema2 = ema;
+        }
+        if i >= 8 {
+            ema2 = ema2 * per1 + ema * per;
+            if i >= 16 {
+                unsafe {
+                    if (*sum).pushes >= (*sum).size {
+                        (*sum).sum -= *(*sum).vals.as_mut_ptr().offset((*sum).index as isize);
+                    }
+                    (*sum).sum += ema / ema2;
+                    *(*sum).vals.as_mut_ptr().offset((*sum).index as isize) = ema / ema2;
+                    (*sum).pushes += 1;
+                    (*sum).index = (*sum).index + 1;
+                    if (*sum).index >= (*sum).size {
+                        (*sum).index = 0;
+                    }
+                    if i >= 16 + period - 1 {
+                        *output = (*sum).sum;
+                        output = output.offset(1);
+                    }
+                }
+            }
+        }
+        i += 1;
+    }
+    ti_buffer_free(sum);
+
+    let diff = unsafe { output.offset_from(*outputs.get_unchecked(0)) };
+    if diff != (size - ti_mass_start(options.as_ptr())) as isize {
+        __assert_rtn(
+            (b"ti_mass\x00").as_ptr() as *const i8,
+            b"indicators/mass.c\x00" as *const u8 as *const i8,
+            80,
+            b"output - outputs[0] == size - ti_mass_start(options)\x00" as *const u8 as *const i8,
+        );
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_avgprice(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let open = unsafe { *inputs.get_unchecked(0) };
+    let high = unsafe { *inputs.get_unchecked(1) };
+    let low = unsafe { *inputs.get_unchecked(2) };
+    let close = unsafe { *inputs.get_unchecked(3) };
+    let mut output = unsafe { *outputs.get_unchecked(0) };
+
+    let mut i = 0;
+    while i < size {
+        unsafe {
+            *output.offset(i as isize) =
+                (*open.offset(i as isize) + *high.offset(i as isize) + *low.offset(i as isize) + *close.offset(i as isize))
+                    * 0.25;
+        }
+        i += 1;
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_avgprice_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 3>

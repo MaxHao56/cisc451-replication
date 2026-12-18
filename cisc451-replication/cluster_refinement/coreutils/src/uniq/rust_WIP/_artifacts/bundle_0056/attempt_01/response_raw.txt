@@ -1,0 +1,23 @@
+<FUNC 1>
+pub fn c_isdigit(c: i32) -> bool {
+    match c {
+        48..=57 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn c_iscntrl(c: i32) -> bool {
+    match c {
+        0..=31 | 127 => true,
+        _ => false,
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_isblank(c: i32) -> bool {
+    c == ' ' as i32 || c == '\t' as i32
+}
+</FUNC 3>

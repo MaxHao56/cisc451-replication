@@ -1,0 +1,21 @@
+{
+  "bundle": 23,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:55:40.949059",
+  "imports_block": "",
+  "spans": [
+    "src/mcel.rs:104:1: 108:2 (#0)",
+    "src/mcel.rs:132:1: 137:2 (#0)",
+    "src/mcel.rs:112:1: 128:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mcel_isbasic(c: char) -> bool {\n    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)\n}",
+    "fn mcel_cmp(c1: mcel_t, c2: mcel_t) -> i32 {\n    let ch1 = c1.ch as i32;\n    let ch2 = c2.ch as i32;\n    (c1.err as i32 - c2.err as i32) * ((1 as i32) << MCEL_ERR_SHIFT as i32) + (ch1 - ch2)\n}",
+    "fn mcel_tocmp(to: fn(wint_t) -> wint_t, c1: mcel_t, c2: mcel_t) -> i32 {\n    let cmp = mcel_cmp(c1, c2);\n    if (c1.err as i32 - c2.err as i32 | (cmp == 0) as i32) != 0 {\n        return cmp;\n    }\n    let ch1 = to(c1.ch) as i32;\n    let ch2 = to(c2.ch) as i32;\n    ch1 - ch2\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,176 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:578:19
+    |
+578 |         if s.strm.avail_out == 0 {
+    |            -------^^^^^^^^^
+    |            |
+    |            help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:586:21
+    |
+586 |             *s.strm.next_out = *s.zbits.offset(s.state_out_pos as isize) as std::os::raw::c_char;
+    |              -------^^^^^^^^
+    |              |
+    |              help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:589:16
+    |
+589 |         s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+    |         -------^^^^^^^^^
+    |         |
+    |         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `avail_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:589:35
+    |
+589 |         s.strm.avail_out = s.strm.avail_out.wrapping_sub(1);
+    |                            -------^^^^^^^^^
+    |                            |
+    |                            help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:590:16
+    |
+590 |         s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+    |         -------^^^^^^^^
+    |         |
+    |         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `next_out` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:590:43
+    |
+590 |         s.strm.next_out = unsafe { s.strm.next_out.offset(1) };
+    |                                    -------^^^^^^^^
+    |                                    |
+    |                                    help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).next_out`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:591:16
+    |
+591 |         s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+    |         -------^^^^^^^^^^^^^^
+    |         |
+    |         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:591:40
+    |
+591 |         s.strm.total_out_lo32 = s.strm.total_out_lo32.wrapping_add(1);
+    |                                 -------^^^^^^^^^^^^^^
+    |                                 |
+    |                                 help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_lo32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:592:19
+    |
+592 |         if s.strm.total_out_lo32 == 0 {
+    |            -------^^^^^^^^^^^^^^
+    |            |
+    |            help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_lo32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:593:20
+    |
+593 |             s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+    |             -------^^^^^^^^^^^^^^
+    |             |
+    |             help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0609]: no field `total_out_hi32` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:593:44
+    |
+593 |             s.strm.total_out_hi32 = s.strm.total_out_hi32.wrapping_add(1);
+    |                                     -------^^^^^^^^^^^^^^
+    |                                     |
+    |                                     help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).total_out_hi32`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:609:57
+    |
+609 |             if s.mode == 4 && s.avail_in_expect == 0 && isempty_RL(s) {
+    |                                                         ^^^^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:614:57
+    |
+614 |             if s.mode == 3 && s.avail_in_expect == 0 && isempty_RL(s) {
+    |                                                         ^^^^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0277]: no implementation for `bool |= u8`
+   --> bzlib.rs:621:21
+    |
+621 |         progress_in |= copy_input_until_stop(s);
+    |                     ^^ no implementation for `bool |= u8`
+    |
+    = help: the trait `BitOrAssign<u8>` is not implemented for `bool`
+    = help: the following other types implement trait `BitOrAssign<Rhs>`:
+              <bool as BitOrAssign<&bool>>
+              <bool as BitOrAssign>
+
+error[E0308]: mismatched types
+    --> bzlib.rs:624:34
+     |
+624  |             BZ2_compressBlock(s, s.mode == 4);
+     |             -----------------    ^^^^^^^^^^^ expected `u8`, found `bool`
+     |             |
+     |             arguments to this function are incorrect
+     |
+note: function defined here
+    --> compress.rs:2447:26
+     |
+2447 | pub unsafe extern "C" fn BZ2_compressBlock(mut s: *mut EState,
+     |                          ^^^^^^^^^^^^^^^^^ ------------------
+2448 |                                            mut is_last_block: Bool) {
+     |                                            -----------------------
+
+error[E0308]: mismatched types
+    --> bzlib.rs:627:34
+     |
+627  |             BZ2_compressBlock(s, false);
+     |             -----------------    ^^^^^ expected `u8`, found `bool`
+     |             |
+     |             arguments to this function are incorrect
+     |
+note: function defined here
+    --> compress.rs:2447:26
+     |
+2447 | pub unsafe extern "C" fn BZ2_compressBlock(mut s: *mut EState,
+     |                          ^^^^^^^^^^^^^^^^^ ------------------
+2448 |                                            mut is_last_block: Bool) {
+     |                                            -----------------------
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:668:48
+    |
+668 |                 if s.avail_in_expect != s.strm.avail_in {
+    |                                         -------^^^^^^^^
+    |                                         |
+    |                                         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:672:45
+    |
+672 |                 if s.avail_in_expect > 0 || !isempty_RL(s) || s.state_out_pos < s.numZ {
+    |                                             ^^^^^^^^^^^^^^ expected `bool`, found `u8`
+
+error[E0609]: no field `avail_in` on type `*mut blocksort::bz_stream`
+   --> bzlib.rs:682:48
+    |
+682 |                 if s.avail_in_expect != s.strm.avail_in {
+    |                                         -------^^^^^^^^
+    |                                         |
+    |                                         help: `s.strm` is a raw pointer; try dereferencing it: `(*s.strm).avail_in`
+
+error[E0308]: mismatched types
+   --> bzlib.rs:689:45
+    |
+689 |                 if s.avail_in_expect > 0 || !isempty_RL(s) || s.state_out_pos < s.numZ {
+    |                                             ^^^^^^^^^^^^^^ expected `bool`, found `u8`
+
+Some errors have detailed explanations: E0277, E0308, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 20 previous errors
+

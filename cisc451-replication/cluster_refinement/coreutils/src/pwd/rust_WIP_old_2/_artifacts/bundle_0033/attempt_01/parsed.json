@@ -1,0 +1,19 @@
+{
+  "bundle": 33,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:01:01.867834",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:108:1: 114:2 (#0)",
+    "src/xmalloc.rs:158:1: 160:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe fn mbszero(ps: *mut mbstate_t) {\n    ps.write_bytes(0, 1);\n}",
+    "pub unsafe extern \"C\" fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    xireallocarray(std::ptr::null_mut(), n, s)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

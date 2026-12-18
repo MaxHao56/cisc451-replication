@@ -1,0 +1,21 @@
+{
+  "bundle": 43,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:52:23.407345",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:1255:1: 1263:2 (#0)",
+    "bzip2.rs:1430:1: 1437:2 (#0)",
+    "bzip2.rs:1424:1: 1429:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn pad(s: *mut i8) {\n    let len = unsafe { strlen(s) as i32 };\n    if len >= longestFileName {\n        return;\n    }\n\n    for _ in 1..=longestFileName - len {\n        unsafe { fprintf(__stderrp, b\" \\x00\" as *const u8 as *const i8) };\n    }\n}",
+    "fn applySavedTimeInfoToOutputFile(dstName: *mut i8) {\n    let mut uTimBuf = utimbuf {\n        actime: fileMetaInfo.st_atimespec.tv_sec,\n        modtime: fileMetaInfo.st_mtimespec.tv_sec,\n    };\n\n    let retVal = unsafe { utime(dstName, &mut uTimBuf) };\n    if retVal != 0 {\n        ioError();\n    }\n}",
+    "fn saveInputFileMetaInfo(srcName: *mut i8) {\n    let retVal = unsafe { stat(srcName, &mut fileMetaInfo) };\n    if retVal != 0 {\n        ioError();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

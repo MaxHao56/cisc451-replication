@@ -1,0 +1,22 @@
+--- src/xstrtoumax.rs.old
++++ src/xstrtoumax.rs
+@@ -464,7 +464,7 @@
+     let mut p: *mut *mut libc::c_char = 0 as *mut *mut libc::c_char;
+     let mut tmp: uintmax_t = 0;
+     let mut err: strtol_error = LONGINT_OK;
+-    if 0 as libc::c_int <= strtol_base && strtol_base <= 36 as libc::c_int {} else {
++    if 0 <= strtol_base && strtol_base <= 36 {} else {
+         __assert_fail(
+             b"0 <= strtol_base && strtol_base <= 36\0" as *const u8
+                 as *const libc::c_char,
+@@ -479,8 +479,8 @@
+                 .as_ptr(),
+         );
+     }
+-    'c_2256: {
+-        if 0 as libc::c_int <= strtol_base && strtol_base <= 36 as libc::c_int {} else {
++    {
++        if 0 <= strtol_base && strtol_base <= 36 {} else {
+             __assert_fail(
+                 b"0 <= strtol_base && strtol_base <= 36\0" as *const u8
+                     as *const libc::c_char,

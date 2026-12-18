@@ -1,0 +1,15 @@
+<FUNC 1>
+pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    unsafe { xreallocarray(core::ptr::null_mut(), n as u64, s as u64) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xmemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {
+    unsafe {
+        let new_ptr = xmalloc(s as u64);
+        core::ptr::copy_nonoverlapping(p as *const u8, new_ptr as *mut u8, s);
+        new_ptr
+    }
+}
+</FUNC 2>

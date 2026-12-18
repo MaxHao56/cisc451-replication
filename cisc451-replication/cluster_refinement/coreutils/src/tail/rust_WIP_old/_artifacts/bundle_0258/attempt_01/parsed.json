@@ -1,0 +1,17 @@
+{
+  "bundle": 258,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:46:40.360636",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1066:1: 1074:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn pretty_name(f: *const File_spec) -> *const libc::c_char {\n    if strcmp((*f).name, b\"-\\0\" as *const u8 as *const libc::c_char) == 0 {\n        gettext(b\"standard input\\0\" as *const u8 as *const libc::c_char)\n    } else {\n        (*f).name\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,27 @@
+--- src/localcharset.rs.old
++++ src/localcharset.rs
+@@ -388,14 +388,16 @@
+ pub const ABDAY_2: C2RustUnnamed = 131073;
+ pub const ABDAY_1: C2RustUnnamed = 131072;
+ #[no_mangle]
+-pub unsafe extern "C" fn locale_charset() -> *const libc::c_char {
+-    let mut codeset: *const libc::c_char = 0 as *const libc::c_char;
+-    codeset = nl_langinfo(CODESET as libc::c_int);
+-    if codeset.is_null() {
+-        codeset = b"\0" as *const u8 as *const libc::c_char;
++pub fn locale_charset() -> *const libc::c_char {
++    let codeset_ptr = unsafe { nl_langinfo(CODESET as i32) };
++
++    if codeset_ptr.is_null() {
++        return b"\0".as_ptr() as *const libc::c_char;
+     }
+-    if *codeset.offset(0 as libc::c_int as isize) as libc::c_int == '\0' as i32 {
+-        codeset = b"ASCII\0" as *const u8 as *const libc::c_char;
++
++    if unsafe { *codeset_ptr.offset(0) } == 0 {
++        return b"ASCII\0".as_ptr() as *const libc::c_char;
+     }
+-    return codeset;
++
++    codeset_ptr
+ }

@@ -1,0 +1,20 @@
+<FUNC 1>
+pub extern "C" fn ti_mul_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_mul(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let in1: *const f64 = *inputs.offset(0);
+        let in2: *const f64 = *inputs.offset(1);
+        let output: *mut f64 = *outputs.offset(0);
+
+        for i in 0..size {
+            *output.offset(i as isize) = *in1.offset(i as isize) * *in2.offset(i as isize);
+        }
+    }
+    0
+}
+</FUNC 2>

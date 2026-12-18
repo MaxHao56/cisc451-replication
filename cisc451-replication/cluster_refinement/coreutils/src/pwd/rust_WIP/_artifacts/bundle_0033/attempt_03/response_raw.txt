@@ -1,0 +1,198 @@
+<FUNC 1>
+fn psame_inode(a: &stat, b: &stat) -> bool {
+    (a.st_dev ^ b.st_dev) | (a.st_ino ^ b.st_ino) == 0
+}
+</FUNC 1>
+
+<FUNC 2>
+#[derive(Copy, Clone)]
+struct infomap_t {
+    program: *const libc::c_char,
+    node: *const libc::c_char,
+}
+
+fn emit_ancillary_info(program: *const libc::c_char) {
+    let infomap_0: [infomap_t; 7] = [
+        infomap_t {
+            program: b"[\0" as *const u8 as *const libc::c_char,
+            node: b"test invocation\0" as *const u8 as *const libc::c_char,
+        },
+        infomap_t {
+            program: b"coreutils\0" as *const u8 as *const libc::c_char,
+            node: b"Multi-call invocation\0" as *const u8 as *const libc::c_char,
+        },
+        infomap_t {
+            program: b"sha224sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap_t {
+            program: b"sha256sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap_t {
+            program: b"sha384sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap_t {
+            program: b"sha512sum\0" as *const u8 as *const libc::c_char,
+            node: b"sha2 utilities\0" as *const u8 as *const libc::c_char,
+        },
+        infomap_t {
+            program: std::ptr::null(),
+            node: std::ptr::null(),
+        },
+    ];
+
+    let mut node: *const libc::c_char = program;
+    let mut map_prog: *const infomap_t = infomap_0.as_ptr();
+
+    while !unsafe { (*map_prog).program }.is_null()
+        && unsafe { strcmp(program, (*map_prog).program) != 0 }
+    {
+        map_prog = unsafe { map_prog.offset(1) };
+    }
+
+    if !unsafe { (*map_prog).node }.is_null() {
+        node = unsafe { (*map_prog).node };
+    }
+
+    unsafe {
+        printf(
+            gettext(b"\n%s online help: <%s>\n\0" as *const u8 as *const libc::c_char),
+            b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+            b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+        );
+    }
+
+    let lc_messages: *const libc::c_char = unsafe { setlocale(5 as libc::c_int, std::ptr::null()) };
+    if !lc_messages.is_null()
+        && unsafe {
+            strncmp(
+                lc_messages,
+                b"en_\0" as *const u8 as *const libc::c_char,
+                (::core::mem::size_of::<[libc::c_char; 4]>() as libc::c_ulong)
+                    .wrapping_sub(1 as libc::c_int as libc::c_ulong),
+            ) != 0
+        }
+    {
+        unsafe {
+            fputs_unlocked(
+                gettext(
+                    b"Report any translation bugs to <https://translationproject.org/team/>\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+        }
+    }
+
+    let url_program: *const libc::c_char = if unsafe {
+        strcmp(
+            program,
+            b"[\0" as *const u8 as *const libc::c_char,
+        ) == 0
+    } {
+        b"test\0" as *const u8 as *const libc::c_char
+    } else {
+        program
+    };
+
+    unsafe {
+        printf(
+            gettext(b"Full documentation <%s%s>\n\0" as *const u8 as *const libc::c_char),
+            b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+            url_program,
+        );
+    }
+
+    unsafe {
+        printf(
+            gettext(
+                b"or available locally via: info '(coreutils) %s%s'\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            node,
+            if node == program {
+                b" invocation\0" as *const u8 as *const libc::c_char
+            } else {
+                b"\0" as *const u8 as *const libc::c_char
+            },
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn usage(status: libc::c_int) {
+    if status != 0 {
+        unsafe {
+            fprintf(
+                stderr,
+                gettext(
+                    b"Try '%s --help' for more information.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                program_name,
+            );
+        }
+    } else {
+        unsafe {
+            printf(
+                gettext(b"Usage: %s [OPTION]...\n\0" as *const u8 as *const libc::c_char),
+                program_name,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"Print the full filename of the current working directory.\n\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"  -L, --logical   use PWD from environment, even if it contains symlinks\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"  -P, --physical  resolve all symlinks\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"      --help        display this help and exit\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"      --version     output version information and exit\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                stdout,
+            );
+            fputs_unlocked(
+                gettext(
+                    b"\nIf no option is specified, -P is assumed.\n\0" as *const u8
+                        as *const libc::c_char,
+                ),
+                stdout,
+            );
+            printf(
+                gettext(
+                    b"\nYour shell may have its own version of %s, which usually supersedes\nthe version described here.  Please refer to your shell's documentation\nfor details about the options it supports.\n\0"
+                        as *const u8 as *const libc::c_char,
+                ),
+                b"pwd\0" as *const u8 as *const libc::c_char,
+            );
+            emit_ancillary_info(b"pwd\0" as *const u8 as *const libc::c_char);
+        }
+    }
+    exit(status);
+}
+</FUNC 3>

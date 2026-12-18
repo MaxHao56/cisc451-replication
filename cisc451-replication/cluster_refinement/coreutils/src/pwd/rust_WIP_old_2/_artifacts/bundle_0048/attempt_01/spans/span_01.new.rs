@@ -1,0 +1,5 @@
+unsafe extern "C" fn clear_ungetc_buffer_preserving_position(mut fp: *mut FILE) {
+    if (*fp)._flags & 0x100 != 0 {
+        rpl_fseeko(fp, 0, 1);
+    }
+}

@@ -1,0 +1,5 @@
+<FUNC 1>
+pub fn mbszero(ps: &mut mbstate_t) {
+    ps.as_bytes_mut().fill(0);
+}
+</FUNC 1>

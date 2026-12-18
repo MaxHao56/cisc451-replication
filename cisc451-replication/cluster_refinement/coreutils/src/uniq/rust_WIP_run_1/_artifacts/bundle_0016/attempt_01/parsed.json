@@ -1,0 +1,21 @@
+{
+  "bundle": 16,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:15:10.601707",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:28:1: 38:2 (#0)",
+    "src/fflush.rs:49:1: 53:2 (#0)",
+    "src/fflush.rs:55:1: 61:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    if s as libc::c_ulong <= 18446744073709551615 {\n        let new_size = (s | (if s == 0 { 1 } else { 0 })) as libc::c_ulong;\n        let p = unsafe { realloc(p, new_size) };\n        p\n    } else {\n        unsafe { _gl_alloc_nomem() }\n    }\n}",
+    "fn clear_ungetc_buffer_preserving_position(fp: *mut FILE) {\n    if unsafe { (*fp)._flags & 0x100 != 0 } {\n        unsafe { rpl_fseeko(fp, 0, 1) };\n    }\n}",
+    "pub fn rpl_fflush(stream: *mut FILE) -> libc::c_int {\n    if stream.is_null() || unsafe { !(__freading(stream) != 0) } {\n        return unsafe { fflush(stream) };\n    }\n    clear_ungetc_buffer_preserving_position(stream);\n    unsafe { fflush(stream) }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

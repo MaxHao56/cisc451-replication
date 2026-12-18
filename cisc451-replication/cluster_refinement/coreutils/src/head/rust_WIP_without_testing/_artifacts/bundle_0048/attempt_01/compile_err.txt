@@ -1,0 +1,32 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0384]: cannot assign to immutable argument `n`
+  --> src/xmalloc.rs:44:9
+   |
+39 | fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+   |            - help: consider making this binding mutable: `mut n`
+...
+44 |         n = 0;
+   |         ^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `s`
+  --> src/xmalloc.rs:50:9
+   |
+39 | fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+   |                      - help: consider making this binding mutable: `mut s`
+...
+50 |         s = 0;
+   |         ^^^^^ cannot assign to immutable argument
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/setlocale_null.rs:21:5
+   |
+21 |     setlocale_null_unlocked(category)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 3 previous errors
+

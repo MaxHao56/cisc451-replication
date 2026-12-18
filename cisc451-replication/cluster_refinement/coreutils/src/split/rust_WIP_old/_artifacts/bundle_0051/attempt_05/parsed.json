@@ -1,0 +1,17 @@
+{
+  "bundle": 51,
+  "attempt": 5,
+  "timestamp": "2026-01-15T05:11:14.232955",
+  "imports_block": "",
+  "spans": [
+    "src/mbszero.rs:25:1: 31:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn mbszero(ps: *mut mbstate_t) {\n    unsafe {\n        core::ptr::write_bytes(ps, 0, core::mem::size_of::<mbstate_t>());\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

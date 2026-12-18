@@ -1,0 +1,21 @@
+{
+  "bundle": 34,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:59:55.719206",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:123:1: 133:2 (#0)",
+    "src/xmalloc.rs:139:1: 141:2 (#0)",
+    "src/xmalloc.rs:101:1: 109:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {\n    let r = unsafe { reallocarray(p, n, s) };\n    if r.is_null() && (p.is_null() || n != 0 && s != 0) {\n        xalloc_die();\n    }\n    r\n}",
+    "pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {\n    xreallocarray(std::ptr::null_mut(), n, s)\n}",
+    "pub fn xcharalloc(n: usize) -> *mut libc::c_char {\n    if std::mem::size_of::<libc::c_char>() as u64 == 1 {\n        xmalloc(n) as *mut libc::c_char\n    } else {\n        xnmalloc(n, std::mem::size_of::<libc::c_char>() as u64) as *mut libc::c_char\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

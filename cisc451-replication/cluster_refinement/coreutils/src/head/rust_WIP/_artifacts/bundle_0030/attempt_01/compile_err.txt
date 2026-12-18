@@ -1,0 +1,30 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+   --> src/quotearg.rs:188:33
+    |
+188 |     let shift = (uc as usize) % (std::mem::size_of::<libc::c_uint>() * 8) as libc::c_int;
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `i32`
+
+error[E0277]: cannot mod `usize` by `i32`
+   --> src/quotearg.rs:188:31
+    |
+188 |     let shift = (uc as usize) % (std::mem::size_of::<libc::c_uint>() * 8) as libc::c_int;
+    |                               ^ no implementation for `usize % i32`
+    |
+    = help: the trait `Rem<i32>` is not implemented for `usize`
+    = help: the following other types implement trait `Rem<Rhs>`:
+              <&'a f32 as Rem<f32>>
+              <&'a f64 as Rem<f64>>
+              <&'a i128 as Rem<i128>>
+              <&'a i16 as Rem<i16>>
+              <&'a i32 as Rem<i32>>
+              <&'a i64 as Rem<i64>>
+              <&'a i8 as Rem<i8>>
+              <&'a isize as Rem<isize>>
+            and 54 others
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `rust` due to 2 previous errors
+

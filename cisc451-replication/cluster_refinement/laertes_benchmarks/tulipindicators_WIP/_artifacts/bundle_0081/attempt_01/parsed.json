@@ -1,0 +1,21 @@
+{
+  "bundle": 81,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:51:05.077138",
+  "imports_block": "",
+  "spans": [
+    "indicators/zlema.rs:30:1: 34:2 (#0)",
+    "indicators/max.rs:39:1: 89:2 (#0)",
+    "indicators/ceil.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_zlema_start(options: &[f64]) -> i32 {\n    ((options[0] as i32 - 1) / 2) - 1\n}",
+    "pub fn ti_max(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {\n    let input = inputs[0];\n    let period = options[0] as i32;\n    let output = &mut outputs[0];\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_max_start(options) {\n        return 0;\n    }\n\n    let mut trail = 0;\n    let mut maxi = -1;\n    let mut max = input[0];\n    let mut i = period - 1;\n    let mut j: i32;\n\n    while i < size {\n        let bar = input[i as usize];\n        if maxi < trail {\n            maxi = trail;\n            max = input[maxi as usize];\n            j = trail;\n            loop {\n                j += 1;\n                if !(j <= i) {\n                    break;\n                }\n                let bar = input[j as usize];\n                if bar >= max {\n                    max = bar;\n                    maxi = j;\n                }\n            }\n        } else if bar >= max {\n            maxi = i;\n            max = bar;\n        }\n        output[(i - ti_max_start(options)) as usize] = max;\n        i += 1;\n        trail += 1;\n    }\n\n    assert_eq!(\n        output.len() as i32,\n        (size - ti_max_start(options)),\n        \"output - outputs[0] == size - ti_max_start(options)\"\n    );\n\n    0\n}",
+    "pub fn ti_ceil(size: i32, inputs: &[&[f64]], options: &[f64], outputs: &mut [&mut [f64]]) -> i32 {\n    let in1 = inputs[0];\n    let output = &mut outputs[0];\n\n    for i in 0..size {\n        output[i as usize] = ceil(in1[i as usize]);\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

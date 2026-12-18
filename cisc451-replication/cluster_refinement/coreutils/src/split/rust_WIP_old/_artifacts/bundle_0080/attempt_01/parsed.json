@@ -1,0 +1,17 @@
+{
+  "bundle": 80,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:20:01.669654",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:119:1: 124:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isspace(c: libc::c_int) -> bool {\n    match c {\n        32 | 9 | 10 | 11 | 12 | 13 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

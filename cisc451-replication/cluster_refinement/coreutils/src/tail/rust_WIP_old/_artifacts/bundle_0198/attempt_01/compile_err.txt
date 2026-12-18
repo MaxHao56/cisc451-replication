@@ -1,0 +1,16 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0412]: cannot find type `cchar` in crate `libc`
+   --> src/argmatch.rs:233:49
+    |
+233 |             last_val = (vallist as *const libc::cchar).offset(valsize.wrapping_mul(i) as isize);
+    |                                                 ^^^^^ help: a type alias with a similar name exists: `c_char`
+    |
+   ::: /home/jovyan/.cargo/registry/src/github.com-1ecc6299db9ec823/libc-0.2.158/src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs:3:1
+    |
+3   | pub type c_char = i8;
+    | --------------- similarly named type alias `c_char` defined here
+
+For more information about this error, try `rustc --explain E0412`.
+error: could not compile `rust` due to previous error
+

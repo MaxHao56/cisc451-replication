@@ -1,0 +1,23 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+   --> src/mbrtoc32.rs:69:41
+    |
+69  |     if (-(2 as libc::c_int) as size_t..=usize::MAX).contains(&ret) && n != 0 as libc::c_int as libc::c_ulong
+    |         --------------------------------^^^^^^^^^^
+    |         |                               |
+    |         |                               expected `u64`, found `usize`
+    |         arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:374:18
+    |
+374 |     pub const fn new(start: Idx, end: Idx) -> Self {
+    |                  ^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+69  |     if (-(2 as libc::c_int) as size_t..=usize::MAX.try_into().unwrap()).contains(&ret) && n != 0 as libc::c_int as libc::c_ulong
+    |                                                   ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

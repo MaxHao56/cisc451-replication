@@ -1,0 +1,21 @@
+{
+  "bundle": 10,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:18:53.878366",
+  "imports_block": "",
+  "spans": [
+    "indicators/md.rs:32:1: 36:2 (#0)",
+    "example2.rs:56:1: 108:2 (#0)",
+    "example2.rs:109:1: 109:67 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_md_start(options: &[f64]) -> i32 {\n    options[0] as i32 - 1\n}",
+    "use std::ffi::CStr;\n\nfn main_0() -> i32 {\n    println!(\"This program is an example of looping through\");\n    println!(\"each of the available indicators.\\n\");\n\n    /* Set info to first indicators in array. */\n    let mut info: *const ti_indicator_info = ti_indicators.as_mut_ptr();\n    /* The last item is all zeros, so we'll stop when we get there. */\n    unsafe {\n        while !(*info).name.is_null() {\n            let mut i: i32 = 0;\n            println!(\n                \"{} ({}) has type {} with: {} inputs, {} options, {} outputs.\",\n                CStr::from_ptr((*info).name).to_string_lossy(),\n                CStr::from_ptr((*info).full_name).to_string_lossy(),\n                (*info).type_0,\n                (*info).inputs,\n                (*info).options,\n                (*info).outputs\n            );\n            print!(\"   inputs: \");\n            i = 0;\n            while i < (*info).inputs {\n                print!(\n                    \"{}{}\",\n                    if i != 0 { \", \" } else { \"\" },\n                    CStr::from_ptr((*info).input_names[i as usize]).to_string_lossy()\n                );\n                i += 1;\n            }\n            println!();\n            print!(\"   options: \");\n            i = 0;\n            while i < (*info).options {\n                print!(\n                    \"{}{}\",\n                    if i != 0 { \", \" } else { \"\" },\n                    CStr::from_ptr((*info).option_names[i as usize]).to_string_lossy()\n                );\n                i += 1;\n            }\n            println!();\n            print!(\"   outputs: \");\n            i = 0;\n            while i < (*info).outputs {\n                print!(\n                    \"{}{}\",\n                    if i != 0 { \", \" } else { \"\" },\n                    CStr::from_ptr((*info).output_names[i as usize]).to_string_lossy()\n                );\n                i += 1;\n            }\n            println!();\n            /* Next indicator. */\n            println!();\n            info = info.offset(1);\n        }\n    }\n    0\n}",
+    "pub fn main() {\n    std::process::exit(main_0());\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

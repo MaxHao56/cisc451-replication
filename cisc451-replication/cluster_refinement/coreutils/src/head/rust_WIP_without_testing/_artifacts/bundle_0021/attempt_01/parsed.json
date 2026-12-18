@@ -1,0 +1,21 @@
+{
+  "bundle": 21,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:24:18.351806",
+  "imports_block": "",
+  "spans": [
+    "src/mbrtoc32.rs:36:1: 42:2 (#0)",
+    "src/c_ctype.rs:146:1: 152:2 (#0)",
+    "src/mbrtoc32.rs:48:1: 78:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mbszero(ps: &mut mbstate_t) {\n    ps.as_bytes_mut().fill(0);\n}",
+    "pub fn c_isxdigit(c: i32) -> bool {\n    match c {\n        48..=57 | 97..=102 | 65..=70 => true,\n        _ => false,\n    }\n}",
+    "pub fn rpl_mbrtoc32(\n    pwc: Option<&mut char32_t>,\n    s: *const libc::c_char,\n    n: usize,\n    ps: Option<&mut mbstate_t>,\n) -> usize {\n    let mut s = s;\n    let mut n = n;\n    let mut pwc_ptr: *mut char32_t = match pwc {\n        Some(mut pwc_ref) => &mut pwc_ref as *mut char32_t,\n        None => std::ptr::null_mut(),\n    };\n\n    if s.is_null() {\n        pwc_ptr = std::ptr::null_mut();\n        s = b\"\\0\" as *const u8 as *const libc::c_char;\n        n = 1;\n    }\n\n    let mut internal_state_val: mbstate_t;\n    let mut ps_ref = match ps {\n        Some(ps_mut) => ps_mut,\n        None => {\n            internal_state_val = unsafe { std::mem::zeroed() };\n            &mut internal_state_val\n        }\n    };\n\n    let ret = unsafe { mbrtoc32(pwc_ptr, s, n, ps_ref) };\n\n    if ret < (-(3 as i32) as usize) && mbsinit(ps_ref) == 0 {\n        mbszero(ps_ref);\n    }\n\n    if ret == (-(3 as i32) as usize) {\n        abort();\n    }\n\n    if (-(2 as i32) as usize) <= ret && n != 0 && !hard_locale(0) {\n        if let Some(mut pwc_ref) = pwc {\n            if let Some(s_val) = unsafe { s.as_ref() } {\n                *pwc_ref = *s_val as libc::c_uchar as char32_t;\n            }\n        }\n        return 1;\n    }\n\n    ret\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

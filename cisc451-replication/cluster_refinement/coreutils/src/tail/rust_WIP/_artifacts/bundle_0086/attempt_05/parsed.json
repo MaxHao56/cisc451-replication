@@ -1,0 +1,21 @@
+{
+  "bundle": 86,
+  "attempt": 5,
+  "timestamp": "2026-02-09T06:21:15.003361",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:407:1: 412:2 (#0)",
+    "src/hash.rs:93:1: 100:2 (#0)",
+    "src/hash.rs:403:1: 406:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn raw_comparator(\n    a: *const libc::c_void,\n    b: *const libc::c_void,\n) -> bool {\n    a == b\n}",
+    "unsafe extern \"C\" fn rotr_sz(x: usize, n: i32) -> usize {\n    x.rotate_right(n as u32)\n}",
+    "unsafe extern \"C\" fn raw_hasher(data: *const libc::c_void, n: usize) -> usize {\n    let val = rotr_sz(data as usize, 3);\n    val % n\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

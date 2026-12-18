@@ -1,0 +1,35 @@
+<FUNC 1>
+pub fn set_custom_quoting(
+    o: Option<&mut quoting_options>,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+) {
+    let mut options = match o {
+        Some(opt) => opt,
+        None => unsafe { &mut default_quoting_options },
+    };
+
+    options.style = custom_quoting_style;
+    if left_quote.is_null() || right_quote.is_null() {
+        abort();
+    }
+    options.left_quote = left_quote;
+    options.right_quote = right_quote;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg_style(s: quoting_style, arg: *const libc::c_char) -> *mut libc::c_char {
+    quotearg_n_style(0, s, arg)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_style_mem(
+    s: quoting_style,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_style_mem(0, s, arg, argsize)
+}
+</FUNC 3>

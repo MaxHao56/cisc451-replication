@@ -1,0 +1,21 @@
+{
+  "bundle": 26,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:40:01.332737",
+  "imports_block": "",
+  "spans": [
+    "src/closeout.rs:70:1: 72:2 (#0)",
+    "src/mbszero.rs:25:1: 31:2 (#0)",
+    "src/closeout.rs:74:1: 169:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn close_stdout_set_ignore_EPIPE(ignore: bool) {\n    unsafe {\n        ignore_EPIPE = ignore;\n    }\n}",
+    "pub fn mbszero(ps: *mut mbstate_t) {\n    unsafe {\n        memset(\n            ps as *mut libc::c_void,\n            0,\n            ::core::mem::size_of::<mbstate_t>() as libc::size_t,\n        );\n    }\n}",
+    "pub fn close_stdout() {\n    unsafe {\n        if close_stream(stdout) != 0\n            && !(ignore_EPIPE && *__errno_location() == 32)\n        {\n            let write_error: *const libc::c_char = gettext(\n                b\"write error\\0\" as *const u8 as *const libc::c_char,\n            );\n            if !file_name.is_null() {\n                let errstatus: libc::c_int = 0;\n                error(\n                    errstatus,\n                    *__errno_location(),\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    quotearg_colon(file_name),\n                    write_error,\n                );\n                error(\n                    errstatus,\n                    *__errno_location(),\n                    b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                    quotearg_colon(file_name),\n                    write_error,\n                );\n            } else {\n                let errstatus: libc::c_int = 0;\n                error(\n                    errstatus,\n                    *__errno_location(),\n                    b\"%s\\0\" as *const u8 as *const libc::c_char,\n                    write_error,\n                );\n                error(\n                    errstatus,\n                    *__errno_location(),\n                    b\"%s\\0\" as *const u8 as *const libc::c_char,\n                    write_error,\n                );\n            }\n            _exit(exit_failure);\n        }\n        if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {\n            _exit(exit_failure);\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

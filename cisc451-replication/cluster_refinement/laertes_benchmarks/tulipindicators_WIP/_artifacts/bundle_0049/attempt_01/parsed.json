@@ -1,0 +1,21 @@
+{
+  "bundle": 49,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:35:46.387688",
+  "imports_block": "",
+  "spans": [
+    "indicators/sqrt.rs:29:1: 45:2 (#0)",
+    "indicators/stddev.rs:38:1: 95:2 (#0)",
+    "indicators/sqrt.rs:47:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_sqrt(\n    size: i32,\n    inputs: &[&[f64]],\n    _options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let in1 = inputs[0];\n    let output = outputs[0];\n\n    for i in 0..size {\n        output[i as usize] = sqrt(in1[i as usize]);\n    }\n\n    0\n}",
+    "pub fn ti_stddev(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let input = inputs[0];\n    let period = options[0] as i32;\n    let output = outputs[0];\n\n    let scale = 1.0 / period as f64;\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_stddev_start(options) {\n        return 0;\n    }\n\n    let mut sum = 0.0;\n    let mut sum2 = 0.0;\n\n    for i in 0..period {\n        sum += input[i as usize];\n        sum2 += input[i as usize] * input[i as usize];\n    }\n\n    let mut s2s2 = sum2 * scale - sum * scale * (sum * scale);\n    if s2s2 > 0.0 {\n        s2s2 = sqrt(s2s2);\n    }\n\n    output[0] = s2s2;\n\n    for i in period..size {\n        sum += input[i as usize];\n        sum2 += input[i as usize] * input[i as usize];\n        sum -= input[(i - period) as usize];\n        sum2 -= input[(i - period) as usize] * input[(i - period) as usize];\n\n        let mut s2s2_0 = sum2 * scale - sum * scale * (sum * scale);\n        if s2s2_0 > 0.0 {\n            s2s2_0 = sqrt(s2s2_0);\n        }\n\n        output[(i - period + 1) as usize] = s2s2_0;\n    }\n\n    assert_eq!(\n        output.len() as i32,\n        (size - ti_stddev_start(options))\n    );\n\n    0\n}",
+    "pub fn ti_sqrt_start(_options: &[f64]) -> i32 {\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

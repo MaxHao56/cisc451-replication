@@ -1,0 +1,208 @@
+<FUNC 1>
+fn outOfMemory() -> ! {
+    unsafe {
+        fprintf(
+            __stderrp,
+            b"\n%s: couldn\'t allocate enough memory\n\x00" as *const u8
+                as *const std::os::raw::c_char,
+            progName,
+        );
+    }
+    showFileNames();
+    cleanUpAndFail(1);
+}
+</FUNC 1>
+
+<FUNC 2>
+fn configError() -> ! {
+    unsafe {
+        fprintf(
+            __stderrp,
+            b"bzip2: I\'m not configured correctly for this platform!\n\tI require Int32, Int16 and Char to have sizes\n\tof 4, 2 and 1 bytes to run properly, and they don\'t.\n\tProbably you can fix this by defining them correctly,\n\tand recompiling.  Bye!\n\x00"
+                as *const u8 as *const std::os::raw::c_char,
+        );
+    }
+    setExit(3);
+    exit(exitValue);
+}
+</FUNC 2>
+
+<FUNC 3>
+fn compressStream(stream: *mut FILE, z_stream: *mut FILE) {
+    let mut bzf: *mut std::os::raw::c_void = std::ptr::null_mut();
+    let mut ibuf: [UChar; 5000] = [0; 5000];
+    let mut n_ibuf: Int32 = 0;
+    let mut nbytes_in_lo32: UInt32 = 0;
+    let mut nbytes_in_hi32: UInt32 = 0;
+    let mut nbytes_out_lo32: UInt32 = 0;
+    let mut nbytes_out_hi32: UInt32 = 0;
+    let mut bzerr: Int32 = 0;
+    let mut bzerr_dummy: Int32 = 0;
+    let mut ret: Int32 = 0;
+
+    unsafe {
+        if ferror(stream) != 0 {
+            ioError();
+            return;
+        }
+        if ferror(z_stream) != 0 {
+            ioError();
+            return;
+        }
+
+        bzf = BZ2_bzWriteOpen(
+            &mut bzerr,
+            z_stream,
+            blockSize100k,
+            verbosity,
+            workFactor,
+        );
+
+        if bzerr != 0 {
+            handle_bz_error(bzerr);
+            return;
+        }
+
+        if verbosity >= 2 {
+            fprintf(
+                __stderrp,
+                b"\n\x00" as *const u8 as *const std::os::raw::c_char,
+            );
+        }
+
+        loop {
+            if myfeof(stream) != 0 {
+                break;
+            }
+
+            n_ibuf = fread(
+                ibuf.as_mut_ptr() as *mut std::os::raw::c_void,
+                std::mem::size_of::<UChar>() as u64,
+                5000,
+                stream,
+            ) as Int32;
+
+            if ferror(stream) != 0 {
+                ioError();
+                break;
+            }
+
+            if n_ibuf > 0 {
+                BZ2_bzWrite(
+                    &mut bzerr,
+                    bzf,
+                    ibuf.as_mut_ptr() as *mut std::os::raw::c_void,
+                    n_ibuf,
+                );
+            }
+
+            if bzerr != 0 {
+                handle_bz_error(bzerr);
+                break;
+            }
+        }
+
+        BZ2_bzWriteClose64(
+            &mut bzerr,
+            bzf,
+            0,
+            &mut nbytes_in_lo32,
+            &mut nbytes_in_hi32,
+            &mut nbytes_out_lo32,
+            &mut nbytes_out_hi32,
+        );
+
+        if bzerr != 0 {
+            handle_bz_error(bzerr);
+            return;
+        }
+
+        if ferror(z_stream) != 0 {
+            ioError();
+            return;
+        }
+
+        ret = fflush(z_stream);
+        if ret == -1 {
+            ioError();
+            return;
+        }
+
+        if z_stream != __stdoutp {
+            let fd = fileno(z_stream);
+            if fd < 0 {
+                ioError();
+                return;
+            }
+
+            applySavedFileAttrToOutputFile(fd);
+            ret = fclose(z_stream);
+            outputHandleJustInCase = std::ptr::null_mut();
+
+            if ret == -1 {
+                ioError();
+                return;
+            }
+        }
+
+        outputHandleJustInCase = std::ptr::null_mut();
+
+        if ferror(stream) != 0 {
+            ioError();
+            return;
+        }
+
+        ret = fclose(stream);
+        if ret == -1 {
+            ioError();
+            return;
+        }
+
+        if verbosity >= 1 {
+            if nbytes_in_lo32 == 0 && nbytes_in_hi32 == 0 {
+                fprintf(
+                    __stderrp,
+                    b" no data compressed.\n\x00" as *const u8
+                        as *const std::os::raw::c_char,
+                );
+            } else {
+                let mut buf_nin: [Char; 32] = [0; 32];
+                let mut buf_nout: [Char; 32] = [0; 32];
+                let mut nbytes_in: UInt64 = UInt64 { b: [0; 8] };
+                let mut nbytes_out: UInt64 = UInt64 { b: [0; 8] };
+                let mut nbytes_in_d: f64 = 0.0;
+                let mut nbytes_out_d: f64 = 0.0;
+
+                uInt64_from_UInt32s(&mut nbytes_in, nbytes_in_lo32, nbytes_in_hi32);
+                uInt64_from_UInt32s(&mut nbytes_out, nbytes_out_lo32, nbytes_out_hi32);
+
+                nbytes_in_d = uInt64_to_double(&mut nbytes_in);
+                nbytes_out_d = uInt64_to_double(&mut nbytes_out);
+
+                uInt64_toAscii(buf_nin.as_mut_ptr(), &mut nbytes_in);
+                uInt64_toAscii(buf_nout.as_mut_ptr(), &mut nbytes_out);
+
+                fprintf(
+                    __stderrp,
+                    b"%6.3f:1, %6.3f bits/byte, %5.2f%% saved, %s in, %s out.\n\x00"
+                        as *const u8 as *const std::os::raw::c_char,
+                    nbytes_in_d / nbytes_out_d,
+                    8.0 * nbytes_out_d / nbytes_in_d,
+                    100.0 * (1.0 - nbytes_out_d / nbytes_in_d),
+                    buf_nin.as_mut_ptr(),
+                    buf_nout.as_mut_ptr(),
+                );
+            }
+        }
+    }
+}
+
+fn handle_bz_error(bzerr: Int32) {
+    match bzerr {
+        -9 => configError(),
+        -3 => outOfMemory(),
+        -6 => {}
+        _ => panic!("compress: unexpected error"),
+    }
+}
+</FUNC 3>

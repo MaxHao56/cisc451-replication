@@ -1,0 +1,33 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+   --> src/hash.rs:893:73
+    |
+893 |                     let candidate: usize = if (*tuning).is_n_buckets != 0 {
+    |                                                                         ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/hash.rs:899:44
+    |
+899 |                     if !hash_rehash(table, candidate) {
+    |                         -----------        ^^^^^^^^^ expected `u64`, found `usize`
+    |                         |
+    |                         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/hash.rs:729:26
+    |
+729 | pub unsafe extern "C" fn hash_rehash(
+    |                          ^^^^^^^^^^^
+730 |     mut table: *mut Hash_table,
+    |     --------------------------
+731 |     mut candidate: size_t,
+    |     ---------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+899 |                     if !hash_rehash(table, candidate.try_into().unwrap()) {
+    |                                                     ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

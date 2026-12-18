@@ -1,0 +1,13 @@
+--- src/stdc_leading_zeros.rs.old
++++ src/stdc_leading_zeros.rs
+@@ -28,8 +28,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn stdc_leading_zeros_ui(mut n: libc::c_uint) -> libc::c_uint {
+-    return __gl_stdbit_clz(n) as libc::c_uint;
++pub fn stdc_leading_zeros_ui(n: u32) -> u32 {
++    unsafe { __gl_stdbit_clz(n) as u32 }
+ }
+ #[no_mangle]
+ #[inline]

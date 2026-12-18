@@ -1,0 +1,17 @@
+{
+  "bundle": 57,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:25:29.133973",
+  "imports_block": "",
+  "spans": [
+    "src/xdectoumax.rs:28:1: 37:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xdectoumax(\n    n_str: *const libc::c_char,\n    min: uintmax_t,\n    max: uintmax_t,\n    suffixes: *const libc::c_char,\n    err: *const libc::c_char,\n    err_exit: libc::c_int,\n) -> uintmax_t {\n    xnumtoumax(n_str, 10, min, max, suffixes, err, err_exit)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

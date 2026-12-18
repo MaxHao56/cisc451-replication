@@ -1,0 +1,14 @@
+<FUNC 1>
+pub fn c_isalpha(c: libc::c_int) -> bool {
+    match c {
+        97..=122 | 65..=90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe fn c32isprint(wc: wint_t) -> libc::c_int {
+    iswprint(wc)
+}
+</FUNC 2>

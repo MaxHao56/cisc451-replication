@@ -1,0 +1,17 @@
+{
+  "bundle": 43,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:08:55.542286",
+  "imports_block": "",
+  "spans": [
+    "src/basename_lgpl.rs:31:1: 55:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn base_len(mut name: *const libc::c_char) -> size_t {\n    let mut len: size_t = 0;\n    let mut prefix_len: size_t = 0;\n    len = strlen(name);\n    while 1 < len\n        && *name.offset(len.wrapping_sub(1) as isize) as libc::c_int == '/' as i32\n    {\n        len = len.wrapping_sub(1);\n    }\n    if false && len == 1\n        && *name.offset(0) as libc::c_int == '/' as i32\n        && *name.offset(1) as libc::c_int == '/' as i32\n        && *name.offset(2) == 0\n    {\n        return 2;\n    }\n    if false && prefix_len != 0 && len == prefix_len\n        && *name.offset(prefix_len as isize) as libc::cint == '/' as i32\n    {\n        return prefix_len.wrapping_add(1);\n    }\n    return len;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

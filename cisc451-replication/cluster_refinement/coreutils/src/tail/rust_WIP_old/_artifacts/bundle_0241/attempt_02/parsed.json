@@ -1,0 +1,17 @@
+{
+  "bundle": 241,
+  "attempt": 2,
+  "timestamp": "2026-01-17T05:36:41.924426",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:2057:1: 2139:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn start_bytes(\n    mut pretty_filename: *const libc::c_char,\n    mut fd: libc::c_int,\n    mut n_bytes: uintmax_t,\n    mut read_pos: *mut uintmax_t,\n) -> libc::c_int {\n    let mut buffer: [libc::c_char; 8192] = [0; 8192];\n    while 0 < n_bytes {\n        let bytes_read: size_t = safe_read(\n            fd,\n            buffer.as_mut_ptr() as *mut libc::c_void,\n            8192 as libc::c_int as size_t,\n        );\n        if bytes_read == 0 {\n            return -1;\n        }\n        if bytes_read == usize::MAX {\n            if 0 != 0 {\n                error(\n                    0,\n                    *__errno_location(),\n                    gettext(b\"error reading %s\\0\" as *const u8 as *const libc::c_char),\n                    quotearg_style(shell_escape_always_quoting_style, pretty_filename),\n                );\n                if 0 != 0 {\n                    unreachable!();\n                }\n            } else {\n                ({\n                    let __errstatus: libc::c_int = 0;\n                    error(\n                        __errstatus,\n                        *__errno_location(),\n                        gettext(\n                            b\"error reading %s\\0\" as *const u8 as *const libc::c_char,\n                        ),\n                        quotearg_style(\n                            shell_escape_always_quoting_style,\n                            pretty_filename,\n                        ),\n                    );\n                    if __errstatus != 0 {\n                        unreachable!();\n                    }\n                });\n                ({\n                    let __errstatus: libc::c_int = 0;\n                    error(\n                        __errstatus,\n                        *__errno_location(),\n                        gettext(\n                            b\"error reading %s\\0\" as *const u8 as *const libc::c_char,\n                        ),\n                        quotearg_style(\n                            shell_escape_always_quoting_style,\n                            pretty_filename,\n                        ),\n                    );\n                    if __errstatus != 0 {\n                        unreachable!();\n                    }\n                });\n            };\n            return 1;\n        }\n        *read_pos = (*read_pos).wrapping_add(bytes_read as uintmax_t);\n        if (bytes_read as uintmax_t) <= n_bytes {\n            n_bytes = n_bytes.wrapping_sub(bytes_read as uintmax_t);\n        } else {\n            let n_remaining: size_t = bytes_read.wrapping_sub(n_bytes as size_t);\n            xwrite_stdout(\n                &mut *buffer.as_mut_ptr().offset(n_bytes as isize),\n                n_remaining,\n            );\n            break;\n        }\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

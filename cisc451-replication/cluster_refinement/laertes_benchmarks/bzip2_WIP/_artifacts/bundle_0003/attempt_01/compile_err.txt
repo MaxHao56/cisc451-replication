@@ -1,0 +1,1339 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0608]: cannot index into a value of type `*mut u8`
+  --> compress.rs:90:9
+   |
+90 |         s.zbits[s.numZ as usize] = (s.bsBuff >> 24) as u8;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> compress.rs:2160:17
+     |
+2160 |             bsW(s, 1 as std::os::raw::c_int, 1 as std::os::raw::c_int as UInt32);
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2161:22
+     |
+2161 |         } else { bsW(s, 1 as std::os::raw::c_int, 0 as std::os::raw::c_int as UInt32); }
+     |                  --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |                  |
+     |                  arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2170:25
+     |
+2170 |                     bsW(s, 1 as std::os::raw::c_int, 1 as std::os::raw::c_int as UInt32);
+     |                     --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2172:25
+     |
+2172 |                     bsW(s, 1 as std::os::raw::c_int, 0 as std::os::raw::c_int as UInt32);
+     |                     --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2186:9
+     |
+2186 |     bsW(s, 3 as std::os::raw::c_int, nGroups as UInt32);
+     |     --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2187:9
+     |
+2187 |     bsW(s, 15 as std::os::raw::c_int, nSelectors as UInt32);
+     |     --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2192:17
+     |
+2192 |             bsW(s, 1 as std::os::raw::c_int, 1 as std::os::raw::c_int as UInt32);
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2195:13
+     |
+2195 |         bsW(s, 1 as std::os::raw::c_int, 0 as std::os::raw::c_int as UInt32);
+     |         --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2209:13
+     |
+2209 |         bsW(s, 5 as std::os::raw::c_int, curr as UInt32);
+     |         --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2213:21
+     |
+2213 |                 bsW(s, 2 as std::os::raw::c_int, 2 as std::os::raw::c_int as UInt32);
+     |                 --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2218:21
+     |
+2218 |                 bsW(s, 2 as std::os::raw::c_int, 3 as std::os::raw::c_int as UInt32);
+     |                 --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2222:17
+     |
+2222 |             bsW(s, 1 as std::os::raw::c_int, 0 as std::os::raw::c_int as UInt32);
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2270:17
+     |
+2270 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2273:17
+     |
+2273 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2276:17
+     |
+2276 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2279:17
+     |
+2279 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2282:17
+     |
+2282 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2285:17
+     |
+2285 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2288:17
+     |
+2288 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2291:17
+     |
+2291 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2294:17
+     |
+2294 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2297:17
+     |
+2297 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2300:17
+     |
+2300 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2303:17
+     |
+2303 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2306:17
+     |
+2306 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2309:17
+     |
+2309 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2312:17
+     |
+2312 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2315:17
+     |
+2315 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2318:17
+     |
+2318 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2321:17
+     |
+2321 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2324:17
+     |
+2324 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2327:17
+     |
+2327 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2330:17
+     |
+2330 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2333:17
+     |
+2333 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2336:17
+     |
+2336 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2339:17
+     |
+2339 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2342:17
+     |
+2342 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2345:17
+     |
+2345 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2348:17
+     |
+2348 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2351:17
+     |
+2351 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2354:17
+     |
+2354 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2357:17
+     |
+2357 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2360:17
+     |
+2360 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2363:17
+     |
+2363 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2366:17
+     |
+2366 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2369:17
+     |
+2369 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2372:17
+     |
+2372 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2375:17
+     |
+2375 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2378:17
+     |
+2378 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2381:17
+     |
+2381 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2384:17
+     |
+2384 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2387:17
+     |
+2387 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2390:17
+     |
+2390 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2393:17
+     |
+2393 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2396:17
+     |
+2396 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2399:17
+     |
+2399 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2402:17
+     |
+2402 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2405:17
+     |
+2405 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2408:17
+     |
+2408 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2411:17
+     |
+2411 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2414:17
+     |
+2414 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2417:17
+     |
+2417 |             bsW(s, *s_len_sel_selCtr.offset(mtfv_i as isize) as Int32,
+     |             --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2423:21
+     |
+2423 |                 bsW(s,
+     |                 --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2468:20
+     |
+2468 |         bsPutUChar(s, 0x42 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2469:20
+     |
+2469 |         bsPutUChar(s, 0x5a as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2470:20
+     |
+2470 |         bsPutUChar(s, 0x68 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2471:20
+     |
+2471 |         bsPutUChar(s, (0x30 as std::os::raw::c_int + (*s).blockSize100k) as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2474:20
+     |
+2474 |         bsPutUChar(s, 0x31 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2475:20
+     |
+2475 |         bsPutUChar(s, 0x41 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2476:20
+     |
+2476 |         bsPutUChar(s, 0x59 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2477:20
+     |
+2477 |         bsPutUChar(s, 0x26 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2478:20
+     |
+2478 |         bsPutUChar(s, 0x53 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2479:20
+     |
+2479 |         bsPutUChar(s, 0x59 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2481:21
+     |
+2481 |         bsPutUInt32(s, (*s).blockCRC);
+     |         ----------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:99:4
+     |
+99   | fn bsPutUInt32(s: &mut EState, u: u32) {
+     |    ^^^^^^^^^^^ --------------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2491:13
+     |
+2491 |         bsW(s, 1 as std::os::raw::c_int, 0 as std::os::raw::c_int as UInt32);
+     |         --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2492:13
+     |
+2492 |         bsW(s, 24 as std::os::raw::c_int, (*s).origPtr as UInt32);
+     |         --- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:88:4
+     |
+88   | fn bsW(s: &mut EState, n: i32, v: u32) {
+     |    ^^^ --------------  ------  ------
+
+error[E0308]: mismatched types
+    --> compress.rs:2498:20
+     |
+2498 |         bsPutUChar(s, 0x17 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2499:20
+     |
+2499 |         bsPutUChar(s, 0x72 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2500:20
+     |
+2500 |         bsPutUChar(s, 0x45 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2501:20
+     |
+2501 |         bsPutUChar(s, 0x38 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2502:20
+     |
+2502 |         bsPutUChar(s, 0x50 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2503:20
+     |
+2503 |         bsPutUChar(s, 0x90 as std::os::raw::c_int as UChar);
+     |         ---------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:106:4
+     |
+106  | fn bsPutUChar(s: &mut EState, c: u8) {
+     |    ^^^^^^^^^^ --------------  -----
+
+error[E0308]: mismatched types
+    --> compress.rs:2504:21
+     |
+2504 |         bsPutUInt32(s, (*s).combinedCRC);
+     |         ----------- ^ expected `&mut blocksort::EState`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut blocksort::EState`
+                      found raw pointer `*mut blocksort::EState`
+note: function defined here
+    --> compress.rs:99:4
+     |
+99   | fn bsPutUInt32(s: &mut EState, u: u32) {
+     |    ^^^^^^^^^^^ --------------  ------
+
+Some errors have detailed explanations: E0308, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 84 previous errors
+

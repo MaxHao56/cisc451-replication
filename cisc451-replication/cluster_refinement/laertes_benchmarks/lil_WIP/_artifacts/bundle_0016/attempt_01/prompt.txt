@@ -1,0 +1,90 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn ee_skip_spaces(mut ee: *mut expreval_t) {
+    while (*ee).head < (*ee).len &&
+              isspace(*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int)
+                  != 0 {
+        (*ee).head = (*ee).head.wrapping_add(1)
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn ee_paren(mut ee: *mut expreval_t) {
+    ee_skip_spaces(ee);
+    if *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int == '(' as i32 {
+        (*ee).head = (*ee).head.wrapping_add(1);
+        ee_expr(ee);
+        ee_skip_spaces(ee);
+        if *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+               ')' as i32 {
+            (*ee).head = (*ee).head.wrapping_add(1)
+        } else { (*ee).error = 1 as std::os::raw::c_int }
+    } else { ee_element(ee); };
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn ee_unary(mut ee: *mut expreval_t) {
+    ee_skip_spaces(ee);
+    if (*ee).head < (*ee).len && (*ee).error == 0 &&
+           (*(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                '-' as i32 ||
+                *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                    '+' as i32 ||
+                *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                    '~' as i32 ||
+                *(*ee).code.offset((*ee).head as isize) as std::os::raw::c_int ==
+                    '!' as i32) {
+        let fresh19 = (*ee).head;
+        (*ee).head = (*ee).head.wrapping_add(1);
+        let mut op: std::os::raw::c_char = *(*ee).code.offset(fresh19 as isize);
+        ee_unary(ee);
+        if (*ee).error != 0 { return }
+        match op as std::os::raw::c_int {
+            45 => {
+                match (*ee).type_0 {
+                    1 => { (*ee).dval = -(*ee).dval }
+                    0 => { (*ee).ival = -(*ee).ival }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            126 => {
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).ival = !((*ee).dval as lilint_t);
+                        (*ee).type_0 = 0 as std::os::raw::c_int
+                    }
+                    0 => { (*ee).ival = !(*ee).ival }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            33 => {
+                match (*ee).type_0 {
+                    1 => {
+                        (*ee).dval =
+                            ((*ee).dval == 0.) as std::os::raw::c_int as
+                                std::os::raw::c_double
+                    }
+                    0 => {
+                        (*ee).ival =
+                            ((*ee).ival == 0) as std::os::raw::c_int as lilint_t
+                    }
+                    _ => { (*ee).error = 2 as std::os::raw::c_int }
+                }
+            }
+            43 | _ => { }
+        }
+    } else { ee_paren(ee); };
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

@@ -1,0 +1,602 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+   --> lil.rs:834:51
+    |
+834 |             let mut var: lil_var_t = lil_find_var(lil, env, name);
+    |                                      ------------ ^^^ expected struct `_lil_t`, found *-ptr
+    |                                      |
+    |                                      arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+note: function defined here
+   --> lil.rs:721:22
+    |
+721 | unsafe extern "C" fn lil_find_var(mut lil: lil_t, mut env: lil_env_t,
+    |                      ^^^^^^^^^^^^ --------------  ------------------
+722 |                                   mut name: *const std::os::raw::c_char)
+    |                                   -------------------------------------
+
+error[E0308]: mismatched types
+   --> lil.rs:846:89
+    |
+846 |                 let r: std::os::raw::c_int = proc_0.expect("non-null function pointer")(lil, name, &mut newval);
+    |                                              ------------------------------------------ ^^^ expected struct `_lil_t`, found *-ptr
+    |                                              |
+    |                                              arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut _lil_t`
+               found raw pointer `*mut *mut _lil_t`
+
+error[E0308]: mismatched types
+    --> lil.rs:866:25
+     |
+865  |                     lil_free_value(lil_parse(
+     |                                    --------- arguments to this function are incorrect
+866  |                         lil,
+     |                         ^^^ expected struct `_lil_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1291:26
+     |
+1291 | pub unsafe extern "C" fn lil_parse(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1292 |                                    mut code: *const std::os::raw::c_char,
+     |                                    -------------------------------------
+1293 |                                    mut codelen: size_t,
+     |                                    -------------------
+1294 |                                    mut funclevel: std::os::raw::c_int)
+     |                                    ----------------------------------
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:879:78
+    |
+879 |         let nvar = realloc((*env).var as *mut std::os::raw::c_void, new_size.try_into().unwrap()) as lil_var_t;
+    |                                                                              ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> lil.rs:888:64
+    |
+888 |         *var_ptr = calloc(1, std::mem::size_of::<_lil_var_t>().try_into().unwrap()) as *mut _lil_var_t;
+    |                                                                ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0308]: mismatched types
+    --> lil.rs:1329:42
+     |
+1329 | ...                   lil_push_env(lil);
+     |                       ------------ ^^^ expected *-ptr, found struct `_lil_t`
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:938:8
+     |
+938  | pub fn lil_push_env(lil: *mut lil_t) -> lil_env_t {
+     |        ^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1333:41
+     |
+1333 | ...                   lil_set_var(lil,
+     |                       ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1403:34
+     |
+1403 |                     lil_push_env(lil);
+     |                     ------------ ^^^ expected *-ptr, found struct `_lil_t`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:938:8
+     |
+938  | pub fn lil_push_env(lil: *mut lil_t) -> lil_env_t {
+     |        ^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1416:37
+     |
+1416 |                         lil_set_var(lil,
+     |                         ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1425:41
+     |
+1425 | ...                   lil_set_var(lil,
+     |                       ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1508:26
+     |
+1508 |             lil_push_env(lil);
+     |             ------------ ^^^ expected *-ptr, found struct `_lil_t`
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:938:8
+     |
+938  | pub fn lil_push_env(lil: *mut lil_t) -> lil_env_t {
+     |        ^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1527:29
+     |
+1527 |                 lil_set_var(lil,
+     |                 ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1535:33
+     |
+1535 |                     lil_set_var(lil,
+     |                     ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2967:38
+     |
+2967 |         (*(*lil)).callback[1] = Some(fnc_embed_write as unsafe extern "C" fn(_: lil_t, _: *const std::os::raw::c_char) -> ());
+     |                                 ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ incorrect number of function parameters
+     |                                 |
+     |                                 arguments to this enum variant are incorrect
+     |
+     = note: expected fn pointer `unsafe extern "C" fn()`
+                found fn pointer `unsafe extern "C" fn(*mut _lil_t, *const i8)`
+note: tuple variant defined here
+    --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:526:5
+     |
+526  |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+     |     ^^^^
+
+error[E0308]: mismatched types
+    --> lil.rs:3103:34
+     |
+3103 |         lil_free_value(lil_parse(lil, lilcode, 0, 1));
+     |                        --------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                        |
+     |                        arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:1291:26
+     |
+1291 | pub unsafe extern "C" fn lil_parse(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1292 |                                    mut code: *const std::os::raw::c_char,
+     |                                    -------------------------------------
+1293 |                                    mut codelen: size_t,
+     |                                    -------------------
+1294 |                                    mut funclevel: std::os::raw::c_int)
+     |                                    ----------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3434:25
+     |
+3434 |             lil_set_var(lil, lil_to_string(*argv.offset(i as isize)),
+     |             ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3456:25
+     |
+3456 |             lil_set_var(lil, varname, (*lil).empty, 2 as std::os::raw::c_int);
+     |             ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3576:18
+     |
+3576 |     lil_push_env(lil);
+     |     ------------ ^^^ expected *-ptr, found struct `_lil_t`
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:938:8
+     |
+938  | pub fn lil_push_env(lil: *mut lil_t) -> lil_env_t {
+     |        ^^^^^^^^^^^^ ---------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3580:25
+     |
+3580 |             lil_set_var(lil, lil_to_string(lil_list_get(invars, i)),
+     |             ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3622:29
+     |
+3622 |                 lil_set_var(lil, lil_to_string(lil_list_get(outvars, i)),
+     |                 ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3630:29
+     |
+3630 |                 lil_set_var(lil, lil_to_string(lil_list_get(invars, i)),
+     |                 ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3746:17
+     |
+3746 |     lil_set_var(lil, varname, r, access);
+     |     ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3805:21
+     |
+3805 |         lil_set_var(lil, varname, *(*list).v.offset(i as isize),
+     |         ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3881:21
+     |
+3881 |         lil_set_var(lil, varname, *(*list).v.offset(i as isize),
+     |         ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3953:17
+     |
+3953 |     lil_set_var(lil, varname, pv, 1 as std::os::raw::c_int);
+     |     ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4589:21
+     |
+4589 |         lil_set_var(lil, lil_to_string(*argv.offset(i as isize)),
+     |         ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:4640:33
+     |
+4640 |                     lil_set_var(lil, vname, 0 as lil_value_t,
+     |                     ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:810:8
+     |
+810  | pub fn lil_set_var(
+     |        ^^^^^^^^^^^
+811  |     lil: *mut lil_t,
+     |     ---------------
+812  |     name: *const std::os::raw::c_char,
+     |     ---------------------------------
+813  |     val: lil_value_t,
+     |     ----------------
+814  |     local: std::os::raw::c_int,
+     |     --------------------------
+
+error[E0308]: mismatched types
+   --> main.rs:372:17
+    |
+372 |     lil_set_var(lil, b"argv\x00" as *const u8 as *const std::os::raw::c_char, args,
+    |     ----------- ^^^ expected *-ptr, found struct `_lil_t`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut *mut _lil_t`
+               found raw pointer `*mut _lil_t`
+note: function defined here
+   --> lil.rs:810:8
+    |
+810 | pub fn lil_set_var(
+    |        ^^^^^^^^^^^
+811 |     lil: *mut lil_t,
+    |     ---------------
+812 |     name: *const std::os::raw::c_char,
+    |     ---------------------------------
+813 |     val: lil_value_t,
+    |     ----------------
+814 |     local: std::os::raw::c_int,
+    |     --------------------------
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 28 previous errors
+

@@ -1,0 +1,414 @@
+<FUNC 1>
+fn bkm_scale(x: *mut intmax_t, scale_factor: libc::c_int) -> strtol_error {
+    unsafe {
+        let mut scaled: intmax_t = 0;
+        if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t
+            && ((*x) - 1 as libc::c_int as libc::c_long) < 0 as libc::c_int as libc::c_long
+            && (scale_factor - 1 as libc::c_int) < 0 as libc::c_int
+            && (if scale_factor < 0 as libc::c_int {
+                if *x < 0 as libc::c_int as libc::c_long {
+                    if ((if true {
+                        0 as libc::c_int as libc::c_long
+                    } else {
+                        -(1 as libc::c_int) as intmax_t
+                    }) + scale_factor as libc::c_long
+                        - 1 as libc::c_int as libc::c_long)
+                        < 0 as libc::c_int as libc::c_long
+                    {
+                        (*x < -(1 as libc::c_int) as intmax_t / scale_factor as libc::c_long)
+                            as libc::c_int
+                    } else {
+                        let cond = (if (if (scale_factor - 1 as libc::c_int) < 0 as libc::c_int {
+                            !((((scale_factor + 1 as libc::c_int)
+                                << (::core::mem::size_of::<libc::c_int>() as libc::c_ulong)
+                                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                                - 1 as libc::c_int)
+                                * 2 as libc::c_int
+                                + 1 as libc::c_int)
+                        } else {
+                            scale_factor + 0 as libc::c_int
+                        }) < 0 as libc::c_int
+                        {
+                            scale_factor
+                                < -(if (scale_factor - 1 as libc::c_int) < 0 as libc::c_int {
+                                    ((((scale_factor + 1 as libc::c_int)
+                                        << (::core::mem::size_of::<libc::c_int>() as libc::c_ulong)
+                                            .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                            .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                                        - 1 as libc::c_int)
+                                        * 2 as libc::c_int
+                                        + 1 as libc::c_int)
+                                } else {
+                                    scale_factor - 1 as libc::c_int
+                                }) as libc::c_int
+                        } else {
+                            (0 as libc::c_int < scale_factor) as libc::c_int
+                        }) != 0
+                        {
+                            scale_factor as libc::c_long + -(1 as libc::c_int) as intmax_t
+                                >> (::core::mem::size_of::<libc::c_int>() as libc::c_ulong)
+                                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                    .wrapping_sub(1 as libc::c_int as libc::c_ulong)
+                        } else {
+                            -(1 as libc::c_int) as intmax_t / -scale_factor as libc::c_long
+                        }) <= -(1 as libc::c_int) as libc::c_long - *x) as libc::c_int;
+                        cond
+                    }
+                } else {
+                    if (if ((scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                        - 1 as libc::c_int as libc::c_long)
+                        < 0 as libc::c_int as libc::c_long
+                    {
+                        !((((scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                            + 1 as libc::c_int as libc::c_long)
+                            << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+                                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                            - 1 as libc::c_int as libc::c_long)
+                            * 2 as libc::c_int as libc::c_long
+                            + 1 as libc::c_int as libc::c_long)
+                    } else {
+                        (scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                            + 0 as libc::c_int as libc::c_long
+                    }) < 0 as libc::c_int as libc::c_long
+                    {
+                        (scale_factor as libc::c_long + 0 as libc::c_int as intmax_t
+                            < -(if ((scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                                - 1 as libc::c_int as libc::c_long)
+                                < 0 as libc::c_int as libc::c_long
+                            {
+                                (((scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                                    + 1 as libc::c_int as libc::c_long)
+                                    << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+                                        .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                        .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                                    - 1 as libc::c_int as libc::c_long)
+                                    * 2 as libc::c_int as libc::c_long
+                                    + 1 as libc::c_int as libc::c_long
+                            } else {
+                                (scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                                    - 1 as libc::c_int as libc::c_long
+                            }) as libc::c_int) as libc::c_int
+                    } else {
+                        (0 as libc::c_int as libc::c_long
+                            < scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                            as libc::c_int
+                    }) != 0
+                        && scale_factor == -(1 as libc::c_int)
+                    {
+                        if ((*x) - 1 as libc::c_int as libc::c_long) < 0 as libc::c_int as libc::c_long
+                        {
+                            (0 as libc::c_int as libc::c_long < *x + 0 as libc::c_int as intmax_t)
+                                as libc::c_int
+                        } else {
+                            (0 as libc::c_int as libc::c_long < *x
+                                && (-(1 as libc::c_int) as libc::c_long
+                                    - 0 as libc::c_int as intmax_t)
+                                    < *x - 1 as libc::c_int as libc::c_long) as libc::c_int
+                        }
+                    } else {
+                        ((0 as libc::c_int as intmax_t / scale_factor as libc::c_long) < *x)
+                            as libc::c_int
+                    }
+                }
+            } else {
+                if scale_factor == 0 as libc::c_int {
+                    0 as libc::c_int
+                } else {
+                    if *x < 0 as libc::c_int as libc::c_long {
+                        if (if ((*x) + 0 as libc::c_int as intmax_t) - 1 as libc::c_int as libc::c_long
+                            < 0 as libc::c_int as libc::c_long
+                        {
+                            !((((*x) + 0 as libc::c_int as intmax_t + 1 as libc::c_int as libc::c_long)
+                                << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+                                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                                - 1 as libc::c_int as libc::c_long)
+                                * 2 as libc::c_int as libc::c_long
+                                + 1 as libc::c_int as libc::c_long)
+                        } else {
+                            (*x) + 0 as libc::c_int as intmax_t + 0 as libc::c_int as libc::c_long
+                        }) < 0 as libc::c_int as libc::c_long
+                        {
+                            (*x + 0 as libc::c_int as intmax_t
+                                < -(if ((*x) + 0 as libc::c_int as intmax_t)
+                                    - 1 as libc::c_int as libc::c_long
+                                    < 0 as libc::c_int as libc::c_long
+                                {
+                                    ((((*x) + 0 as libc::c_int as intmax_t + 1 as libc::c_int as libc::c_long)
+                                        << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+                                            .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                                            .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                                        - 1 as libc::c_int as libc::c_long)
+                                        * 2 as libc::c_int as libc::c_long
+                                        + 1 as libc::c_int as libc::c_long
+                                } else {
+                                    (*x) + 0 as libc::c_int as intmax_t - 1 as libc::c_int as libc::c_long
+                                }) as libc::c_int) as libc::c_int
+                        } else {
+                            (0 as libc::c_int as libc::c_long < *x + 0 as libc::c_int as intmax_t)
+                                as libc::c_int
+                        }) != 0
+                            && *x == -(1 as libc::c_int) as libc::c_long
+                        {
+                            if (scale_factor - 1 as libc::c_int) < 0 as libc::c_int {
+                                (0 as libc::c_int as libc::c_long
+                                    < scale_factor as libc::c_long + 0 as libc::c_int as intmax_t)
+                                    as libc::c_int
+                            } else {
+                                ((-(1 as libc::c_int) as libc::c_long
+                                    - 0 as libc::c_int as intmax_t)
+                                    < (scale_factor - 1 as libc::c_int) as libc::c_long)
+                                    as libc::c_int
+                            }
+                        } else {
+                            (0 as libc::c_int as intmax_t / *x < scale_factor as libc::c_long)
+                                as libc::c_int
+                        }
+                    } else {
+                        ((-(1 as libc::c_int) as intmax_t / scale_factor as libc::c_long) < *x)
+                            as libc::c_int
+                    }
+                }
+            }) != 0
+        {
+            let (fresh4, _fresh5) = (*x).overflowing_mul(scale_factor.into());
+            *x = fresh4;
+            1 as libc::c_int
+        } else {
+            let (fresh6, fresh7) = (*x).overflowing_mul(scale_factor.into());
+            *x = fresh6;
+            if fresh7 {
+                1 as libc::c_int
+            } else {
+                0 as libc::c_int
+            }
+        } != 0
+        {
+            *x = if *x < 0 as libc::c_int as libc::c_long {
+                !if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t {
+                    -(1 as libc::c_int) as intmax_t
+                } else {
+                    (((1 as libc::c_int as intmax_t)
+                        << (::core::mem::size_of::<intmax_t>() as libc::c_ulong)
+                            .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                            .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                        - 1 as libc::c_int as libc::c_long)
+                        * 2 as libc::c_int as libc::c_long + 1 as libc::c_int as libc::c_long
+                }
+            } else if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t {
+                -(1 as libc::c_int) as intmax_t
+            } else {
+                (((1 as libc::c_int as intmax_t)
+                    << (::core::mem::size_of::<intmax_t>() as libc::c_ulong)
+                        .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+                        .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+                    - 1 as libc::c_int as libc::c_long) * 2 as libc::c_int as libc::c_long
+                    + 1 as libc::c_int as libc::c_long
+            };
+            return LONGINT_OVERFLOW;
+        }
+        *x = scaled;
+        return LONGINT_OK;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn bkm_scale_by_power(x: *mut intmax_t, base: libc::c_int, mut power: libc::c_int) -> strtol_error {
+    let mut err: strtol_error = LONGINT_OK;
+    while power != 0 {
+        power -= 1;
+        err = unsafe {
+            ::core::mem::transmute::<libc::c_uint, strtol_error>(
+                err as libc::c_uint | bkm_scale(x, base) as libc::c_uint,
+            )
+        };
+    }
+    err
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xstrtoimax(
+    s: *const libc::c_char,
+    ptr: *mut *mut libc::c_char,
+    strtol_base: libc::c_int,
+    val: *mut intmax_t,
+    valid_suffixes: *const libc::c_char,
+) -> strtol_error {
+    unsafe {
+        let mut t_ptr: *mut libc::c_char = 0 as *mut libc::c_char;
+        let mut p: *mut *mut libc::c_char = 0 as *mut *mut libc::c_char;
+        let mut tmp: intmax_t = 0;
+        let mut err: strtol_error = LONGINT_OK;
+        if 0 as libc::c_int <= strtol_base && strtol_base <= 36 as libc::c_int {} else {
+            __assert_fail(
+                b"0 <= strtol_base && strtol_base <= 36\0" as *const u8
+                    as *const libc::c_char,
+                b"./include/xstrtol.c\0" as *const u8 as *const libc::c_char,
+                86 as libc::c_int as libc::c_uint,
+                (*::core::mem::transmute::<
+                    &[u8; 78],
+                    &[libc::c_char; 78],
+                >(
+                    b"strtol_error xstrtoimax(const char *, char **, int, intmax_t *, const char *)\0",
+                ))
+                    .as_ptr(),
+            );
+        }
+        'c_2247: {
+            if 0 as libc::c_int <= strtol_base && strtol_base <= 36 as libc::c_int {} else {
+                __assert_fail(
+                    b"0 <= strtol_base && strtol_base <= 36\0" as *const u8
+                        as *const libc::c_char,
+                    b"./include/xstrtol.c\0" as *const u8 as *const libc::c_char,
+                    86 as libc::c_int as libc::c_uint,
+                    (*::core::mem::transmute::<
+                        &[u8; 78],
+                        &[libc::c_char; 78],
+                    >(
+                        b"strtol_error xstrtoimax(const char *, char **, int, intmax_t *, const char *)\0",
+                    ))
+                        .as_ptr(),
+                );
+            }
+        };
+        p = if !ptr.is_null() { ptr } else { &mut t_ptr };
+        *__errno_location() = 0 as libc::c_int;
+        if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t {
+            let mut q: *const libc::c_char = s;
+            let mut ch: libc::c_uchar = *q as libc::c_uchar;
+            while *(*__ctype_b_loc()).offset(ch as libc::c_int as isize) as libc::c_int
+                & _ISspace as libc::c_int as libc::c_ushort as libc::c_int != 0
+            {
+                q = q.offset(1);
+                ch = *q as libc::c_uchar;
+            }
+            if ch as libc::c_int == '-' as i32 {
+                return LONGINT_INVALID;
+            }
+        }
+        tmp = strtoimax(s, p, strtol_base);
+        if *p == s as *mut libc::c_char {
+            if !valid_suffixes.is_null() && **p as libc::c_int != 0
+                && !(strchr(valid_suffixes, **p as libc::c_int)).is_null()
+            {
+                tmp = 1 as libc::c_int as intmax_t;
+            } else {
+                return LONGINT_INVALID;
+            }
+        } else if *__errno_location() != 0 as libc::c_int {
+            if *__errno_location() != 34 as libc::c_int {
+                return LONGINT_INVALID;
+            }
+            err = LONGINT_OVERFLOW;
+        }
+        if valid_suffixes.is_null() {
+            *val = tmp;
+            return err;
+        }
+        if **p as libc::c_int != '\0' as i32 {
+            let mut base: libc::c_int = 1024 as libc::c_int;
+            let mut suffixes: libc::c_int = 1 as libc::c_int;
+            let mut overflow: strtol_error = LONGINT_OK;
+            if (strchr(valid_suffixes, **p as libc::c_int)).is_null() {
+                *val = tmp;
+                return ::core::mem::transmute::<libc::c_uint, strtol_error>(
+                    err as libc::c_uint
+                        | LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint,
+                );
+            }
+            match **p as libc::c_int {
+                69 | 71 | 103 | 107 | 75 | 77 | 109 | 80 | 81 | 82 | 84 | 116 | 89 | 90 => {
+                    if !(strchr(valid_suffixes, '0' as i32)).is_null() {
+                        match *(*p.offset(0 as libc::c_int as isize))
+                            .offset(1 as libc::c_int as isize) as libc::c_int
+                        {
+                            105 => {
+                                if *(*p.offset(0 as libc::c_int as isize))
+                                    .offset(2 as libc::c_int as isize) as libc::c_int
+                                    == 'B' as i32
+                                {
+                                    suffixes += 2 as libc::c_int;
+                                }
+                            }
+                            66 | 68 => {
+                                base = 1000 as libc::c_int;
+                                suffixes += 1;
+                                suffixes;
+                            }
+                            _ => {}
+                        }
+                    }
+                }
+                _ => {}
+            }
+            match **p as libc::c_int {
+                98 => {
+                    overflow = bkm_scale(&mut tmp, 512 as libc::c_int);
+                }
+                66 => {
+                    overflow = bkm_scale(&mut tmp, 1024 as libc::c_int);
+                }
+                99 => {
+                    overflow = LONGINT_OK;
+                }
+                69 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 6 as libc::c_int);
+                }
+                71 | 103 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 3 as libc::c_int);
+                }
+                107 | 75 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 1 as libc::c_int);
+                }
+                77 | 109 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 2 as libc::c_int);
+                }
+                80 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 5 as libc::c_int);
+                }
+                81 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 10 as libc::c_int);
+                }
+                82 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 9 as libc::c_int);
+                }
+                84 | 116 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 4 as libc::c_int);
+                }
+                119 => {
+                    overflow = bkm_scale(&mut tmp, 2 as libc::c_int);
+                }
+                89 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 8 as libc::c_int);
+                }
+                90 => {
+                    overflow = bkm_scale_by_power(&mut tmp, base, 7 as libc::c_int);
+                }
+                _ => {
+                    *val = tmp;
+                    return ::core::mem::transmute::<libc::c_uint, strtol_error>(
+                        err as libc::c_uint
+                            | LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint,
+                    );
+                }
+            }
+            err = ::core::mem::transmute::<libc::c_uint, strtol_error>(
+                err as libc::c_uint | overflow as libc::c_uint,
+            );
+            *p = (*p).offset(suffixes as isize);
+            if **p != 0 {
+                err = ::core::mem::transmute::<libc::c_uint, strtol_error>(
+                    err as libc::c_uint
+                        | LONGINT_INVALID_SUFFIX_CHAR as libc::c_int as libc::c_uint,
+                );
+            }
+        }
+        *val = tmp;
+        return err;
+    }
+}
+</FUNC 3>

@@ -1,0 +1,14 @@
+<FUNC 1>
+fn islilspecial(ch: char) -> i32 {
+    (ch == '$' || ch == '{' || ch == '}' || ch == '[' || ch == ']' || ch == '"' || ch == '\'' || ch == ';') as i32
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ateol(lil: &mut lil_t) -> i32 {
+    (lil.ignoreeol == 0 &&
+        (lil.code[lil.head as usize] == '\n' as u8 ||
+         lil.code[lil.head as usize] == '\r' as u8 ||
+         lil.code[lil.head as usize] == ';' as u8)) as i32
+}
+</FUNC 2>

@@ -1,0 +1,46 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn bsW(mut s: *mut EState, mut n: Int32, mut v: UInt32) {
+    while (*s).bsLive >= 8 as std::os::raw::c_int {
+        *(*s).zbits.offset((*s).numZ as isize) =
+            ((*s).bsBuff >> 24 as std::os::raw::c_int) as UChar;
+        (*s).numZ += 1;
+        (*s).bsBuff <<= 8 as std::os::raw::c_int;
+        (*s).bsLive -= 8 as std::os::raw::c_int
+    }
+    (*s).bsBuff |= v << 32 as std::os::raw::c_int - (*s).bsLive - n;
+    (*s).bsLive += n;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn bsPutUChar(mut s: *mut EState, mut c: UChar) {
+    bsW(s, 8 as std::os::raw::c_int, c as UInt32);
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn bsPutUInt32(mut s: *mut EState, mut u: UInt32) {
+    bsW(s, 8 as std::os::raw::c_int,
+        ((u >> 24 as std::os::raw::c_int) as std::os::raw::c_long & 0xff as std::os::raw::c_long) as
+            UInt32);
+    bsW(s, 8 as std::os::raw::c_int,
+        ((u >> 16 as std::os::raw::c_int) as std::os::raw::c_long & 0xff as std::os::raw::c_long) as
+            UInt32);
+    bsW(s, 8 as std::os::raw::c_int,
+        ((u >> 8 as std::os::raw::c_int) as std::os::raw::c_long & 0xff as std::os::raw::c_long) as
+            UInt32);
+    bsW(s, 8 as std::os::raw::c_int,
+        (u as std::os::raw::c_long & 0xff as std::os::raw::c_long) as UInt32);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

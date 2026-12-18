@@ -1,0 +1,21 @@
+{
+  "bundle": 52,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:36:48.046604",
+  "imports_block": "",
+  "spans": [
+    "indicators/ad.rs:25:1: 28:2 (#0)",
+    "indicators/ad.rs:30:1: 61:2 (#0)",
+    "indicators/vosc.rs:30:1: 34:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub extern \"C\" fn ti_ad_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub extern \"C\" fn ti_ad(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let high = *inputs.offset(0);\n        let low = *inputs.offset(1);\n        let close = *inputs.offset(2);\n        let volume = *inputs.offset(3);\n        let output = *outputs.offset(0) as *mut f64;\n\n        let mut sum = 0.0;\n\n        for i in 0..size {\n            let hl = *high.offset(i as isize) - *low.offset(i as isize);\n            if hl != 0.0 {\n                sum += (*close.offset(i as isize) - *low.offset(i as isize)\n                    - *high.offset(i as isize)\n                    + *close.offset(i as isize))\n                    / hl\n                    * *volume.offset(i as isize);\n            }\n            *output.offset(i as isize) = sum;\n        }\n\n        0\n    }\n}",
+    "pub extern \"C\" fn ti_vosc_start(options: *const f64) -> i32 {\n    unsafe { *options.offset(1) as i32 - 1 }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

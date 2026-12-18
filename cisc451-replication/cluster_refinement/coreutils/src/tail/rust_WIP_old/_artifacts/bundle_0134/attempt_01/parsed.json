@@ -1,0 +1,17 @@
+{
+  "bundle": 134,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:03:20.514198",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null.rs:20:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn setlocale_null(\n    category: libc::c_int,\n) -> *const libc::c_char {\n    setlocale_null_unlocked(category)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

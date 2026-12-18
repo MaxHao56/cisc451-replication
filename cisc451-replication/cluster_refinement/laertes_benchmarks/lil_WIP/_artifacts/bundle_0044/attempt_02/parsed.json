@@ -1,0 +1,21 @@
+{
+  "bundle": 44,
+  "attempt": 2,
+  "timestamp": "2026-03-06T04:59:39.739406",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:1256:1: 1264:2 (#0)",
+    "lil.rs:592:1: 615:2 (#0)",
+    "lil.rs:4497:1: 4528:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn lil_subst_to_value(lil: lil_t, code: lil_value_t) -> lil_value_t {\n    let words = lil_subst_to_list(lil, code);\n    let val = lil_list_to_value(words, 0);\n    lil_free_list(words);\n    val\n}",
+    "fn lil_list_append(list: lil_list_t, val: lil_value_t) {\n    unsafe {\n        if (*list).c == (*list).cap {\n            let cap: u64 = if (*list).cap != 0 {\n                (*list).cap + (*list).cap / 2\n            } else {\n                32\n            };\n            let nv: *mut lil_value_t =\n                realloc((*list).v as *mut std::ffi::c_void,\n                        (std::mem::size_of::<lil_value_t>() as usize).try_into().unwrap().wrapping_mul(cap)) as\n                    *mut lil_value_t;\n            if nv.is_null() { return; }\n            (*list).cap = cap;\n            (*list).v = nv;\n        }\n        let fresh5 = (*list).c;\n        (*list).c = (*list).c.wrapping_add(1);\n        let ref mut fresh6 = *(*list).v.offset(fresh5 as isize);\n        *fresh6 = val;\n    }\n}",
+    "fn fnc_split(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    unsafe {\n        let mut list: lil_list_t = std::ptr::null_mut();\n        let mut sep: *const std::os::raw::c_char =\n            b\" \\x00\" as *const u8 as *const std::os::raw::c_char;\n        let mut i: usize = 0;\n        let mut val: lil_value_t = std::ptr::null_mut();\n        let mut str: *const std::os::raw::c_char = std::ptr::null();\n\n        if argc == 0 {\n            return std::ptr::null_mut();\n        }\n\n        if argc > 1 {\n            sep = lil_to_string(*argv.offset(1));\n            if sep.is_null() || *sep.offset(0) == 0 {\n                return lil_clone_value(*argv.offset(0));\n            }\n        }\n\n        val = lil_alloc_string(b\"\\x00\" as *const u8 as *const std::os::raw::c_char);\n        str = lil_to_string(*argv.offset(0));\n        list = lil_alloc_list();\n        i = 0;\n\n        while *str.offset(i as isize) != 0 {\n            if !strchr(sep, *str.offset(i as isize) as i32).is_null() {\n                lil_list_append(list, val);\n                val = lil_alloc_string(b\"\\x00\" as *const u8 as *const std::os::raw::c_char);\n            } else {\n                lil_append_char(val, (*str.offset(i as isize) as u8).try_into().unwrap());\n            }\n            i = i.wrapping_add(1);\n        }\n\n        lil_list_append(list, val);\n        val = lil_list_to_value(list, 1);\n        lil_free_list(list);\n        val\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

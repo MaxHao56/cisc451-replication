@@ -1,0 +1,69 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_read}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4873:23
+     |
+4873 |                    Some(fnc_read as
+     |  _______________________^
+4874 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4875 | |                                                _: *mut lil_value_t)
+4876 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> main.rs:230:26
+    |
+230 |     buffer = malloc(size.try_into().unwrap()) as *mut std::os::raw::c_char;
+    |                          ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> main.rs:246:72
+    |
+246 |             buffer = realloc(buffer as *mut std::os::raw::c_void, size.try_into().unwrap()) as *mut std::os::raw::c_char;
+    |                                                                        ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+error[E0599]: no method named `try_into` found for type `usize` in the current scope
+   --> main.rs:251:79
+    |
+251 |     buffer = realloc(buffer as *mut std::os::raw::c_void, len.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;
+    |                                                                               ^^^^^^^^ method not found in `usize`
+    |
+   ::: /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/convert/mod.rs:400:8
+    |
+400 |     fn try_into(self) -> Result<T, Self::Error>;
+    |        -------- the method is available for `usize` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+    = note: 'std::convert::TryInto' is included in the prelude starting in Edition 2021
+help: the following trait is implemented but not in scope; perhaps add a `use` for it:
+    |
+2   | use std::convert::TryInto;
+    |
+
+Some errors have detailed explanations: E0599, E0605.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

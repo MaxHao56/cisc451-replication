@@ -1,0 +1,16 @@
+<FUNC 1>
+fn islilspecial(ch: u8) -> i32 {
+    (ch as char == '$' || ch as char == '{' || ch as char == '}' || ch as char == '[' || ch as char == ']' || ch as char == '"' || ch as char == '\'' || ch as char == ';') as i32
+}
+</FUNC 1>
+
+<FUNC 2>
+fn ateol(lil: &mut lil_t) -> i32 {
+    unsafe {
+        ((*lil).ignoreeol == 0 &&
+            ((*(*lil).code.add((*lil).head as usize) as *mut u8).read() as char == '\n' ||
+             (*(*lil).code.add((*lil).head as usize) as *mut u8).read() as char == '\r' ||
+             (*(*lil).code.add((*lil).head as usize) as *mut u8).read() as char == ';')) as i32
+    }
+}
+</FUNC 2>

@@ -1,0 +1,49 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `callback` on type `*mut _lil_t`
+    --> lil.rs:1533:16
+     |
+1533 |         (*lil).callback[cb as usize] = proc_0;
+     |         -------^^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).callback`
+
+error[E0605]: non-primitive cast: `fn(*mut *mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_strpos}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4909:23
+     |
+4909 |                    Some(fnc_strpos as
+     |  _______________________^
+4910 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4911 | |                                                _: *mut lil_value_t)
+4912 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut *mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_length}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4914:23
+     |
+4914 |                    Some(fnc_length as
+     |  _______________________^
+4915 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4916 | |                                                _: *mut lil_value_t)
+4917 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+    --> main.rs:309:13
+     |
+308  |         lil_callback(
+     |         ------------ arguments to this function are incorrect
+309  |             lil,
+     |             ^^^ expected *-ptr, found struct `_lil_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1528:8
+     |
+1528 | pub fn lil_callback(lil: *mut lil_t, cb: i32, proc_0: lil_callback_proc_t) {
+     |        ^^^^^^^^^^^^ ---------------  -------  ---------------------------
+
+Some errors have detailed explanations: E0308, E0605, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

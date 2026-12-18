@@ -1,0 +1,279 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0252]: the name `CStr` is defined multiple times
+    --> lil.rs:1553:5
+     |
+1534 | use std::ffi::CStr;
+     |     -------------- previous import of the type `CStr` here
+...
+1553 | use std::ffi::CStr;
+     |     ^^^^^^^^^^^^^^ `CStr` reimported here
+     |
+     = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:1334:29
+     |
+1334 | ...                   lil_set_error_at(lil, (*lil).head, msg);
+     |                       ^^^^^^^^^^^^^^^^ ---  -----------  --- expected enum `Option`, found *-ptr
+     |                                        |    |
+     |                                        |    expected `usize`, found `u64`
+     |                                        expected `&mut *mut _lil_t`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*mut i8`
+note: function defined here
+    --> lil.rs:1555:8
+     |
+1555 | pub fn lil_set_error_at(lil: &mut lil_t, pos: usize, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^^^^ ---------------  ----------  ------------------
+help: consider mutably borrowing here
+     |
+1334 |                             lil_set_error_at(&mut lil, (*lil).head, msg);
+     |                                              ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1334 |                             lil_set_error_at(lil, (*lil).head.try_into().unwrap(), msg);
+     |                                                              ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:1352:25
+     |
+1352 |                         lil_set_error_at(lil, (*lil).head, msg_0);
+     |                         ^^^^^^^^^^^^^^^^ ---  -----------  ----- expected enum `Option`, found *-ptr
+     |                                          |    |
+     |                                          |    expected `usize`, found `u64`
+     |                                          expected `&mut *mut _lil_t`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*mut i8`
+note: function defined here
+    --> lil.rs:1555:8
+     |
+1555 | pub fn lil_set_error_at(lil: &mut lil_t, pos: usize, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^^^^ ---------------  ----------  ------------------
+help: consider mutably borrowing here
+     |
+1352 |                         lil_set_error_at(&mut lil, (*lil).head, msg_0);
+     |                                          ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1352 |                         lil_set_error_at(lil, (*lil).head.try_into().unwrap(), msg_0);
+     |                                                          ++++++++++++++++++++
+
+error[E0609]: no field `error` on type `*mut _lil_t`
+    --> lil.rs:1538:19
+     |
+1538 |         if (*lil).error != 0 {
+     |            -------^^^^^
+     |            |
+     |            help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).error`
+
+error[E0609]: no field `err_msg` on type `*mut _lil_t`
+    --> lil.rs:1542:21
+     |
+1542 |         free((*lil).err_msg as *mut std::ffi::c_void);
+     |              -------^^^^^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_msg`
+
+error[E0609]: no field `error` on type `*mut _lil_t`
+    --> lil.rs:1544:16
+     |
+1544 |         (*lil).error = 2;
+     |         -------^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).error`
+
+error[E0609]: no field `err_head` on type `*mut _lil_t`
+    --> lil.rs:1545:16
+     |
+1545 |         (*lil).err_head = 0;
+     |         -------^^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_head`
+
+error[E0609]: no field `err_msg` on type `*mut _lil_t`
+    --> lil.rs:1549:16
+     |
+1549 |         (*lil).err_msg = strclone(msg_ptr.as_ptr());
+     |         -------^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_msg`
+
+error[E0609]: no field `error` on type `*mut _lil_t`
+    --> lil.rs:1557:19
+     |
+1557 |         if (*lil).error != 0 {
+     |            -------^^^^^
+     |            |
+     |            help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).error`
+
+error[E0609]: no field `err_msg` on type `*mut _lil_t`
+    --> lil.rs:1561:21
+     |
+1561 |         free((*lil).err_msg as *mut std::ffi::c_void);
+     |              -------^^^^^^^
+     |              |
+     |              help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_msg`
+
+error[E0609]: no field `error` on type `*mut _lil_t`
+    --> lil.rs:1563:16
+     |
+1563 |         (*lil).error = 1;
+     |         -------^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).error`
+
+error[E0609]: no field `err_head` on type `*mut _lil_t`
+    --> lil.rs:1564:16
+     |
+1564 |         (*lil).err_head = pos;
+     |         -------^^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_head`
+
+error[E0609]: no field `err_msg` on type `*mut _lil_t`
+    --> lil.rs:1568:16
+     |
+1568 |         (*lil).err_msg = strclone(msg_ptr.as_ptr());
+     |         -------^^^^^^^
+     |         |
+     |         help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).err_msg`
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:2771:17
+     |
+2771 |                   lil_set_error(lil,
+     |                   ^^^^^^^^^^^^^ ---
+     |                                 |
+     |                                 expected `&mut *mut _lil_t`, found *-ptr
+     |                                 help: consider mutably borrowing here: `&mut lil`
+2772 | /                               b"division by zero in expression\x00" as
+2773 | |                                   *const u8 as *const std::os::raw::c_char);
+     | |__________________________________________________________________________- expected enum `Option`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:1536:8
+     |
+1536 | pub fn lil_set_error(lil: &mut lil_t, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^ ---------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:2776:17
+     |
+2776 |                   lil_set_error(lil,
+     |                   ^^^^^^^^^^^^^ ---
+     |                                 |
+     |                                 expected `&mut *mut _lil_t`, found *-ptr
+     |                                 help: consider mutably borrowing here: `&mut lil`
+2777 | /                               b"mixing invalid types in expression\x00" as
+2778 | |                                   *const u8 as *const std::os::raw::c_char);
+     | |__________________________________________________________________________- expected enum `Option`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:1536:8
+     |
+1536 | pub fn lil_set_error(lil: &mut lil_t, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^ ---------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:2781:17
+     |
+2781 |                   lil_set_error(lil,
+     |                   ^^^^^^^^^^^^^ ---
+     |                                 |
+     |                                 expected `&mut *mut _lil_t`, found *-ptr
+     |                                 help: consider mutably borrowing here: `&mut lil`
+2782 | /                               b"expression syntax error\x00" as *const u8 as
+2783 | |                                   *const std::os::raw::c_char);
+     | |_____________________________________________________________- expected enum `Option`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:1536:8
+     |
+1536 | pub fn lil_set_error(lil: &mut lil_t, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^ ---------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3440:9
+     |
+3440 |         lil_set_error_at(lil, (*lil).head, msg);
+     |         ^^^^^^^^^^^^^^^^ ---  -----------  --- expected enum `Option`, found *-ptr
+     |                          |    |
+     |                          |    expected `usize`, found `u64`
+     |                          expected `&mut *mut _lil_t`, found *-ptr
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*mut i8`
+note: function defined here
+    --> lil.rs:1555:8
+     |
+1555 | pub fn lil_set_error_at(lil: &mut lil_t, pos: usize, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^^^^ ---------------  ----------  ------------------
+help: consider mutably borrowing here
+     |
+3440 |         lil_set_error_at(&mut lil, (*lil).head, msg);
+     |                          ~~~~~~~~
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3440 |         lil_set_error_at(lil, (*lil).head.try_into().unwrap(), msg);
+     |                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:4566:23
+     |
+4566 |                       lil_to_string(*argv.offset(0 as std::os::raw::c_int as isize))
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected enum `Option`, found *-ptr
+     |
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*const i8`
+
+error[E0308]: mismatched types
+    --> lil.rs:4567:28
+     |
+4567 |                   } else { 0 as *const std::os::raw::c_char });
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected enum `Option`, found *-ptr
+     |
+     = note:     expected enum `Option<&CStr>`
+             found raw pointer `*const i8`
+
+error[E0308]: mismatched types
+    --> lil.rs:4564:19
+     |
+4564 |     lil_set_error(lil,
+     |     ------------- ^^^
+     |     |             |
+     |     |             expected `&mut *mut _lil_t`, found *-ptr
+     |     |             help: consider mutably borrowing here: `&mut lil`
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut *mut _lil_t`
+                      found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:1536:8
+     |
+1536 | pub fn lil_set_error(lil: &mut lil_t, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^ ---------------  ------------------
+
+Some errors have detailed explanations: E0252, E0308, E0609.
+For more information about an error, try `rustc --explain E0252`.
+error: could not compile `c2rust_out` due to 20 previous errors
+

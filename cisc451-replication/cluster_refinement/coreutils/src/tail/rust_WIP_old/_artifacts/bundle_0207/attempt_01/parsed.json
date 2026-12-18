@@ -1,0 +1,17 @@
+{
+  "bundle": 207,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:24:53.746701",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:4840:1: 4852:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn tail(\n    filename: *const libc::c_char,\n    fd: libc::c_int,\n    n_units: uintmax_t,\n    read_pos: *mut uintmax_t,\n) -> bool {\n    *read_pos = 0 as libc::c_int as uintmax_t;\n    if count_lines {\n        tail_lines(filename, fd, n_units, read_pos)\n    } else {\n        tail_bytes(filename, fd, n_units, read_pos)\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

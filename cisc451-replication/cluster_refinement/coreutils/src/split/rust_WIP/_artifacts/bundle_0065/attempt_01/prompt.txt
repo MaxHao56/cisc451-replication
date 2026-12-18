@@ -1,0 +1,44 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn __gl_stdbit_ctzl(mut n: libc::c_ulong) -> libc::c_int {
+    return (if n != 0 {
+        n.trailing_zeros() as i32 as libc::c_ulong
+    } else {
+        (8 as libc::c_int as libc::c_ulong)
+            .wrapping_mul(::core::mem::size_of::<libc::c_ulong>() as libc::c_ulong)
+    }) as libc::c_int;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn __gl_stdbit_ctz(mut n: libc::c_uint) -> libc::c_int {
+    return (if n != 0 {
+        n.trailing_zeros() as i32 as libc::c_ulong
+    } else {
+        (8 as libc::c_int as libc::c_ulong)
+            .wrapping_mul(::core::mem::size_of::<libc::c_uint>() as libc::c_ulong)
+    }) as libc::c_int;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn __gl_stdbit_ctzll(mut n: libc::c_ulonglong) -> libc::c_int {
+    return (if n != 0 {
+        n.trailing_zeros() as i32 as libc::c_ulong
+    } else {
+        (8 as libc::c_int as libc::c_ulong)
+            .wrapping_mul(::core::mem::size_of::<libc::c_ulonglong>() as libc::c_ulong)
+    }) as libc::c_int;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+make sure to use other the function blocks to have the correct types.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

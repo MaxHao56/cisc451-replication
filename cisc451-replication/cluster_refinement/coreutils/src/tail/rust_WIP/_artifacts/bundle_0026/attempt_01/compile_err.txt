@@ -1,0 +1,761 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1251:34
+     |
+1251 |           let bytes_read: size_t = safe_read(
+     |  __________________________________^
+1252 | |             fd,
+1253 | |             buffer.as_mut_ptr() as *mut libc::c_void,
+1254 | |             n,
+1255 | |         );
+     | |_________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1262:25
+     |
+1262 | /                         gettext(
+1263 | |                             b"error reading %s\0" as *const u8 as *const libc::c_char,
+1264 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1265:25
+     |
+1265 | /                         quotearg_style(
+1266 | |                             shell_escape_always_quoting_style,
+1267 | |                             pretty_filename,
+1268 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1259:21
+     |
+1259 | /                     error(
+1260 | |                         1 as libc::c_int,
+1261 | |                         unsafe { *__errno_location() },
+1262 | |                         gettext(
+...    |
+1268 | |                         ),
+1269 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1279:29
+     |
+1279 | / ...                   gettext(
+1280 | | ...                       b"error reading %s\0" as *const u8 as *const libc::c_char,
+1281 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1282:29
+     |
+1282 | / ...                   quotearg_style(
+1283 | | ...                       shell_escape_always_quoting_style,
+1284 | | ...                       pretty_filename,
+1285 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1276:25
+     |
+1276 | /                         error(
+1277 | |                             __errstatus,
+1278 | |                             unsafe { *__errno_location() },
+1279 | |                             gettext(
+...    |
+1285 | |                             ),
+1286 | |                         );
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1296:29
+     |
+1296 | / ...                   gettext(
+1297 | | ...                       b"error reading %s\0" as *const u8 as *const libc::c_char,
+1298 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1299:29
+     |
+1299 | / ...                   quotearg_style(
+1300 | | ...                       shell_escape_always_quoting_style,
+1301 | | ...                       pretty_filename,
+1302 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1293:25
+     |
+1293 | /                         error(
+1294 | |                             __errstatus,
+1295 | |                             unsafe { *__errno_location() },
+1296 | |                             gettext(
+...    |
+1302 | |                             ),
+1303 | |                         );
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1316:17
+     |
+1316 |                 write_header(pretty_filename);
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1319:13
+     |
+1319 |             xwrite_stdout(buffer.as_mut_ptr(), bytes_read);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1343:9
+     |
+1343 |     s = offtostr(offset, buf.as_mut_ptr());
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1350:21
+     |
+1350 | /                     gettext(
+1351 | |                         b"%s: cannot seek to offset %s\0" as *const u8
+1352 | |                             as *const libc::c_char,
+1353 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1354:21
+     |
+1354 | /                     quotearg_n_style_colon(
+1355 | |                         0 as libc::c_int,
+1356 | |                         shell_escape_quoting_style,
+1357 | |                         filename,
+1358 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1347:17
+     |
+1347 | /                 error(
+1348 | |                     1 as libc::c_int,
+1349 | |                     unsafe { *__errno_location() },
+1350 | |                     gettext(
+...    |
+1359 | |                     s,
+1360 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1370:25
+     |
+1370 | /                         gettext(
+1371 | |                             b"%s: cannot seek to offset %s\0" as *const u8
+1372 | |                                 as *const libc::c_char,
+1373 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1374:25
+     |
+1374 | /                         quotearg_n_style_colon(
+1375 | |                             0 as libc::c_int,
+1376 | |                             shell_escape_quoting_style,
+1377 | |                             filename,
+1378 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1367:21
+     |
+1367 | /                     error(
+1368 | |                         __errstatus,
+1369 | |                         unsafe { *__errno_location() },
+1370 | |                         gettext(
+...    |
+1379 | |                         s,
+1380 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1390:25
+     |
+1390 | /                         gettext(
+1391 | |                             b"%s: cannot seek to offset %s\0" as *const u8
+1392 | |                                 as *const libc::c_char,
+1393 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1394:25
+     |
+1394 | /                         quotearg_n_style_colon(
+1395 | |                             0 as libc::c_int,
+1396 | |                             shell_escape_quoting_style,
+1397 | |                             filename,
+1398 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1387:21
+     |
+1387 | /                     error(
+1388 | |                         __errstatus,
+1389 | |                         unsafe { *__errno_location() },
+1390 | |                         gettext(
+...    |
+1399 | |                         s,
+1400 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1412:21
+     |
+1412 | /                     gettext(
+1413 | |                         b"%s: cannot seek to relative offset %s\0" as *const u8
+1414 | |                             as *const libc::c_char,
+1415 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1416:21
+     |
+1416 | /                     quotearg_n_style_colon(
+1417 | |                         0 as libc::c_int,
+1418 | |                         shell_escape_quoting_style,
+1419 | |                         filename,
+1420 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1409:17
+     |
+1409 | /                 error(
+1410 | |                     1 as libc::c_int,
+1411 | |                     unsafe { *__errno_location() },
+1412 | |                     gettext(
+...    |
+1421 | |                     s,
+1422 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1432:25
+     |
+1432 | /                         gettext(
+1433 | |                             b"%s: cannot seek to relative offset %s\0" as *const u8
+1434 | |                                 as *const libc::c_char,
+1435 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1436:25
+     |
+1436 | /                         quotearg_n_style_colon(
+1437 | |                             0 as libc::c_int,
+1438 | |                             shell_escape_quoting_style,
+1439 | |                             filename,
+1440 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1429:21
+     |
+1429 | /                     error(
+1430 | |                         __errstatus,
+1431 | |                         unsafe { *__errno_location() },
+1432 | |                         gettext(
+...    |
+1441 | |                         s,
+1442 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1452:25
+     |
+1452 | /                         gettext(
+1453 | |                             b"%s: cannot seek to relative offset %s\0" as *const u8
+1454 | |                                 as *const libc::c_char,
+1455 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1456:25
+     |
+1456 | /                         quotearg_n_style_colon(
+1457 | |                             0 as libc::c_int,
+1458 | |                             shell_escape_quoting_style,
+1459 | |                             filename,
+1460 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1449:21
+     |
+1449 | /                     error(
+1450 | |                         __errstatus,
+1451 | |                         unsafe { *__errno_location() },
+1452 | |                         gettext(
+...    |
+1461 | |                         s,
+1462 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1474:21
+     |
+1474 | /                     gettext(
+1475 | |                         b"%s: cannot seek to end-relative offset %s\0" as *const u8
+1476 | |                             as *const libc::c_char,
+1477 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1478:21
+     |
+1478 | /                     quotearg_n_style_colon(
+1479 | |                         0 as libc::c_int,
+1480 | |                         shell_escape_quoting_style,
+1481 | |                         filename,
+1482 | |                     ),
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1471:17
+     |
+1471 | /                 error(
+1472 | |                     1 as libc::c_int,
+1473 | |                     unsafe { *__errno_location() },
+1474 | |                     gettext(
+...    |
+1483 | |                     s,
+1484 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1494:25
+     |
+1494 | /                         gettext(
+1495 | |                             b"%s: cannot seek to end-relative offset %s\0" as *const u8
+1496 | |                                 as *const libc::c_char,
+1497 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1498:25
+     |
+1498 | /                         quotearg_n_style_colon(
+1499 | |                             0 as libc::c_int,
+1500 | |                             shell_escape_quoting_style,
+1501 | |                             filename,
+1502 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1491:21
+     |
+1491 | /                     error(
+1492 | |                         __errstatus,
+1493 | |                         unsafe { *__errno_location() },
+1494 | |                         gettext(
+...    |
+1503 | |                         s,
+1504 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1514:25
+     |
+1514 | /                         gettext(
+1515 | |                             b"%s: cannot seek to end-relative offset %s\0" as *const u8
+1516 | |                                 as *const libc::c_char,
+1517 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1518:25
+     |
+1518 | /                         quotearg_n_style_colon(
+1519 | |                             0 as libc::c_int,
+1520 | |                             shell_escape_quoting_style,
+1521 | |                             filename,
+1522 | |                         ),
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1511:21
+     |
+1511 | /                     error(
+1512 | |                         __errstatus,
+1513 | |                         unsafe { *__errno_location() },
+1514 | |                         gettext(
+...    |
+1523 | |                         s,
+1524 | |                     );
+     | |_____________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:1591:61
+     |
+1591 |         bufsize = (if 8192 as libc::c_int as libc::c_long > page_size {
+     |                                                             ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:1594:13
+     |
+1594 |             page_size
+     |             ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1597:14
+     |
+1597 |     buffer = xmalloc(bufsize as size_t) as *mut libc::c_char;
+     |              ^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1604:18
+     |
+1604 |     bytes_read = safe_read(fd, buffer as *mut libc::c_void, bytes_read);
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1610:17
+     |
+1610 |                 gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1611:17
+     |
+1611 |                 quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1607:13
+     |
+1607 | /             error(
+1608 | |                 0 as libc::c_int,
+1609 | |                 unsafe { *__errno_location() },
+1610 | |                 gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+1611 | |                 quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+1612 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1622:21
+     |
+1622 |                     gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1623:21
+     |
+1623 |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1619:17
+     |
+1619 | /                 error(
+1620 | |                     __errstatus,
+1621 | |                     unsafe { *__errno_location() },
+1622 | |                     gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+1623 | |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+1624 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1634:21
+     |
+1634 |                     gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1635:21
+     |
+1635 |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1631:17
+     |
+1631 | /                 error(
+1632 | |                     __errstatus,
+1633 | |                     unsafe { *__errno_location() },
+1634 | |                     gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+1635 | |                     quotearg_style(shell_escape_always_quoting_style, pretty_filename),
+1636 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> src/tail.rs:1657:61
+     |
+1657 |                 nl = memrchr(buffer as *const libc::c_void, line_end as libc::c_int, n)
+     |                                                             ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1657:22
+     |
+1657 |                 nl = memrchr(buffer as *const libc::c_void, line_end as libc::c_int, n)
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1662:21
+     |
+1662 |                 n = nl.offset_from(buffer) as libc::c_long as size_t;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1668:17
+     |
+1668 | /                 xwrite_stdout(
+1669 | |                     unsafe { nl.offset(1 as libc::c_int as isize) },
+1670 | |                     bytes_read
+1671 | |                         .wrapping_sub(n.wrapping_add(1 as libc::c_int as libc::c_ulong)),
+1672 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1702:30
+     |
+1702 |                   bytes_read = safe_read(
+     |  ______________________________^
+1703 | |                     fd,
+1704 | |                     buffer as *mut libc::c_void,
+1705 | |                     bufsize as size_t,
+1706 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1712:29
+     |
+1712 | / ...                   gettext(
+1713 | | ...                       b"error reading %s\0" as *const u8 as *const libc::c_char,
+1714 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1715:29
+     |
+1715 | / ...                   quotearg_style(
+1716 | | ...                       shell_escape_always_quoting_style,
+1717 | | ...                       pretty_filename,
+1718 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1709:25
+     |
+1709 | /                         error(
+1710 | |                             0 as libc::c_int,
+1711 | |                             unsafe { *__errno_location() },
+1712 | |                             gettext(
+...    |
+1718 | |                             ),
+1719 | |                         );
+     | |_________________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1729:33
+     |
+1729 | / ...                   gettext(
+1730 | | ...                       b"error reading %s\0" as *const u8 as *const libc::c_char,
+1731 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1732:33
+     |
+1732 | / ...                   quotearg_style(
+1733 | | ...                       shell_escape_always_quoting_style,
+1734 | | ...                       pretty_filename,
+1735 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1726:29
+     |
+1726 | / ...                   error(
+1727 | | ...                       __errstatus,
+1728 | | ...                       unsafe { *__errno_location() },
+1729 | | ...                       gettext(
+...    |
+1735 | | ...                       ),
+1736 | | ...                   );
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1746:33
+     |
+1746 | / ...                   gettext(
+1747 | | ...                       b"error reading %s\0" as *const u8 as *const libc::c_char,
+1748 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1749:33
+     |
+1749 | / ...                   quotearg_style(
+1750 | | ...                       shell_escape_always_quoting_style,
+1751 | | ...                       pretty_filename,
+1752 | | ...                   ),
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1743:29
+     |
+1743 | / ...                   error(
+1744 | | ...                       __errstatus,
+1745 | | ...                       unsafe { *__errno_location() },
+1746 | | ...                       gettext(
+...    |
+1752 | | ...                       ),
+1753 | | ...                   );
+     | |_______________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/tail.rs:1770:5
+     |
+1770 |     free(buffer as *mut libc::c_void);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 68 previous errors
+

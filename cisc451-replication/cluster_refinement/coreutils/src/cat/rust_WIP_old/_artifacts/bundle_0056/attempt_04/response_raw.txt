@@ -1,0 +1,64 @@
+<FUNC 1>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n = n0.checked_add(n0 >> 1).unwrap_or(idx_t::MAX);
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes = match n.checked_mul(s) {
+        Some(bytes) => {
+            nbytes = bytes;
+            0
+        }
+        None => {
+            if nbytes < DEFAULT_MXFAST_0 as idx_t {
+                DEFAULT_MXFAST_0 as u64 as idx_t
+            } else {
+                0
+            }
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min {
+        n = match n0.checked_add(n_incr_min) {
+            Some(val) => val,
+            None => {
+                xalloc_die();
+                return pa;
+            }
+        };
+
+        if 0 <= n_max && n_max < n as ptrdiff_t {
+            xalloc_die();
+            return pa;
+        }
+
+        if n.checked_mul(s).is_none() {
+            xalloc_die();
+            return pa;
+        }
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>

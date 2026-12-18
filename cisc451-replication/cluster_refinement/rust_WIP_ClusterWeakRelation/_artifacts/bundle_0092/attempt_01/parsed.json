@@ -1,0 +1,19 @@
+{
+  "bundle": 92,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:35:34.753385",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:627:1: 631:2 (#0)",
+    "src/split.rs:831:1: 933:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn xset_binary_mode(mut fd: libc::c_int, mut mode: libc::c_int) {\n    if set_binary_mode(fd, mode) < 0 {\n        xset_binary_mode_error();\n    }\n}",
+    "unsafe extern \"C\" fn set_suffix_length(\n    mut n_units: intmax_t,\n    mut split_type: Split_type,\n) {\n    let mut suffix_length_needed: libc::c_int = 0;\n    if !numeric_suffix_start.is_null() {\n        suffix_auto = false;\n    }\n    if split_type as libc::c_uint == type_chunk_bytes as libc::c_int as libc::c_uint\n        || split_type as libc::c_uint == type_chunk_lines as libc::c_int as libc::c_uint\n        || split_type as libc::c_uint == type_rr as libc::c_int as libc::c_uint\n    {\n        let mut n_units_end: intmax_t = n_units - 1;\n        if !numeric_suffix_start.is_null() {\n            let mut n_start: intmax_t = 0;\n            let mut e: strtol_error = xstrtoimax(\n                numeric_suffix_start,\n                0 as *mut *mut libc::c_char,\n                10,\n                &mut n_start,\n                b\"\\0\" as *const u8 as *const libc::c_char,\n            );\n            if e as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint\n                && n_start < n_units\n            {\n                n_units_end = n_units_end.wrapping_add(n_start);\n            }\n        }\n        let mut alphabet_len: idx_t = strlen(suffix_alphabet) as idx_t;\n        loop {\n            suffix_length_needed += 1;\n            n_units_end /= alphabet_len;\n            if n_units_end == 0 {\n                break;\n            }\n        }\n        suffix_auto = false;\n    }\n    if suffix_length != 0 {\n        if suffix_length < suffix_length_needed as idx_t {\n            error(\n                1,\n                0,\n                gettext(\n                    b\"the suffix length needs to be at least %d\\0\" as *const u8\n                        as *const libc::c_char,\n                ),\n                suffix_length_needed,\n            );\n        }\n        suffix_auto = false;\n        return;\n    } else {\n        suffix_length = std::cmp::max(2, suffix_length_needed) as idx_t;\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

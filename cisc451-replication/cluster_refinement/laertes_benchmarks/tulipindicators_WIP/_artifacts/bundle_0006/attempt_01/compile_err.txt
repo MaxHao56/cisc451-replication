@@ -1,0 +1,99 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0308]: mismatched types
+   --> fuzzer.rs:130:62
+    |
+130 |     let s = (info.start.expect("non-null function pointer"))(options);
+    |             ------------------------------------------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+
+error[E0605]: non-primitive cast: `*mut *const f64` as `&[*const f64]`
+   --> fuzzer.rs:262:21
+    |
+262 |                     inputs.as_mut_ptr() as &[*const f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *mut f64` as `&[*mut f64]`
+   --> fuzzer.rs:264:21
+    |
+264 |                     outputs.as_mut_ptr() as &[*mut f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *const f64` as `&[*const f64]`
+   --> fuzzer.rs:278:21
+    |
+278 |                     inputs.as_mut_ptr() as &[*const f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *mut f64` as `&[*mut f64]`
+   --> fuzzer.rs:280:21
+    |
+280 |                     outputs.as_mut_ptr() as &[*mut f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *const f64` as `&[*const f64]`
+   --> fuzzer.rs:294:21
+    |
+294 |                     inputs.as_mut_ptr() as &[*const f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *mut f64` as `&[*mut f64]`
+   --> fuzzer.rs:296:21
+    |
+296 |                     outputs.as_mut_ptr() as &[*mut f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *const f64` as `&[*const f64]`
+   --> fuzzer.rs:310:21
+    |
+310 |                     inputs.as_mut_ptr() as &[*const f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *mut f64` as `&[*mut f64]`
+   --> fuzzer.rs:312:21
+    |
+312 |                     outputs.as_mut_ptr() as &[*mut f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *const f64` as `&[*const f64]`
+   --> fuzzer.rs:326:21
+    |
+326 |                     inputs.as_mut_ptr() as &[*const f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *mut f64` as `&[*mut f64]`
+   --> fuzzer.rs:328:21
+    |
+328 |                     outputs.as_mut_ptr() as &[*mut f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *const f64` as `&[*const f64]`
+   --> fuzzer.rs:342:21
+    |
+342 |                     inputs0.as_mut_ptr() as &[*const f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0605]: non-primitive cast: `*mut *mut f64` as `&[*mut f64]`
+   --> fuzzer.rs:344:21
+    |
+344 |                     outputs.as_mut_ptr() as &[*mut f64],
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+
+error[E0308]: mismatched types
+   --> fuzzer.rs:381:16
+    |
+381 |         if let Some(info) = info {
+    |                ^^^^^^^^^^   ---- this expression has type `*const example2::ti_indicator_info`
+    |                |
+    |                expected *-ptr, found enum `Option`
+    |
+    = note: expected raw pointer `*const example2::ti_indicator_info`
+                      found enum `Option<_>`
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 14 previous errors
+

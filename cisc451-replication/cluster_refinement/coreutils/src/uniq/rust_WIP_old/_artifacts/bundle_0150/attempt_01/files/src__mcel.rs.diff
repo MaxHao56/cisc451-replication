@@ -1,0 +1,28 @@
+--- src/mcel.rs.old
++++ src/mcel.rs
+@@ -130,18 +130,13 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn mcel_err(mut err: libc::c_uchar) -> mcel_t {
+-    if MCEL_ERR_MIN as libc::c_int <= err as libc::c_int {} else {
+-        unreachable!();
+-    };
+-    return {
+-        let mut init = mcel_t {
+-            ch: 0,
+-            err: err,
+-            len: 1 as libc::c_int as libc::c_uchar,
+-        };
+-        init
+-    };
++pub fn mcel_err(err: u8) -> mcel_t {
++    assert!(MCEL_ERR_MIN as i32 <= err as i32);
++    mcel_t {
++        ch: 0,
++        err,
++        len: 1,
++    }
+ }
+ #[no_mangle]
+ #[inline]

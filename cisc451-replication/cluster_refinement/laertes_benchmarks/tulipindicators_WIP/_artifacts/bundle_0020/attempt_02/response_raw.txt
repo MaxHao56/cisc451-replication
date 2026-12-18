@@ -1,0 +1,38 @@
+<FUNC 1>
+pub extern "C" fn ti_add_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_obv(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let close: *const f64 = *inputs.offset(0);
+        let volume: *const f64 = *inputs.offset(1);
+        let mut output: *mut f64 = *outputs.offset(0);
+        let mut sum: f64 = 0.0;
+        *output = sum;
+        output = output.offset(1);
+        let mut prev: f64 = *close.offset(0);
+        let mut i: i32 = 1;
+        while i < size {
+            if *close.offset(i as isize) > prev {
+                sum += *volume.offset(i as isize);
+            } else if *close.offset(i as isize) < prev {
+                sum -= *volume.offset(i as isize);
+            }
+            prev = *close.offset(i as isize);
+            *output = sum;
+            output = output.offset(1);
+            i += 1;
+        }
+        0
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_obv_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 3>

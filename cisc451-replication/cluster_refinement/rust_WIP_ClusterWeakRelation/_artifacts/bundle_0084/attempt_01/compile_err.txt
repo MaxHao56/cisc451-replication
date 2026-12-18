@@ -1,0 +1,39 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error: expected expression, found `!=`
+   --> src/xstrtoimax.rs:359:7
+    |
+359 |     } != 0
+    |       ^^ expected expression
+
+error[E0308]: mismatched types
+   --> src/xstrtoimax.rs:354:9
+    |
+44  | /     if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t
+45  | |         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int as libc::c_long } else { *x })
+46  | |             - 1 as libc::c_int as libc::c_long) < 0 as libc::c_int as libc::c_long
+47  | |         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int } else { scale_factor })
+...   |
+354 | |         1 as libc::c_int
+    | |         ^^^^^^^^^^^^^^^^ expected `()`, found `i32`
+...   |
+358 | |         fresh7 as libc::c_int
+359 | |     } != 0
+    | |_____- expected this to be `()`
+
+error[E0308]: mismatched types
+   --> src/xstrtoimax.rs:358:9
+    |
+44  | /     if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t
+45  | |         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int as libc::c_long } else { *x })
+46  | |             - 1 as libc::c_int as libc::c_long) < 0 as libc::c_int as libc::c_long
+47  | |         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int } else { scale_factor })
+...   |
+358 | |         fresh7 as libc::c_int
+    | |         ^^^^^^^^^^^^^^^^^^^^^ expected `()`, found `i32`
+359 | |     } != 0
+    | |_____- expected this to be `()`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

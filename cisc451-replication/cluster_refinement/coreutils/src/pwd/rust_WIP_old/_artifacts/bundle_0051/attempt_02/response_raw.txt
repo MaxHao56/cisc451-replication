@@ -1,0 +1,9 @@
+<FUNC 1>
+pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {
+    let o = match o {
+        Some(o) => o,
+        None => unsafe { &default_quoting_options },
+    };
+    o.style
+}
+</FUNC 1>

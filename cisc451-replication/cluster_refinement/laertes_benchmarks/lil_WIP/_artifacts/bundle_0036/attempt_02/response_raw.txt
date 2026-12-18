@@ -1,0 +1,24 @@
+<FUNC 1>
+fn fnc_dec(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 1 { return 0 as lil_value_t; }
+    let decrement: f32 = if argc > 1 {
+        unsafe { lil_to_double(*argv.offset(1)) as f32 }
+    } else {
+        1.0
+    };
+    unsafe { real_inc(lil, lil_to_string(*argv.offset(0)), -decrement) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn lil_alloc_env(parent: lil_env_t) -> lil_env_t {
+    let env: lil_env_t;
+    unsafe {
+        env =
+            calloc(1, ::std::mem::size_of::<_lil_env_t>() as std::os::raw::c_ulong) as
+                lil_env_t;
+        (*env).parent = parent;
+    }
+    env
+}
+</FUNC 2>

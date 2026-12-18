@@ -1,0 +1,21 @@
+{
+  "bundle": 89,
+  "attempt": 3,
+  "timestamp": "2026-02-09T06:22:01.875909",
+  "imports_block": "",
+  "spans": [
+    "src/stat_time.rs:62:1: 64:2 (#0)",
+    "src/fflush.rs:49:1: 53:2 (#0)",
+    "src/fflush.rs:55:1: 61:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn get_stat_mtime(st: &stat) -> timespec {\n    st.st_mtim\n}",
+    "fn clear_ungetc_buffer_preserving_position(fp: &mut FILE) {\n    unsafe {\n        if (*fp)._flags & 0x100 != 0 {\n            rpl_fseeko(fp, 0, 1);\n        }\n    }\n}",
+    "pub fn rpl_fflush(stream: Option<&mut FILE>) -> libc::c_int {\n    match stream {\n        None => unsafe { fflush(std::ptr::null_mut()) },\n        Some(stream_ref) => {\n            unsafe {\n                if !(__freading(stream_ref) != 0) {\n                    return fflush(stream.map_or(std::ptr::null_mut(), |s| s));\n                }\n                clear_ungetc_buffer_preserving_position(stream_ref);\n                fflush(stream.map_or(std::ptr::null_mut(), |s| s))\n            }\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

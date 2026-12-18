@@ -1,0 +1,11 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0605]: non-primitive cast: `fn() {__argmatch_die}` as `unsafe extern "C" fn()`
+  --> src/argmatch.rs:95:10
+   |
+95 |     Some(__argmatch_die as unsafe extern "C" fn() -> ())
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `rust` due to previous error
+

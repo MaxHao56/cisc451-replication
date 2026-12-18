@@ -1,0 +1,38 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0308]: mismatched types
+   --> genann.rs:202:39
+    |
+202 |         let ret: *mut genann = malloc(size as usize) as *mut genann;
+    |                                ------ ^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |                                |
+    |                                arguments to this function are incorrect
+    |
+note: function defined here
+   --> genann.rs:18:8
+    |
+18  |     fn malloc(_: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+202 |         let ret: *mut genann = malloc((size as usize).try_into().unwrap()) as *mut genann;
+    |                                       +             +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> genann.rs:207:86
+    |
+207 |         memcpy(ret as *mut std::os::raw::c_void, ann as *const std::os::raw::c_void, size as usize);
+    |         ------ arguments to this function are incorrect                              ^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> genann.rs:24:8
+    |
+24  |     fn memcpy(_: *mut std::os::raw::c_void, _: *const std::os::raw::c_void, _: std::os::raw::c_ulong)
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+207 |         memcpy(ret as *mut std::os::raw::c_void, ann as *const std::os::raw::c_void, (size as usize).try_into().unwrap());
+    |                                                                                      +             +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

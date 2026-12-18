@@ -1,0 +1,17 @@
+{
+  "bundle": 23,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:24:48.365294",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:127:1: 132:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isspace(c: i32) -> bool {\n    match c {\n        32 | 9 | 10 | 11 | 12 | 13 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

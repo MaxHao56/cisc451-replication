@@ -1,0 +1,17 @@
+{
+  "bundle": 16,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:57:58.872872",
+  "imports_block": "",
+  "spans": [
+    "src/mcel.rs:113:1: 129:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn mcel_tocmp(\n    to: Option<unsafe extern \"C\" fn(wint_t) -> wint_t>,\n    c1: mcel_t,\n    c2: mcel_t,\n) -> libc::c_int {\n    let cmp: libc::c_int = mcel_cmp(c1, c2);\n    if (c1.err as libc::c_int - c2.err as libc::c_int != 0) || cmp == 0 {\n        return cmp;\n    }\n    let ch1: libc::c_int = to.expect(\"non-null function pointer\")(c1.ch) as libc::c_int;\n    let ch2: libc::c_int = to.expect(\"non-null function pointer\")(c2.ch) as libc::c_int;\n    ch1 - ch2\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

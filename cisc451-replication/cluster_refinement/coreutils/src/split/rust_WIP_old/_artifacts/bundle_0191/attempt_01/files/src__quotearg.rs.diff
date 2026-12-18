@@ -1,0 +1,26 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -217,15 +217,17 @@
+     mut left_quote: *const libc::c_char,
+     mut right_quote: *const libc::c_char,
+ ) {
+-    if o.is_null() {
+-        o = &mut default_quoting_options;
+-    }
+-    (*o).style = custom_quoting_style;
++    let o = if o.is_null() {
++        &mut default_quoting_options
++    } else {
++        &mut *o
++    };
++    o.style = custom_quoting_style;
+     if left_quote.is_null() || right_quote.is_null() {
+         abort();
+     }
+-    (*o).left_quote = left_quote;
+-    (*o).right_quote = right_quote;
++    o.left_quote = left_quote;
++    o.right_quote = right_quote;
+ }
+ unsafe extern "C" fn quoting_options_from_style(
+     style: quoting_style,

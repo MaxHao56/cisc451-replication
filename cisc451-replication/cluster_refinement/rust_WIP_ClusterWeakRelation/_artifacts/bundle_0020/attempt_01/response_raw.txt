@@ -1,0 +1,11 @@
+<FUNC 1>
+pub unsafe extern "C" fn quotearg(arg: *const libc::c_char) -> *mut libc::c_char {
+    quotearg_n(0, arg)
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xzalloc(s: size_t) -> *mut libc::c_void {
+    xcalloc(s, 1)
+}
+</FUNC 2>

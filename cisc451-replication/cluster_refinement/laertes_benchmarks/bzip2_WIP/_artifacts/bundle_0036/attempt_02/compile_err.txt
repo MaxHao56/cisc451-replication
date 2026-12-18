@@ -1,0 +1,18 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0382]: borrow of moved value: `out_file_name_with_bz2`
+   --> bzip2recover.rs:571:129
+    |
+557 | ...et mut out_file_name_with_bz2 = out_file_name_with_ofs.clone();
+    |       -------------------------- move occurs because `out_file_name_with_bz2` has type `String`, which does not implement the `Copy` trait
+...
+568 | ...et out_file_name_cstr = std::ffi::CString::new(out_file_name_with_bz2).unwrap();
+    |                                                   ---------------------- value moved here
+...
+571 | ...   eprintln!("{}: can't write `{}`", unsafe { std::ffi::CStr::from_ptr(progName.as_mut_ptr()).to_str().unwrap() }, out_file_name_with_bz...
+    |                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^ value borrowed here after move
+    |
+    = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `eprintln` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `c2rust_out` due to previous error
+

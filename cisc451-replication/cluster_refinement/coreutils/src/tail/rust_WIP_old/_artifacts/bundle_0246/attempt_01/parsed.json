@@ -1,0 +1,17 @@
+{
+  "bundle": 246,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:38:35.632860",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:2890:1: 2905:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn writers_are_dead() -> bool {\n    if nbpids == 0 {\n        return false;\n    }\n    for i in 0..nbpids {\n        if kill(*pids.offset(i as isize), 0) == 0 || *__errno_location() == 1 {\n            return false;\n        }\n    }\n    true\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

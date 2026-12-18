@@ -1,0 +1,17 @@
+{
+  "bundle": 86,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:15:35.445626",
+  "imports_block": "",
+  "spans": [
+    "src/closeout.rs:68:1: 70:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn close_stdout_set_ignore_EPIPE(ignore: bool) {\n    ignore_EPIPE = ignore;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

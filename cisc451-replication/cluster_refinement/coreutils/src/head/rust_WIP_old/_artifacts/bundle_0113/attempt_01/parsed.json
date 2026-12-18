@@ -1,0 +1,17 @@
+{
+  "bundle": 113,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:35:48.106496",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:1886:1: 1983:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn head(\n    mut filename: *const libc::c_char,\n    mut fd: libc::c_int,\n    mut n_units: uintmax_t,\n    mut count_lines: bool,\n    mut elide_from_end: bool,\n) -> bool {\n    if print_headers {\n        write_header(filename);\n    }\n    if elide_from_end {\n        let mut current_pos: off_t = -1;\n        let mut st: stat = stat {\n            st_dev: 0,\n            st_ino: 0,\n            st_mode: 0,\n            st_nlink: 0,\n            st_uid: 0,\n            st_gid: 0,\n            st_rdev: 0,\n            __pad1: 0,\n            st_size: 0,\n            st_blksize: 0,\n            __pad2: 0,\n            st_blocks: 0,\n            st_atim: timespec { tv_sec: 0, tv_nsec: 0 },\n            st_mtim: timespec { tv_sec: 0, tv_nsec: 0 },\n            st_ctim: timespec { tv_sec: 0, tv_nsec: 0 },\n            __glibc_reserved: [0; 2],\n        };\n        if fstat(fd, &mut st) != 0 {\n            if 0 != 0 {\n                error(\n                    0,\n                    *__errno_location(),\n                    gettext(b\"cannot fstat %s\\0\" as *const u8 as *const libc::c_char),\n                    quotearg_style(shell_escape_always_quoting_style, filename),\n                );\n                if 0 != 0 {\n                    unreachable!();\n                }\n            } else {\n                let __errstatus: libc::c_int = 0;\n                error(\n                    __errstatus,\n                    *__errno_location(),\n                    gettext(b\"cannot fstat %s\\0\" as *const u8 as *const libc::c_char),\n                    quotearg_style(shell_escape_always_quoting_style, filename),\n                );\n                if __errstatus != 0 {\n                    unreachable!();\n                }\n            };\n            return false;\n        }\n        if !presume_input_pipe && usable_st_size(&mut st) != 0 {\n            current_pos = elseek(fd, 0, 1, filename);\n            if current_pos < 0 {\n                return false;\n            }\n        }\n        if count_lines {\n            return elide_tail_lines_file(filename, fd, n_units, &mut st, current_pos);\n        } else {\n            return elide_tail_bytes_file(filename, fd, n_units, &mut st, current_pos);\n        }\n    }\n    if count_lines {\n        return head_lines(filename, fd, n_units);\n    } else {\n        return head_bytes(filename, fd, n_units);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "bundle": 25,
+  "attempt": 2,
+  "timestamp": "2026-01-12T16:59:25.051013",
+  "imports_block": "",
+  "spans": [
+    "src/setlocale_null.rs:20:1: 24:2 (#0)",
+    "src/mbszero.rs:25:1: 31:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn setlocale_null(\n    category: libc::c_int,\n) -> *const libc::c_char {\n    setlocale_null_unlocked(category)\n}",
+    "pub unsafe extern \"C\" fn mbszero(ps: *mut mbstate_t) {\n    memset(\n        ps as *mut libc::c_void,\n        0,\n        (::core::mem::size_of::<mbstate_t>() as libc::size_t).try_into().unwrap(),\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,6 @@
+<FUNC 1>
+fn do_exit(mut lil: lil_t, mut val: lil_value_t) {
+    running = 0;
+    exit_code = lil_to_integer(val) as i32;
+}
+</FUNC 1>

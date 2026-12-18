@@ -1,0 +1,26 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+   --> src/pwd.rs:824:46
+    |
+824 |         unsafe { find_dir_entry(&mut dot_sb, file_name, fresh0.try_into().unwrap()) };
+    |                  --------------              ^^^^^^^^^ expected `&mut file_name`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut file_name`
+                     found raw pointer `*mut file_name`
+note: function defined here
+   --> src/pwd.rs:546:4
+    |
+546 | fn find_dir_entry(
+    |    ^^^^^^^^^^^^^^
+547 |     dot_sb: &mut stat,
+    |     -----------------
+548 |     file_name: &mut file_name,
+    |     -------------------------
+549 |     parent_height: usize,
+    |     --------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

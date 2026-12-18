@@ -1,0 +1,57 @@
+<FUNC 1>
+fn hm_destroy(hm: &mut hashmap_t) {
+    for i in 0..256 {
+        for j in 0..hm.cell[i].c {
+            unsafe {
+                free(hm.cell[i].e.offset(j as isize).read().k as *mut std::os::raw::c_void);
+            }
+        }
+        unsafe {
+            free(hm.cell[i].e as *mut std::os::raw::c_void);
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn lil_free(lil: lil_t) {
+    if lil.is_null() {
+        return;
+    }
+
+    unsafe {
+        free((*lil).err_msg as *mut std::os::raw::c_void);
+        lil_free_value((*lil).empty);
+
+        let mut env = (*lil).env;
+        while !env.is_null() {
+            let next = (*env).parent;
+            lil_free_env(env);
+            env = next;
+        }
+
+        for i in 0..(*lil).cmds {
+            if !(**(*lil).cmd.offset(i as isize)).argnames.is_null() {
+                lil_free_list((**(*lil).cmd.offset(i as isize)).argnames);
+            }
+            lil_free_value((**(*lil).cmd.offset(i as isize)).code);
+            free((**(*lil).cmd.offset(i as isize)).name as *mut std::os::raw::c_void);
+            free(*(*lil).cmd.offset(i as isize) as *mut std::os::raw::c_void);
+        }
+
+        hm_destroy(&mut (*lil).cmdmap);
+        free((*lil).cmd as *mut std::os::raw::c_void);
+        free((*lil).dollarprefix as *mut std::os::raw::c_void);
+        free((*lil).catcher as *mut std::os::raw::c_void);
+        free(lil as *mut std::os::raw::c_void);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_set_data(lil: lil_t, data: *mut std::os::raw::c_void) {
+    unsafe {
+        (*lil).data = data;
+    }
+}
+</FUNC 3>

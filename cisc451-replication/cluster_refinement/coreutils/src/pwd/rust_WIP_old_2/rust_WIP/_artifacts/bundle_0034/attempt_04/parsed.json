@@ -1,0 +1,17 @@
+{
+  "bundle": 34,
+  "attempt": 4,
+  "timestamp": "2026-01-12T17:19:04.166245",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:305:1: 323:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn emit_bug_reporting_address() {\n    fputs_unlocked(b\"\\n\\0\".as_ptr() as *const libc::c_char, stdout);\n    printf(\n        gettext(b\"Report bugs to: %s\\n\\0\".as_ptr() as *const libc::c_char),\n        b\"bug-coreutils@gnu.org\\0\".as_ptr() as *const libc::c_char,\n    );\n    printf(\n        gettext(b\"%s home page: <%s>\\n\\0\".as_ptr() as *const libc::c_char),\n        b\"GNU coreutils\\0\".as_ptr() as *const libc::c_char,\n        b\"https://www.gnu.org/software/coreutils/\\0\".as_ptr() as *const libc::c_char,\n    );\n    printf(\n        gettext(\n            b\"General help using GNU software: <%s>\\n\\0\".as_ptr() as *const libc::c_char,\n        ),\n        b\"https://www.gnu.org/gethelp/\\0\".as_ptr() as *const libc::c_char,\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

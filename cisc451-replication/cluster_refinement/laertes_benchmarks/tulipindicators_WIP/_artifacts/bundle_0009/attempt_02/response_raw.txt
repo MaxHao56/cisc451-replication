@@ -1,0 +1,31 @@
+<FUNC 1>
+pub fn banner() {
+    println!("  ______ _    _ __________________ _____  ");
+    println!(" |  ____| |  | |___  /___  /  ____|  __ \\ ");
+    println!(" | |__  | |  | |  / /   / /| |__  | |__) |");
+    println!(" |  __| | |  | | / /   / / |  __| |  _  / ");
+    println!(" | |    | |__| |/ /__ / /__| |____| | \\ \\ ");
+    println!(" |_|     \\____//_____/_____|______|_|  \\_\\\n");
+    println!("This program tries each indicator with a lot of options.");
+    println!("It\'s good for checking for crashes or assertion failures.");
+    println!("Use with a memory tool to check for memory errors in ti.\n");
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn main() {
+    let args: Vec<*mut std::os::raw::c_char> = std::env::args()
+        .map(|arg| std::ffi::CString::new(arg).expect("Failed to convert argument into CString.").into_raw())
+        .collect();
+    let argc = args.len() as i32;
+    let argv = args.as_ptr() as *mut *mut std::os::raw::c_char;
+    let exit_code = unsafe { main_0(argc, argv) };
+    std::process::exit(exit_code as i32);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn ti_rsi_start(options: *const f64) -> i32 {
+    (*options) as i32
+}
+</FUNC 3>

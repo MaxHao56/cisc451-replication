@@ -1,0 +1,21 @@
+{
+  "bundle": 2,
+  "attempt": 5,
+  "timestamp": "2026-03-06T05:20:16.777395",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:421:1: 468:2 (#0)",
+    "bzlib.rs:470:1: 475:2 (#0)",
+    "bzlib.rs:282:1: 287:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn add_pair_to_block(s: &mut EState) {\n    let mut i: i32 = 0;\n    let ch: u8 = s.state_in_ch as u8;\n    i = 0;\n    while i < s.state_in_len {\n        s.blockCRC =\n            s.blockCRC << 8 ^\n                BZ2_crc32Table[((s.blockCRC >> 24) ^\n                                    ch as u32) as usize];\n        i += 1\n    }\n    s.inUse[s.state_in_ch as usize] = 1;\n    match s.state_in_len {\n        1 => {\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1\n        }\n        2 => {\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1;\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1\n        }\n        3 => {\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1;\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1;\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1\n        }\n        _ => {\n            s.inUse[(s.state_in_len - 4) as usize] = 1;\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1;\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1;\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1;\n            unsafe { *s.block.offset(s.nblock as isize) = ch; }\n            s.nblock += 1;\n            unsafe { *s.block.offset(s.nblock as isize) = (s.state_in_len - 4) as u8; }\n            s.nblock += 1\n        }\n    };\n}",
+    "fn flush_RL(s: &mut EState) {\n    if s.state_in_ch < 256 {\n        add_pair_to_block(s);\n    }\n    init_RL(s);\n}",
+    "fn isempty_RL(s: &mut EState) -> i32 {\n    if s.state_in_ch < 256 &&\n           s.state_in_len > 0 {\n        return 0;\n    } else { return 1; }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

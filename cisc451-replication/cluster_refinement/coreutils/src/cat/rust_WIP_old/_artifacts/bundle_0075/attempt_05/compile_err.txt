@@ -1,0 +1,20 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/cat/rust_WIP)
+error[E0425]: cannot find value `stdout` in crate `libc`
+   --> src/version_etc.rs:311:32
+    |
+311 |         let stdout_ptr = libc::stdout as *mut libc::FILE;
+    |                                ^^^^^^ not found in `libc`
+    |
+help: consider importing this function
+    |
+1   | use std::io::stdout;
+    |
+help: if you import `stdout`, refer to it directly
+    |
+311 -         let stdout_ptr = libc::stdout as *mut libc::FILE;
+311 +         let stdout_ptr = stdout as *mut libc::FILE;
+    |
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `rust` due to previous error
+

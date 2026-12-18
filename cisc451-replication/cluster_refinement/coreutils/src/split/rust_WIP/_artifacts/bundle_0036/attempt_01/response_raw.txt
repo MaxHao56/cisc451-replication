@@ -1,0 +1,126 @@
+<FUNC 1>
+pub fn open_safer(file: *const libc::c_char, flags: libc::c_int, args: ...) -> libc::c_int {
+    let mut mode: mode_t = 0 as libc::c_int as mode_t;
+    if flags & 0o100 as libc::c_int != 0 {
+        let mut ap: ::core::ffi::VaListImpl;
+        ap = args.clone();
+        mode = ap.arg::<mode_t>();
+    }
+    fd_safer(unsafe { open(file, flags, mode) })
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xnumtoimax(
+    n_str: *const libc::c_char,
+    base: libc::c_int,
+    min: intmax_t,
+    max: intmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> intmax_t {
+    let mut s_err: strtol_error = LONGINT_OK;
+    let mut tnum: intmax_t = 0;
+    s_err = unsafe { xstrtoimax(n_str, 0 as *mut *mut libc::c_char, base, &mut tnum, suffixes) };
+    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {
+        if tnum < min || max < tnum {
+            s_err = LONGINT_OVERFLOW;
+            if tnum > (2147483647 as libc::c_int / 2 as libc::c_int) as libc::c_long {
+                unsafe { *__errno_location() = 75 as libc::c_int };
+            } else if tnum
+                < ((-(2147483647 as libc::c_int) - 1 as libc::c_int) / 2 as libc::c_int)
+                    as libc::c_long
+            {
+                unsafe { *__errno_location() = 75 as libc::c_int };
+            } else {
+                unsafe { *__errno_location() = 34 as libc::c_int };
+            }
+        }
+    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {
+        unsafe { *__errno_location() = 75 as libc::c_int };
+    } else if s_err as libc::c_uint
+        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint
+    {
+        unsafe { *__errno_location() = 0 as libc::c_int };
+    }
+    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {
+        if 0 != 0 {
+            error(
+                if err_exit != 0 { err_exit } else { 1 as libc::c_int },
+                if unsafe { *__errno_location() } == 22 as libc::c_int {
+                    0 as libc::c_int
+                } else {
+                    unsafe { *__errno_location() }
+                },
+                b"%s: %s\0" as *const u8 as *const libc::c_char,
+                err,
+                quote(n_str),
+            );
+            if (if err_exit != 0 { err_exit } else { 1 as libc::c_int })
+                != 0 as libc::c_int
+            {
+                unreachable!();
+            }
+        } else {
+            ({
+                let __errstatus: libc::c_int = if err_exit != 0 {
+                    err_exit
+                } else {
+                    1 as libc::c_int
+                };
+                error(
+                    __errstatus,
+                    if unsafe { *__errno_location() } == 22 as libc::c_int {
+                        0 as libc::c_int
+                    } else {
+                        unsafe { *__errno_location() }
+                    },
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    err,
+                    quote(n_str),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                }
+            });
+            ({
+                let __errstatus: libc::c_int = if err_exit != 0 {
+                    err_exit
+                } else {
+                    1 as libc::c_int
+                };
+                error(
+                    __errstatus,
+                    if unsafe { *__errno_location() } == 22 as libc::c_int {
+                        0 as libc::c_int
+                    } else {
+                        unsafe { *__errno_location() }
+                    },
+                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+                    err,
+                    quote(n_str),
+                );
+                if __errstatus != 0 as libc::c_int {
+                    unreachable!();
+                }
+            });
+        };
+        unreachable!();
+    }
+    tnum
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xdectoimax(
+    n_str: *const libc::c_char,
+    min: intmax_t,
+    max: intmax_t,
+    suffixes: *const libc::c_char,
+    err: *const libc::c_char,
+    err_exit: libc::c_int,
+) -> intmax_t {
+    xnumtoimax(n_str, 10 as libc::c_int, min, max, suffixes, err, err_exit)
+}
+</FUNC 3>

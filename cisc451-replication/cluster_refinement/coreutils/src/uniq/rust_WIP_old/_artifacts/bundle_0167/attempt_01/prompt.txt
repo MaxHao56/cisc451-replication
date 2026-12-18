@@ -1,0 +1,45 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn gettext_quote(
+    mut msgid: *const libc::c_char,
+    mut s: quoting_style,
+) -> *const libc::c_char {
+    let mut translation: *const libc::c_char = gettext(msgid);
+    let mut locale_code: *const libc::c_char = 0 as *const libc::c_char;
+    if translation != msgid {
+        return translation;
+    }
+    locale_code = locale_charset();
+    if c_strcasecmp(locale_code, b"UTF-8\0" as *const u8 as *const libc::c_char)
+        == 0 as libc::c_int
+    {
+        return if *msgid.offset(0 as libc::c_int as isize) as libc::c_int == '`' as i32 {
+            b"\xE2\x80\x98\0" as *const u8 as *const libc::c_char
+        } else {
+            b"\xE2\x80\x99\0" as *const u8 as *const libc::c_char
+        };
+    }
+    if c_strcasecmp(locale_code, b"GB18030\0" as *const u8 as *const libc::c_char)
+        == 0 as libc::c_int
+    {
+        return if *msgid.offset(0 as libc::c_int as isize) as libc::c_int == '`' as i32 {
+            b"\xA1\x07e\0" as *const u8 as *const libc::c_char
+        } else {
+            b"\xA1\xAF\0" as *const u8 as *const libc::c_char
+        };
+    }
+    return if s as libc::c_uint == clocale_quoting_style as libc::c_int as libc::c_uint {
+        b"\"\0" as *const u8 as *const libc::c_char
+    } else {
+        b"'\0" as *const u8 as *const libc::c_char
+    };
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

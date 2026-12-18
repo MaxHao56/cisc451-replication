@@ -1,0 +1,80 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:1312:57
+     |
+1312 |             unsafe { xwrite_stdout(buffer.as_mut_ptr(), bytes_read) };
+     |                      -------------                      ^^^^^^^^^^ expected `usize`, found `u64`
+     |                      |
+     |                      arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1312 |             unsafe { xwrite_stdout(buffer.as_mut_ptr(), bytes_read.try_into().unwrap()) };
+     |                                                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:1662:21
+     |
+1660 |                   unsafe { xwrite_stdout(
+     |                            ------------- arguments to this function are incorrect
+1661 |                       nl.offset(1 as libc::c_int as isize),
+1662 | /                     bytes_read
+1663 | |                         .wrapping_sub(n.wrapping_add(1 as libc::c_int as libc::c_ulong)),
+     | |________________________________________________________________________________________^ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1663 |                         .wrapping_sub(n.wrapping_add(1 as libc::c_int as libc::c_ulong)).try_into().unwrap(),
+     |                                                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2143:17
+     |
+2141 |             xwrite_stdout(
+     |             ------------- arguments to this function are incorrect
+2142 |                 &mut *buffer.as_mut_ptr().offset(n_bytes as isize),
+2143 |                 n_remaining,
+     |                 ^^^^^^^^^^^ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2143 |                 n_remaining.try_into().unwrap(),
+     |                            ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2242:25
+     |
+2240 |                     xwrite_stdout(
+     |                     ------------- arguments to this function are incorrect
+2241 |                         p,
+2242 |                         buffer_end.offset_from(p) as libc::c_long as size_t,
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+     |
+note: function defined here
+    --> src/tail.rs:1173:4
+     |
+1173 | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: usize) {
+     |    ^^^^^^^^^^^^^ ---------------------------  --------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+2242 |                         (buffer_end.offset_from(p) as libc::c_long as size_t).try_into().unwrap(),
+     |                         +                                                   +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

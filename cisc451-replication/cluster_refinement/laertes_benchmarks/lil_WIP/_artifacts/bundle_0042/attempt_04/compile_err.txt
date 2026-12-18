@@ -1,0 +1,16 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0603]: function `lil_free_list` is private
+   --> main.rs:78:21
+    |
+78  | pub use crate::lil::lil_free_list;
+    |                     ^^^^^^^^^^^^^ private function
+    |
+note: the function `lil_free_list` is defined here
+   --> lil.rs:580:1
+    |
+580 | unsafe fn lil_free_list(list: lil_list_t) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `c2rust_out` due to previous error
+

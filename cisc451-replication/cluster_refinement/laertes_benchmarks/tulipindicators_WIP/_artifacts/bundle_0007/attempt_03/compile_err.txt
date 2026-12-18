@@ -1,0 +1,28 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+     --> indicators_index.rs:11049:27
+      |
+11049 |     let mut imax: usize = ti_indicators.len().saturating_sub(1);
+      |                           ^^^^^^^^^^^^^^^^^^^ use of mutable static
+      |
+      = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+     --> indicators_index.rs:11057:25
+      |
+11057 |                 return &ti_indicators[i] as *const ti_indicator_info;
+      |                         ^^^^^^^^^^^^^^^^ use of mutable static
+      |
+      = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+     --> indicators_index.rs:11057:24
+      |
+11057 |                 return &ti_indicators[i] as *const ti_indicator_info;
+      |                        ^^^^^^^^^^^^^^^^^ use of mutable static
+      |
+      = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

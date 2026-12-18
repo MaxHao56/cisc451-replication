@@ -1,0 +1,21 @@
+{
+  "bundle": 37,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:30:37.566759",
+  "imports_block": "",
+  "spans": [
+    "src/xbinary_io.rs:22:1: 27:2 (#0)",
+    "src/xbinary_io.rs:15:1: 20:2 (#0)",
+    "src/quotearg.rs:1600:1: 1602:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn __gl_setmode(_fd: i32, _mode: i32) -> i32 {\n    0\n}",
+    "fn set_binary_mode(fd: i32, mode: i32) -> i32 {\n    __gl_setmode(fd, mode)\n}",
+    "pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {\n    quote_n(0, arg)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

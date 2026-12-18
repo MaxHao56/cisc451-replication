@@ -1,0 +1,19 @@
+{
+  "bundle": 35,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:11:52.012594",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:18:1: 26:2 (#0)",
+    "src/quotearg.rs:104:1: 106:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isalpha(c: libc::c_int) -> bool {\n    match c {\n        97..=122 | 65..=90 => true,\n        _ => false,\n    }\n}",
+    "unsafe fn c32isprint(wc: wint_t) -> libc::c_int {\n    iswprint(wc)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,16 @@
+--- src/pwd.rs.old
++++ src/pwd.rs
+@@ -336,11 +336,11 @@
+     mut dirp: *mut DIR,
+ ) -> *const dirent {
+     loop {
+-        let mut dp: *const dirent = readdir(dirp);
++        let dp = readdir(dirp);
+         if dp.is_null() || !dot_or_dotdot(((*dp).d_name).as_ptr()) {
+             return dp;
+         }
+-    };
++    }
+ }
+ #[inline]
+ unsafe extern "C" fn dot_or_dotdot(file_name: *const libc::c_char) -> bool {

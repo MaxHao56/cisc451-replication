@@ -1,0 +1,17 @@
+{
+  "bundle": 149,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:08:34.823872",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:3526:1: 3544:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn any_non_regular_fifo(f: *const File_spec, n_files: size_t) -> bool {\n    for i in 0..n_files {\n        let file = &*f.offset(i as isize);\n        if 0 <= file.fd\n            && file.mode & 0o170000 != 0o100000\n            && file.mode & 0o170000 != 0o10000\n        {\n            return true;\n        }\n    }\n    false\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

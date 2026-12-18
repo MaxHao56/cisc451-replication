@@ -1,0 +1,21 @@
+{
+  "bundle": 28,
+  "attempt": 1,
+  "timestamp": "2026-03-06T05:42:25.271285",
+  "imports_block": "",
+  "spans": [
+    "bzip2.rs:1453:1: 1461:2 (#0)",
+    "bzip2.rs:381:1: 392:2 (#0)",
+    "bzip2.rs:356:1: 380:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn applySavedFileAttrToOutputFile(fd: IntNative) {\n    let ret_val = fchmod(fd, fileMetaInfo.st_mode);\n    if ret_val != 0 {\n        ioError();\n    }\n    fchown(fd, fileMetaInfo.st_uid, fileMetaInfo.st_gid);\n    /* chown() will in many cases return with EPERM, which can\n      be safely ignored.\n   */\n}",
+    "fn uInt64_to_double(n: &mut UInt64) -> f64 {\n    let mut i: i32 = 0;\n    let mut base: f64 = 1.0;\n    let mut sum: f64 = 0.0;\n    i = 0;\n    while i < 8 {\n        sum += base * n.b[i as usize] as f64;\n        base *= 256.0;\n        i += 1;\n    }\n    sum\n}",
+    "fn uInt64_from_UInt32s(n: &mut UInt64, lo32: UInt32, hi32: UInt32) {\n    n.b[7] = (hi32 >> 24 & 0xff) as UChar;\n    n.b[6] = (hi32 >> 16 & 0xff) as UChar;\n    n.b[5] = (hi32 >> 8 & 0xff) as UChar;\n    n.b[4] = (hi32 & 0xff) as UChar;\n    n.b[3] = (lo32 >> 24 & 0xff) as UChar;\n    n.b[2] = (lo32 >> 16 & 0xff) as UChar;\n    n.b[1] = (lo32 >> 8 & 0xff) as UChar;\n    n.b[0] = (lo32 & 0xff) as UChar;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

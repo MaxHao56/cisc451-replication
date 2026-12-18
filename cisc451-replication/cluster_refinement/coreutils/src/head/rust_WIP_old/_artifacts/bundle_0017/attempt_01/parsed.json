@@ -1,0 +1,17 @@
+{
+  "bundle": 17,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:18:23.763806",
+  "imports_block": "",
+  "spans": [
+    "src/version_etc.rs:249:1: 263:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn version_etc_ar(\n    mut stream: *mut FILE,\n    mut command_name: *const libc::c_char,\n    mut package: *const libc::c_char,\n    mut version: *const libc::c_char,\n    mut authors: *const *const libc::c_char,\n) {\n    let mut n_authors: size_t = 0;\n    n_authors = 0;\n    while !(*authors.offset(n_authors as isize)).is_null() {\n        n_authors = n_authors.wrapping_add(1);\n    }\n    version_etc_arn(stream, command_name, package, version, authors, n_authors);\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

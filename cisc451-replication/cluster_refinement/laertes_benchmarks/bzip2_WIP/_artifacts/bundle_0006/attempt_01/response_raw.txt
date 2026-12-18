@@ -1,0 +1,114 @@
+<FUNC 1>
+fn bzopen_or_bzdopen(
+    path: Option<&CStr>,
+    fd: i32,
+    mode: Option<&CStr>,
+    open_mode: i32,
+) -> *mut c_void {
+    let mut bzerr: i32 = 0;
+    let mut unused: [c_char; 5000] = [0; 5000];
+    let mut block_size_100k: i32 = 9;
+    let mut writing: i32 = 0;
+    let mut mode2: [c_char; 10] = [0; 10];
+    let mut fp: *mut FILE = null_mut();
+    let mut bzfp: *mut c_void = null_mut();
+    let mut verbosity: i32 = 0;
+    let mut work_factor: i32 = 30;
+    let mut small_mode: i32 = 0;
+    let mut n_unused: i32 = 0;
+
+    let mode = match mode {
+        Some(mode) => mode.to_bytes(),
+        None => return null_mut(),
+    };
+
+    let mut mode_ptr = mode.as_ptr();
+
+    for &m in mode {
+        match m as i32 {
+            114 => writing = 0,
+            119 => writing = 1,
+            115 => small_mode = 1,
+            _ => {
+                if isdigit(m as i32) != 0 {
+                    block_size_100k = m as i32 - 0x30;
+                }
+            }
+        }
+    }
+
+    let mode_str = if writing != 0 {
+        "wb\x00"
+    } else {
+        "rb\x00"
+    };
+
+    let mode2_cstr = CStr::from_bytes_with_nul(mode_str.as_bytes()).unwrap();
+    strcpy(mode2.as_mut_ptr(), mode2_cstr.as_ptr());
+
+    if open_mode == 0 {
+        fp = match path {
+            Some(path) => {
+                if strcmp(path.as_ptr(), b"\x00" as *const u8 as *const c_char) == 0 {
+                    if writing != 0 {
+                        __stdoutp
+                    } else {
+                        __stdinp
+                    }
+                } else {
+                    fopen(path.as_ptr(), mode2.as_mut_ptr())
+                }
+            }
+            None => {
+                if writing != 0 {
+                    __stdoutp
+                } else {
+                    __stdinp
+                }
+            }
+        };
+    } else {
+        fp = fdopen(fd, mode2.as_mut_ptr());
+    }
+
+    if fp.is_null() {
+        return null_mut();
+    }
+
+    if writing != 0 {
+        block_size_100k = block_size_100k.max(1).min(9);
+
+        bzfp = BZ2_bzWriteOpen(&mut bzerr, fp, block_size_100k, verbosity, work_factor);
+    } else {
+        bzfp = BZ2_bzReadOpen(
+            &mut bzerr,
+            fp,
+            verbosity,
+            small_mode,
+            unused.as_mut_ptr() as *mut c_void,
+            n_unused,
+        );
+    }
+
+    if bzfp.is_null() {
+        if fp != __stdinp && fp != __stdoutp {
+            fclose(fp);
+        }
+        return null_mut();
+    }
+
+    bzfp
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn BZ2_bzopen(path: Option<&CStr>, mode: Option<&CStr>) -> *mut c_void {
+    bzopen_or_bzdopen(path, -1, mode, 0)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn BZ2_bzdopen(fd: i32, mode: Option<&CStr>) -> *mut c_void {
+    bzopen_or_bzdopen(None, fd, mode, 1)
+}
+</FUNC 3>

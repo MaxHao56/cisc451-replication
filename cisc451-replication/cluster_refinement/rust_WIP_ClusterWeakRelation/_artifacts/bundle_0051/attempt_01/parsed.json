@@ -1,0 +1,19 @@
+{
+  "bundle": 51,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:16:32.088316",
+  "imports_block": "",
+  "spans": [
+    "src/stdbit.rs:36:1: 43:2 (#0)",
+    "src/c_ctype.rs:102:1: 109:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn __gl_stdbit_ctz(n: libc::c_uint) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * core::mem::size_of::<libc::c_uint>()) as libc::c_int\n    }\n}",
+    "pub unsafe extern \"C\" fn c_ispunct(c: libc::c_int) -> bool {\n    match c {\n        33..=47 | 58..=64 | 91..=96 | 123..=126 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

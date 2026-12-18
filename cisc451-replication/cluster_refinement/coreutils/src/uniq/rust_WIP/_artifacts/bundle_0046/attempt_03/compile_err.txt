@@ -1,0 +1,16 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0605]: non-primitive cast: `fn(mcel_t) -> bool {newline_or_blank}` as `unsafe extern "C" fn(mcel_t) -> bool`
+   --> src/uniq.rs:849:18
+    |
+849 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(mcel_t) -> bool {newline_or_blank}` as `unsafe extern "C" fn(mcel_t) -> bool`
+   --> src/uniq.rs:855:18
+    |
+855 |             Some(newline_or_blank as unsafe extern "C" fn(mcel_t) -> bool),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `rust` due to 2 previous errors
+

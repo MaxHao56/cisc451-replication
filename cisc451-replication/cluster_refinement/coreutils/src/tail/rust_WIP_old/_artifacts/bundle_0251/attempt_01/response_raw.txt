@@ -1,0 +1,6 @@
+<FUNC 1>
+unsafe extern "C" fn die_pipe() {
+    libc::raise(13);
+    std::process::exit(1);
+}
+</FUNC 1>

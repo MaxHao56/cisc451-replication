@@ -1,0 +1,30 @@
+<FUNC 1>
+fn setlocale_null_r(category: i32, buf: *mut i8, bufsize: usize) -> i32 {
+    unsafe { setlocale_null_r_unlocked(category, buf, bufsize) }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn setlocale_null(category: i32) -> *const i8 {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn protect_fd(fd: i32) -> bool {
+    unsafe {
+        let value = open(
+            b"/dev/null\0" as *const u8 as *const i8,
+            0,
+        );
+        if value != fd {
+            if 0 <= value {
+                close(value);
+                *__errno_location() = 9;
+            }
+            return false;
+        }
+        true
+    }
+}
+</FUNC 3>

@@ -1,0 +1,27 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:1975:37
+     |
+1975 |         if n_read == 0 || n_read == usize::MAX {
+     |                                     ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1975 |         if n_read == 0 || n_read == usize::MAX.try_into().unwrap() {
+     |                                               ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2009:18
+     |
+2009 |     if n_read == usize::MAX {
+     |                  ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+2009 |     if n_read == usize::MAX.try_into().unwrap() {
+     |                            ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

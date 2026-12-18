@@ -1,0 +1,21 @@
+{
+  "bundle": 28,
+  "attempt": 4,
+  "timestamp": "2026-03-06T04:52:45.736261",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:623:1: 628:2 (#0)",
+    "lil.rs:1569:1: 1573:2 (#0)",
+    "lil.rs:1560:1: 1568:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_list_get(list: *mut lil_list_t, index: usize) -> lil_value_t {\n    unsafe {\n        if index >= (*list).c {\n            0 as lil_value_t\n        } else {\n            *(*list).v.offset(index as isize)\n        }\n    }\n}",
+    "fn ee_invalidpunct(ch: i32) -> i32 {\n    unsafe {\n        if ispunct(ch) != 0 && ch != '!' as i32 && ch != '~' as i32 &&\n            ch != '(' as i32 && ch != ')' as i32 && ch != '-' as i32 &&\n            ch != '+' as i32 {\n            1\n        } else {\n            0\n        }\n    }\n}",
+    "pub fn lil_error(lil: *mut lil_t, msg: &mut *const std::os::raw::c_char, pos: &mut usize) -> i32 {\n    unsafe {\n        if (*lil).error == 0 { return 0; }\n        *msg = (*lil).err_msg;\n        *pos = (*lil).err_head;\n        (*lil).error = 0;\n        1\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

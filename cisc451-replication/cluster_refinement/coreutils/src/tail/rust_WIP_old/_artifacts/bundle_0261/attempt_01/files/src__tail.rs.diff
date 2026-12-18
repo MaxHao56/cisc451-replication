@@ -1,0 +1,22 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -458,6 +458,11 @@
+ }
+ #[inline]
+ unsafe extern "C" fn emit_ancillary_info(mut program: *const libc::c_char) {
++    #[derive(Copy, Clone)]
++    struct infomap {
++        program: *const libc::c_char,
++        node: *const libc::c_char,
++    }
+     let infomap_0: [infomap; 7] = [
+         {
+             let mut init = infomap {
+@@ -515,7 +520,6 @@
+         && !(strcmp(program, (*map_prog).program) == 0 as libc::c_int)
+     {
+         map_prog = map_prog.offset(1);
+-        map_prog;
+     }
+     if !((*map_prog).node).is_null() {
+         node = (*map_prog).node;

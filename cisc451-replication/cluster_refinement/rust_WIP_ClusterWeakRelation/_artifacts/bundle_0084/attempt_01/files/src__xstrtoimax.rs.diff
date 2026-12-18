@@ -1,0 +1,11 @@
+--- src/xstrtoimax.rs.old
++++ src/xstrtoimax.rs
+@@ -41,7 +41,7 @@
+     mut scale_factor: libc::c_int,
+ ) -> strtol_error {
+     let mut scaled: intmax_t = 0;
+-    if if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t
++    if (0 as libc::c_int as intmax_t) < -(1 as libc::c_int) as intmax_t
+         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int as libc::c_long } else { *x })
+             - 1 as libc::c_int as libc::c_long) < 0 as libc::c_int as libc::c_long
+         && ((if 1 as libc::c_int != 0 { 0 as libc::c_int } else { scale_factor })

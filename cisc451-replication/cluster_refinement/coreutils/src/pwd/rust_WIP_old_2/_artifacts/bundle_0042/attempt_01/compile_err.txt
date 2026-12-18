@@ -1,0 +1,117 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `ptr`
+   --> src/xmalloc.rs:155:19
+    |
+155 |     xreallocarray(ptr::null_mut(), n, s)
+    |                   ^^^ use of undeclared crate or module `ptr`
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:112:9
+    |
+112 |         xnmalloc(n, ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)
+    |         ^^^^^^^^ -  ------------------------------------------------------- expected `usize`, found `u64`
+    |                  |
+    |                  expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:154:8
+    |
+154 | pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^^ --------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+112 |         xnmalloc(n.try_into().unwrap(), ::core::mem::size_of::<libc::c_char>() as libc::c_ulong)
+    |                   ++++++++++++++++++++
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+112 |         xnmalloc(n, (::core::mem::size_of::<libc::c_char>() as libc::c_ulong).try_into().unwrap())
+    |                     +                                                       +++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:155:5
+    |
+155 |     xreallocarray(ptr::null_mut(), n, s)
+    |     ^^^^^^^^^^^^^                  -  - expected `u64`, found `usize`
+    |                                    |
+    |                                    expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/xmalloc.rs:134:26
+    |
+134 | pub unsafe extern "C" fn xreallocarray(
+    |                          ^^^^^^^^^^^^^
+135 |     mut p: *mut libc::c_void,
+    |     ------------------------
+136 |     mut n: size_t,
+    |     -------------
+137 |     mut s: size_t,
+    |     -------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+155 |     xreallocarray(ptr::null_mut(), n.try_into().unwrap(), s)
+    |                                     ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+155 |     xreallocarray(ptr::null_mut(), n, s.try_into().unwrap())
+    |                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:922:31
+    |
+922 |         let new_ptr = xmalloc(s);
+    |                       ------- ^ expected `u64`, found `usize`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:98:26
+    |
+98  | pub unsafe extern "C" fn xmalloc(mut s: size_t) -> *mut libc::c_void {
+    |                          ^^^^^^^ -------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+922 |         let new_ptr = xmalloc(s.try_into().unwrap());
+    |                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:923:28
+    |
+923 |         memcpy(new_ptr, p, s);
+    |         ------             ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:13:8
+    |
+13  |     fn memcpy(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+923 |         memcpy(new_ptr, p, s.try_into().unwrap());
+    |                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:948:9
+    |
+946 |     return xmemdup(
+    |            ------- arguments to this function are incorrect
+947 |         string as *const libc::c_void,
+948 |         (strlen(string)).wrapping_add(1 as libc::c_int as libc::c_ulong),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |
+note: function defined here
+   --> src/xmalloc.rs:920:8
+    |
+920 | pub fn xmemdup(p: *const libc::c_void, s: usize) -> *mut libc::c_void {
+    |        ^^^^^^^ ----------------------  --------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+948 |         (strlen(string)).wrapping_add(1 as libc::c_int as libc::c_ulong).try_into().unwrap(),
+    |                                                                         ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

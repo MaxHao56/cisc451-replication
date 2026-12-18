@@ -1,0 +1,20 @@
+<FUNC 1>
+fn mbszero(ps: &mut mbstate_t) {
+    *ps = mbstate_t::default();
+}
+</FUNC 1>
+
+<FUNC 2>
+fn c32isprint(wc: wint_t) -> libc::c_int {
+    iswprint(wc)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn c_toupper(c: libc::c_int) -> libc::c_int {
+    match c {
+        97..=122 => c - 'a' as i32 + 'A' as i32,
+        _ => c,
+    }
+}
+</FUNC 3>

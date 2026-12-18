@@ -1,0 +1,20 @@
+--- src/mbrtoc32.rs.old
++++ src/mbrtoc32.rs
+@@ -52,7 +52,7 @@
+     mut ps: *mut mbstate_t,
+ ) -> size_t {
+     if s.is_null() {
+-        pwc = 0 as *mut char32_t;
++        pwc = std::ptr::null_mut();
+         s = b"\0" as *const u8 as *const libc::c_char;
+         n = 1 as libc::c_int as size_t;
+     }
+@@ -66,7 +66,7 @@
+     if ret == -(3 as libc::c_int) as size_t {
+         abort();
+     }
+-    if -(2 as libc::c_int) as size_t <= ret && n != 0 as libc::c_int as libc::c_ulong
++    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 as libc::c_int as libc::c_ulong
+         && !hard_locale(0 as libc::c_int)
+     {
+         if !pwc.is_null() {

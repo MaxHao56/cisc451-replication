@@ -1,0 +1,21 @@
+{
+  "bundle": 65,
+  "attempt": 2,
+  "timestamp": "2026-02-09T06:05:47.278480",
+  "imports_block": "",
+  "spans": [
+    "src/bitrotate.rs:68:1: 70:2 (#0)",
+    "src/c_strtod.rs:28:1: 51:2 (#0)",
+    "src/c_strtod.rs:53:1: 67:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn rotl64(x: u64, n: i32) -> u64 {\n    ((x << n) | (x >> (64 - n))) & 18446744073709551615\n}",
+    "fn c_locale() -> locale_t {\n    static mut C_LOCALE_CACHE: locale_t = 0 as *mut __locale_struct;\n    unsafe {\n        if C_LOCALE_CACHE.is_null() {\n            let mask = (1 << 0) | (1 << 1) | (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 7) | (1 << 8) | (1 << 9) | (1 << 10) | (1 << 11) | (1 << 12);\n            let c_str = b\"C\\0\".as_ptr() as *const libc::c_char;\n            let new_locale = newlocale(mask, c_str, 0 as locale_t);\n            ::core::ptr::write_volatile(&mut C_LOCALE_CACHE, new_locale);\n        }\n        C_LOCALE_CACHE\n    }\n}",
+    "pub fn c_strtod(nptr: *const libc::c_char, endptr: *mut *mut libc::c_char) -> libc::c_double {\n    unsafe {\n        let mut r: libc::c_double = 0.0;\n        let mut locale: locale_t = c_locale();\n        if locale.is_null() {\n            if !endptr.is_null() {\n                *endptr = nptr as *mut libc::c_char;\n            }\n            return 0.0;\n        }\n        r = strtod_l(nptr, endptr, locale);\n        r\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

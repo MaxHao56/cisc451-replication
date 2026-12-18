@@ -1,0 +1,17 @@
+{
+  "bundle": 32,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:37:25.658468",
+  "imports_block": "",
+  "spans": [
+    "src/ialloc.rs:19:1: 39:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ireallocarray(\n    p: *mut libc::c_void,\n    n: idx_t,\n    s: idx_t,\n) -> *mut libc::c_void {\n    if n as u64 <= u64::MAX && s as u64 <= u64::MAX {\n        let mut nx = n as size_t;\n        let mut sx = s as size_t;\n        if n == 0 || s == 0 {\n            sx = 1;\n            nx = sx;\n        }\n        reallocarray(p, nx, sx)\n    } else {\n        _gl_alloc_nomem()\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

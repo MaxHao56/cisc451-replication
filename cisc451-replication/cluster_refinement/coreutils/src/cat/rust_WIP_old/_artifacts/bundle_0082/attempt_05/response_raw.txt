@@ -1,0 +1,15 @@
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus = exit_failure;
+    error(
+        errstatus,
+        0,
+        "%s",
+        gettext("memory exhausted"),
+    );
+    if errstatus != 0 {
+        unreachable!();
+    }
+    abort();
+}
+</FUNC 1>

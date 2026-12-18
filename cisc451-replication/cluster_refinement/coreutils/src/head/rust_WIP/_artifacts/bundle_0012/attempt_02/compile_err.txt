@@ -1,0 +1,325 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+   --> src/quotearg.rs:263:31
+    |
+263 |     let translation = gettext(msgid);
+    |                       ------- ^^^^^ expected `i8`, found `str`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const i8`
+                 found reference `&str`
+note: function defined here
+   --> src/quotearg.rs:37:8
+    |
+37  |     fn gettext(__msgid: *const libc::c_char) -> *mut libc::c_char;
+    |        ^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/quotearg.rs:264:23
+    |
+264 |     if translation != msgid {
+    |                       ^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut i8`
+                 found reference `&str`
+
+error[E0308]: mismatched types
+   --> src/quotearg.rs:265:16
+    |
+262 | fn gettext_quote(msgid: &str, s: quoting_style) -> &'static str {
+    |                                                    ------------ expected `&'static str` because of return type
+...
+265 |         return translation;
+    |                ^^^^^^^^^^^ expected `&str`, found *-ptr
+    |
+    = note: expected reference `&'static str`
+             found raw pointer `*mut i8`
+
+error[E0599]: no method named `eq_ignore_ascii_case` found for raw pointer `*const i8` in the current scope
+   --> src/quotearg.rs:270:20
+    |
+270 |     if locale_code.eq_ignore_ascii_case("UTF-8") {
+    |                    ^^^^^^^^^^^^^^^^^^^^ method not found in `*const i8`
+    |
+    = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+    = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `eq_ignore_ascii_case` found for raw pointer `*const i8` in the current scope
+   --> src/quotearg.rs:276:27
+    |
+276 |     } else if locale_code.eq_ignore_ascii_case("GB18030") {
+    |                           ^^^^^^^^^^^^^^^^^^^^ method not found in `*const i8`
+    |
+    = note: try using `<*const T>::as_ref()` to get a reference to the type behind the pointer: https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref
+    = note: using `<*const T>::as_ref()` on a pointer which is unaligned or points to invalid or uninitialized memory is undefined behavior
+
+error[E0599]: no method named `as_deref` found for array `[u32; 8]` in the current scope
+   --> src/quotearg.rs:858:27
+    |
+858 |         p.quote_these_too.as_deref(),
+    |                           ^^^^^^^^ method not found in `[u32; 8]`
+
+error[E0308]: arguments to this function are incorrect
+   --> src/quotearg.rs:853:13
+    |
+853 |     let r = quotearg_buffer_restyled(
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+859 |         p.left_quote,
+    |         ------------ expected `&str`, found *-ptr
+860 |         p.right_quote,
+    |         ------------- expected `&str`, found *-ptr
+    |
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+    = note: expected reference `&str`
+             found raw pointer `*const i8`
+note: function defined here
+   --> src/quotearg.rs:288:4
+    |
+288 | fn quotearg_buffer_restyled(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+289 |     buffer: &mut [u8],
+    |     -----------------
+290 |     arg: &str,
+    |     ---------
+291 |     quoting_style: quoting_style,
+    |     ----------------------------
+292 |     flags: i32,
+    |     ----------
+293 |     quote_these_too: Option<&[u32]>,
+    |     -------------------------------
+294 |     left_quote: &str,
+    |     ----------------
+295 |     right_quote: &str,
+    |     -----------------
+
+error[E0061]: this function takes 7 arguments but 9 arguments were supplied
+   --> src/quotearg.rs:892:32
+    |
+892 |     let mut bufsize: size_t = (quotearg_buffer_restyled(
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^
+893 |         0 as *mut libc::c_char,
+    |         ---------------------- expected `&mut [u8]`, found *-ptr
+894 |         0 as libc::c_int as size_t,
+    |         -------------------------- expected `&str`, found `u64`
+895 |         arg,
+    |         --- argument of type `*const i8` unexpected
+896 |         argsize,
+    |         ------- argument of type `u64` unexpected
+    |
+    = note: expected mutable reference `&mut [u8]`
+                     found raw pointer `*mut i8`
+note: function defined here
+   --> src/quotearg.rs:288:4
+    |
+288 | fn quotearg_buffer_restyled(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+289 |     buffer: &mut [u8],
+    |     -----------------
+290 |     arg: &str,
+    |     ---------
+291 |     quoting_style: quoting_style,
+    |     ----------------------------
+292 |     flags: i32,
+    |     ----------
+293 |     quote_these_too: Option<&[u32]>,
+    |     -------------------------------
+294 |     left_quote: &str,
+    |     ----------------
+295 |     right_quote: &str,
+    |     -----------------
+help: remove the extra arguments
+    |
+892 |     let mut bufsize: size_t = quotearg_buffer_restyled(/* &mut [u8] */, /* &str */, (*p).style, flags, /* Option<&[u32]> */, /* &str */, /* &str */)
+    |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+   --> src/quotearg.rs:903:23
+    |
+903 |         .wrapping_add(1 as libc::c_int as libc::c_ulong);
+    |          ------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |          |
+    |          arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+903 |         .wrapping_add((1 as libc::c_int as libc::c_ulong).try_into().unwrap());
+    |                       +                                 +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/quotearg.rs:892:31
+    |
+892 |       let mut bufsize: size_t = (quotearg_buffer_restyled(
+    |  ______________________------___^
+    | |                      |
+    | |                      expected due to this
+893 | |         0 as *mut libc::c_char,
+894 | |         0 as libc::c_int as size_t,
+895 | |         arg,
+...   |
+902 | |     ))
+903 | |         .wrapping_add(1 as libc::c_int as libc::c_ulong);
+    | |________________________________________________________^ expected `u64`, found `usize`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+903 |         .wrapping_add(1 as libc::c_int as libc::c_ulong).try_into().unwrap();
+    |                                                         ++++++++++++++++++++
+
+error[E0061]: this function takes 7 arguments but 9 arguments were supplied
+   --> src/quotearg.rs:905:5
+    |
+905 |     quotearg_buffer_restyled(
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+906 |         buf,
+    |         --- expected `&mut [u8]`, found *-ptr
+907 |         bufsize,
+    |         ------- expected `&str`, found `u64`
+908 |         arg,
+    |         --- argument of type `*const i8` unexpected
+909 |         argsize,
+    |         ------- argument of type `u64` unexpected
+    |
+    = note: expected mutable reference `&mut [u8]`
+                     found raw pointer `*mut i8`
+note: function defined here
+   --> src/quotearg.rs:288:4
+    |
+288 | fn quotearg_buffer_restyled(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+289 |     buffer: &mut [u8],
+    |     -----------------
+290 |     arg: &str,
+    |     ---------
+291 |     quoting_style: quoting_style,
+    |     ----------------------------
+292 |     flags: i32,
+    |     ----------
+293 |     quote_these_too: Option<&[u32]>,
+    |     -------------------------------
+294 |     left_quote: &str,
+    |     ----------------
+295 |     right_quote: &str,
+    |     -----------------
+help: remove the extra arguments
+    |
+905 |     quotearg_buffer_restyled(/* &mut [u8] */, /* &str */, (*p).style, flags, /* Option<&[u32]> */, /* &str */, /* &str */);
+    |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0061]: this function takes 7 arguments but 9 arguments were supplied
+    --> src/quotearg.rs:1001:29
+     |
+1001 |     let mut qsize: size_t = quotearg_buffer_restyled(
+     |                             ^^^^^^^^^^^^^^^^^^^^^^^^
+1002 |         val,
+     |         --- expected `&mut [u8]`, found *-ptr
+1003 |         size,
+     |         ---- expected `&str`, found `u64`
+1004 |         arg,
+     |         --- argument of type `*const i8` unexpected
+1005 |         argsize,
+     |         ------- argument of type `u64` unexpected
+     |
+     = note: expected mutable reference `&mut [u8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> src/quotearg.rs:288:4
+     |
+288  | fn quotearg_buffer_restyled(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+289  |     buffer: &mut [u8],
+     |     -----------------
+290  |     arg: &str,
+     |     ---------
+291  |     quoting_style: quoting_style,
+     |     ----------------------------
+292  |     flags: i32,
+     |     ----------
+293  |     quote_these_too: Option<&[u32]>,
+     |     -------------------------------
+294  |     left_quote: &str,
+     |     ----------------
+295  |     right_quote: &str,
+     |     -----------------
+help: remove the extra arguments
+     |
+1001 |     let mut qsize: size_t = quotearg_buffer_restyled(/* &mut [u8] */, /* &str */, (*options).style, flags, /* Option<&[u32]> */, /* &str */, /* &str */);
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1001:29
+     |
+1001 |       let mut qsize: size_t = quotearg_buffer_restyled(
+     |  ____________________------___^
+     | |                    |
+     | |                    expected due to this
+1002 | |         val,
+1003 | |         size,
+1004 | |         arg,
+...    |
+1010 | |         (*options).right_quote,
+1011 | |     );
+     | |_____^ expected `u64`, found `usize`
+     |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1011 |     ).try_into().unwrap();
+     |      ++++++++++++++++++++
+
+error[E0061]: this function takes 7 arguments but 9 arguments were supplied
+    --> src/quotearg.rs:1021:9
+     |
+1021 |         quotearg_buffer_restyled(
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+1022 |             val,
+     |             --- expected `&mut [u8]`, found *-ptr
+1023 |             size,
+     |             ---- expected `&str`, found `u64`
+1024 |             arg,
+     |             --- argument of type `*const i8` unexpected
+1025 |             argsize,
+     |             ------- argument of type `u64` unexpected
+     |
+     = note: expected mutable reference `&mut [u8]`
+                      found raw pointer `*mut i8`
+note: function defined here
+    --> src/quotearg.rs:288:4
+     |
+288  | fn quotearg_buffer_restyled(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+289  |     buffer: &mut [u8],
+     |     -----------------
+290  |     arg: &str,
+     |     ---------
+291  |     quoting_style: quoting_style,
+     |     ----------------------------
+292  |     flags: i32,
+     |     ----------
+293  |     quote_these_too: Option<&[u32]>,
+     |     -------------------------------
+294  |     left_quote: &str,
+     |     ----------------
+295  |     right_quote: &str,
+     |     -----------------
+help: remove the extra arguments
+     |
+1021 |         quotearg_buffer_restyled(/* &mut [u8] */, /* &str */, (*options).style, flags, /* Option<&[u32]> */, /* &str */, /* &str */);
+     |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some errors have detailed explanations: E0061, E0308, E0599.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `rust` due to 14 previous errors
+

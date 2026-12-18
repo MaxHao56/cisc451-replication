@@ -1,0 +1,45 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/cat/rust_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:68:14
+   |
+68 |         ps = &mut internal_state;
+   |              ^^^^^^^^^^^^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:73:49
+   |
+73 |     if ret < (-(3 as libc::c_int) as size_t) && mbsinit(ps) == 0 {
+   |                                                 ^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:74:9
+   |
+74 |         mbszero(ps);
+   |         ^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:78:9
+   |
+78 |         abort();
+   |         ^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> src/mbrtoc32.rs:81:61
+   |
+81 |     if (-(2 as libc::c_int) as size_t) <= ret && n != 0 && !hard_locale(0) {
+   |                                                             ^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 5 previous errors
+

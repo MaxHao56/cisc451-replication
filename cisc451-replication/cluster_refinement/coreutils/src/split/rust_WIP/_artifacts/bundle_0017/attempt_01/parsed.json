@@ -1,0 +1,21 @@
+{
+  "bundle": 17,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:20:42.607691",
+  "imports_block": "",
+  "spans": [
+    "src/fclose.rs:52:1: 72:2 (#0)",
+    "src/xmalloc.rs:165:1: 191:2 (#0)",
+    "src/xmalloc.rs:158:1: 163:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {\n    let mut saved_errno: libc::c_int = 0;\n    let mut fd: libc::c_int = 0;\n    let mut result: libc::c_int = 0;\n    fd = unsafe { fileno(fp) };\n    if fd < 0 {\n        return unsafe { fclose(fp) };\n    }\n    if unsafe { __freading(fp) == 0 }\n        || unsafe { lseek(fileno(fp), 0, 1) } == -1\n        && rpl_fflush(fp) != 0\n    {\n        saved_errno = unsafe { *__errno_location() };\n    }\n    result = unsafe { fclose(fp) };\n    if saved_errno != 0 {\n        unsafe { *__errno_location() = saved_errno };\n        result = -1;\n    }\n    return result;\n}",
+    "pub fn x2nrealloc(\n    mut p: *mut libc::c_void,\n    mut pn: *mut size_t,\n    mut s: size_t,\n) -> *mut libc::c_void {\n    let mut n: size_t = unsafe { *pn };\n    if p.is_null() {\n        if n == 0 {\n            n = (DEFAULT_MXFAST as usize).wrapping_div(s);\n            n = n.wrapping_add((n == 0) as usize);\n        }\n    } else {\n        let (new_n, overflow) = n.overflowing_add(n >> 1_usize).overflowing_add(1);\n        n = new_n;\n        if overflow {\n            xalloc_die();\n        }\n    }\n    let p = xreallocarray(p, n, s);\n    unsafe { *pn = n };\n    return p;\n}",
+    "pub fn x2realloc(\n    mut p: *mut libc::c_void,\n    mut ps: *mut size_t,\n) -> *mut libc::c_void {\n    return x2nrealloc(p, ps, 1);\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

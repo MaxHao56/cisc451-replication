@@ -1,0 +1,229 @@
+<FUNC 1>
+fn lil_to_string(val: lil_value_t) -> *const std::os::raw::c_char {
+    if !val.is_null() && unsafe { (*val).l != 0 } {
+        unsafe { (*val).d as *const std::os::raw::c_char }
+    } else {
+        b"\x00" as *const u8 as *const std::os::raw::c_char
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn fnc_reflect(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    if argc == 0 {
+        return std::ptr::null_mut();
+    }
+
+    let type_0 = lil_to_string(*argv.offset(0));
+
+    if strcmp(type_0, b"version\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        return lil_alloc_string(b"0.1\x00" as *const u8 as *const std::os::raw::c_char);
+    }
+
+    if strcmp(type_0, b"args\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        if argc < 2 {
+            return std::ptr::null_mut();
+        }
+
+        let func = find_cmd(lil, lil_to_string(*argv.offset(1)));
+        if func.is_null() || (*func).argnames.is_null() {
+            return std::ptr::null_mut();
+        }
+
+        return lil_list_to_value((*func).argnames, 1);
+    }
+
+    if strcmp(type_0, b"body\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        if argc < 2 {
+            return std::ptr::null_mut();
+        }
+
+        let func = find_cmd(lil, lil_to_string(*argv.offset(1)));
+        if func.is_null() || (*func).proc_0.is_some() {
+            return std::ptr::null_mut();
+        }
+
+        return lil_clone_value((*func).code);
+    }
+
+    if strcmp(type_0, b"func-count\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        return lil_alloc_integer((*lil).cmds as lilint_t);
+    }
+
+    if strcmp(type_0, b"funcs\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        let mut funcs = lil_alloc_list();
+        for i in 0..(*lil).cmds {
+            lil_list_append(funcs, lil_alloc_string((**(*lil).cmd.offset(i as isize)).name));
+        }
+        let r = lil_list_to_value(funcs, 1);
+        lil_free_list(funcs);
+        return r;
+    }
+
+    if strcmp(type_0, b"vars\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        let mut vars = lil_alloc_list();
+        let mut env = (*lil).env;
+        while !env.is_null() {
+            for i in 0..(*env).vars {
+                lil_list_append(vars, lil_alloc_string((**(*env).var.offset(i as isize)).n));
+            }
+            env = (*env).parent;
+        }
+        let r = lil_list_to_value(vars, 1);
+        lil_free_list(vars);
+        return r;
+    }
+
+    if strcmp(type_0, b"globals\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        let mut vars_0 = lil_alloc_list();
+        for i in 0..(*(*lil).rootenv).vars {
+            lil_list_append(vars_0, lil_alloc_string((**(*(*lil).rootenv).var.offset(i as isize)).n));
+        }
+        let r = lil_list_to_value(vars_0, 1);
+        lil_free_list(vars_0);
+        return r;
+    }
+
+    if strcmp(type_0, b"has-func\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        if argc == 1 {
+            return std::ptr::null_mut();
+        }
+
+        let target = lil_to_string(*argv.offset(1));
+        if hm_has(&mut (*lil).cmdmap, target) != 0 {
+            return lil_alloc_string(b"1\x00" as *const u8 as *const std::os::raw::c_char);
+        } else {
+            return std::ptr::null_mut();
+        }
+    }
+
+    if strcmp(type_0, b"has-var\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        if argc == 1 {
+            return std::ptr::null_mut();
+        }
+
+        let target_0 = lil_to_string(*argv.offset(1));
+        let mut env_0 = (*lil).env;
+        while !env_0.is_null() {
+            if hm_has(&mut (*env_0).varmap, target_0) != 0 {
+                return lil_alloc_string(b"1\x00" as *const u8 as *const std::os::raw::c_char);
+            }
+            env_0 = (*env_0).parent;
+        }
+        return std::ptr::null_mut();
+    }
+
+    if strcmp(type_0, b"has-global\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        if argc == 1 {
+            return std::ptr::null_mut();
+        }
+
+        let target_1 = lil_to_string(*argv.offset(1));
+        for i in 0..(*(*lil).rootenv).vars {
+            if strcmp(target_1, (**(*(*lil).rootenv).var.offset(i as isize)).n) == 0 {
+                return lil_alloc_string(b"1\x00" as *const u8 as *const std::os::raw::c_char);
+            }
+        }
+        return std::ptr::null_mut();
+    }
+
+    if strcmp(type_0, b"error\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        return if !(*lil).err_msg.is_null() {
+            lil_alloc_string((*lil).err_msg)
+        } else {
+            std::ptr::null_mut()
+        };
+    }
+
+    if strcmp(type_0, b"dollar-prefix\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        let mut r_0 = std::ptr::null_mut();
+        if argc == 1 {
+            return lil_alloc_string((*lil).dollarprefix);
+        }
+
+        r_0 = lil_alloc_string((*lil).dollarprefix);
+        free((*lil).dollarprefix as *mut std::os::raw::c_void);
+        (*lil).dollarprefix = strclone(lil_to_string(*argv.offset(1)));
+        return r_0;
+    }
+
+    if strcmp(type_0, b"this\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        let mut env_1 = (*lil).env;
+        while env_1 != (*lil).rootenv && (*env_1).catcher_for.is_null() && (*env_1).func.is_null() {
+            env_1 = (*env_1).parent;
+        }
+
+        if !(*env_1).catcher_for.is_null() {
+            return lil_alloc_string((*lil).catcher);
+        }
+
+        if env_1 == (*lil).rootenv {
+            return lil_alloc_string((*lil).rootcode);
+        }
+
+        return if !(*env_1).func.is_null() {
+            (*(*env_1).func).code
+        } else {
+            std::ptr::null_mut()
+        };
+    }
+
+    if strcmp(type_0, b"name\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+        let mut env_2 = (*lil).env;
+        while env_2 != (*lil).rootenv && (*env_2).catcher_for.is_null() && (*env_2).func.is_null() {
+            env_2 = (*env_2).parent;
+        }
+
+        if !(*env_2).catcher_for.is_null() {
+            return (*env_2).catcher_for;
+        }
+
+        if env_2 == (*lil).rootenv {
+            return std::ptr::null_mut();
+        }
+
+        return if !(*env_2).func.is_null() {
+            lil_alloc_string((*(*env_2).func).name)
+        } else {
+            std::ptr::null_mut()
+        };
+    }
+
+    return std::ptr::null_mut();
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn fnc_func(lil: lil_t, argc: size_t, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 1 {
+        return std::ptr::null_mut();
+    }
+
+    let mut name: lil_value_t;
+    let mut fargs: lil_list_t;
+
+    if argc >= 3 {
+        name = lil_clone_value(*argv.offset(0));
+        fargs = lil_subst_to_list(lil, *argv.offset(1));
+        let cmd = add_func(lil, lil_to_string(*argv.offset(0)));
+        (*cmd).argnames = fargs;
+        (*cmd).code = lil_clone_value(*argv.offset(2));
+    } else {
+        name = lil_unused_name(lil, b"anonymous-function\x00" as *const u8 as *const std::os::raw::c_char);
+        if argc < 2 {
+            let mut tmp = lil_alloc_string(b"args\x00" as *const u8 as *const std::os::raw::c_char);
+            fargs = lil_subst_to_list(lil, tmp);
+            lil_free_value(tmp);
+            let cmd = add_func(lil, lil_to_string(name));
+            (*cmd).argnames = fargs;
+            (*cmd).code = lil_clone_value(*argv.offset(0));
+        } else {
+            fargs = lil_subst_to_list(lil, *argv.offset(0));
+            let cmd = add_func(lil, lil_to_string(name));
+            (*cmd).argnames = fargs;
+            (*cmd).code = lil_clone_value(*argv.offset(1));
+        }
+    }
+    return name;
+}
+</FUNC 3>

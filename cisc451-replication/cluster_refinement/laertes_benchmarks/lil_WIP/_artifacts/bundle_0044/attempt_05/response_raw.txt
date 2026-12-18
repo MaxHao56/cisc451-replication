@@ -1,0 +1,75 @@
+<FUNC 1>
+fn lil_subst_to_value(lil: lil_t, code: lil_value_t) -> lil_value_t {
+    let words = lil_subst_to_list(lil, code);
+    let val = lil_list_to_value(words, 0);
+    lil_free_list(words);
+    val
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn lil_list_append(list: lil_list_t, val: lil_value_t) {
+    unsafe {
+        if (*list).c == (*list).cap {
+            let cap: u64 = if (*list).cap != 0 {
+                (*list).cap + (*list).cap / 2
+            } else {
+                32
+            };
+            let nv: *mut lil_value_t =
+                realloc((*list).v as *mut std::ffi::c_void,
+                        <usize as TryInto<u64>>::try_into((std::mem::size_of::<lil_value_t>() as usize)).unwrap().wrapping_mul(cap)) as
+                    *mut lil_value_t;
+            if nv.is_null() { return; }
+            (*list).cap = cap;
+            (*list).v = nv;
+        }
+        let fresh5 = (*list).c;
+        (*list).c = (*list).c.wrapping_add(1);
+        let ref mut fresh6 = *(*list).v.offset(fresh5 as isize);
+        *fresh6 = val;
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn fnc_split(lil: lil_t, argc: u64, argv: *mut lil_value_t) -> lil_value_t {
+    let mut list: lil_list_t = std::ptr::null_mut();
+    let mut sep: *const std::os::raw::c_char =
+        b" \x00" as *const u8 as *const std::os::raw::c_char;
+    let mut i: usize = 0;
+    let mut val: lil_value_t = std::ptr::null_mut();
+    let mut str: *const std::os::raw::c_char = std::ptr::null();
+
+    if argc == 0 {
+        return std::ptr::null_mut();
+    }
+
+    if argc > 1 {
+        sep = lil_to_string(*argv.offset(1));
+        if sep.is_null() || *sep.offset(0) == 0 {
+            return lil_clone_value(*argv.offset(0));
+        }
+    }
+
+    val = lil_alloc_string(b"\x00" as *const u8 as *const std::os::raw::c_char);
+    str = lil_to_string(*argv.offset(0));
+    list = lil_alloc_list();
+    i = 0;
+
+    while *str.offset(i as isize) != 0 {
+        if !strchr(sep, *str.offset(i as isize) as i32).is_null() {
+            lil_list_append(list, val);
+            val = lil_alloc_string(b"\x00" as *const u8 as *const std::os::raw::c_char);
+        } else {
+            lil_append_char(val, (*str.offset(i as isize) as u8).try_into().unwrap());
+        }
+        i = i.wrapping_add(1);
+    }
+
+    lil_list_append(list, val);
+    val = lil_list_to_value(list, 1);
+    lil_free_list(list);
+    val
+}
+</FUNC 3>

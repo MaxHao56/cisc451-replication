@@ -1,0 +1,115 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_fisher}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:4266:45
+     |
+4266 |   ...                   Some(ti_fisher as
+     |  ____________________________^
+4267 | | ...                            unsafe extern "C" fn(_:
+4268 | | ...                                                     std::os::raw::c_int,
+4269 | | ...                                                 _:
+...    |
+4274 | | ...                                                     *const *mut std::os::raw::c_double)
+4275 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0> fn(i32, &'r [*const f64], &'s [f64], &'t0 [*mut f64]) -> i32 {ti_linregslope}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:5154:45
+     |
+5154 |   ...                   Some(ti_linregslope as
+     |  ____________________________^
+5155 | | ...                            unsafe extern "C" fn(_:
+5156 | | ...                                                     std::os::raw::c_int,
+5157 | | ...                                                 _:
+...    |
+5162 | | ...                                                     *const *mut std::os::raw::c_double)
+5163 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/fisher.rs:51:32
+   |
+51 |     if size <= ti_fisher_start(options) {
+   |                --------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/fisher.rs:32:26
+   |
+32 | pub unsafe extern "C" fn ti_fisher_start(options: *const f64) -> i32 {
+   |                          ^^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+   --> indicators/fisher.rs:136:37
+    |
+136 |             (size - ti_fisher_start(options)) as isize,
+    |                     --------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/fisher.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_fisher_start(options: *const f64) -> i32 {
+    |                          ^^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+   --> indicators/fisher.rs:141:37
+    |
+141 |             (size - ti_fisher_start(options)) as isize,
+    |                     --------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/fisher.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_fisher_start(options: *const f64) -> i32 {
+    |                          ^^^^^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+  --> indicators/linregslope.rs:50:37
+   |
+50 |     if size <= ti_linregslope_start(options) {
+   |                -------------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/linregslope.rs:30:26
+   |
+30 |   pub unsafe extern "C" fn ti_linregslope_start(mut options:
+   |  __________________________^^^^^^^^^^^^^^^^^^^^_-
+31 | |                                                   *const std::os::raw::c_double)
+   | |_______________________________________________________________________________-
+
+error[E0308]: mismatched types
+  --> indicators/linregslope.rs:92:42
+   |
+92 |             (size - ti_linregslope_start(options)) as isize,
+   |                     -------------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                     |
+   |                     arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/linregslope.rs:30:26
+   |
+30 |   pub unsafe extern "C" fn ti_linregslope_start(mut options:
+   |  __________________________^^^^^^^^^^^^^^^^^^^^_-
+31 | |                                                   *const std::os::raw::c_double)
+   | |_______________________________________________________________________________-
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

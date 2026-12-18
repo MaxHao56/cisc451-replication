@@ -1,0 +1,21 @@
+{
+  "bundle": 32,
+  "attempt": 5,
+  "timestamp": "2026-03-06T04:54:25.647596",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:730:1: 733:2 (#0)",
+    "lil.rs:772:1: 797:2 (#0)",
+    "lil.rs:3408:1: 3438:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn find_cmd(lil: &mut lil_t, name: *const std::os::raw::c_char) -> lil_func_t {\n    unsafe { hm_get(&mut (*lil).cmdmap, name) as lil_func_t }\n}",
+    "fn del_func(lil: &mut lil_t, cmd: lil_func_t) {\n    let mut i: usize = 0;\n    let mut index: usize = unsafe { (*lil).cmds };\n    i = 0;\n    while i < unsafe { (*lil).cmds } {\n        if unsafe { *(*lil).cmd.offset(i as isize) } == cmd {\n            index = i;\n            break;\n        } else {\n            i = i.wrapping_add(1);\n        }\n    }\n    if index == unsafe { (*lil).cmds } {\n        return;\n    }\n    unsafe {\n        hm_put(&mut (*lil).cmdmap, (*cmd).name, 0 as *mut std::os::raw::c_void);\n        if !(*cmd).argnames.is_null() {\n            lil_free_list((*cmd).argnames);\n        }\n        lil_free_value((*cmd).code);\n        free((*cmd).name as *mut std::os::raw::c_void);\n        free(cmd as *mut std::os::raw::c_void);\n    }\n    unsafe { (*lil).cmds = (*lil).cmds.wrapping_sub(1) };\n    i = index;\n    while i < unsafe { (*lil).cmds } {\n        unsafe {\n            *(*lil).cmd.offset(i as isize) = *(*lil).cmd.offset(i.wrapping_add(1) as isize);\n        }\n        i = i.wrapping_add(1);\n    }\n}",
+    "fn fnc_rename(lil: &mut lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let mut r: lil_value_t = 0 as *mut _lil_value_t;\n    let mut func: lil_func_t = 0 as *mut _lil_func_t;\n    let mut oldname: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;\n    let mut newname: *const std::os::raw::c_char = 0 as *const std::os::raw::c_char;\n    if argc < 2 {\n        return 0 as lil_value_t;\n    }\n    unsafe {\n        oldname = lil_to_string(*argv.offset(0));\n        newname = lil_to_string(*argv.offset(1));\n    }\n    func = find_cmd(lil, oldname);\n    if func.is_null() {\n        unsafe {\n            let mut msg: *mut std::os::raw::c_char =\n                malloc((24 as usize).wrapping_add(strlen(oldname).try_into().unwrap()).try_into().unwrap()) as *mut std::os::raw::c_char;\n            sprintf(\n                msg,\n                b\"unknown function \\'%s\\'\\x00\" as *const u8 as *const std::os::raw::c_char,\n                oldname,\n            );\n            lil_set_error_at(lil, &mut *lil, msg);\n            free(msg as *mut std::os::raw::c_void);\n        }\n        return 0 as lil_value_t;\n    }\n    unsafe {\n        r = lil_alloc_string((*func).name);\n        if *newname.offset(0) != 0 {\n            hm_put(&mut (*lil).cmdmap, oldname, 0 as *mut std::os::raw::c_void);\n            hm_put(&mut (*lil).cmdmap, newname, func as *mut std::os::raw::c_void);\n            free((*func).name as *mut std::os::raw::c_void);\n            (*func).name = strclone(newname);\n        } else {\n            del_func(lil, func);\n        }\n    }\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

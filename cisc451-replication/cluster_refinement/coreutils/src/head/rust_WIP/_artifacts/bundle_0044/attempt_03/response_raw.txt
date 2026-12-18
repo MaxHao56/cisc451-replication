@@ -1,0 +1,135 @@
+The compiler errors highlight two type mismatches:
+
+1.  **`expected i64, found u32`**: `DEFAULT_MXFAST_0` is a `u32`, but the code expects an `i64` in the `adjusted_nbytes` calculation. The solution is to convert `DEFAULT_MXFAST_0` to an `i64` using `.into()`.
+
+2.  **`expected u64, found usize`**: `xrealloc` expects a `u64` for the size, but `nbytes` is cast to `usize`. The solution is to convert `nbytes` to a `u64` using `try_into().unwrap()`. This will panic if the `i64` value of `nbytes` cannot be represented as a `u64`.
+
+Here's the corrected code:
+
+<FUNC 1>
+#[no_mangle]
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut i64,
+    n_incr_min: i64,
+    n_max: isize,
+    s: i64,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n: i64;
+    let (fresh2, fresh3) = n0.overflowing_add(n0 >> 1);
+    n = fresh2;
+    if fresh3 {
+        n = i64::MAX;
+    }
+    if 0 <= n_max && n_max < n as isize {
+        n = n_max as i64;
+    }
+
+    let mut nbytes: i64;
+    let overflow_possible = i64::MIN < -1 && (n - 1) < 0 && (s - 1) < 0 && (s < 0 && n < 0 && ((i64::MIN + s) - 1) < 0 && n < i64::MIN / s)
+        || (s < 0 && n >= 0 && (i64::MIN + s) - 1 < 0 && s == i64::MIN && (n - 1) < 0 && (0 / s < n))
+        || (s >= 0 && n < 0 && (i64::MIN + n) - 1 < 0 && n == i64::MIN && (s - 1) < 0 && (0 / n < s))
+        || (s >= 0 && n >= 0 && i64::MIN / s < n);
+
+    let max_val: u64 = if (i64::MAX as u64) < u64::MAX {
+        i64::MAX as u64
+    } else {
+        u64::MAX
+    };
+
+    let adjusted_nbytes: i64 = if overflow_possible {
+        nbytes = i64::MAX;
+        max_val as i64
+    } else {
+        let (fresh10, fresh11) = n.overflowing_mul(s);
+        nbytes = fresh10;
+        if fresh11 {
+            max_val as i64
+        } else {
+            if nbytes < DEFAULT_MXFAST_0 as i64 {
+                DEFAULT_MXFAST_0.into()
+            } else {
+                0
+            }
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min
+        && {
+            let (fresh12, fresh13) = n0.overflowing_add(n_incr_min);
+            n = fresh12;
+            fresh13 as i32 != 0
+                || 0 <= n_max && n_max < n as isize
+                || (i64::MIN < -1 && (n - 1) < 0 && (s - 1) < 0 && (s < 0 && n < 0 && ((i64::MIN + s) - 1) < 0 && n < i64::MIN / s)
+                    || (s < 0 && n >= 0 && (i64::MIN + s) - 1 < 0 && s == i64::MIN && (n - 1) < 0 && (0 / s < n))
+                    || (s >= 0 && n < 0 && (i64::MIN + n) - 1 < 0 && n == i64::MIN && (s - 1) < 0 && (0 / n < s))
+                    || (s >= 0 && n >= 0 && i64::MIN / s < n))
+        }
+    {
+        xalloc_die();
+    }
+
+    let pa = xrealloc(pa, (nbytes as usize).try_into().unwrap());
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub fn rpl_fclose(fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+
+    fd = unsafe { fileno(fp) };
+
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+
+    if unsafe { __freading(fp) == 0 }
+        || unsafe { lseek(fileno(fp), 0, 1) } == -1
+        && rpl_fflush(fp) != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+
+    result = unsafe { fclose(fp) };
+
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+
+    result
+}
+</FUNC 2>
+
+<FUNC 3>
+#[no_mangle]
+pub fn close_stream(stream: *mut FILE) -> libc::c_int {
+    let some_pending: bool = unsafe { __fpending(stream) != 0 };
+    let prev_fail: bool = unsafe { ferror_unlocked(stream) != 0 };
+    let fclose_fail: bool = rpl_fclose(stream) != 0;
+
+    if prev_fail || (fclose_fail && (some_pending || unsafe { *__errno_location() != 9 })) {
+        if !fclose_fail {
+            unsafe { *__errno_location() = 0 };
+        }
+        return -1;
+    }
+
+    0
+}
+</FUNC 3>

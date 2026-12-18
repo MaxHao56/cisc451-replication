@@ -1,0 +1,17 @@
+{
+  "bundle": 46,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:34:08.540485",
+  "imports_block": "",
+  "spans": [
+    "indicators/trima.rs:33:1: 37:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub extern \"C\" fn ti_trima_start(options: *const f64) -> i32 {\n    unsafe { *options.offset(0) as i32 - 1 }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

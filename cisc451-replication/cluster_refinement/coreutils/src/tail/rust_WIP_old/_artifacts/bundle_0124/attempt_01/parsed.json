@@ -1,0 +1,17 @@
+{
+  "bundle": 124,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:00:38.839639",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:913:1: 918:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_delete(\n    mut table: *mut Hash_table,\n    mut entry: *const libc::c_void,\n) -> *mut libc::c_void {\n    hash_remove(table, entry)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

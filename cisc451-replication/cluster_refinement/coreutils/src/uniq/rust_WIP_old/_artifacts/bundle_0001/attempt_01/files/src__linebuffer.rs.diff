@@ -1,0 +1,19 @@
+--- src/linebuffer.rs.old
++++ src/linebuffer.rs
+@@ -68,12 +68,10 @@
+     pub buffer: *mut libc::c_char,
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn initbuffer(mut linebuffer: *mut linebuffer) {
+-    memset(
+-        linebuffer as *mut libc::c_void,
+-        0 as libc::c_int,
+-        ::core::mem::size_of::<linebuffer>() as libc::c_ulong,
+-    );
++pub fn initbuffer(linebuffer: *mut linebuffer) {
++    unsafe {
++        linebuffer.write_bytes(0, 1);
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn readlinebuffer(

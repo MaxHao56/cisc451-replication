@@ -1,0 +1,92 @@
+<FUNC 1>
+pub fn ti_lag_start(options: &[f64]) -> i32 {
+    options[0] as i32
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_apo(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut f64],
+) -> i32 {
+    let input = inputs[0];
+    let apo = &mut outputs[0];
+    let short_period = options[0] as i32;
+    let long_period = options[1] as i32;
+
+    if short_period < 1 {
+        return 1;
+    }
+    if long_period < 2 {
+        return 1;
+    }
+    if long_period < short_period {
+        return 1;
+    }
+    if size <= ti_apo_start(options) {
+        return 0;
+    }
+
+    let short_per = 2.0 / (short_period as f64 + 1.0);
+    let long_per = 2.0 / (long_period as f64 + 1.0);
+
+    let mut short_ema = input[0];
+    let mut long_ema = input[0];
+
+    let mut i = 1;
+    let mut apo_index = 0;
+    while i < size {
+        short_ema = (input[i] - short_ema) * short_per + short_ema;
+        long_ema = (input[i] - long_ema) * long_per + long_ema;
+        apo[apo_index] = short_ema - long_ema;
+        apo_index += 1;
+        i += 1;
+    }
+
+    assert_eq!(
+        apo_index as i32,
+        size - ti_apo_start(options),
+        "apo - outputs[0] == size - ti_apo_start(options)"
+    );
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_lag(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut f64],
+) -> i32 {
+    let input = inputs[0];
+    let period = options[0] as i32;
+    let output = &mut outputs[0];
+
+    if period < 0 {
+        return 1;
+    }
+    if size <= ti_lag_start(options) {
+        return 0;
+    }
+
+    let mut i = period;
+    let mut output_index = 0;
+    while i < size {
+        output[output_index] = input[(i - period) as usize];
+        output_index += 1;
+        i += 1;
+    }
+
+    assert_eq!(
+        output_index as i32,
+        size - ti_lag_start(options),
+        "output - outputs[0] == size - ti_lag_start(options)"
+    );
+
+    0
+}
+</FUNC 3>

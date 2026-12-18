@@ -1,0 +1,17 @@
+{
+  "bundle": 107,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:56:26.552766",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:294:1: 321:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn hash_get_entries(\n    table: *const Hash_table,\n    buffer: *mut *mut libc::c_void,\n    buffer_size: size_t,\n) -> size_t {\n    let mut counter: size_t = 0;\n    let mut bucket: *const hash_entry;\n    let mut cursor: *const hash_entry;\n\n    bucket = (*table).bucket;\n    while bucket < (*table).bucket_limit {\n        if !((*bucket).data).is_null() {\n            cursor = bucket;\n            while !cursor.is_null() {\n                if counter >= buffer_size {\n                    return counter;\n                }\n                *buffer.offset(counter as isize) = (*cursor).data;\n                counter = counter.wrapping_add(1);\n                cursor = (*cursor).next;\n            }\n        }\n        bucket = bucket.offset(1);\n    }\n    counter\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

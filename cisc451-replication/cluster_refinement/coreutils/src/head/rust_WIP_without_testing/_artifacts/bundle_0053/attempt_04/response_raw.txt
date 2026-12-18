@@ -1,0 +1,321 @@
+<FUNC 1>
+fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: size_t) {
+    if n_bytes > 0 {
+        let write_result = unsafe {
+            fwrite_unlocked(
+                buffer as *const libc::c_void,
+                1,
+                n_bytes,
+                stdout,
+            )
+        };
+
+        if write_result < n_bytes {
+            unsafe {
+                clearerr_unlocked(stdout);
+                fpurge(stdout);
+
+                let err_msg = gettext(b"error writing %s\0" as *const u8 as *const libc::c_char);
+                let arg = quotearg_style(
+                    shell_escape_always_quoting_style,
+                    b"standard output\0" as *const u8 as *const libc::c_char,
+                );
+
+                let __errstatus: libc::c_int = 1;
+                error(__errstatus, *__errno_location(), err_msg, arg);
+                if __errstatus != 0 {
+                    unreachable!();
+                }
+            }
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn elide_tail_bytes_pipe(
+    filename: *const libc::c_char,
+    fd: libc::c_int,
+    n_elide_0: uintmax_t,
+    current_pos: off_t,
+) -> bool {
+    let mut n_elide: size_t = n_elide_0 as size_t;
+    let mut desired_pos: uintmax_t = current_pos as uintmax_t;
+    let mut ok: bool = true;
+
+    if uintmax_t::MAX < n_elide_0.wrapping_add(8192) {
+        let mut umax_buf: [libc::c_char; 21] = [0; 21];
+        unsafe {
+            let err_msg = gettext(
+                b"%s: number of bytes is too large\0" as *const u8 as *const libc::c_char,
+            );
+            let arg = umaxtostr(n_elide_0, umax_buf.as_mut_ptr());
+
+            let __errstatus: libc::c_int = 1;
+            error(__errstatus, 0, err_msg, arg);
+            if __errstatus != 0 {
+                unreachable!();
+            }
+        }
+    }
+
+    if n_elide <= (1024 * 1024) as size_t {
+        let mut first: bool = true;
+        let mut eof: bool = false;
+        let mut n_to_read: size_t = 8192 + n_elide;
+        let mut i: bool = false;
+        let mut b: [*mut libc::c_char; 2] = [std::ptr::null_mut(); 2];
+
+        unsafe {
+            b[0] = xnmalloc(2, n_to_read) as *mut libc::c_char;
+            b[1] = b[0].offset(n_to_read as isize);
+        }
+
+        i = false;
+        while !eof {
+            let n_read = unsafe {
+                full_read(
+                    fd,
+                    b[i as usize] as *mut libc::c_void,
+                    n_to_read,
+                )
+            };
+            let mut delta: size_t = 0;
+
+            if n_read < n_to_read {
+                if unsafe { *__errno_location() } != 0 {
+                    unsafe {
+                        let err_msg = gettext(
+                            b"error reading %s\0" as *const u8 as *const libc::c_char,
+                        );
+                        let arg = quotearg_style(shell_escape_always_quoting_style, filename);
+
+                        let __errstatus: libc::c_int = 0;
+                        error(__errstatus, *__errno_location(), err_msg, arg);
+                        if __errstatus != 0 {
+                            unreachable!();
+                        }
+                    }
+                    ok = false;
+                    break;
+                } else {
+                    if n_read <= n_elide {
+                        if !first {
+                            delta = n_elide - n_read;
+                        }
+                    }
+                    eof = true;
+                }
+            }
+
+            if !first {
+                desired_pos = desired_pos.wrapping_add((n_elide - delta) as uintmax_t);
+                xwrite_stdout(
+                    unsafe { b[!i as usize].offset(8192) },
+                    n_elide - delta,
+                );
+            }
+
+            first = false;
+
+            if n_elide < n_read {
+                desired_pos = desired_pos.wrapping_add((n_read - n_elide) as uintmax_t);
+                xwrite_stdout(b[i as usize], n_read - n_elide);
+            }
+
+            i = !i;
+        }
+        unsafe {
+            free(b[0] as *mut libc::c_void);
+        }
+    } else {
+        let mut eof_0: bool = false;
+        let mut n_read_0: size_t = 0;
+        let mut buffered_enough: bool = false;
+        let mut i_0: size_t = 0;
+        let mut i_next: size_t = 1;
+        let mut b_0: *mut *mut libc::c_char = std::ptr::null_mut();
+        let mut rem: size_t = 8192 - (n_elide % 8192);
+        let mut n_elide_round: size_t = n_elide + rem;
+        let mut n_bufs: size_t = n_elide_round / 8192 + 1;
+        let mut n_alloc: size_t = 0;
+        let mut n_array_alloc: size_t = 0;
+
+        buffered_enough = false;
+        i_0 = 0;
+        i_next = 1;
+
+        loop {
+            if eof_0 {
+                break;
+            }
+
+            if n_array_alloc == i_0 {
+                if n_array_alloc == 0 {
+                    n_array_alloc = if n_bufs < 16 {
+                        n_bufs
+                    } else {
+                        16
+                    };
+                } else if n_array_alloc <= n_bufs / 2 {
+                    n_array_alloc *= 2;
+                } else {
+                    n_array_alloc = n_bufs;
+                }
+
+                unsafe {
+                    b_0 = xnrealloc(
+                        b_0 as *mut libc::c_void,
+                        n_array_alloc,
+                        std::mem::size_of::<*mut libc::c_char>() as size_t,
+                    ) as *mut *mut libc::c_char;
+                }
+            }
+
+            if !buffered_enough {
+                unsafe {
+                    *b_0.offset(i_0 as isize) = xmalloc(8192) as *mut libc::c_char;
+                }
+                n_alloc = i_0 + 1;
+            }
+
+            n_read_0 = unsafe {
+                full_read(
+                    fd,
+                    *b_0.offset(i_0 as isize) as *mut libc::c_void,
+                    8192,
+                )
+            };
+
+            if n_read_0 < 8192 {
+                if unsafe { *__errno_location() } != 0 {
+                    unsafe {
+                        let err_msg = gettext(
+                            b"error reading %s\0" as *const u8 as *const libc::c_char,
+                        );
+                        let arg = quotearg_style(shell_escape_always_quoting_style, filename);
+
+                        let __errstatus: libc::c_int = 0;
+                        error(__errstatus, *__errno_location(), err_msg, arg);
+                        if __errstatus != 0 {
+                            unreachable!();
+                        }
+                    }
+                    ok = false;
+                    break;
+                } else {
+                    eof_0 = true;
+                }
+            }
+
+            if i_0 + 1 == n_bufs {
+                buffered_enough = true;
+            }
+
+            if buffered_enough {
+                desired_pos = desired_pos.wrapping_add(n_read_0 as uintmax_t);
+                xwrite_stdout(unsafe { *b_0.offset(i_next as isize) }, n_read_0);
+            }
+
+            i_0 = i_next;
+            i_next = (i_next + 1) % n_bufs;
+        }
+
+        if eof_0 {
+            if rem != 0 {
+                if buffered_enough {
+                    let n_bytes_left_in_b_i: size_t = 8192 - n_read_0;
+                    desired_pos = desired_pos.wrapping_add(rem as uintmax_t);
+
+                    if rem < n_bytes_left_in_b_i {
+                        xwrite_stdout(
+                            unsafe { (*b_0.offset(i_0 as isize)).offset(n_read_0 as isize) },
+                            rem,
+                        );
+                    } else {
+                        xwrite_stdout(
+                            unsafe { (*b_0.offset(i_0 as isize)).offset(n_read_0 as isize) },
+                            n_bytes_left_in_b_i,
+                        );
+                        xwrite_stdout(
+                            unsafe { *b_0.offset(i_next as isize) },
+                            rem - n_bytes_left_in_b_i,
+                        );
+                    }
+                } else if i_0 + 1 == n_bufs {
+                    let y: size_t = 8192 - rem;
+                    let x: size_t = n_read_0 - y;
+                    desired_pos = desired_pos.wrapping_add(x as uintmax_t);
+                    xwrite_stdout(unsafe { *b_0.offset(i_next as isize) }, x);
+                }
+            }
+        }
+
+        i_0 = 0;
+        while i_0 < n_alloc {
+            unsafe {
+                free(*b_0.offset(i_0 as isize) as *mut libc::c_void);
+            }
+            i_0 += 1;
+        }
+        unsafe {
+            free(b_0 as *mut libc::c_void);
+        }
+    }
+
+    if current_pos >= 0
+        && elseek(fd, desired_pos as off_t, 0, filename) < 0
+    {
+        ok = false;
+    }
+
+    ok
+}
+</FUNC 2>
+
+<FUNC 3>
+fn elide_tail_bytes_file(
+    filename: *const libc::c_char,
+    fd: libc::c_int,
+    n_elide: uintmax_t,
+    st: *const stat,
+    current_pos: off_t,
+) -> bool {
+    let size: off_t = unsafe { (*st).st_size };
+
+    if presume_input_pipe != 0
+        || current_pos < 0
+        || size <= unsafe {
+            if (0 < (*st).st_blksize)
+                && ((*st).st_blksize as libc::c_ulong)
+                    <= ((usize::MAX as u64) / 8 + 1)
+            {
+                (*st).st_blksize
+            } else {
+                512
+            }
+        } as libc::c_long
+    {
+        return elide_tail_bytes_pipe(filename, fd, n_elide, current_pos);
+    } else {
+        let diff: off_t = size - current_pos;
+        let bytes_remaining: off_t = if diff < 0 { 0 } else { diff };
+
+        if (bytes_remaining as uintmax_t) <= n_elide {
+            return true;
+        }
+
+        let err: Copy_fd_status = copy_fd(
+            fd,
+            (bytes_remaining as uintmax_t) - n_elide,
+        );
+
+        if err as u32 == COPY_FD_OK as i32 as u32 {
+            return true;
+        }
+
+        diagnose_copy_fd_failure(err, filename);
+        return false;
+    }
+}
+</FUNC 3>

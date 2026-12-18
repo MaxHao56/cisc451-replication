@@ -1,0 +1,478 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1623:8
+     |
+1623 |     if noisy != 0 {
+     |        ^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1625:13
+     |
+1625 |             __stderrp,
+     |             ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1628:13
+     |
+1628 |             inName.as_mut_ptr(),
+     |             ^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1629:13
+     |
+1629 |             outName.as_mut_ptr(),
+     |             ^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1624:9
+     |
+1624 | /         fprintf(
+1625 | |             __stderrp,
+1626 | |             b"\tInput file = %s, output file = %s\n\x00" as *const u8
+1627 | |                 as *const std::os::raw::c_char,
+1628 | |             inName.as_mut_ptr(),
+1629 | |             outName.as_mut_ptr(),
+1630 | |         );
+     | |_________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1657:8
+     |
+1657 |     if srcMode == 3 && opMode != 3 && deleteOutputOnInterrupt != 0 {
+     |        ^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1657:39
+     |
+1657 |     if srcMode == 3 && opMode != 3 && deleteOutputOnInterrupt != 0 {
+     |                                       ^^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1657:24
+     |
+1657 |     if srcMode == 3 && opMode != 3 && deleteOutputOnInterrupt != 0 {
+     |                        ^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1663:24
+     |
+1663 |         ret_val = stat(inName.as_mut_ptr(), &mut stat_buf);
+     |                        ^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1663:19
+     |
+1663 |         ret_val = stat(inName.as_mut_ptr(), &mut stat_buf);
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1665:16
+     |
+1665 |             if noisy != 0 {
+     |                ^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1667:21
+     |
+1667 |                     __stderrp,
+     |                     ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1670:21
+     |
+1670 |                     progName,
+     |                     ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1671:21
+     |
+1671 |                     outName.as_mut_ptr(),
+     |                     ^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1666:17
+     |
+1666 | /                 fprintf(
+1667 | |                     __stderrp,
+1668 | |                     b"%s: Deleting output file %s, if it exists.\n\x00" as *const u8
+1669 | |                         as *const std::os::raw::c_char,
+1670 | |                     progName,
+1671 | |                     outName.as_mut_ptr(),
+1672 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1674:17
+     |
+1674 |             if !outputHandleJustInCase.is_null() {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1675:24
+     |
+1675 |                 fclose(outputHandleJustInCase);
+     |                        ^^^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1675:17
+     |
+1675 |                 fclose(outputHandleJustInCase);
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1677:30
+     |
+1677 |             ret_val = remove(outName.as_mut_ptr());
+     |                              ^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1677:23
+     |
+1677 |             ret_val = remove(outName.as_mut_ptr());
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1680:21
+     |
+1680 |                     __stderrp,
+     |                     ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1683:21
+     |
+1683 |                     progName,
+     |                     ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1679:17
+     |
+1679 | /                 fprintf(
+1680 | |                     __stderrp,
+1681 | |                     b"%s: WARNING: deletion of output file (apparently) failed.\n\x00"
+1682 | |                         as *const u8 as *const std::os::raw::c_char,
+1683 | |                     progName,
+1684 | |                 );
+     | |_________________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1688:17
+     |
+1688 |                 __stderrp,
+     |                 ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1691:17
+     |
+1691 |                 progName,
+     |                 ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1687:13
+     |
+1687 | /             fprintf(
+1688 | |                 __stderrp,
+1689 | |                 b"%s: WARNING: deletion of output file suppressed\n\x00" as *const u8
+1690 | |                     as *const std::os::raw::c_char,
+1691 | |                 progName,
+1692 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1694:17
+     |
+1694 |                 __stderrp,
+     |                 ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1697:17
+     |
+1697 |                 progName,
+     |                 ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1693:13
+     |
+1693 | /             fprintf(
+1694 | |                 __stderrp,
+1695 | |                 b"%s:    since input file no longer exists.  Output file\n\x00" as *const u8
+1696 | |                     as *const std::os::raw::c_char,
+1697 | |                 progName,
+1698 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1700:17
+     |
+1700 |                 __stderrp,
+     |                 ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1703:17
+     |
+1703 |                 progName,
+     |                 ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1704:17
+     |
+1704 |                 outName.as_mut_ptr(),
+     |                 ^^^^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1699:13
+     |
+1699 | /             fprintf(
+1700 | |                 __stderrp,
+1701 | |                 b"%s:    `%s\' may be incomplete.\n\x00" as *const u8
+1702 | |                     as *const std::os::raw::c_char,
+1703 | |                 progName,
+1704 | |                 outName.as_mut_ptr(),
+1705 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1707:17
+     |
+1707 |                 __stderrp,
+     |                 ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1710:17
+     |
+1710 |                 progName,
+     |                 ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1706:13
+     |
+1706 | /             fprintf(
+1707 | |                 __stderrp,
+1708 | |                 b"%s:    I suggest doing an integrity test (bzip2 -tv) of it.\n\x00"
+1709 | |                     as *const u8 as *const std::os::raw::c_char,
+1710 | |                 progName,
+1711 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1715:8
+     |
+1715 |     if noisy != 0 && numFileNames > 0 && numFilesProcessed < numFileNames {
+     |        ^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1715:42
+     |
+1715 |     if noisy != 0 && numFileNames > 0 && numFilesProcessed < numFileNames {
+     |                                          ^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1715:62
+     |
+1715 |     if noisy != 0 && numFileNames > 0 && numFilesProcessed < numFileNames {
+     |                                                              ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1715:22
+     |
+1715 |     if noisy != 0 && numFileNames > 0 && numFilesProcessed < numFileNames {
+     |                      ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1717:13
+     |
+1717 |             __stderrp,
+     |             ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1720:13
+     |
+1720 |             progName,
+     |             ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1721:13
+     |
+1721 |             progName,
+     |             ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1722:13
+     |
+1722 |             numFileNames,
+     |             ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1723:13
+     |
+1723 |             numFileNames - numFilesProcessed,
+     |             ^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1723:28
+     |
+1723 |             numFileNames - numFilesProcessed,
+     |                            ^^^^^^^^^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1716:9
+     |
+1716 | /         fprintf(
+1717 | |             __stderrp,
+1718 | |             b"%s: WARNING: some files have not been processed:\n%s:    %d specified on command line, %d not processed yet.\n\n\x00"
+1719 | |                 as *const u8 as *const std::os::raw::c_char,
+...    |
+1723 | |             numFileNames - numFilesProcessed,
+1724 | |         );
+     | |_________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1727:5
+     |
+1727 |     setExit(ec);
+     |     ^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1728:10
+     |
+1728 |     exit(exitValue);
+     |          ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1728:5
+     |
+1728 |     exit(exitValue);
+     |     ^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1733:9
+     |
+1733 |         __stderrp,
+     |         ^^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+    --> bzip2.rs:1736:9
+     |
+1736 |         progName,
+     |         ^^^^^^^^ use of mutable static
+     |
+     = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> bzip2.rs:1732:5
+     |
+1732 | /     fprintf(
+1733 | |         __stderrp,
+1734 | |         b"\n%s: PANIC -- internal consistency error:\n\t%s\n\tThis is a BUG.  Please report it to:\n\tbzip2-devel@sourceware.org\n\x00"
+1735 | |             as *const u8 as *const std::os::raw::c_char,
+1736 | |         progName,
+1737 | |         s,
+1738 | |     );
+     | |_____^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 53 previous errors
+

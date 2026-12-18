@@ -1,0 +1,21 @@
+{
+  "bundle": 30,
+  "attempt": 2,
+  "timestamp": "2026-02-13T20:03:32.334593",
+  "imports_block": "",
+  "spans": [
+    "src/xbinary_io.rs:13:1: 13:53 (#0)",
+    "src/full_read.rs:8:1: 30:2 (#0)",
+    "src/xbinary_io.rs:5:1: 9:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xset_binary_mode_error() {}",
+    "pub fn full_read(fd: i32, buf: *mut u8, count: usize) -> usize {\n    let mut total: usize = 0;\n    let mut ptr: *mut u8 = buf;\n    let mut remaining = count;\n\n    while remaining > 0 {\n        let n_rw = safe_read(fd, ptr as *mut libc::c_void, remaining as size_t);\n\n        if n_rw == usize::MAX {\n            break;\n        }\n\n        if n_rw == 0 {\n            unsafe {\n                *__errno_location() = 0;\n            }\n            break;\n        } else {\n            total = total.wrapping_add(n_rw);\n            ptr = unsafe { ptr.offset(n_rw as isize) };\n            remaining = remaining.wrapping_sub(n_rw);\n        }\n    }\n    total\n}",
+    "pub fn xset_binary_mode(fd: i32, mode: i32) {\n    if set_binary_mode(fd, mode) < 0 {\n        xset_binary_mode_error();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

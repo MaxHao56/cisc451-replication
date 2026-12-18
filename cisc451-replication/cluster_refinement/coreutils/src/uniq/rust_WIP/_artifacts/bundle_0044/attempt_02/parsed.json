@@ -1,0 +1,21 @@
+{
+  "bundle": 44,
+  "attempt": 2,
+  "timestamp": "2026-02-13T22:07:16.950829",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:449:1: 461:2 (#0)",
+    "src/uniq.rs:429:1: 447:2 (#0)",
+    "src/uniq.rs:469:1: 495:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mcel_err(err: u8) -> mcel_t {\n    if err as i32 >= MCEL_ERR_MIN as i32 {\n    } else {\n        unreachable!();\n    }\n    mcel_t {\n        ch: 0,\n        err,\n        len: 1,\n    }\n}",
+    "fn mcel_ch(ch: char32_t, len: usize) -> mcel_t {\n    if len > 0 {\n    } else {\n        unreachable!();\n    }\n    if len <= MCEL_LEN_MAX as usize {\n    } else {\n        unreachable!();\n    }\n    if ch <= MCEL_CHAR_MAX as u32 {\n    } else {\n        unreachable!();\n    }\n    mcel_t {\n        ch,\n        err: 0,\n        len: len as u8,\n    }\n}",
+    "fn mcel_scan(p: *const i8, lim: *const i8) -> mcel_t {\n    let c = unsafe { *p };\n    if mcel_isbasic(c) {\n        return mcel_ch(c as char32_t, 1);\n    }\n    let mut mbs: mbstate_t = mbstate_t {\n        __count: 0,\n        __value: C2RustUnnamed { __wch: 0 },\n    };\n    mbs.__count = 0;\n    let mut ch: char32_t = 0;\n    let len = unsafe {\n        mbrtoc32(\n            &mut ch,\n            p,\n            (lim.offset_from(p) as libc::c_long as usize).try_into().unwrap(),\n            &mut mbs,\n        )\n    };\n    if (usize::MAX / 2 < len.try_into().unwrap()) as i32 as i64 != 0 {\n        return mcel_err(c as u8);\n    }\n    mcel_ch(ch, len.try_into().unwrap())\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,167 @@
+```rust
+<FUNC 1>
+use std::fs::File;
+use std::io::{BufReader, Seek, SeekFrom, BufRead};
+use std::alloc::{alloc, Layout};
+use std::convert::TryInto;
+use std::ffi::CStr;
+
+fn load_data() {
+    // Load the iris data-set.
+    let filename = "example/iris.data";
+    let mut in_file = match File::open(filename) {
+        Ok(file) => file,
+        Err(_) => {
+            println!("Could not open file: {}", filename);
+            std::process::exit(1);
+        }
+    };
+
+    // Loop through the data to get a count.
+    let mut line = String::new();
+    let mut reader = BufReader::new(&mut in_file);
+    unsafe {
+        while reader.read_line(&mut line).is_ok() && !line.is_empty() {
+            samples += 1;
+            line.clear();
+        }
+    }
+
+    in_file.seek(SeekFrom::Start(0)).unwrap();
+
+    unsafe {
+        println!("Loading {} data points from {:?}", samples, CStr::from_ptr(iris_data));
+
+        // Allocate memory for input and output data.
+        let input_layout = Layout::new::<f64>().repeat((samples * 4).try_into().unwrap()).unwrap().0;
+        input = alloc(input_layout) as *mut f64;
+
+        let class_layout = Layout::new::<f64>().repeat((samples * 3).try_into().unwrap()).unwrap().0;
+        class = alloc(class_layout) as *mut f64;
+
+        // Read the file into our arrays.
+        let mut i: usize = 0;
+        let mut reader = BufReader::new(&mut in_file);
+
+        while i < samples.try_into().unwrap() {
+            let p = input.add(i * 4);
+            let c = class.add(i * 3);
+
+            *c.add(2) = 0.0;
+            *c.add(1) = 0.0;
+            *c.add(0) = 0.0;
+
+            line.clear();
+            if reader.read_line(&mut line).is_err() {
+                eprintln!("fgets error");
+                std::process::exit(1);
+            }
+
+            let data: Vec<&str> = line.trim().split(',').collect();
+
+            for j in 0..4 {
+                *p.add(j) = data[j].parse::<f64>().unwrap();
+            }
+
+            let class_name = data[4];
+
+            if class_name == CStr::from_ptr(class_names[0]).to_str().unwrap() {
+                *c.add(0) = 1.0;
+            } else if class_name == CStr::from_ptr(class_names[1]).to_str().unwrap() {
+                *c.add(1) = 1.0;
+            } else if class_name == CStr::from_ptr(class_names[2]).to_str().unwrap() {
+                *c.add(2) = 1.0;
+            } else {
+                println!("Unknown class {}.", class_name);
+                std::process::exit(1);
+            }
+
+            i += 1;
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+
+fn main_0() -> i32 {
+    println!("GENANN example 4.");
+    println!("Train an ANN on the IRIS dataset using backpropagation.");
+
+    // Load the data from file.
+    load_data();
+
+    // 4 inputs.
+    // 1 hidden layer(s) of 4 neurons.
+    // 3 outputs (1 per class)
+    let ann = unsafe {
+        genann_init(
+            4, // input_size
+            1, // hidden_layer_count
+            4, // hidden_size
+            3, // output_size
+        )
+    };
+
+    let loops: i32 = 5000;
+
+    // Train the network with backpropagation.
+    println!("Training for {} loops over data.", loops);
+
+    for _ in 0..loops {
+        for j in 0..unsafe { samples } {
+            unsafe {
+                genann_train(
+                    ann,
+                    input.add((j * 4).try_into().unwrap()),
+                    class.add((j * 3).try_into().unwrap()),
+                    0.01,
+                );
+            }
+        }
+    }
+
+    let mut correct: i32 = 0;
+    for j in 0..unsafe { samples } {
+        let guess = unsafe { genann_run(ann, input.add((j * 4).try_into().unwrap())) };
+
+        unsafe {
+            if *class.add((j * 3 + 0).try_into().unwrap()) == 1.0 {
+                if *guess.add(0) > *guess.add(1) && *guess.add(0) > *guess.add(2) {
+                    correct += 1;
+                }
+            } else if *class.add((j * 3 + 1).try_into().unwrap()) == 1.0 {
+                if *guess.add(1) > *guess.add(0) && *guess.add(1) > *guess.add(2) {
+                    correct += 1;
+                }
+            } else if *class.add((j * 3 + 2).try_into().unwrap()) == 1.0 {
+                if *guess.add(2) > *guess.add(0) && *guess.add(2) > *guess.add(1) {
+                    correct += 1;
+                }
+            } else {
+                println!("Logic error.");
+                std::process::exit(1);
+            }
+        }
+    }
+
+    unsafe {
+        println!(
+            "{}/{} correct ({:.1}%).",
+            correct,
+            samples,
+            (correct as f64 / samples as f64) * 100.0
+        );
+    }
+
+    unsafe { genann_free(ann) };
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() {
+    std::process::exit(main_0());
+}
+</FUNC 3>
+```

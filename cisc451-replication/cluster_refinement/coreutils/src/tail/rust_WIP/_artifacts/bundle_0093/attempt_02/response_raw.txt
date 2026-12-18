@@ -1,0 +1,64 @@
+<FUNC 1>
+unsafe extern "C" fn __argmatch_die() {
+    usage(1);
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe fn iopoll_internal(
+    fdin: i32,
+    fdout: i32,
+    block: bool,
+    broken_output: bool,
+) -> i32 {
+    assert!(fdin != -1 || fdout != -1);
+
+    let mut pfds: [pollfd; 2] = [
+        pollfd {
+            fd: fdin,
+            events: (0x1 | 0x80) as i16,
+            revents: 0,
+        },
+        pollfd {
+            fd: fdout,
+            events: 0x80 as i16,
+            revents: 0,
+        },
+    ];
+    let mut check_out_events: i32 = 0x8 | 0x10 | 0x20;
+    let mut ret: i32 = 0;
+    if !broken_output {
+        pfds[1].events = 0x4 as i16;
+        pfds[0].events = pfds[1].events;
+        check_out_events = 0x4;
+    }
+    while ret <= 0 || *__errno_location() == 4 {
+        ret = poll(pfds.as_mut_ptr(), 2, if block { -1 } else { 0 });
+        if ret < 0 {
+            continue;
+        }
+        if ret == 0 && !block {
+            return 0;
+        }
+        assert!(0 < ret);
+
+        if pfds[0].revents != 0 {
+            return 0;
+        }
+        if pfds[1].revents as i32 & check_out_events != 0 {
+            return if broken_output { -2 } else { 0 };
+        }
+    }
+    return -3;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe fn iopoll(
+    fdin: i32,
+    fdout: i32,
+    block: bool,
+) -> i32 {
+    iopoll_internal(fdin, fdout, block, true)
+}
+</FUNC 3>

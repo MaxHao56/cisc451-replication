@@ -1,0 +1,55 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1459:32
+     |
+1459 |     quotearg_n_options(0, arg, argsize, &mut options)
+     |     ------------------         ^^^^^^^ expected `u64`, found `usize`
+     |     |
+     |     arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/quotearg.rs:1294:19
+     |
+1294 | pub extern "C" fn quotearg_n_options(
+     |                   ^^^^^^^^^^^^^^^^^^
+1295 |     n: libc::c_int,
+     |     --------------
+1296 |     arg: *const libc::c_char,
+     |     ------------------------
+1297 |     argsize: size_t,
+     |     ---------------
+1298 |     options: *const quoting_options,
+     |     -------------------------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1459 |     quotearg_n_options(0, arg, argsize.try_into().unwrap(), &mut options)
+     |                                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/quotearg.rs:1476:35
+     |
+1476 |     return quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char);
+     |            -----------------      ^^^^^^^ expected `usize`, found `u64`
+     |            |
+     |            arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/quotearg.rs:1445:8
+     |
+1445 | pub fn quotearg_char_mem(
+     |        ^^^^^^^^^^^^^^^^^
+1446 |     arg: *const libc::c_char,
+     |     ------------------------
+1447 |     argsize: usize,
+     |     --------------
+1448 |     ch: libc::c_char,
+     |     ----------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1476 |     return quotearg_char_mem(arg, argsize.try_into().unwrap(), ':' as i32 as libc::c_char);
+     |                                          ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

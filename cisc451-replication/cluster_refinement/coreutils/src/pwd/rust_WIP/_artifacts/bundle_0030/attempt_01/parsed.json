@@ -1,0 +1,19 @@
+{
+  "bundle": 30,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:51:55.583409",
+  "imports_block": "",
+  "spans": [
+    "src/same_inode.rs:42:1: 44:2 (#0)",
+    "src/xgetcwd.rs:9:1: 18:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn psame_inode(a: &stat, b: &stat) -> bool {\n    a.st_dev ^ b.st_dev | a.st_ino ^ b.st_ino == 0\n}",
+    "pub fn xgetcwd() -> *mut libc::c_char {\n    let cwd = unsafe {\n        let ptr = libc::getcwd(std::ptr::null_mut(), 0);\n        if ptr.is_null() && *libc::__errno_location() == libc::ENOMEM as libc::c_int {\n            xalloc_die();\n        }\n        ptr\n    };\n    cwd\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

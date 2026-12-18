@@ -1,0 +1,45 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn cadvise() {
+    if noisy != 0 {
+        fprintf(__stderrp,
+                b"\nIt is possible that the compressed file(s) have become corrupted.\nYou can use the -tvv option to test integrity of such files.\n\nYou can use the `bzip2recover\' program to attempt to recover\ndata from undamaged sections of corrupted files.\n\n\x00"
+                    as *const u8 as *const std::os::raw::c_char);
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn compressedStreamEOF() -> ! {
+    if noisy != 0 {
+        fprintf(__stderrp,
+                b"\n%s: Compressed file ends unexpectedly;\n\tperhaps it is corrupted?  *Possible* reason follows.\n\x00"
+                    as *const u8 as *const std::os::raw::c_char, progName);
+        perror(progName);
+        showFileNames();
+        cadvise();
+    }
+    cleanUpAndFail(2 as std::os::raw::c_int);
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn crcError() -> ! {
+    fprintf(__stderrp,
+            b"\n%s: Data integrity error when decompressing.\n\x00" as
+                *const u8 as *const std::os::raw::c_char, progName);
+    showFileNames();
+    cadvise();
+    cleanUpAndFail(2 as std::os::raw::c_int);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

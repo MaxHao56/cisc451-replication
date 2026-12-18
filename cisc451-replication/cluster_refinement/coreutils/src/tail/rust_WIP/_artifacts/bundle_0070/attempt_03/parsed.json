@@ -1,0 +1,21 @@
+{
+  "bundle": 70,
+  "attempt": 3,
+  "timestamp": "2026-02-09T06:13:05.543663",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:1086:1: 1094:2 (#0)",
+    "src/tail.rs:622:1: 624:2 (#0)",
+    "src/tail.rs:1095:1: 1111:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn pretty_name(f: *const File_spec) -> *const libc::c_char {\n    unsafe {\n        if strcmp((*f).name, b\"-\\0\" as *const u8 as *const libc::c_char) == 0 {\n            gettext(b\"standard input\\0\" as *const u8 as *const libc::c_char)\n        } else {\n            (*f).name\n        }\n    }\n}",
+    "fn get_stat_mtime(st: &stat) -> timespec {\n    st.st_mtim\n}",
+    "fn record_open_fd(\n    f: *mut File_spec,\n    fd: libc::c_int,\n    size: off_t,\n    st: &stat,\n    blocking: libc::c_int,\n) {\n    unsafe {\n        (*f).fd = fd;\n        (*f).size = size;\n        (*f).mtime = get_stat_mtime(st);\n        (*f).dev = st.st_dev;\n        (*f).ino = st.st_ino;\n        (*f).mode = st.st_mode;\n        (*f).blocking = blocking;\n        (*f).n_unchanged_stats = 0;\n        (*f).ignore = false;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

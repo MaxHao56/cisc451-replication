@@ -1,0 +1,134 @@
+<FUNC 1>
+fn quotearg_n_options(
+    n: libc::c_int,
+    arg: *const libc::c_char,
+    argsize: size_t,
+    options: *const quoting_options,
+) -> *mut libc::c_char {
+    let e: libc::c_int = unsafe { *__errno_location() };
+    let mut sv: *mut slotvec = unsafe { slotvec };
+    let nslots_max: libc::c_int = i32::MAX;
+    if !(0 <= n && n < nslots_max) {
+        unsafe {
+            abort();
+        }
+    }
+    let current_nslots = unsafe { nslots };
+    if current_nslots <= n {
+        let preallocated: bool = unsafe { sv == &mut slotvec0 as *mut slotvec };
+        let mut new_nslots: idx_t = current_nslots as idx_t;
+        unsafe {
+            sv = xpalloc(
+                (if preallocated {
+                    0 as *mut slotvec
+                } else {
+                    sv
+                }) as *mut libc::c_void,
+                &mut new_nslots,
+                (n - current_nslots + 1) as idx_t,
+                nslots_max as ptrdiff_t,
+                ::core::mem::size_of::<slotvec>() as libc::c_ulong as idx_t,
+            ) as *mut slotvec;
+            slotvec = sv;
+            if preallocated {
+                *sv = slotvec0;
+            }
+            memset(
+                sv.offset(current_nslots as isize) as *mut libc::c_void,
+                0,
+                ((new_nslots - current_nslots as libc::c_long) as libc::c_ulong)
+                    .wrapping_mul(::core::mem::size_of::<slotvec>() as libc::c_ulong),
+            );
+            nslots = new_nslots as libc::c_int;
+        }
+    }
+    unsafe {
+        let mut size: size_t = (*sv.offset(n as isize)).size;
+        let mut val: *mut libc::c_char = (*sv.offset(n as isize)).val;
+        let flags: libc::c_int = (*options).flags | QA_ELIDE_NULL_BYTES as libc::c_int;
+        let qsize: size_t = quotearg_buffer_restyled(
+            val,
+            size,
+            arg,
+            argsize,
+            (*options).style,
+            flags,
+            ((*options).quote_these_too).as_ptr(),
+            (*options).left_quote,
+            (*options).right_quote,
+        );
+        if size <= qsize {
+            size = qsize.wrapping_add(1);
+            (*sv.offset(n as isize)).size = size;
+            if val != slot0.as_mut_ptr() {
+                free(val as *mut libc::c_void);
+            }
+            val = xcharalloc(size);
+            (*sv.offset(n as isize)).val = val;
+            quotearg_buffer_restyled(
+                val,
+                size,
+                arg,
+                argsize,
+                (*options).style,
+                flags,
+                ((*options).quote_these_too).as_ptr(),
+                (*options).left_quote,
+                (*options).right_quote,
+            );
+        }
+        *__errno_location() = e;
+        return val;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn hard_locale(category: libc::c_int) -> bool {
+    let mut locale: [libc::c_char; 257] = [0; 257];
+    unsafe {
+        if setlocale_null_r(
+            category,
+            locale.as_mut_ptr(),
+            ::core::mem::size_of::<[libc::c_char; 257]>() as libc::c_ulong,
+        ) != 0
+        {
+            return false;
+        }
+        if strcmp(locale.as_mut_ptr(), b"C\0" as *const u8 as *const libc::c_char) == 0
+            || strcmp(locale.as_mut_ptr(), b"POSIX\0" as *const u8 as *const libc::c_char) == 0
+        {
+            return false;
+        }
+    }
+    true
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_free() {
+    let mut sv: *mut slotvec = unsafe { slotvec };
+    let mut i: libc::c_int = 0;
+    i = 1;
+    let mut current_nslots = unsafe { nslots };
+    while i < current_nslots {
+        unsafe {
+            free((*sv.offset(i as isize)).val as *mut libc::c_void);
+        }
+        i += 1;
+    }
+    unsafe {
+        if (*sv.offset(0 as libc::c_int as isize)).val != slot0.as_mut_ptr() {
+            free((*sv.offset(0 as libc::c_int as isize)).val as *mut libc::c_void);
+            slotvec0.size = ::core::mem::size_of::<[libc::c_char; 256]>() as libc::c_ulong;
+            slotvec0.val = slot0.as_mut_ptr();
+        }
+        if sv != &mut slotvec0 as *mut slotvec {
+            free(sv as *mut libc::c_void);
+            slotvec = &mut slotvec0;
+        }
+        nslots = 1;
+    }
+    unsafe { nslots = nslots };
+}
+</FUNC 3>

@@ -1,0 +1,25 @@
+<FUNC 1>
+fn mcel_isbasic(c: char) -> bool {
+    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mcel_cmp(c1: mcel_t, c2: mcel_t) -> i32 {
+    let ch1 = c1.ch as i32;
+    let ch2 = c2.ch as i32;
+    (c1.err as i32 - c2.err as i32) * ((1 as i32) << MCEL_ERR_SHIFT as i32) + (ch1 - ch2)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn mcel_tocmp(to: fn(wint_t) -> wint_t, c1: mcel_t, c2: mcel_t) -> i32 {
+    let cmp = mcel_cmp(c1, c2);
+    if (c1.err as i32 - c2.err as i32 | (cmp == 0) as i32) != 0 {
+        return cmp;
+    }
+    let ch1 = to(c1.ch) as i32;
+    let ch2 = to(c2.ch) as i32;
+    ch1 - ch2
+}
+</FUNC 3>

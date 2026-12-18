@@ -1,0 +1,281 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut [f64]]) -> i32 {ti_di}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:3374:45
+     |
+3374 |   ...                   Some(ti_di as
+     |  ____________________________^
+3375 | | ...                            unsafe extern "C" fn(_:
+3376 | | ...                                                     std::os::raw::c_int,
+3377 | | ...                                                 _:
+...    |
+3382 | | ...                                                     *const *mut std::os::raw::c_double)
+3383 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_medprice_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:5940:45
+     |
+5940 |   ...                   Some(ti_medprice_start as
+     |  ____________________________^
+5941 | | ...                            unsafe extern "C" fn(_:
+5942 | | ...                                                     *const std::os::raw::c_double)
+5943 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut [f64]]) -> i32 {ti_medprice}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:5945:45
+     |
+5945 |   ...                   Some(ti_medprice as
+     |  ____________________________^
+5946 | | ...                            unsafe extern "C" fn(_:
+5947 | | ...                                                     std::os::raw::c_int,
+5948 | | ...                                                 _:
+...    |
+5953 | | ...                                                     *const *mut std::os::raw::c_double)
+5954 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/di.rs:54:28
+   |
+54 |     if size <= ti_di_start(options) {
+   |                ----------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/di.rs:32:26
+   |
+32 | pub unsafe extern "C" fn ti_di_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^ ------------------------------------------
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/di.rs:64:21
+   |
+64 |         let l = low[i];
+   |                     ^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/di.rs:65:22
+   |
+65 |         let h = high[i];
+   |                      ^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/di.rs:66:23
+   |
+66 |         let c = close[i - 1];
+   |                       ^^^^^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/di.rs:81:19
+   |
+81 |         dp = high[i] - high[i - 1];
+   |                   ^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/di.rs:81:29
+   |
+81 |         dp = high[i] - high[i - 1];
+   |                             ^^^^^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/di.rs:82:18
+   |
+82 |         dm = low[i - 1] - low[i];
+   |                  ^^^^^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+  --> indicators/di.rs:82:31
+   |
+82 |         dm = low[i - 1] - low[i];
+   |                               ^ slice indices are of type `usize` or ranges of `usize`
+   |
+   = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+   = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+   = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:103:21
+    |
+103 |         let l = low[i];
+    |                     ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:104:22
+    |
+104 |         let h = high[i];
+    |                      ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:105:23
+    |
+105 |         let c = close[i - 1];
+    |                       ^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:120:19
+    |
+120 |         dp = high[i] - high[i - 1];
+    |                   ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:120:29
+    |
+120 |         dp = high[i] - high[i - 1];
+    |                             ^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:121:18
+    |
+121 |         dm = low[i - 1] - low[i];
+    |                  ^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:121:31
+    |
+121 |         dm = low[i - 1] - low[i];
+    |                               ^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0308]: mismatched types
+   --> indicators/di.rs:137:33
+    |
+137 |         plus_di[i - ti_di_start(options)] = 100.0 * dmup / atr;
+    |                     ----------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/di.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_di_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^ ------------------------------------------
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:137:17
+    |
+137 |         plus_di[i - ti_di_start(options)] = 100.0 * dmup / atr;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0308]: mismatched types
+   --> indicators/di.rs:138:34
+    |
+138 |         minus_di[i - ti_di_start(options)] = 100.0 * dmdown / atr;
+    |                      ----------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/di.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_di_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^ ------------------------------------------
+
+error[E0277]: the type `[f64]` cannot be indexed by `i32`
+   --> indicators/di.rs:138:18
+    |
+138 |         minus_di[i - ti_di_start(options)] = 100.0 * dmdown / atr;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^ slice indices are of type `usize` or ranges of `usize`
+    |
+    = help: the trait `SliceIndex<[f64]>` is not implemented for `i32`
+    = help: the trait `SliceIndex<[T]>` is implemented for `usize`
+    = note: required because of the requirements on the impl of `Index<i32>` for `[f64]`
+
+error[E0308]: mismatched types
+   --> indicators/di.rs:142:46
+    |
+142 |         plus_di.len() == (size - ti_di_start(options)) as usize,
+    |                                  ----------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                                  |
+    |                                  arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/di.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_di_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+   --> indicators/di.rs:146:47
+    |
+146 |         minus_di.len() == (size - ti_di_start(options)) as usize,
+    |                                   ----------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/di.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_di_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0277, E0308, E0605.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 24 previous errors
+

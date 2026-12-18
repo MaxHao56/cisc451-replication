@@ -1,0 +1,17 @@
+{
+  "bundle": 167,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:13:31.344429",
+  "imports_block": "",
+  "spans": [
+    "src/fcntl.rs:120:1: 151:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn rpl_fcntl_DUPFD_CLOEXEC(\n    mut fd: libc::c_int,\n    mut target: libc::c_int,\n) -> libc::c_int {\n    let mut result: libc::c_int = 0;\n    if 0 <= have_dupfd_cloexec {\n        result = fcntl(fd, 1030, target);\n        if 0 <= result || *__errno_location() != 22 {\n            have_dupfd_cloexec = 1;\n        } else {\n            result = rpl_fcntl_DUPFD(fd, target);\n            if result >= 0 {\n                have_dupfd_cloexec = -1;\n            }\n        }\n    } else {\n        result = rpl_fcntl_DUPFD(fd, target);\n    }\n    if 0 <= result && have_dupfd_cloexec == -1 {\n        let mut flags: libc::c_int = fcntl(result, 1);\n        if flags < 0\n            || fcntl(result, 2, flags | 1) == -1\n        {\n            let mut saved_errno: libc::c_int = *__errno_location();\n            close(result);\n            *__errno_location() = saved_errno;\n            result = -1;\n        }\n    }\n    return result;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

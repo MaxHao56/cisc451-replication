@@ -1,0 +1,11 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0599]: no method named `is_ascii_alphanumeric` found for type `i32` in the current scope
+ --> src/c_ctype.rs:6:7
+  |
+6 |     c.is_ascii_alphanumeric()
+  |       ^^^^^^^^^^^^^^^^^^^^^ method not found in `i32`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rust` due to previous error
+

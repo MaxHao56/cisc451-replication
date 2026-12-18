@@ -1,0 +1,35 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0425]: cannot find function `snprintf` in this scope
+    --> lil.rs:2876:9
+     |
+35   | /     fn sprintf(_: *mut std::os::raw::c_char, _: *const std::os::raw::c_char, _: ...)
+36   | |      -> std::os::raw::c_int;
+     | |____________________________- similarly named function `sprintf` defined here
+...
+2876 |           snprintf(
+     |           ^^^^^^^^ help: a function with a similar name exists: `sprintf`
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_strcmp}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4930:23
+     |
+4930 |                    Some(fnc_strcmp as
+     |  _______________________^
+4931 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4932 | |                                                _: *mut lil_value_t)
+4933 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_streq}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4935:23
+     |
+4935 |                    Some(fnc_streq as
+     |  _______________________^
+4936 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4937 | |                                                _: *mut lil_value_t)
+4938 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0425, E0605.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

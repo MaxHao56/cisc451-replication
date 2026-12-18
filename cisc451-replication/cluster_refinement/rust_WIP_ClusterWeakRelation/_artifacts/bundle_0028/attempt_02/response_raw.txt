@@ -1,0 +1,19 @@
+<FUNC 1>
+static mut file_name: *const libc::c_char = std::ptr::null();
+
+pub unsafe extern "C" fn close_stdout_set_file_name(file: *const libc::c_char) {
+    unsafe {
+        file_name = file;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn __gl_stdbit_clzll(n: libc::c_ulonglong) -> libc::c_int {
+    if n != 0 {
+        n.leading_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<libc::c_ulonglong>()) as i32
+    }
+}
+</FUNC 2>

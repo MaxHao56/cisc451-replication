@@ -1,0 +1,21 @@
+{
+  "bundle": 36,
+  "attempt": 5,
+  "timestamp": "2026-02-09T05:51:33.665434",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:216:1: 230:2 (#0)",
+    "src/setlocale_null_unlocked.rs:16:1: 21:2 (#0)",
+    "src/setlocale_null_unlocked.rs:23:1: 58:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_custom_quoting(\n    o: Option<&mut quoting_options>,\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n) {\n    let mut o = match o {\n        Some(o) => o,\n        None => &mut default_quoting_options,\n    };\n\n    o.style = custom_quoting_style;\n    if left_quote.is_null() || right_quote.is_null() {\n        abort();\n    }\n    o.left_quote = left_quote;\n    o.right_quote = right_quote;\n}",
+    "pub fn setlocale_null_unlocked(category: libc::c_int) -> *const libc::c_char {\n    setlocale(category, std::ptr::null())\n}",
+    "pub fn setlocale_null_r_unlocked(\n    category: libc::c_int,\n    buf: *mut libc::c_char,\n    bufsize: size_t,\n) -> libc::c_int {\n    let result = setlocale_null_unlocked(category);\n    if result.is_null() {\n        if bufsize > 0 {\n            unsafe { *buf = 0 };\n        }\n        22\n    } else {\n        let length = unsafe { strlen(result) };\n        if length < bufsize {\n            unsafe {\n                memcpy(\n                    buf as *mut libc::c_void,\n                    result as *const libc::c_void,\n                    length.wrapping_add(1),\n                );\n            }\n            0\n        } else {\n            if bufsize > 0 {\n                unsafe {\n                    memcpy(\n                        buf as *mut libc::c_void,\n                        result as *const libc::c_void,\n                        bufsize.wrapping_sub(1),\n                    );\n                    *buf.add((bufsize.wrapping_sub(1) as u64).try_into().unwrap()) = 0;\n                }\n            }\n            34\n        }\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

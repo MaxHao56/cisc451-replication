@@ -1,0 +1,756 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0609]: no field `retval` on type `*mut _lil_env_t`
+   --> lil.rs:706:31
+    |
+706 |         lil_free_value((*env).retval);
+    |                        -------^^^^^^
+    |                        |
+    |                        help: `(*env)` is a raw pointer; try dereferencing it: `(*(*env)).retval`
+
+error[E0609]: no field `varmap` on type `*mut _lil_env_t`
+   --> lil.rs:707:32
+    |
+707 |         hm_destroy(&mut (*env).varmap);
+    |                         -------^^^^^^
+    |                         |
+    |                         help: `(*env)` is a raw pointer; try dereferencing it: `(*(*env)).varmap`
+
+error[E0609]: no field `vars` on type `*mut _lil_env_t`
+   --> lil.rs:709:28
+    |
+709 |         for i in 0..(*env).vars {
+    |                     -------^^^^
+    |                     |
+    |                     help: `(*env)` is a raw pointer; try dereferencing it: `(*(*env)).vars`
+
+error[E0609]: no field `var` on type `*mut _lil_env_t`
+   --> lil.rs:710:34
+    |
+710 |             let var_ptr = (*env).var.offset(i as isize);
+    |                           -------^^^
+    |                           |
+    |                           help: `(*env)` is a raw pointer; try dereferencing it: `(*(*env)).var`
+
+error[E0609]: no field `var` on type `*mut _lil_env_t`
+   --> lil.rs:717:21
+    |
+717 |         free((*env).var as *mut std::os::raw::c_void);
+    |              -------^^^
+    |              |
+    |              help: `(*env)` is a raw pointer; try dereferencing it: `(*(*env)).var`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+   --> lil.rs:934:22
+    |
+934 |         if !(*(*lil).env).parent.is_null() {
+    |               -------^^^
+    |               |
+    |               help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+   --> lil.rs:935:49
+    |
+935 |             let next: *mut lil_env_t = (*(*lil).env).parent;
+    |                                          -------^^^
+    |                                          |
+    |                                          help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+   --> lil.rs:936:33
+    |
+936 |             lil_free_env((*lil).env);
+    |                          -------^^^
+    |                          |
+    |                          help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0609]: no field `env` on type `*mut _lil_t`
+   --> lil.rs:937:20
+    |
+937 |             (*lil).env = next;
+    |             -------^^^
+    |             |
+    |             help: `(*lil)` is a raw pointer; try dereferencing it: `(*(*lil)).env`
+
+error[E0308]: mismatched types
+    --> lil.rs:1330:41
+     |
+1330 | ...                   lil_pop_env(lil);
+     |                       ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:932:4
+     |
+932  | fn lil_pop_env(mut lil: *mut lil_t) {
+     |    ^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1435:33
+     |
+1435 |                     lil_pop_env(lil);
+     |                     ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:932:4
+     |
+932  | fn lil_pop_env(mut lil: *mut lil_t) {
+     |    ^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1535:25
+     |
+1535 |             lil_pop_env(lil);
+     |             ----------- ^^^ expected *-ptr, found struct `_lil_t`
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_t`
+                found raw pointer `*mut _lil_t`
+note: function defined here
+    --> lil.rs:932:4
+     |
+932  | fn lil_pop_env(mut lil: *mut lil_t) {
+     |    ^^^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2894:22
+     |
+2894 |         lil_free_env((*lil).env);
+     |         ------------ ^^^^^^^^^^ expected *-ptr, found struct `_lil_env_t`
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut *mut _lil_env_t`
+                found raw pointer `*mut _lil_env_t`
+note: function defined here
+    --> lil.rs:700:4
+     |
+700  | fn lil_free_env(mut env: *mut lil_env_t) {
+     |    ^^^^^^^^^^^^ -----------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3602:22
+     |
+3602 |             invars = lil_subst_to_list(lil, *argv.offset(0));
+     |                      ^^^^^^^^^^^^^^^^^ ---  --------------- expected struct `_lil_value_t`, found *-ptr
+     |                                        |
+     |                                        expected struct `_lil_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:1248:26
+     |
+1248 | pub unsafe extern "C" fn lil_subst_to_list(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^^^^^^ --------------
+1249 |                                            mut code: lil_value_t)
+     |                                            ---------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3602:22
+     |
+3588 |     let mut invars: *mut lil_list_t = std::ptr::null_mut();
+     |                     --------------- expected due to this type
+...
+3602 |             invars = lil_subst_to_list(lil, *argv.offset(0));
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found struct `_lil_list_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+
+error[E0308]: mismatched types
+    --> lil.rs:3603:108
+     |
+3603 | ...il_value_t>() as u64).wrapping_mul(lil_list_size(invars) as u64) as usize) as *mut *mut lil_value_t;
+     |                                       ------------- ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                       |
+     |                                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3603:32
+     |
+3603 | ...arvalues = malloc((std::mem::size_of::<*mut lil_value_t>() as u64).wrapping_mul(lil_list_size(invars) as u64) as usize) as *mut *mut l...
+     |               ------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+     |               |
+     |               arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:11:8
+     |
+11   |     fn malloc(_: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+     |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+3603 |             varvalues = malloc(((std::mem::size_of::<*mut lil_value_t>() as u64).wrapping_mul(lil_list_size(invars) as u64) as usize).try_into().unwrap()) as *mut *mut lil_value_t;
+     |                                +                                                                                                    +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:3606:37
+     |
+3606 |             while i < lil_list_size(invars) as usize {
+     |                       ------------- ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3607:109
+     |
+3607 |                 *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+     |                                                                                                ------------ ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                                                                                |
+     |                                                                                                arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:622:26
+     |
+622  | pub unsafe extern "C" fn lil_list_get(mut list: lil_list_t, mut index: size_t)
+     |                          ^^^^^^^^^^^^ --------------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3607:77
+     |
+3607 |                 *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+     |                                                                 ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                                                                 |
+     |                                                                 arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:895:26
+     |
+895  | pub unsafe extern "C" fn lil_get_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+896  |                                      mut name: *const std::os::raw::c_char)
+     |                                      -------------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3607:49
+     |
+3607 |                 *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+     |                 -----------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found struct `_lil_value_t`
+     |                 |
+     |                 expected due to the type of this binding
+     |
+     = note: expected raw pointer `*mut *mut _lil_value_t`
+                found raw pointer `*mut _lil_value_t`
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3613:27
+     |
+3613 |                 outvars = lil_subst_to_list(lil, *argv.offset(1));
+     |                           ^^^^^^^^^^^^^^^^^ ---  --------------- expected struct `_lil_value_t`, found *-ptr
+     |                                             |
+     |                                             expected struct `_lil_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:1248:26
+     |
+1248 | pub unsafe extern "C" fn lil_subst_to_list(mut lil: lil_t,
+     |                          ^^^^^^^^^^^^^^^^^ --------------
+1249 |                                            mut code: lil_value_t)
+     |                                            ---------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3613:27
+     |
+3589 |     let mut outvars: *mut lil_list_t = std::ptr::null_mut();
+     |                      --------------- expected due to this type
+...
+3613 |                 outvars = lil_subst_to_list(lil, *argv.offset(1));
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found struct `_lil_list_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_list_t`
+                found raw pointer `*mut _lil_list_t`
+
+error[E0308]: mismatched types
+    --> lil.rs:3619:22
+     |
+3619 |         lil_push_env(lil);
+     |         ------------ ^^^ expected struct `_lil_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:926:26
+     |
+926  | pub unsafe extern "C" fn lil_push_env(mut lil: lil_t) -> lil_env_t {
+     |                          ^^^^^^^^^^^^ --------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3623:37
+     |
+3623 |             while i < lil_list_size(invars) as usize {
+     |                       ------------- ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3624:61
+     |
+3624 |                 lil_set_var(lil, lil_to_string(lil_list_get(invars, i as u64)), *varvalues.offset(i as isize), 2);
+     |                                                ------------ ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                                |
+     |                                                arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:622:26
+     |
+622  | pub unsafe extern "C" fn lil_list_get(mut list: lil_list_t, mut index: size_t)
+     |                          ^^^^^^^^^^^^ --------------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3624:17
+     |
+3624 |                 lil_set_var(lil, lil_to_string(lil_list_get(invars, i as u64)), *varvalues.offset(i as isize), 2);
+     |                 ^^^^^^^^^^^ --- expected struct `_lil_t`, found *-ptr           ----------------------------- expected struct `_lil_value_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:815:26
+     |
+815  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+816  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+817  |                                      mut val: lil_value_t,
+     |                                      --------------------
+818  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3625:32
+     |
+3625 |                 lil_free_value(*varvalues.offset(i as isize));
+     |                 -------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected struct `_lil_value_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:565:26
+     |
+565  | pub unsafe extern "C" fn lil_free_value(mut val: lil_value_t) {
+     |                          ^^^^^^^^^^^^^^ --------------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3630:13
+     |
+3630 |         r = lil_parse_value(lil, *argv.offset(codeindex as isize), 0);
+     |             ^^^^^^^^^^^^^^^ ---  -------------------------------- expected struct `_lil_value_t`, found *-ptr
+     |                             |
+     |                             expected struct `_lil_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:1474:26
+     |
+1474 | pub unsafe extern "C" fn lil_parse_value(mut lil: lil_t, mut val: lil_value_t,
+     |                          ^^^^^^^^^^^^^^^ --------------  --------------------
+1475 |                                          mut funclevel: std::os::raw::c_int)
+     |                                          ----------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3630:13
+     |
+3587 |     let mut r: *mut lil_value_t = std::ptr::null_mut();
+     |                ---------------- expected due to this type
+...
+3630 |         r = lil_parse_value(lil, *argv.offset(codeindex as isize), 0);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found struct `_lil_value_t`
+     |
+     = note: expected raw pointer `*mut *mut _lil_value_t`
+                found raw pointer `*mut _lil_value_t`
+
+error[E0308]: mismatched types
+    --> lil.rs:3634:153
+     |
+3634 | ...il_value_t>() as u64).wrapping_mul(lil_list_size(outvars) as u64) as usize) as *mut *mut lil_value_t;
+     |                                       ------------- ^^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                       |
+     |                                       arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3634:77
+     |
+3634 | ... = realloc(varvalues as *mut std::os::raw::c_void, (std::mem::size_of::<*mut lil_value_t>() as u64).wrapping_mul(lil_list_size(outvars) as u64) as usize) a...
+     |       -------                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+     |       |
+     |       arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:17:8
+     |
+17   |     fn realloc(_: *mut std::os::raw::c_void, _: std::os::raw::c_ulong) -> *mut std::os::raw::c_void;
+     |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+3634 |                 varvalues = realloc(varvalues as *mut std::os::raw::c_void, ((std::mem::size_of::<*mut lil_value_t>() as u64).wrapping_mul(lil_list_size(outvars) as u64) as usize).try_into().unwrap()) as *mut *mut lil_value_t;
+     |                                                                             +                                                                                                     +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:3637:41
+     |
+3637 |                 while i < lil_list_size(outvars) as usize {
+     |                           ------------- ^^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                           |
+     |                           arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3638:113
+     |
+3638 |                     *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(outvars, i as u64))));
+     |                                                                                                    ------------ ^^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                                                                                    |
+     |                                                                                                    arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:622:26
+     |
+622  | pub unsafe extern "C" fn lil_list_get(mut list: lil_list_t, mut index: size_t)
+     |                          ^^^^^^^^^^^^ --------------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3638:81
+     |
+3638 |                     *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(outvars, i as u64))));
+     |                                                                     ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                                                                     |
+     |                                                                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:895:26
+     |
+895  | pub unsafe extern "C" fn lil_get_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+896  |                                      mut name: *const std::os::raw::c_char)
+     |                                      -------------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3638:53
+     |
+3638 |                     *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(outvars, i as u64))));
+     |                     -----------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found struct `_lil_value_t`
+     |                     |
+     |                     expected due to the type of this binding
+     |
+     = note: expected raw pointer `*mut *mut _lil_value_t`
+                found raw pointer `*mut _lil_value_t`
+
+error[E0308]: mismatched types
+    --> lil.rs:3643:41
+     |
+3643 |                 while i < lil_list_size(invars) as usize {
+     |                           ------------- ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                           |
+     |                           arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3644:113
+     |
+3644 |                     *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+     |                                                                                                    ------------ ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                                                                                    |
+     |                                                                                                    arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:622:26
+     |
+622  | pub unsafe extern "C" fn lil_list_get(mut list: lil_list_t, mut index: size_t)
+     |                          ^^^^^^^^^^^^ --------------------  -----------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3644:81
+     |
+3644 |                     *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+     |                                                                     ----------- ^^^ expected struct `_lil_t`, found *-ptr
+     |                                                                     |
+     |                                                                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+note: function defined here
+    --> lil.rs:895:26
+     |
+895  | pub unsafe extern "C" fn lil_get_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+896  |                                      mut name: *const std::os::raw::c_char)
+     |                                      -------------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3644:53
+     |
+3644 |                     *varvalues.offset(i as isize) = lil_clone_value(lil_get_var(lil, lil_to_string(lil_list_get(invars, i as u64))));
+     |                     -----------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected *-ptr, found struct `_lil_value_t`
+     |                     |
+     |                     expected due to the type of this binding
+     |
+     = note: expected raw pointer `*mut *mut _lil_value_t`
+                found raw pointer `*mut _lil_value_t`
+
+error[E0308]: mismatched types
+    --> lil.rs:3655:41
+     |
+3655 |                 while i < lil_list_size(outvars) as usize {
+     |                           ------------- ^^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                           |
+     |                           arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3656:65
+     |
+3656 |                     lil_set_var(lil, lil_to_string(lil_list_get(outvars, i as u64)), *varvalues.offset(i as isize), 1);
+     |                                                    ------------ ^^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                                    |
+     |                                                    arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:622:26
+     |
+622  | pub unsafe extern "C" fn lil_list_get(mut list: lil_list_t, mut index: size_t)
+     |                          ^^^^^^^^^^^^ --------------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3656:21
+     |
+3656 |                     lil_set_var(lil, lil_to_string(lil_list_get(outvars, i as u64)), *varvalues.offset(i as isize), 1);
+     |                     ^^^^^^^^^^^ --- expected struct `_lil_t`, found *-ptr            ----------------------------- expected struct `_lil_value_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:815:26
+     |
+815  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+816  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+817  |                                      mut val: lil_value_t,
+     |                                      --------------------
+818  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3657:36
+     |
+3657 |                     lil_free_value(*varvalues.offset(i as isize));
+     |                     -------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected struct `_lil_value_t`, found *-ptr
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:565:26
+     |
+565  | pub unsafe extern "C" fn lil_free_value(mut val: lil_value_t) {
+     |                          ^^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3662:41
+     |
+3662 |                 while i < lil_list_size(invars) as usize {
+     |                           ------------- ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                           |
+     |                           arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:618:26
+     |
+618  | pub unsafe extern "C" fn lil_list_size(mut list: lil_list_t) -> size_t {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3663:65
+     |
+3663 |                     lil_set_var(lil, lil_to_string(lil_list_get(invars, i as u64)), *varvalues.offset(i as isize), 1);
+     |                                                    ------------ ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                                                    |
+     |                                                    arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:622:26
+     |
+622  | pub unsafe extern "C" fn lil_list_get(mut list: lil_list_t, mut index: size_t)
+     |                          ^^^^^^^^^^^^ --------------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+    --> lil.rs:3663:21
+     |
+3663 |                     lil_set_var(lil, lil_to_string(lil_list_get(invars, i as u64)), *varvalues.offset(i as isize), 1);
+     |                     ^^^^^^^^^^^ --- expected struct `_lil_t`, found *-ptr           ----------------------------- expected struct `_lil_value_t`, found *-ptr
+     |
+     = note: expected raw pointer `*mut _lil_t`
+                found raw pointer `*mut *mut _lil_t`
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:815:26
+     |
+815  | pub unsafe extern "C" fn lil_set_var(mut lil: lil_t,
+     |                          ^^^^^^^^^^^ --------------
+816  |                                      mut name: *const std::os::raw::c_char,
+     |                                      -------------------------------------
+817  |                                      mut val: lil_value_t,
+     |                                      --------------------
+818  |                                      mut local: std::os::raw::c_int) -> lil_var_t {
+     |                                      ------------------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3664:36
+     |
+3664 |                     lil_free_value(*varvalues.offset(i as isize));
+     |                     -------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected struct `_lil_value_t`, found *-ptr
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_value_t`
+                found raw pointer `*mut *mut _lil_value_t`
+note: function defined here
+    --> lil.rs:565:26
+     |
+565  | pub unsafe extern "C" fn lil_free_value(mut val: lil_value_t) {
+     |                          ^^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3669:27
+     |
+3669 |             lil_free_list(invars);
+     |             ------------- ^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:581:26
+     |
+581  | pub unsafe extern "C" fn lil_free_list(mut list: lil_list_t) {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:3671:31
+     |
+3671 |                 lil_free_list(outvars);
+     |                 ------------- ^^^^^^^ expected struct `_lil_list_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected raw pointer `*mut _lil_list_t`
+                found raw pointer `*mut *mut _lil_list_t`
+note: function defined here
+    --> lil.rs:581:26
+     |
+581  | pub unsafe extern "C" fn lil_free_list(mut list: lil_list_t) {
+     |                          ^^^^^^^^^^^^^ --------------------
+
+error[E0605]: non-primitive cast: `fn(*mut *mut _lil_t, usize, *mut *mut *mut _lil_value_t) -> *mut *mut _lil_value_t {fnc_enveval}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4736:23
+     |
+4736 |                    Some(fnc_enveval as
+     |  _______________________^
+4737 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4738 | |                                                _: *mut lil_value_t)
+4739 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 51 previous errors
+

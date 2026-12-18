@@ -1,0 +1,17 @@
+{
+  "bundle": 26,
+  "attempt": 3,
+  "timestamp": "2026-01-17T05:59:57.452971",
+  "imports_block": "",
+  "spans": [
+    "src/memcasecmp.rs:7:1: 35:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn memcasecmp(\n    vs1: *const libc::c_void,\n    vs2: *const libc::c_void,\n    n: size_t,\n) -> libc::c_int {\n    let s1 = vs1 as *const libc::c_char;\n    let s2 = vs2 as *const libc::c_char;\n\n    for i in 0..n {\n        let u1 = *s1.offset(i as isize) as libc::c_uchar;\n        let u2 = *s2.offset(i as isize) as libc::c_uchar;\n\n        let u1_upper = toupper(u1 as libc::c_int);\n        let u2_upper = toupper(u2 as libc::c_int);\n\n        let diff = if i32::MAX >= 255 {\n            u1_upper - u2_upper\n        } else {\n            (u1_upper > u2_upper) as libc::c_int - (u1_upper < u2_upper) as libc::c_int\n        };\n\n        if diff != 0 {\n            return diff;\n        }\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bundle": 8,
+  "attempt": 3,
+  "timestamp": "2026-01-15T04:57:14.191326",
+  "imports_block": "",
+  "spans": [
+    "src/stdc_leading_zeros.rs:74:1: 78:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn stdc_leading_zeros_ull(n: u64) -> u32 {\n    unsafe { __gl_stdbit_clzll(n) as u32 }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

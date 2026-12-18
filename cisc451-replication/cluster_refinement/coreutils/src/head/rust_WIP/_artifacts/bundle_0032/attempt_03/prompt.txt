@@ -1,0 +1,29 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn xcalloc(mut n: size_t, mut s: size_t) -> *mut libc::c_void {
+    return check_nonnull(calloc(n, s));
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn xzalloc(mut s: size_t) -> *mut libc::c_void {
+    return xcalloc(s, 1 as libc::c_int as size_t);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn xizalloc(mut s: idx_t) -> *mut libc::c_void {
+    return xicalloc(s, 1 as libc::c_int as idx_t);
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Make sure bits of input and output are optimlized
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

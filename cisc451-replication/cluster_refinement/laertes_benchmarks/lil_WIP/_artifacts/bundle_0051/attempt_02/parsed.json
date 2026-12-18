@@ -1,0 +1,21 @@
+{
+  "bundle": 51,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:02:56.038228",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3902:1: 3920:2 (#0)",
+    "lil.rs:3176:1: 3178:2 (#0)",
+    "lil.rs:4280:1: 4309:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn fnc_concat(mut lil: lil_t, mut argc: size_t,\n                                mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 1 {\n        return 0 as lil_value_t;\n    }\n\n    let mut r: lil_value_t = lil_alloc_string(b\"\\x00\" as *const u8 as *const std::os::raw::c_char);\n    \n    for i in 0..argc {\n        let list: lil_list_t = lil_subst_to_list(lil, *argv.offset(i as isize));\n        let tmp: lil_value_t = lil_list_to_value(list, 1);\n        lil_free_list(list);\n        lil_append_val(r, tmp);\n        lil_free_value(tmp);\n    }\n    return r;\n}",
+    "pub unsafe extern \"C\" fn lil_freemem(mut ptr: *mut std::os::raw::c_void) {\n    free(ptr);\n}",
+    "unsafe extern \"C\" fn fnc_substr(mut lil: lil_t, mut argc: size_t,\n                                mut argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 2 {\n        return 0 as lil_value_t;\n    }\n\n    let str: *const std::os::raw::c_char = lil_to_string(*argv.offset(0));\n    if *str.offset(0) == 0 {\n        return 0 as lil_value_t;\n    }\n\n    let slen: size_t = strlen(str);\n    let start: size_t = atoll(lil_to_string(*argv.offset(1))) as size_t;\n    let end: size_t = if argc > 2 {\n        atoll(lil_to_string(*argv.offset(2))) as size_t\n    } else {\n        slen\n    };\n\n    if end > slen {\n        let mut end = slen;\n    }\n    if start >= end {\n        return 0 as lil_value_t;\n    }\n\n    let mut r: lil_value_t = lil_alloc_string(b\"\\x00\" as *const u8 as *const std::os::raw::c_char);\n    for i in start..end {\n        lil_append_char(r, *str.offset(i as isize));\n    }\n    return r;\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

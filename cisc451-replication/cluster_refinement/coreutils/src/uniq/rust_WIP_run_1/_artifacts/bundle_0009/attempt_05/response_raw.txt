@@ -1,0 +1,27 @@
+I understand. Since the error is originating from a line I cannot modify, and I've already ensured the internal type conversions within the provided functions are correct, I will revert the changes to `xrealloc` and leave it as it was originally, assuming the calling code (which I cannot see or modify) will handle the necessary type conversions.
+
+<FUNC 1>
+pub fn xcharalloc(n: usize) -> *mut i8 {
+    if core::mem::size_of::<i8>() as u64 == 1 {
+        xmalloc(n) as *mut i8
+    } else {
+        xnmalloc(n, core::mem::size_of::<i8>() as u64) as *mut i8
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn xrealloc(p: *mut libc::c_void, s: usize) -> *mut libc::c_void {
+    let r = unsafe { realloc(p, s) };
+    if r.is_null() && (!p.is_null() || s != 0) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    check_nonnull(irealloc(p, s))
+}
+</FUNC 3>

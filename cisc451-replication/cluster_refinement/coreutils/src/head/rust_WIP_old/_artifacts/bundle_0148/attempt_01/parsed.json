@@ -1,0 +1,17 @@
+{
+  "bundle": 148,
+  "attempt": 1,
+  "timestamp": "2026-01-15T04:45:23.741473",
+  "imports_block": "",
+  "spans": [
+    "src/head.rs:381:1: 389:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn emit_stdin_note() {\n    fputs_unlocked(\n        gettext(\n            b\"\\nWith no FILE, or when FILE is -, read standard input.\\n\\0\" as *const u8\n                as *const libc::c_char,\n        ),\n        stdout,\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

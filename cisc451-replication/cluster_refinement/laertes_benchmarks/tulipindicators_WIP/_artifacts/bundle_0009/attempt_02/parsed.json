@@ -1,0 +1,21 @@
+{
+  "bundle": 9,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:18:37.224625",
+  "imports_block": "",
+  "spans": [
+    "fuzzer.rs:102:1: 121:2 (#0)",
+    "fuzzer.rs:403:1: 414:2 (#0)",
+    "indicators/rsi.rs:30:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn banner() {\n    println!(\"  ______ _    _ __________________ _____  \");\n    println!(\" |  ____| |  | |___  /___  /  ____|  __ \\\\ \");\n    println!(\" | |__  | |  | |  / /   / /| |__  | |__) |\");\n    println!(\" |  __| | |  | | / /   / / |  __| |  _  / \");\n    println!(\" | |    | |__| |/ /__ / /__| |____| | \\\\ \\\\ \");\n    println!(\" |_|     \\\\____//_____/_____|______|_|  \\\\_\\\\\\n\");\n    println!(\"This program tries each indicator with a lot of options.\");\n    println!(\"It\\'s good for checking for crashes or assertion failures.\");\n    println!(\"Use with a memory tool to check for memory errors in ti.\\n\");\n}",
+    "pub fn main() {\n    let args: Vec<*mut std::os::raw::c_char> = std::env::args()\n        .map(|arg| std::ffi::CString::new(arg).expect(\"Failed to convert argument into CString.\").into_raw())\n        .collect();\n    let argc = args.len() as i32;\n    let argv = args.as_ptr() as *mut *mut std::os::raw::c_char;\n    let exit_code = unsafe { main_0(argc, argv) };\n    std::process::exit(exit_code as i32);\n}",
+    "pub unsafe extern \"C\" fn ti_rsi_start(options: *const f64) -> i32 {\n    (*options) as i32\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

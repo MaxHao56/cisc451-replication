@@ -1,0 +1,34 @@
+<FUNC 1>
+pub fn skip_buf_matching(
+    buf: *const libc::c_char,
+    lim: *const libc::c_char,
+    predicate: fn(mcel_t) -> bool,
+    ok: bool,
+) -> *mut libc::c_char {
+    let mut s = buf;
+    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };
+    unsafe {
+        while s < lim && predicate(g = mcel_scan(s, lim)) == ok {
+            s = s.offset(g.len as libc::c_int as isize);
+        }
+    }
+    s as *mut libc::c_char
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn skip_str_matching(
+    str: *const libc::c_char,
+    predicate: fn(mcel_t) -> bool,
+    ok: bool,
+) -> *mut libc::c_char {
+    let mut s = str;
+    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };
+    unsafe {
+        while *s as libc::c_int != 0 && predicate(g = mcel_scanz(s)) == ok {
+            s = s.offset(g.len as libc::c_int as isize);
+        }
+    }
+    s as *mut libc::c_char
+}
+</FUNC 2>

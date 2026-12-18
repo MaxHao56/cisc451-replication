@@ -1,0 +1,21 @@
+{
+  "bundle": 4,
+  "attempt": 4,
+  "timestamp": "2026-02-13T21:47:36.004864",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1463:1: 1478:2 (#0)",
+    "src/quotearg.rs:1480:1: 1485:2 (#0)",
+    "src/quotearg.rs:1487:1: 1491:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn quotearg_char_mem(arg: *const i8, argsize: usize, ch: i8) -> *mut i8 {\n    let mut options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: std::ptr::null(),\n        right_quote: std::ptr::null(),\n    };\n    options = default_quoting_options;\n    set_char_quoting(&mut options, ch, 1);\n    quotearg_n_options(0, arg, argsize as u64, &mut options)\n}",
+    "fn quotearg_char(arg: *const i8, ch: i8) -> *mut i8 {\n    quotearg_char_mem(arg, usize::MAX, ch)\n}",
+    "fn quotearg_colon(arg: *const i8) -> *mut i8 {\n    quotearg_char(arg, ':' as i8)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

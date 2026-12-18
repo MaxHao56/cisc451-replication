@@ -1,0 +1,19 @@
+{
+  "bundle": 37,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:01:47.109224",
+  "imports_block": "",
+  "spans": [
+    "src/xalloc_die.rs:14:1: 54:2 (#0)",
+    "src/pwd.rs:359:1: 361:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xalloc_die() {\n    if false {\n        error(\n            exit_failure,\n            0,\n            b\"%s\\0\" as *const u8 as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n        );\n        if exit_failure != 0 {\n            unreachable!();\n        }\n    } else {\n        let __errstatus: libc::c_int = exit_failure;\n        error(\n            __errstatus,\n            0,\n            b\"%s\\0\" as *const u8 as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n        );\n        if __errstatus != 0 {\n            unreachable!();\n        }\n\n        let __errstatus: libc::c_int = exit_failure;\n        error(\n            __errstatus,\n            0,\n            b\"%s\\0\" as *const u8 as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\" as *const u8 as *const libc::c_char),\n        );\n        if __errstatus != 0 {\n            unreachable!();\n        }\n    };\n    abort();\n}",
+    "unsafe extern \"C\" fn psame_inode(a: *const stat, b: *const stat) -> bool {\n    ((*a).st_dev ^ (*b).st_dev) | ((*a).st_ino ^ (*b).st_ino) == 0\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

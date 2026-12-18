@@ -1,0 +1,17 @@
+{
+  "bundle": 79,
+  "attempt": 4,
+  "timestamp": "2026-01-17T06:14:13.945290",
+  "imports_block": "",
+  "spans": [
+    "src/mbszero.rs:25:1: 31:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn mbszero(mut ps: *mut mbstate_t) {\n    memset(\n        ps as *mut libc::c_void,\n        0,\n        core::mem::size_of::<mbstate_t>() as libc::c_ulong,\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

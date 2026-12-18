@@ -1,0 +1,19 @@
+{
+  "bundle": 12,
+  "attempt": 3,
+  "timestamp": "2026-02-13T21:21:06.914999",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:898:1: 900:2 (#0)",
+    "src/xmalloc.rs:125:1: 130:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn xzalloc(s: usize) -> *mut libc::c_void {\n    unsafe { xcalloc(s.try_into().unwrap(), 1) }\n}",
+    "pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {\n    unsafe { check_nonnull(irealloc(p, s)) }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

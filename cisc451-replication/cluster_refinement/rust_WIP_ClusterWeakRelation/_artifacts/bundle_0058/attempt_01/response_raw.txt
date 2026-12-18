@@ -1,0 +1,15 @@
+<FUNC 1>
+unsafe extern "C" fn to_uchar(ch: libc::c_char) -> libc::c_uchar {
+    ch as libc::c_uchar
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn usable_st_size(sb: *const stat) -> bool {
+    let mode = (*sb).st_mode;
+    mode & 0o170000 as libc::c_uint == 0o100000 as libc::c_uint
+        || mode & 0o170000 as libc::c_uint == 0o120000 as libc::c_uint
+        || mode.wrapping_sub(mode) != 0
+        || false
+}
+</FUNC 2>

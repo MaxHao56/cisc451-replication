@@ -1,0 +1,17 @@
+{
+  "bundle": 66,
+  "attempt": 1,
+  "timestamp": "2026-01-28T05:06:21.540132",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:40:1: 42:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isblank(c: i32) -> bool {\n    c == ' ' as i32 || c == '\\t' as i32\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

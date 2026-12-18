@@ -1,0 +1,21 @@
+{
+  "bundle": 50,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:02:18.219751",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:2854:1: 2857:2 (#0)",
+    "main.rs:226:1: 260:2 (#0)",
+    "lil.rs:4038:1: 4079:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_alloc_string(str: *const std::os::raw::c_char) -> lil_value_t {\n    unsafe {\n        alloc_value(str)\n    }\n}",
+    "fn fnc_readline(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let mut len: usize = 0;\n    let mut size: usize = 64;\n    let mut buffer: *mut std::os::raw::c_char;\n    unsafe {\n        buffer = malloc(size.try_into().unwrap()) as *mut std::os::raw::c_char;\n    }\n    let mut ch: std::os::raw::c_schar = 0;\n    let mut retval: lil_value_t = 0 as *mut _lil_value_t;\n    loop {\n        unsafe {\n            ch = fgetc(__stdinp) as std::os::raw::c_schar;\n            if ch as std::os::raw::c_int == -1 {\n                break;\n            }\n            if ch as std::os::raw::c_int == '\\r' as i32 {\n                continue;\n            }\n            if ch as std::os::raw::c_int == '\\n' as i32 {\n                break;\n            }\n            if len >= size {\n                size = size.wrapping_add(64);\n                buffer = realloc(buffer as *mut std::os::raw::c_void, size.try_into().unwrap()) as *mut std::os::raw::c_char;\n            }\n            *buffer.offset(len as isize) = ch as std::os::raw::c_char;\n            len = len.wrapping_add(1);\n        }\n    }\n    unsafe {\n        buffer = realloc(buffer as *mut std::os::raw::c_void, len.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;\n        *buffer.offset(len as isize) = 0;\n        retval = lil_alloc_string(buffer);\n        free(buffer as *mut std::os::raw::c_void);\n    }\n    retval\n}",
+    "fn fnc_read(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let mut f: *mut FILE = 0 as *mut FILE;\n    let mut size: usize = 0;\n    let mut buffer: *mut std::os::raw::c_char = 0 as *mut std::os::raw::c_char;\n    let mut r: lil_value_t = 0 as *mut _lil_value_t;\n    if argc < 1 {\n        return 0 as lil_value_t;\n    }\n\n    unsafe {\n        if (*lil).callback[2].is_some() {\n            let proc_0: lil_read_callback_proc_t =\n                std::mem::transmute::<lil_callback_proc_t, lil_read_callback_proc_t>((*lil).callback[2]);\n            buffer = proc_0.expect(\"non-null function pointer\")(\n                lil,\n                lil_to_string(*argv.offset(0)),\n            );\n        } else {\n            f = fopen(\n                lil_to_string(*argv.offset(0)),\n                b\"rb\\x00\" as *const u8 as *const std::os::raw::c_char,\n            );\n            if f.is_null() {\n                return 0 as lil_value_t;\n            }\n            fseek(f, 0, 2);\n            size = ftell(f) as usize;\n            fseek(f, 0, 0);\n            buffer = malloc(size.wrapping_add(1).try_into().unwrap()) as *mut std::os::raw::c_char;\n            fread(\n                buffer as *mut std::os::raw::c_void,\n                1,\n                size.try_into().unwrap(),\n                f,\n            );\n            *buffer.offset(size as isize) = 0;\n            fclose(f);\n        }\n        r = lil_alloc_string(buffer);\n        free(buffer as *mut std::os::raw::c_void);\n    }\n    r\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

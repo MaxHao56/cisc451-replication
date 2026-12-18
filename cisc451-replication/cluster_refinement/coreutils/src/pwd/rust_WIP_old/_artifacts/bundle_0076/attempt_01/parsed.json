@@ -1,0 +1,17 @@
+{
+  "bundle": 76,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:30:57.359953",
+  "imports_block": "",
+  "spans": [
+    "src/pwd.rs:346:1: 357:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn dot_or_dotdot(file_name: *const libc::c_char) -> bool {\n    if *file_name.offset(0) as libc::c_int == '.' as i32 {\n        let sep = *file_name.offset(if (*file_name.offset(1) as libc::c_int == '.' as i32) as i32 + 1) as libc::c_char;\n        return sep == 0 || sep as libc::c_int == '/' as i32;\n    } else {\n        return false;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

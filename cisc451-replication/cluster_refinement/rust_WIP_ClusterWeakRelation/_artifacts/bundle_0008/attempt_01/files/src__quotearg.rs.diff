@@ -1,0 +1,44 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1453,11 +1453,11 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_style_mem(
+-    mut s: quoting_style,
+-    mut arg: *const libc::c_char,
+-    mut argsize: size_t,
+-) -> *mut libc::c_char {
+-    return quotearg_n_style_mem(0 as libc::c_int, s, arg, argsize);
++    s: quoting_style,
++    arg: *const libc::c_char,
++    argsize: size_t,
++) -> *mut libc::c_char {
++    quotearg_n_style_mem(0, s, arg, argsize)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_char_mem(
+@@ -1555,18 +1555,12 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_custom_mem(
+-    mut left_quote: *const libc::c_char,
+-    mut right_quote: *const libc::c_char,
+-    mut arg: *const libc::c_char,
+-    mut argsize: size_t,
+-) -> *mut libc::c_char {
+-    return quotearg_n_custom_mem(
+-        0 as libc::c_int,
+-        left_quote,
+-        right_quote,
+-        arg,
+-        argsize,
+-    );
++    left_quote: *const libc::c_char,
++    right_quote: *const libc::c_char,
++    arg: *const libc::c_char,
++    argsize: size_t,
++) -> *mut libc::c_char {
++    quotearg_n_custom_mem(0, left_quote, right_quote, arg, argsize)
+ }
+ #[no_mangle]
+ pub static mut quote_quoting_options: quoting_options = {

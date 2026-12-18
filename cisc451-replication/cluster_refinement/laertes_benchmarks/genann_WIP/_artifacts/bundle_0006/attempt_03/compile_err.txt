@@ -1,0 +1,1950 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:66:9
+    |
+66  |         genann_train(ann, input[0 as std::os::raw::c_int as usize].as_ptr(),
+    |         ^^^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                      |
+    |                      expected `&example1::genann`, found *-ptr
+67  |                      output.as_ptr().offset(0 as std::os::raw::c_int as isize),
+    |                      --------------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:69:9
+    |
+69  |         genann_train(ann, input[1 as std::os::raw::c_int as usize].as_ptr(),
+    |         ^^^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                      |
+    |                      expected `&example1::genann`, found *-ptr
+70  |                      output.as_ptr().offset(1 as std::os::raw::c_int as isize),
+    |                      --------------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:72:9
+    |
+72  |         genann_train(ann, input[2 as std::os::raw::c_int as usize].as_ptr(),
+    |         ^^^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                      |
+    |                      expected `&example1::genann`, found *-ptr
+73  |                      output.as_ptr().offset(2 as std::os::raw::c_int as isize),
+    |                      --------------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:75:9
+    |
+75  |         genann_train(ann, input[3 as std::os::raw::c_int as usize].as_ptr(),
+    |         ^^^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                      |
+    |                      expected `&example1::genann`, found *-ptr
+76  |                      output.as_ptr().offset(3 as std::os::raw::c_int as isize),
+    |                      --------------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:85:13
+    |
+85  |            *genann_run(ann, input[0 as std::os::raw::c_int as usize].as_ptr()));
+    |             ^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                        |
+    |                        expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:90:13
+    |
+90  |            *genann_run(ann, input[1 as std::os::raw::c_int as usize].as_ptr()));
+    |             ^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                        |
+    |                        expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:95:13
+    |
+95  |            *genann_run(ann, input[2 as std::os::raw::c_int as usize].as_ptr()));
+    |             ^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                        |
+    |                        expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example1.rs:100:13
+    |
+100 |            *genann_run(ann, input[3 as std::os::raw::c_int as usize].as_ptr()));
+    |             ^^^^^^^^^^ ---  ------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                        |
+    |                        expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:74:22
+    |
+74  |                 pow(*genann_run(ann, input[0 as usize].as_ptr()) -
+    |                      ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                                 |
+    |                                 expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0369]: cannot subtract `f64` from `[f64]`
+  --> example2.rs:74:66
+   |
+74 |                 pow(*genann_run(ann, input[0 as usize].as_ptr()) -
+   |                     -------------------------------------------- ^
+   |                     |
+   |                     [f64]
+75 |                         output[0 as usize], 2.0);
+   |                         ------------------ f64
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:77:22
+    |
+77  |                 pow(*genann_run(ann, input[1 as usize].as_ptr()) -
+    |                      ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                                 |
+    |                                 expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0369]: cannot subtract `f64` from `[f64]`
+  --> example2.rs:77:66
+   |
+77 |                 pow(*genann_run(ann, input[1 as usize].as_ptr()) -
+   |                     -------------------------------------------- ^
+   |                     |
+   |                     [f64]
+78 |                         output[1 as usize], 2.0);
+   |                         ------------------ f64
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:80:22
+    |
+80  |                 pow(*genann_run(ann, input[2 as usize].as_ptr()) -
+    |                      ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                                 |
+    |                                 expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0369]: cannot subtract `f64` from `[f64]`
+  --> example2.rs:80:66
+   |
+80 |                 pow(*genann_run(ann, input[2 as usize].as_ptr()) -
+   |                     -------------------------------------------- ^
+   |                     |
+   |                     [f64]
+81 |                         output[2 as usize], 2.0);
+   |                         ------------------ f64
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:83:22
+    |
+83  |                 pow(*genann_run(ann, input[3 as usize].as_ptr()) -
+    |                      ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                                 |
+    |                                 expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0369]: cannot subtract `f64` from `[f64]`
+  --> example2.rs:83:66
+   |
+83 |                 pow(*genann_run(ann, input[3 as usize].as_ptr()) -
+   |                     -------------------------------------------- ^
+   |                     |
+   |                     [f64]
+84 |                         output[3 as usize], 2.0);
+   |                         ------------------ f64
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:104:17
+    |
+104 |                *genann_run(ann, input[0 as usize].as_ptr()));
+    |                 ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                            |
+    |                            expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:109:17
+    |
+109 |                *genann_run(ann, input[1 as usize].as_ptr()));
+    |                 ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                            |
+    |                            expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:114:17
+    |
+114 |                *genann_run(ann, input[2 as usize].as_ptr()));
+    |                 ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                            |
+    |                            expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example2.rs:119:17
+    |
+119 |                *genann_run(ann, input[3 as usize].as_ptr()));
+    |                 ^^^^^^^^^^ ---  -------------------------- expected `&[f64]`, found *-ptr
+    |                            |
+    |                            expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example3.rs:112:14
+    |
+112 |             *genann_run(ann, input[0].as_ptr()),
+    |              ^^^^^^^^^^ ---  ----------------- expected `&[f64]`, found *-ptr
+    |                         |
+    |                         expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example3.rs:118:14
+    |
+118 |             *genann_run(ann, input[1].as_ptr()),
+    |              ^^^^^^^^^^ ---  ----------------- expected `&[f64]`, found *-ptr
+    |                         |
+    |                         expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example3.rs:124:14
+    |
+124 |             *genann_run(ann, input[2].as_ptr()),
+    |              ^^^^^^^^^^ ---  ----------------- expected `&[f64]`, found *-ptr
+    |                         |
+    |                         expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example3.rs:130:14
+    |
+130 |             *genann_run(ann, input[3].as_ptr()),
+    |              ^^^^^^^^^^ ---  ----------------- expected `&[f64]`, found *-ptr
+    |                         |
+    |                         expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*const f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example4.rs:193:13
+    |
+193 |             genann_train(ann, input.offset((j * 4 as std::os::raw::c_int) as isize),
+    |             ^^^^^^^^^^^^ ---  ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                          |
+    |                          expected `&example1::genann`, found *-ptr
+194 |                          class.offset((j * 3 as std::os::raw::c_int) as isize),
+    |                          ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> example4.rs:205:13
+    |
+205 |             genann_run(ann, input.offset((j * 4 as std::os::raw::c_int) as isize));
+    |             ^^^^^^^^^^ ---  ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |                        |
+    |                        expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: mismatched types
+   --> example4.rs:205:13
+    |
+204 |         let mut guess: *const std::os::raw::c_double =
+    |                        ----------------------------- expected due to this
+205 |             genann_run(ann, input.offset((j * 4 as std::os::raw::c_int) as isize));
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `f64`, found slice `[f64]`
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:112:23
+    |
+112 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                       ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                  |
+    |                                  expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:112:20
+    |
+112 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:112:20
+    |
+112 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:116:52
+    |
+116 |                44 as std::os::raw::c_int, 0.5f64, *genann_run(ann, &mut a));
+    |                                                    ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                                               |
+    |                                                               expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:120:23
+    |
+120 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                       ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                  |
+    |                                  expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:120:20
+    |
+120 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:120:20
+    |
+120 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:124:52
+    |
+124 |                47 as std::os::raw::c_int, 0.5f64, *genann_run(ann, &mut a));
+    |                                                    ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                                               |
+    |                                                               expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:128:23
+    |
+128 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                       ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                  |
+    |                                  expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:128:20
+    |
+128 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:128:20
+    |
+128 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:132:52
+    |
+132 |                50 as std::os::raw::c_int, 0.5f64, *genann_run(ann, &mut a));
+    |                                                    ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                                               |
+    |                                                               expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:140:23
+    |
+140 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                       ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                  |
+    |                                  expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:140:20
+    |
+140 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:140:20
+    |
+140 |     if fabs(0.5f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:144:52
+    |
+144 |                55 as std::os::raw::c_int, 0.5f64, *genann_run(ann, &mut a));
+    |                                                    ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                                               |
+    |                                                               expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:152:23
+    |
+152 |     if fabs(1.0f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                       ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                  |
+    |                                  expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:152:20
+    |
+152 |     if fabs(1.0f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:152:20
+    |
+152 |     if fabs(1.0f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:156:52
+    |
+156 |                60 as std::os::raw::c_int, 1.0f64, *genann_run(ann, &mut a));
+    |                                                    ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                                               |
+    |                                                               expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:160:23
+    |
+160 |     if fabs(0.0f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                       ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                  |
+    |                                  expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:160:20
+    |
+160 |     if fabs(0.0f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:160:20
+    |
+160 |     if fabs(0.0f64 - *genann_run(ann, &mut a)) > 0.001f64 {
+    |                    ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:164:52
+    |
+164 |                63 as std::os::raw::c_int, 0.0f64, *genann_run(ann, &mut a));
+    |                                                    ^^^^^^^^^^ ---  ------ expected slice `[f64]`, found `f64`
+    |                                                               |
+    |                                                               expected `&example1::genann`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note:      expected reference `&[f64]`
+            found mutable reference `&mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:221:18
+    |
+221 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+222 |                             input[0 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:220:55
+    |
+220 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:220:55
+    |
+220 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:228:17
+    |
+228 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+229 |                            input[0 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:233:18
+    |
+233 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+234 |                             input[1 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:232:55
+    |
+232 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:232:55
+    |
+232 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:240:17
+    |
+240 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+241 |                            input[1 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:245:18
+    |
+245 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+246 |                             input[2 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:244:55
+    |
+244 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:244:55
+    |
+244 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:252:17
+    |
+252 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+253 |                            input[2 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:257:18
+    |
+257 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+258 |                             input[3 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:256:55
+    |
+256 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:256:55
+    |
+256 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:264:17
+    |
+264 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+265 |                            input[3 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: mismatched types
+   --> test.rs:276:32
+    |
+276 |     let first_try = genann_run(&ann, &[input])[0];
+    |                     ---------- ^^^^ expected struct `example1::genann`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected reference `&example1::genann`
+               found reference `&*mut example1::genann`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: mismatched types
+   --> test.rs:277:18
+    |
+277 |     genann_train(&ann, &[input], &[output], 0.5);
+    |     ------------ ^^^^ expected struct `example1::genann`, found *-ptr
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected reference `&example1::genann`
+               found reference `&*mut example1::genann`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: mismatched types
+   --> test.rs:278:33
+    |
+278 |     let second_try = genann_run(&ann, &[input])[0];
+    |                      ---------- ^^^^ expected struct `example1::genann`, found *-ptr
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected reference `&example1::genann`
+               found reference `&*mut example1::genann`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:317:13
+    |
+317 |             genann_train(ann, input[j as usize].as_mut_ptr(),
+    |             ^^^^^^^^^^^^ ---  ------------------------------ expected `&[f64]`, found *-ptr
+    |                          |
+    |                          expected `&example1::genann`, found *-ptr
+318 |                          output.as_mut_ptr().offset(j as isize), 0.8f64);
+    |                          -------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:328:18
+    |
+328 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+329 |                             input[0 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:327:55
+    |
+327 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:327:55
+    |
+327 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:335:17
+    |
+335 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+336 |                            input[0 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:340:18
+    |
+340 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+341 |                             input[1 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:339:55
+    |
+339 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:339:55
+    |
+339 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:347:17
+    |
+347 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+348 |                            input[1 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:352:18
+    |
+352 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+353 |                             input[2 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:351:55
+    |
+351 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:351:55
+    |
+351 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:359:17
+    |
+359 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+360 |                            input[2 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:364:18
+    |
+364 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+365 |                             input[3 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:363:55
+    |
+363 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:363:55
+    |
+363 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:371:17
+    |
+371 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+372 |                            input[3 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:402:13
+    |
+402 |             genann_train(ann, input[j as usize].as_mut_ptr(),
+    |             ^^^^^^^^^^^^ ---  ------------------------------ expected `&[f64]`, found *-ptr
+    |                          |
+    |                          expected `&example1::genann`, found *-ptr
+403 |                          output.as_mut_ptr().offset(j as isize), 0.8f64);
+    |                          -------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:413:18
+    |
+413 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+414 |                             input[0 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:412:55
+    |
+412 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:412:55
+    |
+412 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:420:17
+    |
+420 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+421 |                            input[0 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:425:18
+    |
+425 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+426 |                             input[1 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:424:55
+    |
+424 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:424:55
+    |
+424 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:432:17
+    |
+432 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+433 |                            input[1 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:437:18
+    |
+437 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+438 |                             input[2 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:436:55
+    |
+436 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:436:55
+    |
+436 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:444:17
+    |
+444 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+445 |                            input[2 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:449:18
+    |
+449 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+450 |                             input[3 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:448:55
+    |
+448 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:448:55
+    |
+448 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:456:17
+    |
+456 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+457 |                            input[3 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:486:13
+    |
+486 |             genann_train(ann, input[j as usize].as_mut_ptr(),
+    |             ^^^^^^^^^^^^ ---  ------------------------------ expected `&[f64]`, found *-ptr
+    |                          |
+    |                          expected `&example1::genann`, found *-ptr
+487 |                          output.as_mut_ptr().offset(j as isize),
+    |                          -------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:326:8
+    |
+326 | pub fn genann_train(ann: &genann, inputs: &[f64], desired_outputs: &[f64], learning_rate: f64) {
+    |        ^^^^^^^^^^^^ ------------  --------------  -----------------------  ------------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:499:18
+    |
+499 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+500 |                             input[0 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:498:55
+    |
+498 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:498:55
+    |
+498 |     if fabs(output[0 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:506:17
+    |
+506 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+507 |                            input[0 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:511:18
+    |
+511 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+512 |                             input[1 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:510:55
+    |
+510 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:510:55
+    |
+510 |     if fabs(output[1 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:518:17
+    |
+518 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+519 |                            input[1 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:523:18
+    |
+523 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+524 |                             input[2 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:522:55
+    |
+522 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:522:55
+    |
+522 |     if fabs(output[2 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:530:17
+    |
+530 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+531 |                            input[2 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:535:18
+    |
+535 |                 *genann_run(ann,
+    |                  ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+536 |                             input[3 as std::os::raw::c_int as usize].as_mut_ptr())) >
+    |                             ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+error[E0277]: the size for values of type `[f64]` cannot be known at compilation time
+   --> test.rs:534:55
+    |
+534 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[f64]`
+
+error[E0277]: cannot subtract `[f64]` from `f64`
+   --> test.rs:534:55
+    |
+534 |     if fabs(output[3 as std::os::raw::c_int as usize] -
+    |                                                       ^ no implementation for `f64 - [f64]`
+    |
+    = help: the trait `Sub<[f64]>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: arguments to this function are incorrect
+   --> test.rs:542:17
+    |
+542 |                *genann_run(ann,
+    |                 ^^^^^^^^^^ --- expected `&example1::genann`, found *-ptr
+543 |                            input[3 as std::os::raw::c_int as usize].as_mut_ptr()));
+    |                            ----------------------------------------------------- expected `&[f64]`, found *-ptr
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> genann.rs:243:8
+    |
+243 | pub fn genann_run<'a>(ann: &'a genann, inputs: &'a [f64]) -> &'a [f64] {
+    |        ^^^^^^^^^^     ---------------  -----------------
+
+Some errors have detailed explanations: E0277, E0308, E0369.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 121 previous errors
+

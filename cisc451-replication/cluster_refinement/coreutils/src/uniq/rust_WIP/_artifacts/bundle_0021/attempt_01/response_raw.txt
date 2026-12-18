@@ -1,0 +1,69 @@
+<FUNC 1>
+fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if s <= isize::MAX as idx_t {
+        unsafe { malloc(s as size_t) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n: idx_t;
+    (n, _) = n0.overflowing_add(n0 >> 1);
+    if n0.overflowing_add(n0 >> 1).1 {
+        n = isize::MAX as idx_t;
+    }
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t;
+    let adjusted_nbytes: idx_t = if n.overflowing_mul(s).1 {
+        if (isize::MAX as usize) < usize::MAX {
+            isize::MAX as idx_t
+        } else {
+            usize::MAX as idx_t
+        }
+    } else {
+        nbytes = n * s;
+        if nbytes < DEFAULT_MXFAST_0 as idx_t {
+            DEFAULT_MXFAST_0 as idx_t
+        } else {
+            0
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    } else {
+        nbytes = n * s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min {
+        let (new_n, overflow) = n0.overflowing_add(n_incr_min);
+        if overflow || (0 <= n_max && n_max < new_n as ptrdiff_t) {
+            xalloc_die();
+        }
+        n = new_n;
+        nbytes = n * s;
+    }
+
+    let pa = xrealloc(pa, nbytes as size_t);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 2>

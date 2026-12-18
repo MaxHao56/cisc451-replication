@@ -1,0 +1,63 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_lag_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:4855:45
+     |
+4855 |   ...                   Some(ti_lag_start as
+     |  ____________________________^
+4856 | | ...                            unsafe extern "C" fn(_:
+4857 | | ...                                                     *const std::os::raw::c_double)
+4858 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0308]: mismatched types
+  --> indicators/apo.rs:65:29
+   |
+65 |     if size <= ti_apo_start(options_slice_for_start) {
+   |                ------------ ^^^^^^^^^^^^^^^^^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/apo.rs:30:19
+   |
+30 | pub extern "C" fn ti_apo_start(mut options: *const std::os::raw::c_double)
+   |                   ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+  --> indicators/apo.rs:79:39
+   |
+79 |         apo[i as usize - ti_apo_start(options_slice_for_start) as usize] = short_ema - long_ema;
+   |                          ------------ ^^^^^^^^^^^^^^^^^^^^^^^ expected `f64`, found slice `[f64]`
+   |                          |
+   |                          arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/apo.rs:30:19
+   |
+30 | pub extern "C" fn ti_apo_start(mut options: *const std::os::raw::c_double)
+   |                   ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+  --> indicators/apo.rs:85:29
+   |
+85 |         size - ti_apo_start(options_slice_for_start),
+   |                ------------ ^^^^^^^^^^^^^^^^^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/apo.rs:30:19
+   |
+30 | pub extern "C" fn ti_apo_start(mut options: *const std::os::raw::c_double)
+   |                   ^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

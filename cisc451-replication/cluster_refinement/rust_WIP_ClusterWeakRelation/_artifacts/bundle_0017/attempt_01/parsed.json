@@ -1,0 +1,19 @@
+{
+  "bundle": 17,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:06:14.593013",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1448:1: 1453:2 (#0)",
+    "src/c_ctype.rs:53:1: 61:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quotearg_style(\n    s: quoting_style,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    quotearg_n_style(0, s, arg)\n}",
+    "pub unsafe extern \"C\" fn c_iscntrl(c: libc::c_int) -> bool {\n    match c {\n        7 | 8 | 12 | 10 | 13 | 9 | 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 14 | 15 | 16 | 17\n        | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 127 => {\n            true\n        }\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

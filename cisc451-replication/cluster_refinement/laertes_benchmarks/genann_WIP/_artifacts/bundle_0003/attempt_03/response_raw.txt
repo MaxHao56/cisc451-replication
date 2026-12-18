@@ -1,0 +1,23 @@
+<FUNC 1>
+pub fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let argc = args.len() as i32;
+    let argv: Vec<*mut i8> = args
+        .iter()
+        .map(|arg| std::ffi::CString::new(arg.clone()).unwrap().into_raw())
+        .collect();
+    let argv_ptr = argv.as_ptr() as *mut *mut i8;
+    let exit_code = main_0(argc, argv_ptr);
+
+    // Manually free the allocated CStrings
+    for ptr in argv {
+        unsafe {
+            if !ptr.is_null() {
+                let _ = std::ffi::CString::from_raw(ptr);
+            }
+        }
+    }
+
+    std::process::exit(exit_code);
+}
+</FUNC 1>

@@ -1,0 +1,18 @@
+<FUNC 1>
+pub unsafe extern "C" fn get_quoting_style(
+    mut o: *const quoting_options,
+) -> quoting_style {
+    let options: &quoting_options = if o.is_null() {
+        &default_quoting_options
+    } else {
+        &*o
+    };
+    options.style
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn c_islower(mut c: libc::c_int) -> bool {
+    (97..=122).contains(&c)
+}
+</FUNC 2>

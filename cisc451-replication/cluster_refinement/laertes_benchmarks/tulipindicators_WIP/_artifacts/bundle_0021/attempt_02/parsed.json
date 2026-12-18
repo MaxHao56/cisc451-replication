@@ -1,0 +1,21 @@
+{
+  "bundle": 21,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:24:36.298940",
+  "imports_block": "",
+  "spans": [
+    "indicators/dm.rs:30:1: 34:2 (#0)",
+    "indicators/dm.rs:36:1: 134:2 (#0)",
+    "indicators/cos.rs:47:1: 50:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_dm_start(mut options: *const f64) -> i32 {\n    (*options.offset(0)) as i32 - 1\n}",
+    "pub unsafe extern \"C\" fn ti_dm(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let high: *const f64 = *inputs.offset(0);\n    let low: *const f64 = *inputs.offset(1);\n    let period: i32 = (*options.offset(0)) as i32;\n    let mut plus_dm: *mut f64 = *outputs.offset(0);\n    let mut minus_dm: *mut f64 = *outputs.offset(1);\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_dm_start(options) {\n        return 0;\n    }\n\n    let per = (period as f64 - 1.0) / period as f64;\n    let mut dmup = 0.0;\n    let mut dmdown = 0.0;\n\n    let mut i = 1;\n    while i < period {\n        let mut dp = 0.0;\n        let mut dm = 0.0;\n        dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);\n        dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);\n\n        if dp < 0.0 {\n            dp = 0.0;\n        } else if dp > dm {\n            dm = 0.0;\n        }\n\n        if dm < 0.0 {\n            dm = 0.0;\n        } else if dm > dp {\n            dp = 0.0;\n        }\n\n        dmup += dp;\n        dmdown += dm;\n        i += 1;\n    }\n\n    *plus_dm = dmup;\n    plus_dm = plus_dm.offset(1);\n    *minus_dm = dmdown;\n    minus_dm = minus_dm.offset(1);\n\n    i = period;\n    while i < size {\n        let mut dp = 0.0;\n        let mut dm = 0.0;\n        dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);\n        dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);\n\n        if dp < 0.0 {\n            dp = 0.0;\n        } else if dp > dm {\n            dm = 0.0;\n        }\n\n        if dm < 0.0 {\n            dm = 0.0;\n        } else if dm > dp {\n            dp = 0.0;\n        }\n\n        dmup = dmup * per + dp;\n        dmdown = dmdown * per + dm;\n\n        *plus_dm = dmup;\n        plus_dm = plus_dm.offset(1);\n        *minus_dm = dmdown;\n        minus_dm = minus_dm.offset(1);\n        i += 1;\n    }\n\n    if plus_dm.offset_from(*outputs.offset(0)) != (size - ti_dm_start(options)) as isize {\n        __assert_rtn(\n            b\"ti_dm\\x00\".as_ptr() as *const i8,\n            b\"indicators/dm.c\\x00\".as_ptr() as *const i8,\n            77,\n            b\"plus_dm - outputs[0] == size - ti_dm_start(options)\\x00\".as_ptr() as *const i8,\n        );\n    }\n    if minus_dm.offset_from(*outputs.offset(1)) != (size - ti_dm_start(options)) as isize {\n        __assert_rtn(\n            b\"ti_dm\\x00\".as_ptr() as *const i8,\n            b\"indicators/dm.c\\x00\".as_ptr() as *const i8,\n            78,\n            b\"minus_dm - outputs[1] == size - ti_dm_start(options)\\x00\".as_ptr() as *const i8,\n        );\n    }\n\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_cos_start(mut options: *const f64) -> i32 {\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

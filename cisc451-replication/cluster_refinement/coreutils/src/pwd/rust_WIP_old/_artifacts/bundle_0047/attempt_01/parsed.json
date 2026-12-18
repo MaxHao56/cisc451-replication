@@ -1,0 +1,17 @@
+{
+  "bundle": 47,
+  "attempt": 1,
+  "timestamp": "2026-01-12T18:25:38.559238",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:40:1: 42:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isblank(c: libc::c_int) -> bool {\n    c == ' ' as i32 || c == '\\t' as i32\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

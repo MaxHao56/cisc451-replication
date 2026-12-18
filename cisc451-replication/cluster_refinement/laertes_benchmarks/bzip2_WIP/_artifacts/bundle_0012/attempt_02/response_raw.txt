@@ -1,0 +1,42 @@
+<FUNC 1>
+fn myMalloc(n: i32) -> *mut std::ffi::c_void {
+    let p = unsafe { malloc(n as size_t) };
+    if p.is_null() {
+        outOfMemory();
+    }
+    p
+}
+</FUNC 1>
+
+<FUNC 2>
+fn mkCell() -> *mut Cell {
+    let c = myMalloc(std::mem::size_of::<Cell>() as i32) as *mut Cell;
+    unsafe {
+        (*c).name = std::ptr::null_mut();
+        (*c).link = std::ptr::null_mut();
+    }
+    c
+}
+</FUNC 2>
+
+<FUNC 3>
+fn snocString(root: *mut Cell, name: *mut Char) -> *mut Cell {
+    if root.is_null() {
+        let tmp = mkCell();
+        unsafe {
+            (*tmp).name = myMalloc((5usize + strlen(name) as usize) as i32) as *mut Char;
+            strcpy((*tmp).name, name);
+        }
+        tmp
+    } else {
+        let mut tmp_0 = root;
+        unsafe {
+            while !(*tmp_0).link.is_null() {
+                tmp_0 = (*tmp_0).link;
+            }
+            (*tmp_0).link = snocString((*tmp_0).link, name);
+        }
+        root
+    }
+}
+</FUNC 3>

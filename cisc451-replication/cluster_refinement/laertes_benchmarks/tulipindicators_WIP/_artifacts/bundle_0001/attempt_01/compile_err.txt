@@ -1,0 +1,100 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0433]: failed to resolve: use of undeclared crate or module `libc`
+   --> smoke.rs:166:23
+    |
+166 |             let len = libc::strlen(buf.as_ptr() as *const i8);
+    |                       ^^^^ use of undeclared crate or module `libc`
+
+error[E0308]: arguments to this function are incorrect
+   --> smoke.rs:304:22
+    |
+304 |         input_size = get_array(fp, inputs[i as usize]);
+    |                      ^^^^^^^^^ --  ------------------ expected `&mut [f64]`, found *-ptr
+    |                                |
+    |                                expected `&mut __sFILE`, found *-ptr
+    |
+    = note: expected mutable reference `&mut __sFILE`
+                     found raw pointer `*mut __sFILE`
+    = note: expected mutable reference `&mut [f64]`
+                     found raw pointer `*mut f64`
+note: function defined here
+   --> smoke.rs:185:8
+    |
+185 | pub fn get_array(fp: &mut FILE, s: &mut [f64]) -> i32 {
+    |        ^^^^^^^^^ -------------  -------------
+
+error[E0308]: arguments to this function are incorrect
+   --> smoke.rs:320:23
+    |
+320 |         answer_size = get_array(fp, answers[i as usize]);
+    |                       ^^^^^^^^^ --  ------------------- expected `&mut [f64]`, found *-ptr
+    |                                 |
+    |                                 expected `&mut __sFILE`, found *-ptr
+    |
+    = note: expected mutable reference `&mut __sFILE`
+                     found raw pointer `*mut __sFILE`
+    = note: expected mutable reference `&mut [f64]`
+                     found raw pointer `*mut f64`
+note: function defined here
+   --> smoke.rs:185:8
+    |
+185 | pub fn get_array(fp: &mut FILE, s: &mut [f64]) -> i32 {
+    |        ^^^^^^^^^ -------------  -------------
+
+error[E0061]: this function takes 2 arguments but 4 arguments were supplied
+   --> smoke.rs:343:9
+    |
+343 |         compare_arrays(answers[i as usize], outputs[i as usize], answer_size,
+    |         ^^^^^^^^^^^^^^ -------------------  -------------------  ----------- argument of type `i32` unexpected
+    |                        |                    |
+    |                        |                    expected `&[f64]`, found *-ptr
+    |                        expected `&[f64]`, found *-ptr
+344 |                        output_size);
+    |                        ----------- argument of type `i32` unexpected
+    |
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+    = note: expected reference `&[f64]`
+             found raw pointer `*mut f64`
+note: function defined here
+   --> smoke.rs:130:8
+    |
+130 | pub fn compare_arrays(a: &[f64], b: &[f64]) {
+    |        ^^^^^^^^^^^^^^ ---------  ---------
+help: remove the extra arguments
+    |
+343 |         compare_arrays(/* &[f64] */, /* &[f64] */);
+    |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+   --> smoke.rs:382:26
+    |
+382 |         line = next_line(fp);
+    |                --------- ^^ expected `&mut __sFILE`, found *-ptr
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut __sFILE`
+                     found raw pointer `*mut __sFILE`
+note: function defined here
+   --> smoke.rs:158:8
+    |
+158 | pub fn next_line(fp: &mut FILE) -> Option<String> {
+    |        ^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+   --> smoke.rs:382:16
+    |
+380 |     let mut line: *mut std::os::raw::c_char = 0 as *mut std::os::raw::c_char;
+    |                   ------------------------- expected due to this type
+381 |     loop  {
+382 |         line = next_line(fp);
+    |                ^^^^^^^^^^^^^ expected *-ptr, found enum `Option`
+    |
+    = note: expected raw pointer `*mut i8`
+                      found enum `Option<String>`
+
+Some errors have detailed explanations: E0061, E0308, E0433.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

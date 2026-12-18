@@ -1,0 +1,20 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0308]: mismatched types
+   --> test.rs:546:22
+    |
+546 |         genann_write(first, out);
+    |         ------------ ^^^^^ expected `&example1::genann`, found *-ptr
+    |         |
+    |         arguments to this function are incorrect
+    |
+    = note: expected reference `&example1::genann`
+             found raw pointer `*mut example1::genann`
+note: function defined here
+   --> genann.rs:542:8
+    |
+542 | pub fn genann_write(ann: &genann, mut out: *mut FILE) {
+    |        ^^^^^^^^^^^^ ------------  ------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to previous error
+

@@ -1,0 +1,64 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+   --> main.rs:312:14
+    |
+312 |           Some(std::mem::transmute::<
+    |  _________----_^
+    | |         |
+    | |         arguments to this enum variant are incorrect
+313 | |             Option<unsafe extern "C" fn(lil_t, lil_value_t) -> ()>,
+314 | |             lil_callback_proc_t,
+315 | |         >(Some(do_exit))),
+    | |________________________^ expected fn pointer, found enum `Option`
+    |
+    = note: expected fn pointer `unsafe extern "C" fn()`
+                     found enum `Option<unsafe extern "C" fn()>`
+note: tuple variant defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:526:5
+    |
+526 |     Some(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^^^
+
+error[E0308]: mismatched types
+    --> main.rs:343:41
+     |
+343  |         if lil_error(lil, &mut err_msg, &mut pos) != 0 {
+     |            ---------                    ^^^^^^^^ expected `u64`, found `usize`
+     |            |
+     |            arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut u64`
+             found mutable reference `&mut usize`
+note: function defined here
+    --> lil.rs:1561:26
+     |
+1561 | pub unsafe extern "C" fn lil_error(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1562 |                                    mut msg: *mut *const std::os::raw::c_char,
+     |                                    -----------------------------------------
+1563 |                                    mut pos: *mut size_t) -> std::os::raw::c_int {
+     |                                    --------------------
+
+error[E0308]: mismatched types
+    --> main.rs:404:37
+     |
+404  |     if lil_error(lil, &mut err_msg, &mut pos) != 0 {
+     |        ---------                    ^^^^^^^^ expected `u64`, found `usize`
+     |        |
+     |        arguments to this function are incorrect
+     |
+     = note:    expected raw pointer `*mut u64`
+             found mutable reference `&mut usize`
+note: function defined here
+    --> lil.rs:1561:26
+     |
+1561 | pub unsafe extern "C" fn lil_error(mut lil: lil_t,
+     |                          ^^^^^^^^^ --------------
+1562 |                                    mut msg: *mut *const std::os::raw::c_char,
+     |                                    -----------------------------------------
+1563 |                                    mut pos: *mut size_t) -> std::os::raw::c_int {
+     |                                    --------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 3 previous errors
+

@@ -1,0 +1,67 @@
+<FUNC 1>
+pub fn set_custom_quoting(
+    o: Option<&mut quoting_options>,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+) {
+    let mut o = o.unwrap_or(&mut default_quoting_options);
+    o.style = custom_quoting_style;
+    if left_quote.is_null() || right_quote.is_null() {
+        unsafe { abort() };
+    }
+    o.left_quote = left_quote;
+    o.right_quote = right_quote;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn set_quoting_flags(o: Option<&mut quoting_options>, i: i32) -> i32 {
+    let mut o = o.unwrap_or(&mut default_quoting_options);
+    let r = o.flags;
+    o.flags = i;
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn offtostr(i: off_t, buf: *mut libc::c_char) -> *mut libc::c_char {
+    unsafe {
+        let mut p: *mut libc::c_char = buf.offset(
+            (core::mem::size_of::<off_t>() as u64)
+                .wrapping_mul(8 as i32 as u64)
+                .wrapping_sub(
+                    (!(0 as off_t) < -(1 as i32) as off_t) as i32 as u64,
+                )
+                .wrapping_mul(146 as i32 as u64)
+                .wrapping_add(484 as i32 as u64)
+                .wrapping_div(485 as i32 as u64)
+                .wrapping_add(
+                    (!(0 as off_t) < -(1 as i32) as off_t) as i32 as u64,
+                ) as isize,
+        );
+        *p = 0 as i32 as libc::c_char;
+        if i < 0 as i32 as off_t {
+            loop {
+                p = p.offset(-1);
+                *p = ('0' as i32 as i64 - i % 10 as i32 as i64) as libc::c_char;
+                i /= 10 as i32 as i64;
+                if !(i != 0 as i32 as i64) {
+                    break;
+                }
+            }
+            p = p.offset(-1);
+            *p = '-' as i32 as libc::c_char;
+        } else {
+            loop {
+                p = p.offset(-1);
+                *p = ('0' as i32 as i64 + i % 10 as i32 as i64) as libc::c_char;
+                i /= 10 as i32 as i64;
+                if !(i != 0 as i32 as i64) {
+                    break;
+                }
+            }
+        }
+        p
+    }
+}
+</FUNC 3>

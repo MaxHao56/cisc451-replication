@@ -1,0 +1,21 @@
+{
+  "bundle": 33,
+  "attempt": 2,
+  "timestamp": "2026-03-01T21:41:58.692542",
+  "imports_block": "",
+  "spans": [
+    "src/propername_lite.rs:8:1: 24:2 (#0)",
+    "src/binary_io.rs:14:1: 19:2 (#0)",
+    "src/binary_io.rs:5:1: 10:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn proper_name_lite(name_ascii: *const i8, name_utf8: *const i8) -> *const i8 {\n    let translation = unsafe { gettext(name_ascii) };\n    if translation != name_ascii as *mut i8 {\n        translation\n    } else {\n        let charset = unsafe { locale_charset() };\n        if unsafe { c_strcasecmp(charset, b\"UTF-8\\0\".as_ptr() as *const i8) == 0 } {\n            name_utf8\n        } else {\n            name_ascii\n        }\n    }\n}",
+    "pub fn __gl_setmode(_fd: i32, _mode: i32) -> i32 {\n    0\n}",
+    "pub fn set_binary_mode(fd: i32, mode: i32) -> i32 {\n    __gl_setmode(fd, mode)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,80 @@
+--- src/xdectoumax.rs.old
++++ src/xdectoumax.rs
+@@ -64,7 +64,7 @@
+     {
+         *__errno_location() = 0 as libc::c_int;
+     }
+-    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {
++    if s_err as libc::c_uint != LONGINT_OK as libc::cint as libc::c_uint {
+         if 0 != 0 {
+             error(
+                 if err_exit != 0 { err_exit } else { 1 as libc::c_int },
+@@ -83,50 +83,25 @@
+                 unreachable!();
+             } else {};
+         } else {
+-            ({
+-                let __errstatus: libc::c_int = if err_exit != 0 {
+-                    err_exit
++            let __errstatus: libc::c_int = if err_exit != 0 {
++                err_exit
++            } else {
++                1 as libc::c_int
++            };
++            error(
++                __errstatus,
++                if *__errno_location() == 22 as libc::c_int {
++                    0 as libc::c_int
+                 } else {
+-                    1 as libc::c_int
+-                };
+-                error(
+-                    __errstatus,
+-                    if *__errno_location() == 22 as libc::c_int {
+-                        0 as libc::c_int
+-                    } else {
+-                        *__errno_location()
+-                    },
+-                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+-                    err,
+-                    quote(n_str),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = if err_exit != 0 {
+-                    err_exit
+-                } else {
+-                    1 as libc::c_int
+-                };
+-                error(
+-                    __errstatus,
+-                    if *__errno_location() == 22 as libc::c_int {
+-                        0 as libc::c_int
+-                    } else {
+-                        *__errno_location()
+-                    },
+-                    b"%s: %s\0" as *const u8 as *const libc::c_char,
+-                    err,
+-                    quote(n_str),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+-            });
++                    *__errno_location()
++                },
++                b"%s: %s\0" as *const u8 as *const libc::c_char,
++                err,
++                quote(n_str),
++            );
++            if __errstatus != 0 as libc::c_int {
++                unreachable!();
++            }
+         };
+         unreachable!();
+     }

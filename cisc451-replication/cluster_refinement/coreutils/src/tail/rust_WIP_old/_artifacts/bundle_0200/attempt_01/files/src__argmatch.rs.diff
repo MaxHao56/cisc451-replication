@@ -1,0 +1,27 @@
+--- src/argmatch.rs.old
++++ src/argmatch.rs
+@@ -134,19 +134,17 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn argmatch_exact(
+-    mut arg: *const libc::c_char,
+-    mut arglist: *const *const libc::c_char,
++    arg: *const libc::c_char,
++    arglist: *const *const libc::c_char,
+ ) -> ptrdiff_t {
+-    let mut i: size_t = 0;
+-    i = 0 as libc::c_int as size_t;
++    let mut i: usize = 0;
+     while !(*arglist.offset(i as isize)).is_null() {
+         if strcmp(*arglist.offset(i as isize), arg) == 0 {
+             return i as ptrdiff_t;
+         }
+         i = i.wrapping_add(1);
+-        i;
+-    }
+-    return -(1 as libc::c_int) as ptrdiff_t;
++    }
++    return -1;
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn argmatch_invalid(

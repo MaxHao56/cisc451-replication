@@ -1,0 +1,28 @@
+<FUNC 1>
+pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {
+    let o = o.unwrap_or(&default_quoting_options);
+    o.style
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn set_quoting_style(o: Option<&mut quoting_options>, s: quoting_style) {
+    let o = o.unwrap_or(&mut default_quoting_options);
+    o.style = s;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn clone_quoting_options(o: Option<&quoting_options>) -> *mut quoting_options {
+    let e = unsafe { *__errno_location() };
+    let o = o.unwrap_or(&default_quoting_options);
+    let p = unsafe {
+        xmemdup(
+            o as *const quoting_options as *const libc::c_void,
+            ::core::mem::size_of::<quoting_options>() as libc::c_ulong,
+        ) as *mut quoting_options
+    };
+    unsafe { *__errno_location() = e };
+    p
+}
+</FUNC 3>

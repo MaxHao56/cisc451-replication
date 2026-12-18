@@ -1,0 +1,13 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -99,8 +99,8 @@
+     return check_nonnull(malloc(s));
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn ximalloc(mut s: idx_t) -> *mut libc::c_void {
+-    return check_nonnull(imalloc(s));
++pub fn ximalloc(s: idx_t) -> *mut libc::c_void {
++    check_nonnull(imalloc(s))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xcharalloc(n: size_t) -> *mut libc::c_char {

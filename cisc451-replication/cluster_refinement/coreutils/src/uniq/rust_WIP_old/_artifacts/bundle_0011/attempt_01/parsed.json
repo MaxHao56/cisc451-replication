@@ -1,0 +1,17 @@
+{
+  "bundle": 11,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:57:02.388664",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:144:1: 150:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isxdigit(c: libc::c_int) -> bool {\n    match c {\n        48..=57 | 97..=102 | 65..=70 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

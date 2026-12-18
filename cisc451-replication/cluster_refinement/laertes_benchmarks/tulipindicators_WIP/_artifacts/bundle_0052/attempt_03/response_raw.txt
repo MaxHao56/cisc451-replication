@@ -1,0 +1,44 @@
+<FUNC 1>
+pub extern "C" fn ti_ad_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_ad(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let high = *inputs.offset(0);
+        let low = *inputs.offset(1);
+        let close = *inputs.offset(2);
+        let volume = *inputs.offset(3);
+        let output = *outputs.offset(0) as *mut f64;
+
+        let mut sum = 0.0;
+
+        for i in 0..size {
+            let hl = *high.offset(i as isize) - *low.offset(i as isize);
+            if hl != 0.0 {
+                sum += (*close.offset(i as isize) - *low.offset(i as isize)
+                    - *high.offset(i as isize)
+                    + *close.offset(i as isize))
+                    / hl
+                    * *volume.offset(i as isize);
+            }
+            *output.offset(i as isize) = sum;
+        }
+
+        0
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_vosc_start(options: *const f64) -> i32 {
+    unsafe { *options.offset(1) as i32 - 1 }
+}
+</FUNC 3>

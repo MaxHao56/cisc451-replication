@@ -1,0 +1,99 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_ppo(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let input = *inputs.offset(0);
+    let mut ppo = *outputs.offset(0);
+    let short_period = *options.offset(0) as i32;
+    let long_period = *options.offset(1) as i32;
+
+    if short_period < 1 {
+        return 1;
+    }
+    if long_period < 2 {
+        return 1;
+    }
+    if long_period < short_period {
+        return 1;
+    }
+    if size <= ti_ppo_start(options) {
+        return 0;
+    }
+
+    let short_per = 2.0 / (short_period as f64 + 1.0);
+    let long_per = 2.0 / (long_period as f64 + 1.0);
+
+    let mut short_ema = *input.offset(0);
+    let mut long_ema = *input.offset(0);
+
+    let mut i = 1;
+    while i < size {
+        short_ema = (*input.offset(i as isize) - short_ema) * short_per + short_ema;
+        long_ema = (*input.offset(i as isize) - long_ema) * long_per + long_ema;
+        let out = 100.0 * (short_ema - long_ema) / long_ema;
+
+        *ppo = out;
+        ppo = ppo.offset(1);
+        i += 1;
+    }
+
+    if ppo.offset_from(*outputs.offset(0)) != (size - ti_ppo_start(options)) as isize {
+        __assert_rtn(
+            b"ti_ppo\x00".as_ptr() as *const i8,
+            b"indicators/ppo.c\x00".as_ptr() as *const i8,
+            63,
+            b"ppo - outputs[0] == size - ti_ppo_start(options)\x00".as_ptr() as *const i8,
+        );
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn ti_roc(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let input = *inputs.offset(0);
+    let period = *options.offset(0) as i32;
+    let mut output = *outputs.offset(0);
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_roc_start(options) {
+        return 0;
+    }
+
+    let mut i = period;
+    while i < size {
+        *output = (*input.offset(i as isize) - *input.offset((i - period) as isize))
+            / *input.offset((i - period) as isize);
+        output = output.offset(1);
+        i += 1;
+    }
+
+    if output.offset_from(*outputs.offset(0)) != (size - ti_roc_start(options)) as isize {
+        __assert_rtn(
+            b"ti_roc\x00".as_ptr() as *const i8,
+            b"indicators/roc.c\x00".as_ptr() as *const i8,
+            46,
+            b"output - outputs[0] == size - ti_roc_start(options)\x00".as_ptr() as *const i8,
+        );
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_ppo_start(options: *const f64) -> i32 {
+    1
+}
+</FUNC 3>

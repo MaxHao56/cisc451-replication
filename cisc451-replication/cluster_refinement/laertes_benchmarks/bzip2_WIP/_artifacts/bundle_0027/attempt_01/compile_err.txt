@@ -1,0 +1,108 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0308]: mismatched types
+    --> bzip2.rs:1217:13
+     |
+1214 |         write(
+     |         ----- arguments to this function are incorrect
+...
+1217 |             1 as usize,
+     |             ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> bzip2.rs:106:8
+     |
+106  |     fn write(__fd: std::os::raw::c_int, __buf: *const std::os::raw::c_void, __nbyte: size_t)
+     |        ^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1217 |             (1 as usize).try_into().unwrap(),
+     |             +          +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1231:13
+     |
+1228 |         write(
+     |         ----- arguments to this function are incorrect
+...
+1231 |             1 as usize,
+     |             ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> bzip2.rs:106:8
+     |
+106  |     fn write(__fd: std::os::raw::c_int, __buf: *const std::os::raw::c_void, __nbyte: size_t)
+     |        ^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1231 |             (1 as usize).try_into().unwrap(),
+     |             +          +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> bzip2.rs:1243:13
+     |
+1240 |         write(
+     |         ----- arguments to this function are incorrect
+...
+1243 |             1 as usize,
+     |             ^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> bzip2.rs:106:8
+     |
+106  |     fn write(__fd: std::os::raw::c_int, __buf: *const std::os::raw::c_void, __nbyte: size_t)
+     |        ^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1243 |             (1 as usize).try_into().unwrap(),
+     |             +          +++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `fn(i32) {mySIGSEGVorSIGBUScatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2281:17
+     |
+2281 |              Some(mySIGSEGVorSIGBUScatcher as
+     |  _________________^
+2282 | |                     unsafe extern "C" fn(_: IntNative) -> ()));
+     | |____________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySIGSEGVorSIGBUScatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2284:17
+     |
+2284 |              Some(mySIGSEGVorSIGBUScatcher as
+     |  _________________^
+2285 | |                     unsafe extern "C" fn(_: IntNative) -> ()));
+     | |____________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySignalCatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2527:21
+     |
+2527 |                  Some(mySignalCatcher as
+     |  _____________________^
+2528 | |                         unsafe extern "C" fn(_: IntNative) -> ()));
+     | |________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySignalCatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2530:21
+     |
+2530 |                  Some(mySignalCatcher as
+     |  _____________________^
+2531 | |                         unsafe extern "C" fn(_: IntNative) -> ()));
+     | |________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(i32) {mySignalCatcher}` as `unsafe extern "C" fn(i32)`
+    --> bzip2.rs:2533:21
+     |
+2533 |                  Some(mySignalCatcher as
+     |  _____________________^
+2534 | |                         unsafe extern "C" fn(_: IntNative) -> ()));
+     | |________________________________________________________________^ invalid cast
+
+error[E0599]: no method named `is_null` found for mutable reference `&mut i32` in the current scope
+    --> bzlib.rs:2094:37
+     |
+2094 |     if unused.is_null() || n_unused.is_null() {
+     |                                     ^^^^^^^ method not found in `&mut i32`
+
+Some errors have detailed explanations: E0308, E0599, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

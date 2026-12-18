@@ -1,0 +1,18 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn ti_trima_start(mut options: *const std::os::raw::c_double)
+ -> std::os::raw::c_int {
+    return *options.offset(0 as std::os::raw::c_int as isize) as std::os::raw::c_int -
+               1 as std::os::raw::c_int;
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

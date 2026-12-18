@@ -1,0 +1,18 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0599]: no function or associated item named `default` found for struct `quotearg::mbstate_t` in the current scope
+   --> src/quotearg.rs:109:22
+    |
+71  | pub struct mbstate_t {
+    | -------------------- function or associated item `default` not found for this struct
+...
+109 |     *ps = mbstate_t::default();
+    |                      ^^^^^^^ function or associated item not found in `quotearg::mbstate_t`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `default`, perhaps you need to implement it:
+            candidate #1: `Default`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rust` due to previous error
+

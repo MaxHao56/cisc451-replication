@@ -1,0 +1,14 @@
+<FUNC 1>
+unsafe extern "C" fn psame_inode(mut a: *const stat, mut b: *const stat) -> bool {
+    ((*a).st_dev ^ (*b).st_dev) | ((*a).st_ino ^ (*b).st_ino) == 0
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn set_binary_mode(
+    mut fd: libc::c_int,
+    mut mode: libc::c_int,
+) -> libc::c_int {
+    __gl_setmode(fd, mode)
+}
+</FUNC 2>

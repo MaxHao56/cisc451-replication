@@ -1,0 +1,44 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0277]: the trait bound `char: From<i32>` is not satisfied
+ --> src/c_ctype.rs:6:21
+  |
+6 |     if let Ok(ch) = char::try_from(c) {
+  |                     ^^^^^^^^^^^^^^ the trait `From<i32>` is not implemented for `char`
+  |
+  = help: the trait `From<u8>` is implemented for `char`
+  = note: required because of the requirements on the impl of `Into<char>` for `i32`
+  = note: required because of the requirements on the impl of `TryFrom<i32>` for `char`
+
+error[E0277]: the trait bound `char: From<i32>` is not satisfied
+ --> src/c_ctype.rs:6:21
+  |
+6 |     if let Ok(ch) = char::try_from(c) {
+  |                     ^^^^^^^^^^^^^^^^^ the trait `From<i32>` is not implemented for `char`
+  |
+  = help: the trait `From<u8>` is implemented for `char`
+  = note: required because of the requirements on the impl of `Into<char>` for `i32`
+  = note: required because of the requirements on the impl of `TryFrom<i32>` for `char`
+
+error[E0277]: the trait bound `char: From<i32>` is not satisfied
+  --> src/c_ctype.rs:16:21
+   |
+16 |     if let Ok(ch) = char::try_from(c) {
+   |                     ^^^^^^^^^^^^^^ the trait `From<i32>` is not implemented for `char`
+   |
+   = help: the trait `From<u8>` is implemented for `char`
+   = note: required because of the requirements on the impl of `Into<char>` for `i32`
+   = note: required because of the requirements on the impl of `TryFrom<i32>` for `char`
+
+error[E0277]: the trait bound `char: From<i32>` is not satisfied
+  --> src/c_ctype.rs:16:21
+   |
+16 |     if let Ok(ch) = char::try_from(c) {
+   |                     ^^^^^^^^^^^^^^^^^ the trait `From<i32>` is not implemented for `char`
+   |
+   = help: the trait `From<u8>` is implemented for `char`
+   = note: required because of the requirements on the impl of `Into<char>` for `i32`
+   = note: required because of the requirements on the impl of `TryFrom<i32>` for `char`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `rust` due to 4 previous errors
+

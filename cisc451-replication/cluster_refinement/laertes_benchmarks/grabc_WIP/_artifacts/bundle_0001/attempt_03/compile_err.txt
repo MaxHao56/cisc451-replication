@@ -1,0 +1,55 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/grabc_WIP)
+error[E0384]: cannot assign to immutable argument `top_window`
+   --> grabc.rs:961:13
+    |
+942 |                                    top_window: Window,
+    |                                    ---------- help: consider making this binding mutable: `mut top_window`
+...
+961 |             top_window = window_to_check;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0384]: cannot assign to immutable argument `window_to_check`
+   --> grabc.rs:962:13
+    |
+943 |                                    window_to_check: Window,
+    |                                    --------------- help: consider making this binding mutable: `mut window_to_check`
+...
+962 |             window_to_check = window;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> grabc.rs:882:8
+    |
+882 |     if cross_cursor == 0 {
+    |        ^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> grabc.rs:887:12
+    |
+887 |         if cross_cursor == 0 {
+    |            ^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> grabc.rs:896:21
+    |
+896 |     target_cursor = cross_cursor;
+    |                     ^^^^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: access to union field is unsafe and requires unsafe function or block
+   --> grabc.rs:910:12
+    |
+910 |         if event.type_0 == 4 {
+    |            ^^^^^^^^^^^^ access to union field
+    |
+    = note: the field may not be properly initialized: using uninitialized data will cause undefined behavior
+
+Some errors have detailed explanations: E0133, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

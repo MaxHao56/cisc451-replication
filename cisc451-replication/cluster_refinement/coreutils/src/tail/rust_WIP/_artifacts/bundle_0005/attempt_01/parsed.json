@@ -1,0 +1,17 @@
+{
+  "bundle": 5,
+  "attempt": 1,
+  "timestamp": "2026-02-09T05:35:16.614878",
+  "imports_block": "",
+  "spans": [
+    "src/timespec.rs:36:1: 38:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn timespectod(a: timespec) -> f64 {\n    a.tv_sec as f64 + a.tv_nsec as f64 / 1e9\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

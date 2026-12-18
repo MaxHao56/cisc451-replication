@@ -1,0 +1,44 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+   --> src/pwd.rs:529:50
+    |
+529 |     let mut buf: *mut libc::c_char = xnmalloc(3, n) as *mut libc::c_char;
+    |                                      --------    ^ expected `u64`, found `usize`
+    |                                      |
+    |                                      arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/pwd.rs:80:8
+    |
+80  |     fn xnmalloc(n: size_t, s: size_t) -> *mut libc::c_void;
+    |        ^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+529 |     let mut buf: *mut libc::c_char = xnmalloc(3, n.try_into().unwrap()) as *mut libc::c_char;
+    |                                                   ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/pwd.rs:822:46
+    |
+822 |         unsafe { find_dir_entry(&mut dot_sb, file_name, fresh0.try_into().unwrap()) };
+    |                  --------------              ^^^^^^^^^ expected `&mut file_name`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut file_name`
+                     found raw pointer `*mut file_name`
+note: function defined here
+   --> src/pwd.rs:544:4
+    |
+544 | fn find_dir_entry(
+    |    ^^^^^^^^^^^^^^
+545 |     dot_sb: &mut stat,
+    |     -----------------
+546 |     file_name: &mut file_name,
+    |     -------------------------
+547 |     parent_height: usize,
+    |     --------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

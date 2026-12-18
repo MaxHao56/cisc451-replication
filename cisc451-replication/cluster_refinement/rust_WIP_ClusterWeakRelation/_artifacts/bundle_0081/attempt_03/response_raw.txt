@@ -1,0 +1,30 @@
+<FUNC 1>
+pub unsafe extern "C" fn quote_n_mem(
+    mut n: libc::c_int,
+    mut arg: *const libc::c_char,
+    mut argsize: size_t,
+) -> *const libc::c_char {
+    quotearg_n_options(n, arg, argsize, &mut quote_quoting_options)
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn bkm_scale(
+    mut x: *mut uintmax_t,
+    mut scale_factor: libc::c_int,
+) -> strtol_error {
+    let mut scaled: uintmax_t = 0;
+
+    match (*x).checked_mul(scale_factor as uintmax_t) {
+        Some(result) => {
+            scaled = result;
+            *x = scaled;
+            LONGINT_OK
+        }
+        None => {
+            *x = uintmax_t::max_value();
+            LONGINT_OVERFLOW
+        }
+    }
+}
+</FUNC 2>

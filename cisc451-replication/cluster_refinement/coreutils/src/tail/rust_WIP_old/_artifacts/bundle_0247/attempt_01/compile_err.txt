@@ -1,0 +1,31 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:2349:52
+     |
+2349 |         .tailable = !(reopen_inaccessible_files != 0
+     |                                                    ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2518:54
+     |
+2518 |             .ignore = !(reopen_inaccessible_files != 0
+     |                                                      ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2600:27
+     |
+2600 |         if (*f).remote != 0 && !disable_inotify {
+     |                           ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2649:27
+     |
+2649 |             (*f).remote = 1;
+     |             -----------   ^ expected `bool`, found integer
+     |             |
+     |             expected due to the type of this binding
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

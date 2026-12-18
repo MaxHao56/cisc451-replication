@@ -1,0 +1,36 @@
+<FUNC 1>
+fn rpl_fclose(fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+    fd = fileno(fp);
+    if fd < 0 {
+        return fclose(fp);
+    }
+    if unsafe { !(__freading(fp) != 0)
+        || lseek(fileno(fp), 0, 1) != -1
+    } && rpl_fflush(fp) != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+    let result_fclose = fclose(fp);
+    result = result_fclose;
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+    return result;
+}
+</FUNC 1>
+
+<FUNC 2>
+fn xset_binary_mode_error() {}
+</FUNC 2>
+
+<FUNC 3>
+fn xset_binary_mode(fd: libc::c_int, mode: libc::c_int) {
+    if set_binary_mode(fd, mode) < 0 {
+        xset_binary_mode_error();
+    }
+}
+</FUNC 3>

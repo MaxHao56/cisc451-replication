@@ -1,0 +1,27 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -4838,17 +4838,17 @@
+     return 1 as libc::c_int != 0;
+ }
+ unsafe extern "C" fn tail(
+-    mut filename: *const libc::c_char,
+-    mut fd: libc::c_int,
+-    mut n_units: uintmax_t,
+-    mut read_pos: *mut uintmax_t,
++    filename: *const libc::c_char,
++    fd: libc::c_int,
++    n_units: uintmax_t,
++    read_pos: *mut uintmax_t,
+ ) -> bool {
+     *read_pos = 0 as libc::c_int as uintmax_t;
+     if count_lines {
+-        return tail_lines(filename, fd, n_units, read_pos)
++        tail_lines(filename, fd, n_units, read_pos)
+     } else {
+-        return tail_bytes(filename, fd, n_units, read_pos)
+-    };
++        tail_bytes(filename, fd, n_units, read_pos)
++    }
+ }
+ unsafe extern "C" fn tail_file(mut f: *mut File_spec, mut n_units: uintmax_t) -> bool {
+     let mut fd: libc::c_int = 0;

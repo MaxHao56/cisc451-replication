@@ -1,0 +1,41 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:35:9
+   |
+35 |         c1 as libc::c_int - c2 as libc::c_int
+   |         ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:35:29
+   |
+35 |         c1 as libc::c_int - c2 as libc::c_int
+   |                             ^^ help: a local variable with a similar name exists: `p2`
+
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:37:10
+   |
+37 |         (c1 as libc::c_int > c2 as libc::c_int) as libc::c_int
+   |          ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:37:30
+   |
+37 |         (c1 as libc::c_int > c2 as libc::c_int) as libc::c_int
+   |                              ^^ help: a local variable with a similar name exists: `p2`
+
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:38:17
+   |
+38 |             - ((c1 as libc::c_int) < c2 as libc::c_int) as libc::c_int
+   |                 ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:38:38
+   |
+38 |             - ((c1 as libc::c_int) < c2 as libc::c_int) as libc::c_int
+   |                                      ^^ help: a local variable with a similar name exists: `p2`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `rust` due to 6 previous errors
+

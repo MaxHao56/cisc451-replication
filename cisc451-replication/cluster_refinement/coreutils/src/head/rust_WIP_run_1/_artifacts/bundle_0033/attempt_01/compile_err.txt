@@ -1,0 +1,67 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0412]: cannot find type `umax` in this scope
+    --> src/head.rs:1585:83
+     |
+1585 | fn head_bytes(filename: *const libc::c_char, fd: libc::c_int, mut bytes_to_write: umax) -> bool {
+     |                                                                                   ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+    --> src/head.rs:1591:46
+     |
+1591 |         if bytes_to_write < bytes_to_read as umax {
+     |                                              ^^^^ not found in this scope
+
+error[E0412]: cannot find type `umax` in this scope
+    --> src/head.rs:1613:68
+     |
+1613 |         bytes_to_write = bytes_to_write.wrapping_sub(bytes_read as umax);
+     |                                                                    ^^^^ not found in this scope
+
+error[E0308]: mismatched types
+    --> src/head.rs:1595:78
+     |
+1595 |         bytes_read = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_to_read);
+     |                      --------- arguments to this function are incorrect      ^^^^^^^^^^^^^ expected `u64`, found `usize`
+     |
+note: function defined here
+    --> src/head.rs:110:8
+     |
+110  |     fn safe_read(fd: libc::c_int, buf: *mut libc::c_void, count: size_t) -> size_t;
+     |        ^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1595 |         bytes_read = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_to_read.try_into().unwrap());
+     |                                                                                           ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/head.rs:1595:22
+     |
+1590 |         let mut bytes_read: usize;
+     |                             ----- expected due to this type
+...
+1595 |         bytes_read = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_to_read);
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+
+error[E0308]: mismatched types
+    --> src/head.rs:1612:44
+     |
+1612 |         xwrite_stdout(buffer.as_mut_ptr(), bytes_read);
+     |         -------------                      ^^^^^^^^^^ expected `u64`, found `usize`
+     |         |
+     |         arguments to this function are incorrect
+     |
+note: function defined here
+    --> src/head.rs:749:4
+     |
+749  | fn xwrite_stdout(buffer: *const libc::c_char, n_bytes: size_t) {
+     |    ^^^^^^^^^^^^^ ---------------------------  ---------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+     |
+1612 |         xwrite_stdout(buffer.as_mut_ptr(), bytes_read.try_into().unwrap());
+     |                                                      ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0412.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 6 previous errors
+

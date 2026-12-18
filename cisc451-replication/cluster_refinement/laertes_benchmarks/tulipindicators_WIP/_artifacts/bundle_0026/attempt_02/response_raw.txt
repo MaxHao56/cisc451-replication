@@ -1,0 +1,62 @@
+<FUNC 1>
+pub fn ti_trunc(
+    size: i32,
+    inputs: &[&[f64]],
+    _options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let in1 = inputs[0];
+    let output = outputs[0];
+
+    for i in 0..size {
+        output[i as usize] = in1[i as usize].trunc();
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_nvi(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut [f64]],
+) -> i32 {
+    let close = inputs[0];
+    let volume = inputs[1];
+    let output = outputs[0];
+
+    if size <= unsafe { ti_nvi_start(options.as_ptr()) } {
+        return 0;
+    }
+
+    let mut nvi = 1000.0;
+    output[0] = nvi;
+
+    for i in 1..size {
+        if volume[i as usize] < volume[(i - 1) as usize] {
+            nvi += (close[i as usize] - close[(i - 1) as usize]) / close[(i - 1) as usize] * nvi;
+        }
+        output[i as usize] = nvi;
+    }
+
+    assert_eq!(
+        output.len() as i32,
+        (size - unsafe { ti_nvi_start(options.as_ptr()) }) as i32,
+        "output - outputs[0] == size - ti_nvi_start(options)"
+    );
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_trunc_start(options: &[f64]) -> i32 {
+    unsafe { ti_trunc_start_inner(options.as_ptr()) }
+}
+
+extern "C" {
+    fn ti_trunc_start_inner(options: *const f64) -> i32;
+}
+</FUNC 3>

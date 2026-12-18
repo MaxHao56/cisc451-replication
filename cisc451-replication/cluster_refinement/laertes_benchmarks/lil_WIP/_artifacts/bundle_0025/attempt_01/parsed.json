@@ -1,0 +1,21 @@
+{
+  "bundle": 25,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:51:51.306145",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:799:1: 807:2 (#0)",
+    "lil.rs:2928:1: 2942:2 (#0)",
+    "lil.rs:2925:1: 2927:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_register(lil: &mut LilT, name: &str, proc_0: LilFuncProcT) -> i32 {\n    let cmd = add_func(lil, name);\n    if cmd.is_null() {\n        return 0;\n    }\n    unsafe {\n        (*cmd).proc_0 = proc_0;\n    }\n    1\n}",
+    "fn fnc_embed_write(lil: &mut LilT, msg: &str) {\n    let len = msg.len() + 1;\n    unsafe {\n        lil.embed = realloc(\n            lil.embed as *mut std::os::raw::c_void,\n            lil.embedlen.wrapping_add(len),\n        ) as *mut std::os::raw::c_char;\n        memcpy(\n            lil.embed.offset(lil.embedlen as isize) as *mut std::os::raw::c_void,\n            msg.as_ptr() as *const std::os::raw::c_void,\n            len,\n        );\n        lil.embedlen = lil.embedlen.wrapping_add(len - 1);\n    }\n}",
+    "pub fn lil_get_data(lil: &LilT) -> *mut std::os::raw::c_void {\n    lil.data\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

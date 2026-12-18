@@ -1,0 +1,17 @@
+{
+  "bundle": 117,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:30:57.974794",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:522:1: 528:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn usable_st_size(sb: *const stat) -> bool {\n    let sb = &*sb;\n    sb.st_mode & 0o170000 == 0o100000\n        || sb.st_mode & 0o170000 == 0o120000\n        || sb.st_mode.wrapping_sub(sb.st_mode) != 0\n        || 0 != 0\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

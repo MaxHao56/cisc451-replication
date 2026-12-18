@@ -1,0 +1,17 @@
+{
+  "bundle": 201,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:22:58.658607",
+  "imports_block": "",
+  "spans": [
+    "src/dirname_lgpl.rs:13:1: 51:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn dir_len(file: *const libc::c_char) -> size_t {\n    let mut prefix_length: size_t = 0;\n    let mut length: size_t = 0;\n\n    prefix_length = prefix_length.wrapping_add(\n        if prefix_length != 0 {\n            if *file.offset(prefix_length as isize) as libc::c_int == '/' as i32 {\n                1\n            } else {\n                0\n            }\n        } else if *file.offset(0 as libc::c_int as isize) as libc::c_int == '/' as i32 {\n            if *file.offset(1 as libc::c_int as isize) as libc::c_int == '/' as i32\n                && !(*file.offset(2 as libc::c_int as isize) as libc::c_int == '/' as i32)\n            {\n                2\n            } else {\n                1\n            }\n        } else {\n            0\n        }\n    );\n\n    length = (last_component(file)).offset_from(file) as libc::c_long as size_t;\n\n    while prefix_length < length {\n        if *file.offset(length.wrapping_sub(1) as isize) as libc::c_int != '/' as i32 {\n            break;\n        }\n        length = length.wrapping_sub(1);\n    }\n\n    return length;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

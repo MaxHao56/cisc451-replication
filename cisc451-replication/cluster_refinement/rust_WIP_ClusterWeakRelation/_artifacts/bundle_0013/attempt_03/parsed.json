@@ -1,0 +1,19 @@
+{
+  "bundle": 13,
+  "attempt": 3,
+  "timestamp": "2026-01-18T22:04:59.953113",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:927:1: 932:2 (#0)",
+    "src/xalloc_die.rs:14:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ximemdup(\n    p: *const libc::c_void,\n    s: idx_t,\n) -> *mut libc::c_void {\n    let new_mem = ximalloc(s);\n    if new_mem.is_null() {\n        return std::ptr::null_mut();\n    }\n    memcpy(new_mem, p, s as libc::c_ulong)\n}",
+    "pub unsafe extern \"C\" fn xalloc_die() {\n    if 0 != 0 {\n        error(\n            exit_failure,\n            0,\n            b\"%s\\0\".as_ptr() as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\".as_ptr() as *const libc::c_char),\n        );\n        if exit_failure != 0 {\n            unreachable!();\n        }\n    } else {\n        let err_status = exit_failure;\n        error(\n            err_status,\n            0,\n            b\"%s\\0\".as_ptr() as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\".as_ptr() as *const libc::c_char),\n        );\n        if err_status != 0 {\n            unreachable!();\n        }\n\n        let err_status = exit_failure;\n        error(\n            err_status,\n            0,\n            b\"%s\\0\".as_ptr() as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\".as_ptr() as *const libc::c_char),\n        );\n        if err_status != 0 {\n            unreachable!();\n        }\n    };\n    abort();\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

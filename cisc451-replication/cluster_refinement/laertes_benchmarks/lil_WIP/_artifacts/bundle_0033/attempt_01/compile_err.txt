@@ -1,0 +1,123 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0412]: cannot find type `LilT` in this scope
+    --> lil.rs:1534:32
+     |
+1534 | pub fn lil_set_error(lil: &mut LilT, msg: Option<&CStr>) {
+     |                                ^^^^ not found in this scope
+
+error[E0412]: cannot find type `CStr` in this scope
+    --> lil.rs:1534:51
+     |
+1534 | pub fn lil_set_error(lil: &mut LilT, msg: Option<&CStr>) {
+     |                                                   ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+407  | use core::ffi::CStr;
+     |
+407  | use std::ffi::CStr;
+     |
+
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+    --> lil.rs:1546:30
+     |
+1546 |     let msg_ptr = msg.map_or(CStr::from_bytes_with_nul(b"\x00").unwrap(), |cstr| cstr);
+     |                              ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+407  | use core::ffi::CStr;
+     |
+407  | use std::ffi::CStr;
+     |
+
+error[E0412]: cannot find type `LilT` in this scope
+    --> lil.rs:1551:35
+     |
+1551 | pub fn lil_set_error_at(lil: &mut LilT, pos: usize, msg: Option<&CStr>) {
+     |                                   ^^^^ not found in this scope
+
+error[E0412]: cannot find type `CStr` in this scope
+    --> lil.rs:1551:66
+     |
+1551 | pub fn lil_set_error_at(lil: &mut LilT, pos: usize, msg: Option<&CStr>) {
+     |                                                                  ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+407  | use core::ffi::CStr;
+     |
+407  | use std::ffi::CStr;
+     |
+
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+    --> lil.rs:1563:30
+     |
+1563 |     let msg_ptr = msg.map_or(CStr::from_bytes_with_nul(b"\x00").unwrap(), |cstr| cstr);
+     |                              ^^^^ not found in this scope
+     |
+help: consider importing one of these items
+     |
+407  | use core::ffi::CStr;
+     |
+407  | use std::ffi::CStr;
+     |
+
+error[E0308]: mismatched types
+    --> lil.rs:1334:51
+     |
+1334 | ...                   lil_set_error_at(lil, (*lil).head, msg);
+     |                       ----------------      ^^^^^^^^^^^ expected `usize`, found `u64`
+     |                       |
+     |                       arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:1551:8
+     |
+1551 | pub fn lil_set_error_at(lil: &mut LilT, pos: usize, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^^^^ --------------  ----------  ------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1334 |                             lil_set_error_at(lil, (*lil).head.try_into().unwrap(), msg);
+     |                                                              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:1352:47
+     |
+1352 |                         lil_set_error_at(lil, (*lil).head, msg_0);
+     |                         ----------------      ^^^^^^^^^^^ expected `usize`, found `u64`
+     |                         |
+     |                         arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:1551:8
+     |
+1551 | pub fn lil_set_error_at(lil: &mut LilT, pos: usize, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^^^^ --------------  ----------  ------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+1352 |                         lil_set_error_at(lil, (*lil).head.try_into().unwrap(), msg_0);
+     |                                                          ++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> lil.rs:3436:31
+     |
+3436 |         lil_set_error_at(lil, (*lil).head, msg);
+     |         ----------------      ^^^^^^^^^^^ expected `usize`, found `u64`
+     |         |
+     |         arguments to this function are incorrect
+     |
+note: function defined here
+    --> lil.rs:1551:8
+     |
+1551 | pub fn lil_set_error_at(lil: &mut LilT, pos: usize, msg: Option<&CStr>) {
+     |        ^^^^^^^^^^^^^^^^ --------------  ----------  ------------------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+     |
+3436 |         lil_set_error_at(lil, (*lil).head.try_into().unwrap(), msg);
+     |                                          ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0412, E0433.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

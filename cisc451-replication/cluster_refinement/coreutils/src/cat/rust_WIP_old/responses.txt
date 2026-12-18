@@ -1,0 +1,3902 @@
+BUNDLE 1 Attempt 1
+Defids:
+DefId(0:800 ~ rust[fc84]::src::quotearg::quotearg_buffer)
+Response:
+<FUNC 1>
+pub fn quotearg_buffer(
+    buffer: *mut libc::c_char,
+    buffersize: size_t,
+    arg: *const libc::c_char,
+    argsize: size_t,
+    o: *const quoting_options,
+) -> size_t {
+    let p: *const quoting_options = if !o.is_null() {
+        o
+    } else {
+        &default_quoting_options
+    };
+    let e: libc::c_int = unsafe { *__errno_location() };
+    let r: size_t = unsafe {
+        quotearg_buffer_restyled(
+            buffer,
+            buffersize,
+            arg,
+            argsize,
+            (*p).style,
+            (*p).flags,
+            ((*p).quote_these_too).as_ptr(),
+            (*p).left_quote,
+            (*p).right_quote,
+        )
+    };
+    unsafe { *__errno_location() = e };
+    r
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 1 Attempt 2
+Defids:
+DefId(0:800 ~ rust[fc84]::src::quotearg::quotearg_buffer)
+Response:
+<FUNC 1>
+pub fn quotearg_buffer(
+    buffer: *mut libc::c_char,
+    buffersize: size_t,
+    arg: *const libc::c_char,
+    argsize: size_t,
+    o: *const quoting_options,
+) -> size_t {
+    let p: *const quoting_options = if !o.is_null() {
+        o
+    } else {
+        unsafe { &default_quoting_options }
+    };
+    let e: libc::c_int = unsafe { *__errno_location() };
+    let r: size_t = unsafe {
+        quotearg_buffer_restyled(
+            buffer,
+            buffersize,
+            arg,
+            argsize,
+            (*p).style,
+            (*p).flags,
+            ((*p).quote_these_too).as_ptr(),
+            (*p).left_quote,
+            (*p).right_quote,
+        )
+    };
+    unsafe { *__errno_location() = e };
+    r
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 2 Attempt 1
+Defids:
+DefId(0:826 ~ rust[fc84]::src::quotearg::quotearg_n_style_colon)
+Response:
+<FUNC 1>
+pub fn quotearg_n_style_colon(
+    n: libc::c_int,
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    let mut options: quoting_options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+    options = quoting_options_from_style(s);
+    set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1 as libc::c_int);
+    quotearg_n_options(
+        n,
+        arg,
+        18446744073709551615,
+        &mut options,
+    )
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 2 Attempt 2
+Defids:
+DefId(0:826 ~ rust[fc84]::src::quotearg::quotearg_n_style_colon)
+Response:
+<FUNC 1>
+pub fn quotearg_n_style_colon(
+    n: libc::c_int,
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    let mut options: quoting_options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+    unsafe {
+        options = quoting_options_from_style(s);
+        set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1 as libc::c_int);
+        quotearg_n_options(
+            n,
+            arg,
+            18446744073709551615,
+            &mut options,
+        )
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 3 Attempt 1
+Defids:
+DefId(0:825 ~ rust[fc84]::src::quotearg::quotearg_colon_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_colon_mem(arg: *const libc::c_char, argsize: size_t) -> *mut libc::c_char {
+    quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 3 Attempt 2
+Defids:
+DefId(0:825 ~ rust[fc84]::src::quotearg::quotearg_colon_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_colon_mem(arg: *const libc::c_char, argsize: size_t) -> *mut libc::c_char {
+    unsafe { quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 4 Attempt 1
+Defids:
+DefId(0:824 ~ rust[fc84]::src::quotearg::quotearg_colon)
+Response:
+<FUNC 1>
+pub fn quotearg_colon(arg: *const libc::c_char) -> *mut libc::c_char {
+    quotearg_char(arg, ':' as i32 as libc::c_char)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 4 Attempt 2
+Defids:
+DefId(0:824 ~ rust[fc84]::src::quotearg::quotearg_colon)
+Response:
+<FUNC 1>
+pub fn quotearg_colon(arg: *const libc::c_char) -> *mut libc::c_char {
+    unsafe { quotearg_char(arg, ':' as i32 as libc::c_char) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 5 Attempt 1
+Defids:
+DefId(0:41 ~ rust[fc84]::src::c_ctype::c_tolower)
+Response:
+<FUNC 1>
+pub fn c_tolower(c: i32) -> i32 {
+    match c {
+        65..=90 => c - 'A' as i32 + 'a' as i32,
+        _ => c,
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 6 Attempt 1
+Defids:
+DefId(0:1010 ~ rust[fc84]::src::xmalloc::xirealloc)
+Response:
+<FUNC 1>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    check_nonnull(irealloc(p, s))
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 6 Attempt 2
+Defids:
+DefId(0:1010 ~ rust[fc84]::src::xmalloc::xirealloc)
+Response:
+<FUNC 1>
+pub fn xirealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    unsafe { check_nonnull(irealloc(p, s)) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 7 Attempt 1
+Defids:
+DefId(0:1008 ~ rust[fc84]::src::xmalloc::xcharalloc)
+Response:
+<FUNC 1>
+pub fn xcharalloc(n: usize) -> *mut libc::c_char {
+    if std::mem::size_of::<libc::c_char>() == 1 {
+        xmalloc(n) as *mut libc::c_char
+    } else {
+        xnmalloc(n, std::mem::size_of::<libc::c_char>()) as *mut libc::c_char
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 7 Attempt 2
+Defids:
+DefId(0:1008 ~ rust[fc84]::src::xmalloc::xcharalloc)
+Response:
+<FUNC 1>
+pub fn xcharalloc(n: usize) -> *mut libc::c_char {
+    if std::mem::size_of::<libc::c_char>() == 1 {
+        unsafe { xmalloc(n.try_into().unwrap()) as *mut libc::c_char }
+    } else {
+        unsafe { xnmalloc(n.try_into().unwrap(), std::mem::size_of::<libc::c_char>().try_into().unwrap()) as *mut libc::c_char }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 8 Attempt 1
+Defids:
+DefId(0:1025 ~ rust[fc84]::src::xmalloc::xstrdup)
+Response:
+<FUNC 1>
+pub fn xstrdup(string: *const libc::c_char) -> *mut libc::c_char {
+    let len = unsafe { strlen(string) };
+    unsafe {
+        xmemdup(
+            string as *const libc::c_void,
+            len.wrapping_add(1),
+        ) as *mut libc::c_char
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 9 Attempt 1
+Defids:
+DefId(0:816 ~ rust[fc84]::src::quotearg::quotearg_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {
+    quotearg_n_mem(0, arg, argsize)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 9 Attempt 2
+Defids:
+DefId(0:816 ~ rust[fc84]::src::quotearg::quotearg_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {
+    quotearg_n_mem(0, arg, argsize.try_into().unwrap())
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 9 Attempt 3
+Defids:
+DefId(0:816 ~ rust[fc84]::src::quotearg::quotearg_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {
+    unsafe { quotearg_n_mem(0, arg, argsize.try_into().unwrap()) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 10 Attempt 1
+Defids:
+DefId(0:815 ~ rust[fc84]::src::quotearg::quotearg)
+Response:
+<FUNC 1>
+pub fn quotearg(arg: *const libc::c_char) -> *mut libc::c_char {
+    quotearg_n(0, arg)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 10 Attempt 2
+Defids:
+DefId(0:815 ~ rust[fc84]::src::quotearg::quotearg)
+Response:
+<FUNC 1>
+pub fn quotearg(arg: *const libc::c_char) -> *mut libc::c_char {
+    unsafe { quotearg_n(0, arg) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 11 Attempt 1
+Defids:
+DefId(0:801 ~ rust[fc84]::src::quotearg::quotearg_alloc)
+Response:
+<FUNC 1>
+pub fn quotearg_alloc(
+    arg: *const libc::c_char,
+    argsize: size_t,
+    o: *const quoting_options,
+) -> *mut libc::c_char {
+    unsafe { quotearg_alloc_mem(arg, argsize, std::ptr::null_mut(), o) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 12 Attempt 1
+Defids:
+DefId(0:936 ~ rust[fc84]::src::version_etc::version_etc_ar)
+Response:
+<FUNC 1>
+pub fn version_etc_ar(
+    mut stream: *mut FILE,
+    command_name: *const libc::c_char,
+    package: *const libc::c_char,
+    version: *const libc::c_char,
+    authors: *const *const libc::c_char,
+) {
+    let mut n_authors: usize = 0;
+    while unsafe { !(*authors.offset(n_authors as isize)).is_null() } {
+        n_authors = n_authors.wrapping_add(1);
+    }
+    version_etc_arn(stream, command_name, package, version, authors, n_authors);
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 12 Attempt 2
+Defids:
+DefId(0:936 ~ rust[fc84]::src::version_etc::version_etc_ar)
+Response:
+<FUNC 1>
+pub fn version_etc_ar(
+    mut stream: *mut FILE,
+    command_name: *const libc::c_char,
+    package: *const libc::c_char,
+    version: *const libc::c_char,
+    authors: *const *const libc::c_char,
+) {
+    let mut n_authors: usize = 0;
+    while unsafe { !(*authors.offset(n_authors as isize)).is_null() } {
+        n_authors = n_authors.wrapping_add(1);
+    }
+    unsafe { version_etc_arn(stream, command_name, package, version, authors, n_authors.try_into().unwrap()) };
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 13 Attempt 1
+Defids:
+DefId(0:940 ~ rust[fc84]::src::version_etc::version_etc)
+Response:
+<FUNC 1>
+pub fn version_etc(
+    stream: *mut FILE,
+    command_name: *const libc::c_char,
+    package: *const libc::c_char,
+    version: *const libc::c_char,
+    args: ...
+) {
+    unsafe {
+        let authors = args.clone();
+        version_etc_va(stream, command_name, package, version, authors.as_va_list());
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 13 Attempt 2
+Defids:
+DefId(0:940 ~ rust[fc84]::src::version_etc::version_etc)
+Response:
+<FUNC 1>
+pub unsafe extern "C" fn version_etc(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    mut args: ...
+) {
+    let mut authors: ::core::ffi::VaListImpl;
+    authors = args.clone();
+    version_etc_va(stream, command_name, package, version, authors.as_va_list());
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 14 Attempt 1
+Defids:
+DefId(0:274 ~ rust[fc84]::src::ialloc::imalloc)
+Response:
+<FUNC 1>
+pub fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if s <= usize::MAX as idx_t {
+        unsafe { malloc(s as usize) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 14 Attempt 2
+Defids:
+DefId(0:274 ~ rust[fc84]::src::ialloc::imalloc)
+Response:
+<FUNC 1>
+pub fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if s <= usize::MAX as idx_t {
+        unsafe { malloc((s as usize).try_into().unwrap()) }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 14 Attempt 3
+Defids:
+DefId(0:274 ~ rust[fc84]::src::ialloc::imalloc)
+Response:
+<FUNC 1>
+pub fn imalloc(s: idx_t) -> *mut libc::c_void {
+    if s <= usize::MAX as idx_t {
+        unsafe { malloc((s as usize).try_into().unwrap()) }
+    } else {
+        unsafe { _gl_alloc_nomem() }
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 15 Attempt 1
+Defids:
+DefId(0:273 ~ rust[fc84]::src::ialloc::irealloc)
+Response:
+<FUNC 1>
+pub fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if s as u64 <= u64::MAX {
+        let size = if s == 0 { 1 } else { s as libc::size_t };
+        let p = unsafe { realloc(p, size) };
+        p
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 15 Attempt 2
+Defids:
+DefId(0:273 ~ rust[fc84]::src::ialloc::irealloc)
+Response:
+<FUNC 1>
+pub fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if s as u64 <= u64::MAX {
+        let size = if s == 0 { 1 } else { s as libc::size_t };
+        let p = unsafe { realloc(p, size.try_into().unwrap()) };
+        p
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 15 Attempt 3
+Defids:
+DefId(0:273 ~ rust[fc84]::src::ialloc::irealloc)
+Response:
+<FUNC 1>
+pub fn irealloc(p: *mut libc::c_void, s: idx_t) -> *mut libc::c_void {
+    if s as u64 <= u64::MAX {
+        let size = if s == 0 { 1 } else { s as libc::size_t };
+        let p = unsafe { realloc(p, size.try_into().unwrap()) };
+        p
+    } else {
+        unsafe { _gl_alloc_nomem() }
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 16 Attempt 1
+Defids:
+DefId(0:271 ~ rust[fc84]::src::ialloc::ireallocarray)
+Response:
+<FUNC 1>
+pub fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if n as u64 <= u64::MAX && s as u64 <= u64::MAX {
+        let mut nx = n as usize;
+        let mut sx = s as usize;
+        if n == 0 || s == 0 {
+            sx = 1;
+            nx = sx;
+        }
+        unsafe {
+            reallocarray(p, nx, sx)
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 16 Attempt 2
+Defids:
+DefId(0:271 ~ rust[fc84]::src::ialloc::ireallocarray)
+Response:
+<FUNC 1>
+pub fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if n as u64 <= u64::MAX && s as u64 <= u64::MAX {
+        let mut nx = n as usize;
+        let mut sx = s as usize;
+        if n == 0 || s == 0 {
+            sx = 1;
+            nx = sx;
+        }
+        unsafe {
+            reallocarray(p, nx.try_into().unwrap(), sx.try_into().unwrap())
+        }
+    } else {
+        _gl_alloc_nomem()
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 16 Attempt 3
+Defids:
+DefId(0:271 ~ rust[fc84]::src::ialloc::ireallocarray)
+Response:
+<FUNC 1>
+pub fn ireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if n as u64 <= u64::MAX && s as u64 <= u64::MAX {
+        let mut nx = n as usize;
+        let mut sx = s as usize;
+        if n == 0 || s == 0 {
+            sx = 1;
+            nx = sx;
+        }
+        unsafe {
+            reallocarray(p, nx.try_into().unwrap(), sx.try_into().unwrap())
+        }
+    } else {
+        unsafe { _gl_alloc_nomem() }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 17 Attempt 1
+Defids:
+DefId(0:272 ~ rust[fc84]::src::ialloc::icalloc)
+Response:
+<FUNC 1>
+pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if usize::MAX < n as usize {
+        if s != 0 {
+            return _gl_alloc_nomem();
+        }
+        let n = 0 as idx_t;
+    }
+    if usize::MAX < s as usize {
+        if n != 0 {
+            return _gl_alloc_nomem();
+        }
+        let s = 0 as idx_t;
+    }
+    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 17 Attempt 2
+Defids:
+DefId(0:272 ~ rust[fc84]::src::ialloc::icalloc)
+Response:
+<FUNC 1>
+pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    if usize::MAX < n as usize {
+        if s != 0 {
+            unsafe { return _gl_alloc_nomem() };
+        }
+        let n = 0 as idx_t;
+    }
+    if usize::MAX < s as usize {
+        if n != 0 {
+            unsafe { return _gl_alloc_nomem() };
+        }
+        let s = 0 as idx_t;
+    }
+    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 18 Attempt 1
+Defids:
+DefId(0:883 ~ rust[fc84]::src::setlocale_null_unlocked::setlocale_null_r_unlocked)
+Response:
+<FUNC 1>
+pub fn setlocale_null_r_unlocked(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    let result = unsafe { setlocale_null_unlocked(category) };
+    if result.is_null() {
+        if bufsize > 0 {
+            unsafe {
+                *buf.offset(0) = 0;
+            }
+        }
+        22
+    } else {
+        let length = unsafe { strlen(result) };
+        if length < bufsize {
+            unsafe {
+                memcpy(
+                    buf as *mut libc::c_void,
+                    result as *const libc::c_void,
+                    length.wrapping_add(1),
+                );
+            }
+            0
+        } else {
+            if bufsize > 0 {
+                unsafe {
+                    memcpy(
+                        buf as *mut libc::c_void,
+                        result as *const libc::c_void,
+                        bufsize.wrapping_sub(1),
+                    );
+                    *buf.offset(bufsize.wrapping_sub(1) as isize) = 0;
+                }
+            }
+            34
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 19 Attempt 1
+Defids:
+DefId(0:178 ~ rust[fc84]::src::fcntl::rpl_fcntl)
+Response:
+<FUNC 1>
+pub fn rpl_fcntl(fd: libc::c_int, action: libc::c_int, args: ...) -> libc::c_int {
+    unsafe {
+        let mut arg: ::core::ffi::VaListImpl;
+        let mut result: libc::c_int = -(1 as libc::c_int);
+        arg = args.clone();
+        match action {
+            0 => {
+                let target: libc::c_int = arg.arg::<libc::c_int>();
+                result = rpl_fcntl_DUPFD(fd, target);
+            }
+            1030 => {
+                let target_0: libc::c_int = arg.arg::<libc::c_int>();
+                result = rpl_fcntl_DUPFD_CLOEXEC(fd, target_0);
+            }
+            _ => {
+                match action {
+                    1 | 3 | 1025 | 9 | 1032 | 1034 | 11 | 1033 | 2 | 4 | 8 | 1031 | 1024 | 10 => {
+                        let x: libc::c_int = arg.arg::<libc::c_int>();
+                        result = fcntl(fd, action, x);
+                    }
+                    _ => {
+                        let p: *mut libc::c_void = arg.arg::<*mut libc::c_void>();
+                        result = fcntl(fd, action, p);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 19 Attempt 2
+Defids:
+DefId(0:178 ~ rust[fc84]::src::fcntl::rpl_fcntl)
+Response:
+<FUNC 1>
+pub fn rpl_fcntl(fd: libc::c_int, action: libc::c_int, args: ...) -> libc::c_int {
+    unsafe {
+        let mut arg: ::core::ffi::VaListImpl;
+        let mut result: libc::c_int = -(1 as libc::c_int);
+        arg = args.clone();
+
+        match action {
+            0 => {
+                let target: libc::c_int = arg.arg::<libc::c_int>();
+                result = rpl_fcntl_DUPFD(fd, target);
+            }
+            1030 => {
+                let target_0: libc::c_int = arg.arg::<libc::c_int>();
+                result = rpl_fcntl_DUPFD_CLOEXEC(fd, target_0);
+            }
+            1 | 3 | 1025 | 9 | 1032 | 1034 | 11 | 1033 | 2 | 4 | 8 | 1031 | 1024 | 10 => {
+                let x: libc::c_int = arg.arg::<libc::c_int>();
+                result = fcntl(fd, action, x);
+            }
+            _ => {
+                let p: *mut libc::c_void = arg.arg::<*mut libc::c_void>();
+                result = fcntl(fd, action, p);
+            }
+        }
+        result
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 19 Attempt 3
+Defids:
+DefId(0:178 ~ rust[fc84]::src::fcntl::rpl_fcntl)
+Response:
+<FUNC 1>
+pub unsafe extern "C" fn rpl_fcntl(
+    mut fd: libc::c_int,
+    mut action: libc::c_int,
+    mut args: ...
+) -> libc::c_int {
+    let mut arg: ::core::ffi::VaListImpl;
+    let mut result: libc::c_int = -(1 as libc::c_int);
+    arg = args.clone();
+
+    match action {
+        0 => {
+            let target: libc::c_int = arg.arg::<libc::c_int>();
+            result = rpl_fcntl_DUPFD(fd, target);
+        }
+        1030 => {
+            let target_0: libc::c_int = arg.arg::<libc::c_int>();
+            result = rpl_fcntl_DUPFD_CLOEXEC(fd, target_0);
+        }
+        1 | 3 | 1025 | 9 | 1032 | 1034 | 11 | 1033 | 2 | 4 | 8 | 1031 | 1024 | 10 => {
+            let x: libc::c_int = arg.arg::<libc::c_int>();
+            result = fcntl(fd, action, x);
+        }
+        _ => {
+            let p: *mut libc::c_void = arg.arg::<*mut libc::c_void>();
+            result = fcntl(fd, action, p);
+        }
+    }
+    result
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 19 Attempt 4
+Defids:
+DefId(0:178 ~ rust[fc84]::src::fcntl::rpl_fcntl)
+Response:
+<FUNC 1>
+pub unsafe extern "C" fn rpl_fcntl(
+    fd: libc::c_int,
+    action: libc::c_int,
+    args: ...
+) -> libc::c_int {
+    let mut arg: ::core::ffi::VaListImpl = args.clone();
+    let mut result: libc::c_int = -1;
+
+    match action {
+        0 => {
+            let target: libc::c_int = arg.arg::<libc::c_int>();
+            result = rpl_fcntl_DUPFD(fd, target);
+        }
+        1030 => {
+            let target_0: libc::c_int = arg.arg::<libc::c_int>();
+            result = rpl_fcntl_DUPFD_CLOEXEC(fd, target_0);
+        }
+        1 | 3 | 1025 | 9 | 1032 | 1034 | 11 | 1033 | 2 | 4 | 8 | 1031 | 1024 | 10 => {
+            let x: libc::c_int = arg.arg::<libc::c_int>();
+            result = fcntl(fd, action, x);
+        }
+        _ => {
+            let p: *mut libc::c_void = arg.arg::<*mut libc::c_void>();
+            result = fcntl(fd, action, p);
+        }
+    }
+    result
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 19 Attempt 5
+Defids:
+DefId(0:178 ~ rust[fc84]::src::fcntl::rpl_fcntl)
+Response:
+<FUNC 1>
+pub unsafe extern "C" fn rpl_fcntl(
+    fd: libc::c_int,
+    action: libc::c_int,
+    args: ...
+) -> libc::c_int {
+    let mut arg: ::core::ffi::VaListImpl = args.clone();
+    let result: libc::c_int = match action {
+        0 => {
+            let target: libc::c_int = arg.arg::<libc::c_int>();
+            rpl_fcntl_DUPFD(fd, target)
+        }
+        1030 => {
+            let target_0: libc::c_int = arg.arg::<libc::c_int>();
+            rpl_fcntl_DUPFD_CLOEXEC(fd, target_0)
+        }
+        1 | 3 | 1025 | 9 | 1032 | 1034 | 11 | 1033 | 2 | 4 | 8 | 1031 | 1024 | 10 => {
+            let x: libc::c_int = arg.arg::<libc::c_int>();
+            fcntl(fd, action, x)
+        }
+        _ => {
+            let p: *mut libc::c_void = arg.arg::<*mut libc::c_void>();
+            fcntl(fd, action, p)
+        }
+    };
+    result
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 20 Attempt 1
+Defids:
+DefId(0:32 ~ rust[fc84]::src::c_ctype::c_iscntrl)
+Response:
+<FUNC 1>
+pub fn c_iscntrl(c: libc::c_int) -> bool {
+    match c {
+        7 | 8 | 12 | 10 | 13 | 9 | 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 14 | 15 | 16 | 17
+        | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 127 => {
+            true
+        }
+        _ => false,
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 21 Attempt 1
+Defids:
+DefId(0:92 ~ rust[fc84]::src::closeout::close_stdout_set_file_name)
+Response:
+<FUNC 1>
+static mut file_name: *const libc::c_char = std::ptr::null();
+
+pub fn close_stdout_set_file_name(file: *const libc::c_char) {
+    unsafe {
+        file_name = file;
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 21 Attempt 2
+Defids:
+DefId(0:92 ~ rust[fc84]::src::closeout::close_stdout_set_file_name)
+Response:
+<FUNC 1>
+pub static mut file_name: *const libc::c_char = std::ptr::null();
+
+pub fn close_stdout_set_file_name(file: *const libc::c_char) {
+    unsafe {
+        file_name = file;
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 21 Attempt 3
+Defids:
+DefId(0:92 ~ rust[fc84]::src::closeout::close_stdout_set_file_name)
+Response:
+<FUNC 1>
+pub static mut file_name: *const libc::c_char = std::ptr::null();
+
+pub unsafe fn close_stdout_set_file_name(file: *const libc::c_char) {
+    file_name = file;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 21 Attempt 4
+Defids:
+DefId(0:92 ~ rust[fc84]::src::closeout::close_stdout_set_file_name)
+Response:
+<FUNC 1>
+static mut file_name: *const libc::c_char = std::ptr::null();
+
+pub unsafe extern "C" fn close_stdout_set_file_name(mut file: *const libc::c_char) {
+    file_name = file;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 21 Attempt 5
+Defids:
+DefId(0:92 ~ rust[fc84]::src::closeout::close_stdout_set_file_name)
+Response:
+<FUNC 1>
+static mut FILE_NAME: *const libc::c_char = std::ptr::null();
+
+pub unsafe extern "C" fn close_stdout_set_file_name(mut file: *const libc::c_char) {
+    FILE_NAME = file;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 22 Attempt 1
+Defids:
+DefId(0:893 ~ rust[fc84]::src::stdbit::__gl_stdbit_ctzll)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_ctzll(n: u64) -> libc::c_int {
+    if n != 0 {
+        n.trailing_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<u64>()) as libc::c_int
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 22 Attempt 2
+Defids:
+DefId(0:893 ~ rust[fc84]::src::stdbit::__gl_stdbit_ctzll)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_ctzll(n: libc::c_ulonglong) -> libc::c_int {
+    if n != 0 {
+        n.trailing_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<libc::c_ulonglong>()) as libc::c_int
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 22 Attempt 3
+Defids:
+DefId(0:893 ~ rust[fc84]::src::stdbit::__gl_stdbit_ctzll)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_ctzll(n: libc::c_ulonglong) -> libc::c_int {
+    if n != 0 {
+        n.trailing_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<libc::c_ulonglong>()) as i32
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 22 Attempt 4
+Defids:
+DefId(0:893 ~ rust[fc84]::src::stdbit::__gl_stdbit_ctzll)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_ctzll(n: libc::c_ulonglong) -> libc::c_int {
+    if n != 0 {
+        n.trailing_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<libc::c_ulonglong>()) as i32
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 22 Attempt 5
+Defids:
+DefId(0:893 ~ rust[fc84]::src::stdbit::__gl_stdbit_ctzll)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_ctzll(n: u64) -> libc::c_int {
+    if n != 0 {
+        n.trailing_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<u64>()) as i32
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 23 Attempt 1
+Defids:
+DefId(0:820 ~ rust[fc84]::src::quotearg::quotearg_style_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_style_mem(
+    s: quoting_style,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_style_mem(0, s, arg, argsize)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 23 Attempt 2
+Defids:
+DefId(0:820 ~ rust[fc84]::src::quotearg::quotearg_style_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_style_mem(
+    s: quoting_style,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    unsafe { quotearg_n_style_mem(0, s, arg, argsize) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 24 Attempt 1
+Defids:
+DefId(0:784 ~ rust[fc84]::src::quotearg::mbszero)
+Response:
+<FUNC 1>
+fn mbszero(ps: &mut mbstate_t) {
+    unsafe {
+        std::ptr::write_bytes(ps, 0, std::mem::size_of::<mbstate_t>());
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 25 Attempt 1
+Defids:
+DefId(0:810 ~ rust[fc84]::src::quotearg::quotearg_free)
+Response:
+<FUNC 1>
+pub fn quotearg_free() {
+    unsafe {
+        let mut sv: *mut slotvec = slotvec;
+        let mut i: libc::c_int = 0;
+        i = 1;
+        while i < nslots {
+            if !(*sv.offset(i as isize)).val.is_null() {
+                free((*sv.offset(i as isize)).val as *mut libc::c_void);
+            }
+            i += 1;
+        }
+        if (*sv.offset(0 as libc::c_int as isize)).val != slot0.as_mut_ptr() {
+            if !(*sv.offset(0 as libc::c_int as isize)).val.is_null() {
+                free((*sv.offset(0 as libc::c_int as isize)).val as *mut libc::c_void);
+            }
+            slotvec0.size = ::core::mem::size_of::<[libc::c_char; 256]>() as libc::c_ulong;
+            slotvec0.val = slot0.as_mut_ptr();
+        }
+        if sv != &mut slotvec0 as *mut slotvec {
+            free(sv as *mut libc::c_void);
+            slotvec = &mut slotvec0;
+        }
+        nslots = 1;
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 26 Attempt 1
+Defids:
+DefId(0:834 ~ rust[fc84]::src::quotearg::quote_mem)
+Response:
+<FUNC 1>
+pub fn quote_mem(arg: *const libc::c_char, argsize: size_t) -> *const libc::c_char {
+    quote_n_mem(0, arg, argsize)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 26 Attempt 2
+Defids:
+DefId(0:834 ~ rust[fc84]::src::quotearg::quote_mem)
+Response:
+<FUNC 1>
+pub fn quote_mem(arg: *const libc::c_char, argsize: size_t) -> *const libc::c_char {
+    unsafe { quote_n_mem(0, arg, argsize) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 27 Attempt 1
+Defids:
+DefId(0:836 ~ rust[fc84]::src::quotearg::quote)
+Response:
+<FUNC 1>
+pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {
+    quote_n(0, arg)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 27 Attempt 2
+Defids:
+DefId(0:836 ~ rust[fc84]::src::quotearg::quote)
+Response:
+<FUNC 1>
+pub fn quote(arg: *const libc::c_char) -> *const libc::c_char {
+    unsafe { quote_n(0, arg) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 28 Attempt 1
+Defids:
+DefId(0:831 ~ rust[fc84]::src::quotearg::quotearg_custom_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_custom_mem(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        0,
+        left_quote,
+        right_quote,
+        arg,
+        argsize,
+    )
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 28 Attempt 2
+Defids:
+DefId(0:831 ~ rust[fc84]::src::quotearg::quotearg_custom_mem)
+Response:
+<FUNC 1>
+pub fn quotearg_custom_mem(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    unsafe {
+        quotearg_n_custom_mem(
+            0,
+            left_quote,
+            right_quote,
+            arg,
+            argsize,
+        )
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 29 Attempt 1
+Defids:
+DefId(0:830 ~ rust[fc84]::src::quotearg::quotearg_custom)
+Response:
+<FUNC 1>
+pub fn quotearg_custom(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom(0, left_quote, right_quote, arg)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 29 Attempt 2
+Defids:
+DefId(0:830 ~ rust[fc84]::src::quotearg::quotearg_custom)
+Response:
+<FUNC 1>
+pub fn quotearg_custom(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    unsafe { quotearg_n_custom(0, left_quote, right_quote, arg) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 30 Attempt 1
+Defids:
+DefId(0:791 ~ rust[fc84]::src::quotearg::clone_quoting_options)
+Response:
+<FUNC 1>
+pub fn clone_quoting_options(o: *mut quoting_options) -> *mut quoting_options {
+    let mut e: libc::c_int = unsafe { *__errno_location() };
+    let p: *mut quoting_options = unsafe {
+        xmemdup(
+            (if !o.is_null() {
+                o
+            } else {
+                &mut default_quoting_options as *mut quoting_options
+            }) as *const libc::c_void,
+            ::core::mem::size_of::<quoting_options>() as libc::c_ulong,
+        ) as *mut quoting_options
+    };
+    unsafe { *__errno_location() = e };
+    p
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 31 Attempt 1
+Defids:
+DefId(0:29 ~ rust[fc84]::src::c_ctype::c_isalpha)
+Response:
+<FUNC 1>
+pub fn c_isalpha(c: i32) -> bool {
+    match c {
+        97..=122 | 65..=90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 32 Attempt 1
+Defids:
+DefId(0:1018 ~ rust[fc84]::src::xmalloc::xzalloc)
+Response:
+<FUNC 1>
+pub fn xzalloc(s: usize) -> *mut libc::c_void {
+    xcalloc(s, 1)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 32 Attempt 2
+Defids:
+DefId(0:1018 ~ rust[fc84]::src::xmalloc::xzalloc)
+Response:
+<FUNC 1>
+pub fn xzalloc(s: usize) -> *mut libc::c_void {
+    xcalloc(s.try_into().unwrap(), 1)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 32 Attempt 3
+Defids:
+DefId(0:1018 ~ rust[fc84]::src::xmalloc::xzalloc)
+Response:
+<FUNC 1>
+pub fn xzalloc(s: usize) -> *mut libc::c_void {
+    unsafe { xcalloc(s.try_into().unwrap(), 1) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 33 Attempt 1
+Defids:
+DefId(0:33 ~ rust[fc84]::src::c_ctype::c_isdigit)
+Response:
+<FUNC 1>
+pub fn c_isdigit(c: i32) -> bool {
+    match c {
+        48..=57 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 34 Attempt 1
+Defids:
+DefId(0:30 ~ rust[fc84]::src::c_ctype::c_isascii)
+Response:
+<FUNC 1>
+pub fn c_isascii(c: libc::c_int) -> bool {
+    match c {
+        32 | 7 | 8 | 12 | 10 | 13 | 9 | 11 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 14 | 15 | 16
+        | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 127
+        | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 97 | 98 | 99 | 100 | 101
+        | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110 | 111 | 112 | 113 | 114
+        | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 33 | 34 | 35 | 36 | 37 | 38
+        | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58 | 59 | 60 | 61 | 62 | 63 | 64
+        | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125 | 126 | 65 | 66 | 67 | 68 | 69
+        | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80 | 81 | 82 | 83 | 84 | 85
+        | 86 | 87 | 88 | 89 | 90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 35 Attempt 1
+Defids:
+DefId(0:891 ~ rust[fc84]::src::stdbit::__gl_stdbit_ctz)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_ctz(n: u32) -> i32 {
+    if n != 0 {
+        n.trailing_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<u32>()) as i32
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 36 Attempt 1
+Defids:
+DefId(0:1019 ~ rust[fc84]::src::xmalloc::xizalloc)
+Response:
+<FUNC 1>
+pub fn xizalloc(s: idx_t) -> *mut libc::c_void {
+    xicalloc(s, 1)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 36 Attempt 2
+Defids:
+DefId(0:1019 ~ rust[fc84]::src::xmalloc::xizalloc)
+Response:
+<FUNC 1>
+pub fn xizalloc(s: idx_t) -> *mut libc::c_void {
+    unsafe { xicalloc(s, 1) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 37 Attempt 1
+Defids:
+DefId(0:35 ~ rust[fc84]::src::c_ctype::c_islower)
+Response:
+<FUNC 1>
+pub fn c_islower(c: libc::c_int) -> bool {
+    match c {
+        97..=122 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 38 Attempt 1
+Defids:
+DefId(0:1015 ~ rust[fc84]::src::xmalloc::x2realloc)
+Response:
+<FUNC 1>
+pub fn x2realloc(mut p: *mut libc::c_void, mut ps: *mut size_t) -> *mut libc::c_void {
+    x2nrealloc(p, ps, 1)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 38 Attempt 2
+Defids:
+DefId(0:1015 ~ rust[fc84]::src::xmalloc::x2realloc)
+Response:
+<FUNC 1>
+pub fn x2realloc(mut p: *mut libc::c_void, mut ps: *mut size_t) -> *mut libc::c_void {
+    unsafe { x2nrealloc(p, ps, 1) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 39 Attempt 1
+Defids:
+DefId(0:28 ~ rust[fc84]::src::c_ctype::c_isalnum)
+Response:
+<FUNC 1>
+pub fn c_isalnum(c: libc::c_int) -> bool {
+    match c {
+        48..=57 | 65..=90 | 97..=122 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 40 Attempt 1
+Defids:
+DefId(0:147 ~ rust[fc84]::src::fadvise::fadvise)
+Response:
+<FUNC 1>
+pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+    if !fp.is_null() {
+        let fd = unsafe { fileno(fp) };
+        fdadvise(fd, 0, 0, advice);
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 40 Attempt 2
+Defids:
+DefId(0:147 ~ rust[fc84]::src::fadvise::fadvise)
+Response:
+<FUNC 1>
+pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+    if !fp.is_null() {
+        let fd = unsafe { fileno(fp) };
+        fdadvise(fd, 0, 0, advice);
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 40 Attempt 3
+Defids:
+DefId(0:147 ~ rust[fc84]::src::fadvise::fadvise)
+Response:
+<FUNC 1>
+pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+    if !fp.is_null() {
+        let fd = unsafe { fileno(fp) };
+        fdadvise(fd, 0, 0, advice);
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 40 Attempt 4
+Defids:
+DefId(0:147 ~ rust[fc84]::src::fadvise::fadvise)
+Response:
+<FUNC 1>
+pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+    if !fp.is_null() {
+        let fd = unsafe { fileno(fp) };
+        fdadvise(fd, 0, 0, advice);
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 40 Attempt 5
+Defids:
+DefId(0:147 ~ rust[fc84]::src::fadvise::fadvise)
+Response:
+<FUNC 1>
+pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+    if !fp.is_null() {
+        let fd = unsafe { fileno(fp) };
+        fdadvise(fd, 0, 0, advice);
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 41 Attempt 1
+Defids:
+DefId(0:236 ~ rust[fc84]::src::fseeko::rpl_fseeko)
+Response:
+<FUNC 1>
+pub fn rpl_fseeko(mut fp: *mut FILE, offset: off_t, whence: libc::c_int) -> libc::c_int {
+    unsafe {
+        if (*fp)._IO_read_end == (*fp)._IO_read_ptr
+            && (*fp)._IO_write_ptr == (*fp)._IO_write_base
+            && ((*fp)._IO_save_base).is_null()
+        {
+            let fd = fileno(fp);
+            let pos = lseek(fd, offset, whence);
+            if pos == -1 {
+                return -1;
+            }
+            (*fp)._flags &= !(0x10 as libc::c_int);
+            (*fp)._offset = pos;
+            return 0;
+        }
+        fseeko(fp, offset, whence)
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 42 Attempt 1
+Defids:
+DefId(0:38 ~ rust[fc84]::src::c_ctype::c_isspace)
+Response:
+<FUNC 1>
+pub fn c_isspace(c: libc::c_int) -> bool {
+    match c {
+        32 | 9 | 10 | 11 | 12 | 13 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 43 Attempt 1
+Defids:
+DefId(0:667 ~ rust[fc84]::src::localcharset::locale_charset)
+Response:
+<FUNC 1>
+pub fn locale_charset() -> *const libc::c_char {
+    let codeset_ptr = nl_langinfo(CODESET as i32);
+
+    if codeset_ptr.is_null() {
+        return b"\0".as_ptr() as *const libc::c_char;
+    }
+
+    if unsafe { *codeset_ptr.offset(0) } == 0 {
+        return b"ASCII\0".as_ptr() as *const libc::c_char;
+    }
+
+    codeset_ptr
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 43 Attempt 2
+Defids:
+DefId(0:667 ~ rust[fc84]::src::localcharset::locale_charset)
+Response:
+<FUNC 1>
+pub fn locale_charset() -> *const libc::c_char {
+    let codeset_ptr = unsafe { nl_langinfo(CODESET as i32) };
+
+    if codeset_ptr.is_null() {
+        return b"\0".as_ptr() as *const libc::c_char;
+    }
+
+    if unsafe { *codeset_ptr.offset(0) } == 0 {
+        return b"ASCII\0".as_ptr() as *const libc::c_char;
+    }
+
+    codeset_ptr
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 44 Attempt 1
+Defids:
+DefId(0:203 ~ rust[fc84]::src::fflush::rpl_fflush)
+Response:
+<FUNC 1>
+pub fn rpl_fflush(mut stream: *mut FILE) -> libc::c_int {
+    if stream.is_null() || unsafe { __freading(stream) == 0 } {
+        return unsafe { fflush(stream) };
+    }
+    unsafe { clear_ungetc_buffer_preserving_position(stream) };
+    unsafe { return fflush(stream) };
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 45 Attempt 1
+Defids:
+DefId(0:36 ~ rust[fc84]::src::c_ctype::c_isprint)
+Response:
+<FUNC 1>
+pub fn c_isprint(c: libc::c_int) -> bool {
+    match c {
+        32 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 97 | 98 | 99 | 100 | 101
+        | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110 | 111 | 112 | 113 | 114
+        | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 33 | 34 | 35 | 36 | 37 | 38
+        | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58 | 59 | 60 | 61 | 62 | 63 | 64
+        | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125 | 126 | 65 | 66 | 67 | 68 | 69
+        | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 80 | 81 | 82 | 83 | 84 | 85
+        | 86 | 87 | 88 | 89 | 90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 46 Attempt 1
+Defids:
+DefId(0:961 ~ rust[fc84]::src::xalignalloc::xalignalloc)
+Response:
+<FUNC 1>
+pub fn xalignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let p = alignalloc(alignment, size);
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 46 Attempt 2
+Defids:
+DefId(0:961 ~ rust[fc84]::src::xalignalloc::xalignalloc)
+Response:
+<FUNC 1>
+pub fn xalignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let p = unsafe { alignalloc(alignment, size) };
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 46 Attempt 3
+Defids:
+DefId(0:961 ~ rust[fc84]::src::xalignalloc::xalignalloc)
+Response:
+<FUNC 1>
+pub fn xalignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let p = alignalloc(alignment, size);
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 46 Attempt 4
+Defids:
+DefId(0:961 ~ rust[fc84]::src::xalignalloc::xalignalloc)
+Response:
+<FUNC 1>
+pub fn xalignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let p = unsafe { alignalloc(alignment, size) };
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 46 Attempt 5
+Defids:
+DefId(0:961 ~ rust[fc84]::src::xalignalloc::xalignalloc)
+Response:
+<FUNC 1>
+pub fn xalignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let p = alignalloc(alignment, size);
+    if p.is_null() {
+        xalloc_die();
+    }
+    p
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 47 Attempt 1
+Defids:
+DefId(0:976 ~ rust[fc84]::src::xbinary_io::xset_binary_mode)
+Response:
+<FUNC 1>
+pub fn xset_binary_mode(fd: libc::c_int, mode: libc::c_int) {
+    if set_binary_mode(fd, mode) < 0 {
+        xset_binary_mode_error();
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 47 Attempt 2
+Defids:
+DefId(0:976 ~ rust[fc84]::src::xbinary_io::xset_binary_mode)
+Response:
+<FUNC 1>
+pub fn xset_binary_mode(fd: libc::c_int, mode: libc::c_int) {
+    unsafe {
+        if set_binary_mode(fd, mode) < 0 {
+            xset_binary_mode_error();
+        }
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 48 Attempt 1
+Defids:
+DefId(0:890 ~ rust[fc84]::src::stdbit::__gl_stdbit_clzll)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_clzll(n: u64) -> i32 {
+    if n != 0 {
+        n.leading_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<u64>()) as i32
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 49 Attempt 1
+Defids:
+DefId(0:48 ~ rust[fc84]::src::c_strcasecmp::c_strcasecmp)
+Response:
+<FUNC 1>
+pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {
+    if s1 == s2 {
+        return 0;
+    }
+
+    let mut p1 = s1 as *const u8;
+    let mut p2 = s2 as *const u8;
+
+    loop {
+        let c1 = c_tolower(unsafe { *p1 } as i32) as u8;
+        let c2 = c_tolower(unsafe { *p2 } as i32) as u8;
+
+        if c1 == 0 {
+            break;
+        }
+
+        unsafe {
+            p1 = p1.offset(1);
+            p2 = p2.offset(1);
+        }
+
+        if c1 != c2 {
+            break;
+        }
+    }
+
+    let c1 = c_tolower(unsafe { *p1 } as i32);
+    let c2 = c_tolower(unsafe { *p2 } as i32);
+
+    if 127 * 2 + 1 <= i32::MAX {
+        c1 - c2
+    } else {
+        (c1 > c2) as i32 - (c1 < c2) as i32
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 49 Attempt 2
+Defids:
+DefId(0:48 ~ rust[fc84]::src::c_strcasecmp::c_strcasecmp)
+Response:
+<FUNC 1>
+pub fn c_strcasecmp(s1: *const libc::c_char, s2: *const libc::c_char) -> libc::c_int {
+    if s1 == s2 {
+        return 0;
+    }
+
+    let mut p1 = s1 as *const u8;
+    let mut p2 = s2 as *const u8;
+
+    unsafe {
+        loop {
+            let c1 = c_tolower(*p1 as i32) as u8;
+            let c2 = c_tolower(*p2 as i32) as u8;
+
+            if c1 == 0 {
+                break;
+            }
+
+            p1 = p1.offset(1);
+            p2 = p2.offset(1);
+
+            if c1 != c2 {
+                break;
+            }
+        }
+
+        let c1 = c_tolower(*p1 as i32);
+        let c2 = c_tolower(*p2 as i32);
+
+        if 127 * 2 + 1 <= i32::MAX {
+            c1 - c2
+        } else {
+            (c1 > c2) as i32 - (c1 < c2) as i32
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 50 Attempt 1
+Defids:
+DefId(0:254 ~ rust[fc84]::src::hard_locale::hard_locale)
+Response:
+<FUNC 1>
+pub fn hard_locale(category: libc::c_int) -> bool {
+    let mut locale = [0i8; 257];
+    if setlocale_null_r(category, locale.as_mut_ptr(), locale.len() as libc::c_ulong) != 0 {
+        return false;
+    }
+
+    let locale_str = unsafe { CStr::from_ptr(locale.as_ptr()).to_bytes() };
+
+    if locale_str == b"C" || locale_str == b"POSIX" {
+        false
+    } else {
+        true
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 50 Attempt 2
+Defids:
+DefId(0:254 ~ rust[fc84]::src::hard_locale::hard_locale)
+Response:
+<FUNC 1>
+pub fn hard_locale(category: libc::c_int) -> bool {
+    let mut locale: [libc::c_char; 257] = [0; 257];
+    if unsafe { setlocale_null_r(
+        category,
+        locale.as_mut_ptr(),
+        ::core::mem::size_of::<[libc::c_char; 257]>() as libc::c_ulong,
+    ) != 0
+    }
+    {
+        return false;
+    }
+    unsafe {
+        if strcmp(locale.as_mut_ptr(), b"C\0" as *const u8 as *const libc::c_char)
+            == 0
+            || strcmp(locale.as_mut_ptr(), b"POSIX\0" as *const u8 as *const libc::c_char)
+                == 0
+        {
+            return false;
+        }
+    }
+    true
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 51 Attempt 1
+Defids:
+DefId(0:1023 ~ rust[fc84]::src::xmalloc::ximemdup)
+Response:
+<FUNC 1>
+pub fn ximemdup(p: *const libc::c_void, s: idx_t) -> *mut libc::c_void {
+    let ptr = ximalloc(s);
+    if ptr.is_null() {
+        return ptr;
+    }
+    unsafe {
+        std::ptr::copy_nonoverlapping(p as *const u8, ptr as *mut u8, s as usize);
+    }
+    ptr
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 51 Attempt 2
+Defids:
+DefId(0:1023 ~ rust[fc84]::src::xmalloc::ximemdup)
+Response:
+<FUNC 1>
+pub fn ximemdup(p: *const libc::c_void, s: idx_t) -> *mut libc::c_void {
+    let ptr = unsafe { ximalloc(s) };
+    if ptr.is_null() {
+        return ptr;
+    }
+    unsafe {
+        std::ptr::copy_nonoverlapping(p as *const u8, ptr as *mut u8, s as usize);
+    }
+    ptr
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 52 Attempt 1
+Defids:
+DefId(0:1024 ~ rust[fc84]::src::xmalloc::ximemdup0)
+Response:
+<FUNC 1>
+pub fn ximemdup0(p: *const libc::c_void, s: idx_t) -> *mut libc::c_char {
+    let mut result = ximalloc(s + 1) as *mut libc::c_char;
+    unsafe {
+        *result.offset(s as isize) = 0;
+        memcpy(result as *mut libc::c_void, p, s as usize);
+    }
+    result
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 52 Attempt 2
+Defids:
+DefId(0:1024 ~ rust[fc84]::src::xmalloc::ximemdup0)
+Response:
+<FUNC 1>
+pub fn ximemdup0(p: *const libc::c_void, s: idx_t) -> *mut libc::c_char {
+    let mut result = ximalloc(s + 1) as *mut libc::c_char;
+    unsafe {
+        *result.offset(s as isize) = 0;
+        memcpy(result as *mut libc::c_void, p, s as u64);
+    }
+    result
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 52 Attempt 3
+Defids:
+DefId(0:1024 ~ rust[fc84]::src::xmalloc::ximemdup0)
+Response:
+<FUNC 1>
+pub fn ximemdup0(p: *const libc::c_void, s: idx_t) -> *mut libc::c_char {
+    unsafe {
+        let mut result = ximalloc(s + 1) as *mut libc::c_char;
+        *result.offset(s as isize) = 0;
+        memcpy(result as *mut libc::c_void, p, s as u64);
+        result
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 53 Attempt 1
+Defids:
+DefId(0:94 ~ rust[fc84]::src::closeout::close_stdout_set_ignore_EPIPE)
+Response:
+<FUNC 1>
+static mut IGNORE_EPIPE: bool = false;
+
+pub fn close_stdout_set_ignore_EPIPE(ignore: bool) {
+    unsafe {
+        IGNORE_EPIPE = ignore;
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 54 Attempt 1
+Defids:
+DefId(0:889 ~ rust[fc84]::src::stdbit::__gl_stdbit_clzl)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_clzl(n: libc::c_ulong) -> libc::c_int {
+    if n != 0 {
+        n.leading_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<libc::c_ulong>()) as libc::c_int
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 55 Attempt 1
+Defids:
+DefId(0:888 ~ rust[fc84]::src::stdbit::__gl_stdbit_clz)
+Response:
+<FUNC 1>
+pub fn __gl_stdbit_clz(n: u32) -> i32 {
+    if n != 0 {
+        n.leading_zeros() as i32
+    } else {
+        (8 * std::mem::size_of::<u32>()) as i32
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 56 Attempt 1
+Defids:
+DefId(0:1017 ~ rust[fc84]::src::xmalloc::xpalloc)
+Response:
+<FUNC 1>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n: idx_t;
+    let (mut n_temp, overflow) = n0.overflowing_add(n0 >> 1);
+    n = n_temp;
+    if overflow {
+        n = idx_t::MAX;
+    }
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t;
+    let adjusted_nbytes = if n.saturating_mul(s).is_some() {
+        nbytes = n.saturating_mul(s).unwrap();
+        0
+    } else {
+        if nbytes < DEFAULT_MXFAST_0 as idx_t {
+            DEFAULT_MXFAST_0 as u64 as idx_t
+        } else {
+            0
+        }
+    };
+
+    let mut n = n;
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min {
+        let (n_temp, overflow) = n0.overflowing_add(n_incr_min);
+        n = n_temp;
+        if overflow || (0 <= n_max && n_max < n as ptrdiff_t) || n.saturating_mul(s).is_none() {
+            xalloc_die();
+        }
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 56 Attempt 2
+Defids:
+DefId(0:1017 ~ rust[fc84]::src::xmalloc::xpalloc)
+Response:
+<FUNC 1>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n = n0;
+    if let Some(new_n) = n0.checked_add(n0 >> 1) {
+        n = new_n;
+    } else {
+        n = idx_t::MAX;
+    }
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes = if let Some(bytes) = n.checked_mul(s) {
+        nbytes = bytes;
+        0
+    } else {
+        if nbytes < DEFAULT_MXFAST_0 as idx_t {
+            DEFAULT_MXFAST_0 as u64 as idx_t
+        } else {
+            0
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min {
+        if let Some(new_n) = n0.checked_add(n_incr_min) {
+            n = new_n;
+        } else {
+            xalloc_die();
+            return pa;
+        }
+
+        if 0 <= n_max && n_max < n as ptrdiff_t {
+            xalloc_die();
+            return pa;
+        }
+
+        if n.checked_mul(s).is_none() {
+            xalloc_die();
+            return pa;
+        }
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 56 Attempt 3
+Defids:
+DefId(0:1017 ~ rust[fc84]::src::xmalloc::xpalloc)
+Response:
+<FUNC 1>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n = match n0.checked_add(n0 >> 1) {
+        Some(val) => val,
+        None => idx_t::MAX,
+    };
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes = if let Some(result) = n.checked_mul(s) {
+        nbytes = result;
+        0
+    } else {
+        if nbytes < DEFAULT_MXFAST_0 as idx_t {
+            DEFAULT_MXFAST_0 as u64 as idx_t
+        } else {
+            0
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min {
+        n = match n0.checked_add(n_incr_min) {
+            Some(val) => val,
+            None => {
+                xalloc_die();
+                unsafe { return pa };
+            }
+        };
+
+        if 0 <= n_max && n_max < n as ptrdiff_t {
+            xalloc_die();
+            unsafe { return pa };
+        }
+
+        if n.checked_mul(s).is_none() {
+            xalloc_die();
+            unsafe { return pa };
+        }
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 56 Attempt 4
+Defids:
+DefId(0:1017 ~ rust[fc84]::src::xmalloc::xpalloc)
+Response:
+<FUNC 1>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n = n0.checked_add(n0 >> 1).unwrap_or(idx_t::MAX);
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t = 0;
+    let adjusted_nbytes = match n.checked_mul(s) {
+        Some(bytes) => {
+            nbytes = bytes;
+            0
+        }
+        None => {
+            if nbytes < DEFAULT_MXFAST_0 as idx_t {
+                DEFAULT_MXFAST_0 as u64 as idx_t
+            } else {
+                0
+            }
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min {
+        n = match n0.checked_add(n_incr_min) {
+            Some(val) => val,
+            None => {
+                xalloc_die();
+                return pa;
+            }
+        };
+
+        if 0 <= n_max && n_max < n as ptrdiff_t {
+            xalloc_die();
+            return pa;
+        }
+
+        if n.checked_mul(s).is_none() {
+            xalloc_die();
+            return pa;
+        }
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 56 Attempt 5
+Defids:
+DefId(0:1017 ~ rust[fc84]::src::xmalloc::xpalloc)
+Response:
+<FUNC 1>
+pub fn xpalloc(
+    pa: *mut libc::c_void,
+    pn: *mut idx_t,
+    n_incr_min: idx_t,
+    n_max: ptrdiff_t,
+    s: idx_t,
+) -> *mut libc::c_void {
+    let n0 = unsafe { *pn };
+    let mut n = match n0.checked_add(n0 >> 1) {
+        Some(val) => val,
+        None => idx_t::MAX,
+    };
+
+    if 0 <= n_max && n_max < n as ptrdiff_t {
+        n = n_max as idx_t;
+    }
+
+    let mut nbytes: idx_t;
+    let adjusted_nbytes = match n.checked_mul(s) {
+        Some(bytes) => {
+            nbytes = bytes;
+            0
+        }
+        None => {
+            nbytes = 0;
+            if nbytes < DEFAULT_MXFAST_0 as idx_t {
+                DEFAULT_MXFAST_0 as u64 as idx_t
+            } else {
+                0
+            }
+        }
+    };
+
+    if adjusted_nbytes != 0 {
+        n = adjusted_nbytes / s;
+        nbytes = adjusted_nbytes - adjusted_nbytes % s;
+    } else {
+        nbytes = match n.checked_mul(s) {
+            Some(bytes) => bytes,
+            None => {
+                xalloc_die();
+                return pa;
+            }
+        };
+    }
+
+    if pa.is_null() {
+        unsafe { *pn = 0 };
+    }
+
+    if n - n0 < n_incr_min {
+        n = match n0.checked_add(n_incr_min) {
+            Some(val) => val,
+            None => {
+                xalloc_die();
+                return pa;
+            }
+        };
+
+        if 0 <= n_max && n_max < n as ptrdiff_t {
+            xalloc_die();
+            return pa;
+        }
+
+        if n.checked_mul(s).is_none() {
+            xalloc_die();
+            return pa;
+        }
+    }
+
+    let pa = xrealloc(pa, nbytes as usize);
+    unsafe { *pn = n };
+    pa
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 57 Attempt 1
+Defids:
+DefId(0:110 ~ rust[fc84]::src::copy_file_range::rpl_copy_file_range)
+Response:
+<FUNC 1>
+pub fn rpl_copy_file_range(
+    infd: libc::c_int,
+    pinoff: *mut off_t,
+    outfd: libc::c_int,
+    poutoff: *mut off_t,
+    length: size_t,
+    flags: libc::c_uint,
+) -> ssize_t {
+    static OK: std::sync::OnceLock<libc::c_schar> = std::sync::OnceLock::new();
+    let ok = OK.get_or_init(|| {
+        let mut name: utsname = utsname {
+            sysname: [0; 65],
+            nodename: [0; 65],
+            release: [0; 65],
+            version: [0; 65],
+            machine: [0; 65],
+            domainname: [0; 65],
+        };
+        unsafe { uname(&mut name) };
+        let p: *mut libc::c_char = (name.release).as_mut_ptr();
+        let result = unsafe {
+            if *p.offset(1 as libc::c_int as isize) as libc::c_int != '.' as i32
+                || ('5' as i32) < *p.offset(0 as libc::c_int as isize) as libc::c_int
+                || *p.offset(0 as libc::c_int as isize) as libc::c_int == '5' as i32
+                    && (*p.offset(3 as libc::c_int as isize) as libc::c_int != '.' as i32
+                        || ('2' as i32)
+                            < *p.offset(2 as libc::c_int as isize) as libc::c_int)
+            {
+                1 as libc::c_int
+            } else {
+                -(1 as libc::c_int)
+            }
+        } as libc::c_schar;
+        result
+    });
+
+    if (0 as libc::c_int) < *ok as libc::c_int {
+        unsafe { return copy_file_range(infd, pinoff, outfd, poutoff, length, flags) };
+    }
+    unsafe { *__errno_location() = 38 as libc::c_int };
+    return -(1 as libc::c_int) as ssize_t;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 57 Attempt 2
+Defids:
+DefId(0:110 ~ rust[fc84]::src::copy_file_range::rpl_copy_file_range)
+Response:
+<FUNC 1>
+use std::sync::OnceLock;
+
+pub fn rpl_copy_file_range(
+    infd: libc::c_int,
+    pinoff: *mut off_t,
+    outfd: libc::c_int,
+    poutoff: *mut off_t,
+    length: size_t,
+    flags: libc::c_uint,
+) -> ssize_t {
+    static OK: OnceLock<libc::c_schar> = OnceLock::new();
+    let ok = OK.get_or_init(|| {
+        let mut name: utsname = utsname {
+            sysname: [0; 65],
+            nodename: [0; 65],
+            release: [0; 65],
+            version: [0; 65],
+            machine: [0; 65],
+            domainname: [0; 65],
+        };
+        unsafe { uname(&mut name) };
+        let p: *mut libc::c_char = (name.release).as_mut_ptr();
+        let result = unsafe {
+            if *p.offset(1 as libc::c_int as isize) as libc::c_int != '.' as i32
+                || ('5' as i32) < *p.offset(0 as libc::c_int as isize) as libc::c_int
+                || *p.offset(0 as libc::c_int as isize) as libc::c_int == '5' as i32
+                    && (*p.offset(3 as libc::c_int as isize) as libc::c_int != '.' as i32
+                        || ('2' as i32)
+                            < *p.offset(2 as libc::c_int as isize) as libc::c_int)
+            {
+                1 as libc::c_int
+            } else {
+                -(1 as libc::c_int)
+            }
+        } as libc::c_schar;
+        result
+    });
+
+    if (0 as libc::c_int) < *ok as libc::c_int {
+        unsafe { return copy_file_range(infd, pinoff, outfd, poutoff, length, flags) };
+    }
+    unsafe { *__errno_location() = 38 as libc::c_int };
+    return -(1 as libc::c_int) as ssize_t;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 57 Attempt 3
+Defids:
+DefId(0:110 ~ rust[fc84]::src::copy_file_range::rpl_copy_file_range)
+Response:
+<FUNC 1>
+use std::sync::OnceLock;
+
+pub fn rpl_copy_file_range(
+    infd: libc::c_int,
+    pinoff: *mut off_t,
+    outfd: libc::c_int,
+    poutoff: *mut off_t,
+    length: size_t,
+    flags: libc::c_uint,
+) -> ssize_t {
+    static OK: OnceLock<libc::c_schar> = OnceLock::new();
+    let ok = OK.get_or_init(|| {
+        let mut name: utsname = utsname {
+            sysname: [0; 65],
+            nodename: [0; 65],
+            release: [0; 65],
+            version: [0; 65],
+            machine: [0; 65],
+            domainname: [0; 65],
+        };
+        unsafe { uname(&mut name) };
+        let p: *mut libc::c_char = (name.release).as_mut_ptr();
+        let result = unsafe {
+            if *p.offset(1 as libc::c_int as isize) as libc::c_int != '.' as i32
+                || ('5' as i32) < *p.offset(0 as libc::c_int as isize) as libc::c_int
+                || *p.offset(0 as libc::c_int as isize) as libc::c_int == '5' as i32
+                    && (*p.offset(3 as libc::c_int as isize) as libc::c_int != '.' as i32
+                        || ('2' as i32)
+                            < *p.offset(2 as libc::c_int as isize) as libc::c_int)
+            {
+                1 as libc::c_int
+            } else {
+                -(1 as libc::c_int)
+            }
+        } as libc::c_schar;
+        result
+    });
+
+    if (0 as libc::c_int) < (*ok) as libc::c_int {
+        unsafe { return copy_file_range(infd, pinoff, outfd, poutoff, length, flags) };
+    }
+    unsafe { *__errno_location() = 38 as libc::c_int };
+    return -(1 as libc::c_int) as ssize_t;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 57 Attempt 4
+Defids:
+DefId(0:110 ~ rust[fc84]::src::copy_file_range::rpl_copy_file_range)
+Response:
+<FUNC 1>
+use std::sync::OnceLock;
+
+pub fn rpl_copy_file_range(
+    infd: libc::c_int,
+    pinoff: *mut off_t,
+    outfd: libc::c_int,
+    poutoff: *mut off_t,
+    length: size_t,
+    flags: libc::c_uint,
+) -> ssize_t {
+    static OK: OnceLock<libc::c_schar> = OnceLock::new();
+    let ok = OK.get_or_init(|| {
+        let mut name: utsname = utsname {
+            sysname: [0; 65],
+            nodename: [0; 65],
+            release: [0; 65],
+            version: [0; 65],
+            machine: [0; 65],
+            domainname: [0; 65],
+        };
+        unsafe { uname(&mut name) };
+        let p: *mut libc::c_char = (name.release).as_mut_ptr();
+        let result = unsafe {
+            if *p.offset(1 as libc::c_int as isize) as libc::c_int != '.' as i32
+                || ('5' as i32) < *p.offset(0 as libc::c_int as isize) as libc::c_int
+                || *p.offset(0 as libc::c_int as isize) as libc::c_int == '5' as i32
+                    && (*p.offset(3 as libc::c_int as isize) as libc::c_int != '.' as i32
+                        || ('2' as i32)
+                            < *p.offset(2 as libc::c_int as isize) as libc::c_int)
+            {
+                1 as libc::c_int
+            } else {
+                -(1 as libc::c_int)
+            }
+        } as libc::c_schar;
+        result
+    });
+
+    if (0 as libc::c_int) < *ok as libc::c_int {
+        unsafe { return copy_file_range(infd, pinoff, outfd, poutoff, length, flags) };
+    }
+    unsafe { *__errno_location() = 38 as libc::c_int };
+    return -(1 as libc::c_int) as ssize_t;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 57 Attempt 5
+Defids:
+DefId(0:110 ~ rust[fc84]::src::copy_file_range::rpl_copy_file_range)
+Response:
+<FUNC 1>
+use std::sync::OnceLock;
+
+pub fn rpl_copy_file_range(
+    infd: libc::c_int,
+    pinoff: *mut off_t,
+    outfd: libc::c_int,
+    poutoff: *mut off_t,
+    length: size_t,
+    flags: libc::c_uint,
+) -> ssize_t {
+    static OK: OnceLock<libc::c_schar> = OnceLock::new();
+    let ok = OK.get_or_init(|| {
+        let mut name: utsname = utsname {
+            sysname: [0; 65],
+            nodename: [0; 65],
+            release: [0; 65],
+            version: [0; 65],
+            machine: [0; 65],
+            domainname: [0; 65],
+        };
+        unsafe { uname(&mut name) };
+        let p: *mut libc::c_char = (name.release).as_mut_ptr();
+        let result = unsafe {
+            if *p.offset(1 as libc::c_int as isize) as libc::c_int != '.' as i32
+                || ('5' as i32) < *p.offset(0 as libc::c_int as isize) as libc::c_int
+                || *p.offset(0 as libc::c_int as isize) as libc::c_int == '5' as i32
+                    && (*p.offset(3 as libc::c_int as isize) as libc::c_int != '.' as i32
+                        || ('2' as i32)
+                            < *p.offset(2 as libc::c_int as isize) as libc::c_int)
+            {
+                1 as libc::c_int
+            } else {
+                -(1 as libc::c_int)
+            }
+        } as libc::c_schar;
+        result
+    });
+
+    if (0 as libc::c_int) < *ok as i32 {
+        unsafe { return copy_file_range(infd, pinoff, outfd, poutoff, length, flags) };
+    }
+    unsafe { *__errno_location() = 38 as libc::c_int };
+    return -(1 as libc::c_int) as ssize_t;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 58 Attempt 1
+Defids:
+DefId(0:167 ~ rust[fc84]::src::fclose::rpl_fclose)
+Response:
+<FUNC 1>
+pub fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+
+    fd = unsafe { fileno(fp) };
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+
+    if unsafe { __freading(fp) == 0 }
+        || unsafe { lseek(fd, 0, 1) } == -1
+        && rpl_fflush(fp) != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+
+    result = unsafe { fclose(fp) };
+
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+
+    return result;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 58 Attempt 2
+Defids:
+DefId(0:167 ~ rust[fc84]::src::fclose::rpl_fclose)
+Response:
+<FUNC 1>
+pub fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+
+    fd = unsafe { fileno(fp) };
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+
+    if unsafe { __freading(fp) == 0 }
+        || unsafe { lseek(fd, 0, 1) } == -1
+        && unsafe { rpl_fflush(fp) } != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+
+    result = unsafe { fclose(fp) };
+
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+
+    return result;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 58 Attempt 3
+Defids:
+DefId(0:167 ~ rust[fc84]::src::fclose::rpl_fclose)
+Response:
+<FUNC 1>
+pub fn rpl_fclose(mut fp: *mut FILE) -> libc::c_int {
+    let mut saved_errno: libc::c_int = 0;
+    let mut fd: libc::c_int = 0;
+    let mut result: libc::c_int = 0;
+
+    fd = unsafe { fileno(fp) };
+    if fd < 0 {
+        return unsafe { fclose(fp) };
+    }
+
+    if unsafe { __freading(fp) != 0 }
+        && unsafe { lseek(fd, 0, 1) } == -1
+        && unsafe { rpl_fflush(fp) } != 0
+    {
+        saved_errno = unsafe { *__errno_location() };
+    }
+
+    result = unsafe { fclose(fp) };
+
+    if saved_errno != 0 {
+        unsafe { *__errno_location() = saved_errno };
+        result = -1;
+    }
+
+    return result;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 59 Attempt 1
+Defids:
+DefId(0:904 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_ul)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_ul(n: libc::c_ulong) -> libc::c_uint {
+    unsafe { __gl_stdbit_clzl(n) as libc::c_uint }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 60 Attempt 1
+Defids:
+DefId(0:182 ~ rust[fc84]::src::fcntl::run_static_initializers)
+Response:
+<FUNC 1>
+fn run_static_initializers() {
+    have_dupfd_cloexec = if false {
+        -1
+    } else {
+        0
+    };
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 60 Attempt 2
+Defids:
+DefId(0:182 ~ rust[fc84]::src::fcntl::run_static_initializers)
+Response:
+<FUNC 1>
+unsafe extern "C" fn run_static_initializers() {
+    have_dupfd_cloexec = if false {
+        -1
+    } else {
+        0
+    };
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 61 Attempt 1
+Defids:
+DefId(0:795 ~ rust[fc84]::src::quotearg::set_quoting_flags)
+Response:
+<FUNC 1>
+pub fn set_quoting_flags(o: Option<&mut quoting_options>, i: libc::c_int) -> libc::c_int {
+    let mut o = o.map_or(&mut default_quoting_options, |x| x);
+    let r = o.flags;
+    o.flags = i;
+    r
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 61 Attempt 2
+Defids:
+DefId(0:795 ~ rust[fc84]::src::quotearg::set_quoting_flags)
+Response:
+<FUNC 1>
+pub fn set_quoting_flags(o: Option<&mut quoting_options>, i: libc::c_int) -> libc::c_int {
+    let mut o = match o {
+        Some(x) => x,
+        None => unsafe { &mut default_quoting_options },
+    };
+    let r = o.flags;
+    o.flags = i;
+    r
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 62 Attempt 1
+Defids:
+DefId(0:792 ~ rust[fc84]::src::quotearg::get_quoting_style)
+Response:
+<FUNC 1>
+pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {
+    let options = o.unwrap_or(&default_quoting_options);
+    options.style
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 62 Attempt 2
+Defids:
+DefId(0:792 ~ rust[fc84]::src::quotearg::get_quoting_style)
+Response:
+<FUNC 1>
+pub fn get_quoting_style(o: Option<&quoting_options>) -> quoting_style {
+    let options = match o {
+        Some(opt) => opt,
+        None => unsafe { &default_quoting_options },
+    };
+    options.style
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 63 Attempt 1
+Defids:
+DefId(0:903 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_us)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_us(n: u16) -> u32 {
+    (stdc_leading_zeros_ui(n as u32) as u64)
+        .wrapping_sub(
+            (8u64).wrapping_mul(
+                (core::mem::size_of::<u32>() as u64)
+                    .wrapping_sub(core::mem::size_of::<u16>() as u64),
+            ),
+        ) as u32
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 63 Attempt 2
+Defids:
+DefId(0:903 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_us)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_us(n: u16) -> u32 {
+    unsafe {
+        (stdc_leading_zeros_ui(n as u32) as u64)
+            .wrapping_sub(
+                (8u64).wrapping_mul(
+                    (core::mem::size_of::<u32>() as u64)
+                        .wrapping_sub(core::mem::size_of::<u16>() as u64),
+                ),
+            ) as u32
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 64 Attempt 1
+Defids:
+DefId(0:902 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_uc)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_uc(n: u8) -> u32 {
+    (stdc_leading_zeros_ui(n as u32) as u64)
+        .wrapping_sub(
+            (8u64).wrapping_mul(
+                (core::mem::size_of::<u32>() as u64).wrapping_sub(core::mem::size_of::<u8>() as u64),
+            ),
+        ) as u32
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 64 Attempt 2
+Defids:
+DefId(0:902 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_uc)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_uc(n: u8) -> u32 {
+    unsafe {
+        (stdc_leading_zeros_ui(n as u32) as u64)
+            .wrapping_sub(
+                (8u64).wrapping_mul(
+                    (core::mem::size_of::<u32>() as u64).wrapping_sub(core::mem::size_of::<u8>() as u64),
+                ),
+            ) as u32
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 65 Attempt 1
+Defids:
+DefId(0:978 ~ rust[fc84]::src::xbinary_io::set_binary_mode)
+Response:
+<FUNC 1>
+fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {
+    __gl_setmode(fd, mode)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 65 Attempt 2
+Defids:
+DefId(0:978 ~ rust[fc84]::src::xbinary_io::set_binary_mode)
+Response:
+<FUNC 1>
+fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {
+    unsafe { __gl_setmode(fd, mode) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 66 Attempt 1
+Defids:
+DefId(0:31 ~ rust[fc84]::src::c_ctype::c_isblank)
+Response:
+<FUNC 1>
+pub fn c_isblank(c: i32) -> bool {
+    c == ' ' as i32 || c == '\t' as i32
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 67 Attempt 1
+Defids:
+DefId(0:724 ~ rust[fc84]::src::propername_lite::proper_name_lite)
+Response:
+<FUNC 1>
+pub fn proper_name_lite(name_ascii: *const libc::c_char, name_utf8: *const libc::c_char) -> *const libc::c_char {
+    let translation = unsafe { gettext(name_ascii) };
+    if translation != name_ascii {
+        translation
+    } else {
+        if unsafe { c_strcasecmp(locale_charset(), b"UTF-8\0" as *const u8 as *const libc::c_char) } == 0 {
+            name_utf8
+        } else {
+            name_ascii
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 67 Attempt 2
+Defids:
+DefId(0:724 ~ rust[fc84]::src::propername_lite::proper_name_lite)
+Response:
+<FUNC 1>
+pub fn proper_name_lite(
+    name_ascii: *const libc::c_char,
+    name_utf8: *const libc::c_char,
+) -> *const libc::c_char {
+    let translation = unsafe { gettext(name_ascii) };
+    if translation != name_ascii {
+        translation
+    } else if unsafe {
+        c_strcasecmp(
+            locale_charset(),
+            b"UTF-8\0" as *const u8 as *const libc::c_char,
+        )
+    } == 0
+    {
+        name_utf8
+    } else {
+        name_ascii
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 67 Attempt 3
+Defids:
+DefId(0:724 ~ rust[fc84]::src::propername_lite::proper_name_lite)
+Response:
+<FUNC 1>
+pub fn proper_name_lite(
+    name_ascii: *const libc::c_char,
+    name_utf8: *const libc::c_char,
+) -> *const libc::c_char {
+    let translation = unsafe { gettext(name_ascii) };
+    if translation != name_ascii as *mut libc::c_char {
+        translation
+    } else if unsafe {
+        c_strcasecmp(
+            locale_charset(),
+            b"UTF-8\0" as *const u8 as *const libc::c_char,
+        )
+    } == 0
+    {
+        name_utf8
+    } else {
+        name_ascii
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 68 Attempt 1
+Defids:
+DefId(0:685 ~ rust[fc84]::src::mbrtoc32::rpl_mbrtoc32)
+Response:
+<FUNC 1>
+pub fn rpl_mbrtoc32(
+    pwc: *mut char32_t,
+    s: *const libc::c_char,
+    n: size_t,
+    ps: *mut mbstate_t,
+) -> size_t {
+    let mut s = s;
+    let mut n = n;
+    let mut ps = ps;
+
+    if s.is_null() {
+        unsafe {
+            if !pwc.is_null() {
+                *pwc = 0;
+            }
+        }
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1;
+    }
+    if ps.is_null() {
+        ps = &mut internal_state;
+    }
+
+    let ret: size_t = unsafe { mbrtoc32(pwc, s, n, ps) };
+
+    if ret < (-(3 as libc::c_int) as size_t) && mbsinit(ps) == 0 {
+        mbszero(ps);
+    }
+
+    if ret == (-(3 as libc::c_int) as size_t) {
+        abort();
+    }
+
+    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 && !hard_locale(0) {
+        unsafe {
+            if !pwc.is_null() {
+                *pwc = *s as libc::c_uchar as char32_t;
+            }
+        }
+        return 1;
+    }
+
+    return ret;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 68 Attempt 2
+Defids:
+DefId(0:685 ~ rust[fc84]::src::mbrtoc32::rpl_mbrtoc32)
+Response:
+<FUNC 1>
+pub fn rpl_mbrtoc32(
+    pwc: *mut char32_t,
+    s: *const libc::c_char,
+    n: size_t,
+    ps: *mut mbstate_t,
+) -> size_t {
+    let mut s = s;
+    let mut n = n;
+    let mut ps = ps;
+
+    if s.is_null() {
+        unsafe {
+            if !pwc.is_null() {
+                *pwc = 0;
+            }
+        }
+        s = b"\0" as *const u8 as *const libc::c_char;
+        n = 1;
+    }
+    if ps.is_null() {
+        ps = unsafe { &mut internal_state };
+    }
+
+    let ret: size_t = unsafe { mbrtoc32(pwc, s, n, ps) };
+
+    if ret < (-(3 as libc::c_int) as size_t) && unsafe { mbsinit(ps) } == 0 {
+        unsafe { mbszero(ps) };
+    }
+
+    if ret == (-(3 as libc::c_int) as size_t) {
+        unsafe { abort() };
+    }
+
+    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 && !unsafe { hard_locale(0) } {
+        unsafe {
+            if !pwc.is_null() {
+                *pwc = *s as libc::c_uchar as char32_t;
+            }
+        }
+        return 1;
+    }
+
+    return ret;
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 69 Attempt 1
+Defids:
+DefId(0:37 ~ rust[fc84]::src::c_ctype::c_ispunct)
+Response:
+<FUNC 1>
+pub fn c_ispunct(c: libc::c_int) -> bool {
+    match c {
+        33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 58
+        | 59 | 60 | 61 | 62 | 63 | 64 | 91 | 92 | 93 | 94 | 95 | 96 | 123 | 124 | 125
+        | 126 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 70 Attempt 1
+Defids:
+DefId(0:218 ~ rust[fc84]::src::fpurge::fpurge)
+Response:
+<FUNC 1>
+pub fn fpurge(fp: *mut FILE) -> libc::c_int {
+    unsafe { __fpurge(fp) };
+    0
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 71 Attempt 1
+Defids:
+DefId(0:819 ~ rust[fc84]::src::quotearg::quotearg_style)
+Response:
+<FUNC 1>
+pub fn quotearg_style(s: quoting_style, arg: *const libc::c_char) -> *mut libc::c_char {
+    quotearg_n_style(0, s, arg)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 71 Attempt 2
+Defids:
+DefId(0:819 ~ rust[fc84]::src::quotearg::quotearg_style)
+Response:
+<FUNC 1>
+pub fn quotearg_style(s: quoting_style, arg: *const libc::c_char) -> *mut libc::c_char {
+    unsafe { quotearg_n_style(0, s, arg) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 72 Attempt 1
+Defids:
+DefId(0:34 ~ rust[fc84]::src::c_ctype::c_isgraph)
+Response:
+<FUNC 1>
+pub fn c_isgraph(c: libc::c_int) -> bool {
+    match c {
+        48..=57 | 97..=122 | 33..=47 | 58..=64 | 91..=96 | 123..=126 | 65..=90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 73 Attempt 1
+Defids:
+DefId(0:1014 ~ rust[fc84]::src::xmalloc::xinmalloc)
+Response:
+<FUNC 1>
+pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    xireallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 73 Attempt 2
+Defids:
+DefId(0:1014 ~ rust[fc84]::src::xmalloc::xinmalloc)
+Response:
+<FUNC 1>
+pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
+    unsafe { xireallocarray(std::ptr::null_mut(), n, s) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 74 Attempt 1
+Defids:
+DefId(0:871 ~ rust[fc84]::src::setlocale_null::setlocale_null_r)
+Response:
+<FUNC 1>
+pub fn setlocale_null_r(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    setlocale_null_r_unlocked(category, buf, bufsize)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 74 Attempt 2
+Defids:
+DefId(0:871 ~ rust[fc84]::src::setlocale_null::setlocale_null_r)
+Response:
+<FUNC 1>
+pub fn setlocale_null_r(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: size_t,
+) -> libc::c_int {
+    unsafe { setlocale_null_r_unlocked(category, buf, bufsize) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 75 Attempt 1
+Defids:
+DefId(0:941 ~ rust[fc84]::src::version_etc::emit_bug_reporting_address)
+Response:
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    let stdout = unsafe { libc::stdout };
+    let bug_report_address = "bug-coreutils@gnu.org\0";
+    let coreutils_homepage = "https://www.gnu.org/software/coreutils/\0";
+    let general_help_page = "https://www.gnu.org/gethelp/\0";
+    let gnu_coreutils = "GNU coreutils\0";
+
+    unsafe {
+        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, stdout);
+        let fmt_str = gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, bug_report_address.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, gnu_coreutils.as_ptr() as *const libc::c_char, coreutils_homepage.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, general_help_page.as_ptr() as *const libc::c_char);
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 75 Attempt 2
+Defids:
+DefId(0:941 ~ rust[fc84]::src::version_etc::emit_bug_reporting_address)
+Response:
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    let bug_report_address = "bug-coreutils@gnu.org\0";
+    let coreutils_homepage = "https://www.gnu.org/software/coreutils/\0";
+    let general_help_page = "https://www.gnu.org/gethelp/\0";
+    let gnu_coreutils = "GNU coreutils\0";
+
+    unsafe {
+        let stdout = libc::stdout;
+        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, stdout);
+        let fmt_str = gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, bug_report_address.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, gnu_coreutils.as_ptr() as *const libc::c_char, coreutils_homepage.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, general_help_page.as_ptr() as *const libc::c_char);
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 75 Attempt 3
+Defids:
+DefId(0:941 ~ rust[fc84]::src::version_etc::emit_bug_reporting_address)
+Response:
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    let bug_report_address = "bug-coreutils@gnu.org\0";
+    let coreutils_homepage = "https://www.gnu.org/software/coreutils/\0";
+    let general_help_page = "https://www.gnu.org/gethelp/\0";
+    let gnu_coreutils = "GNU coreutils\0";
+
+    unsafe {
+        let stdout_ptr = libc::stdout;
+        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, stdout_ptr);
+        let fmt_str = gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, bug_report_address.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, gnu_coreutils.as_ptr() as *const libc::c_char, coreutils_homepage.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, general_help_page.as_ptr() as *const libc::c_char);
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 75 Attempt 4
+Defids:
+DefId(0:941 ~ rust[fc84]::src::version_etc::emit_bug_reporting_address)
+Response:
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    let bug_report_address = "bug-coreutils@gnu.org\0";
+    let coreutils_homepage = "https://www.gnu.org/software/coreutils/\0";
+    let general_help_page = "https://www.gnu.org/gethelp/\0";
+    let gnu_coreutils = "GNU coreutils\0";
+
+    unsafe {
+        let stdout_ptr = libc::funcs::c95::stdio::stdout;
+        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, stdout_ptr);
+        let fmt_str = gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, bug_report_address.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, gnu_coreutils.as_ptr() as *const libc::c_char, coreutils_homepage.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, general_help_page.as_ptr() as *const libc::c_char);
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 75 Attempt 5
+Defids:
+DefId(0:941 ~ rust[fc84]::src::version_etc::emit_bug_reporting_address)
+Response:
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    let bug_report_address = "bug-coreutils@gnu.org\0";
+    let coreutils_homepage = "https://www.gnu.org/software/coreutils/\0";
+    let general_help_page = "https://www.gnu.org/gethelp/\0";
+    let gnu_coreutils = "GNU coreutils\0";
+
+    unsafe {
+        let stdout_ptr = libc::stdout as *mut libc::FILE;
+        fputs_unlocked(b"\n\0".as_ptr() as *const libc::c_char, stdout_ptr);
+        let fmt_str = gettext(b"Report bugs to: %s\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, bug_report_address.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"%s home page: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, gnu_coreutils.as_ptr() as *const libc::c_char, coreutils_homepage.as_ptr() as *const libc::c_char);
+
+        let fmt_str = gettext(b"General help using GNU software: <%s>\n\0".as_ptr() as *const libc::c_char);
+        printf(fmt_str, general_help_page.as_ptr() as *const libc::c_char);
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 76 Attempt 1
+Defids:
+DefId(0:783 ~ rust[fc84]::src::quotearg::c32isprint)
+Response:
+<FUNC 1>
+extern "C" fn c32isprint(wc: wint_t) -> libc::c_int {
+    iswprint(wc)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 76 Attempt 2
+Defids:
+DefId(0:783 ~ rust[fc84]::src::quotearg::c32isprint)
+Response:
+<FUNC 1>
+extern "C" fn c32isprint(wc: wint_t) -> libc::c_int {
+    unsafe { iswprint(wc) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 77 Attempt 1
+Defids:
+DefId(0:693 ~ rust[fc84]::src::mbszero::mbszero)
+Response:
+<FUNC 1>
+pub fn mbszero(ps: &mut mbstate_t) {
+    ps.as_bytes_mut().fill(0);
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 77 Attempt 2
+Defids:
+DefId(0:693 ~ rust[fc84]::src::mbszero::mbszero)
+Response:
+<FUNC 1>
+pub fn mbszero(ps: &mut mbstate_t) {
+    ps.as_bytes_mut().fill(0);
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 77 Attempt 3
+Defids:
+DefId(0:693 ~ rust[fc84]::src::mbszero::mbszero)
+Response:
+<FUNC 1>
+pub fn mbszero(ps: &mut mbstate_t) {
+    ps.as_bytes_mut().fill(0);
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 77 Attempt 4
+Defids:
+DefId(0:693 ~ rust[fc84]::src::mbszero::mbszero)
+Response:
+<FUNC 1>
+pub fn mbszero(ps: &mut mbstate_t) {
+    ps.as_bytes_mut().fill(0);
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 77 Attempt 5
+Defids:
+DefId(0:693 ~ rust[fc84]::src::mbszero::mbszero)
+Response:
+<FUNC 1>
+pub fn mbszero(ps: &mut mbstate_t) {
+    ps.as_bytes_mut().fill(0);
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 78 Attempt 1
+Defids:
+DefId(0:872 ~ rust[fc84]::src::setlocale_null::setlocale_null)
+Response:
+<FUNC 1>
+pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {
+    setlocale_null_unlocked(category)
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 78 Attempt 2
+Defids:
+DefId(0:872 ~ rust[fc84]::src::setlocale_null::setlocale_null)
+Response:
+<FUNC 1>
+pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 78 Attempt 3
+Defids:
+DefId(0:872 ~ rust[fc84]::src::setlocale_null::setlocale_null)
+Response:
+<FUNC 1>
+pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 78 Attempt 4
+Defids:
+DefId(0:872 ~ rust[fc84]::src::setlocale_null::setlocale_null)
+Response:
+<FUNC 1>
+pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 78 Attempt 5
+Defids:
+DefId(0:872 ~ rust[fc84]::src::setlocale_null::setlocale_null)
+Response:
+<FUNC 1>
+pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 79 Attempt 1
+Defids:
+DefId(0:905 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_ull)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_ull(n: u64) -> u32 {
+    __gl_stdbit_clzll(n) as u32
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 79 Attempt 2
+Defids:
+DefId(0:905 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_ull)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_ull(n: u64) -> u32 {
+    unsafe { __gl_stdbit_clzll(n) as u32 }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 79 Attempt 3
+Defids:
+DefId(0:905 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_ull)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_ull(n: u64) -> u32 {
+    unsafe { __gl_stdbit_clzll(n) as u32 }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 79 Attempt 4
+Defids:
+DefId(0:905 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_ull)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_ull(n: u64) -> u32 {
+    unsafe { __gl_stdbit_clzll(n) as u32 }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 79 Attempt 5
+Defids:
+DefId(0:905 ~ rust[fc84]::src::stdc_leading_zeros::stdc_leading_zeros_ull)
+Response:
+<FUNC 1>
+pub fn stdc_leading_zeros_ull(n: u64) -> u32 {
+    unsafe { __gl_stdbit_clzll(n) as u32 }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 80 Attempt 1
+Defids:
+DefId(0:862 ~ rust[fc84]::src::safe_write::safe_write)
+Response:
+<FUNC 1>
+pub fn safe_write(fd: libc::c_int, buf: *const libc::c_void, mut count: size_t) -> size_t {
+    loop {
+        let result = unsafe { libc::write(fd, buf, count) };
+        if result >= 0 {
+            return result as size_t;
+        } else {
+            let errno = unsafe { *libc::__errno_location() };
+            if errno == libc::EINTR {
+                continue;
+            }
+            if errno == libc::EINVAL && (SYS_BUFSIZE_MAX as size_t) < count {
+                count = SYS_BUFSIZE_MAX as size_t;
+            } else {
+                return result as size_t;
+            }
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 80 Attempt 2
+Defids:
+DefId(0:862 ~ rust[fc84]::src::safe_write::safe_write)
+Response:
+<FUNC 1>
+pub fn safe_write(fd: libc::c_int, buf: *const libc::c_void, mut count: size_t) -> size_t {
+    loop {
+        let result = unsafe { libc::write(fd, buf, count) };
+        if result >= 0 {
+            return result as size_t;
+        } else {
+            let errno = unsafe { *libc::__errno_location() };
+            if errno == libc::EINTR {
+                continue;
+            }
+            if errno == libc::EINVAL && (SYS_BUFSIZE_MAX as size_t) < count {
+                count = SYS_BUFSIZE_MAX as size_t;
+            } else {
+                return result as size_t;
+            }
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 80 Attempt 3
+Defids:
+DefId(0:862 ~ rust[fc84]::src::safe_write::safe_write)
+Response:
+<FUNC 1>
+pub fn safe_write(fd: libc::c_int, buf: *const libc::c_void, mut count: size_t) -> size_t {
+    loop {
+        let result = unsafe { libc::write(fd, buf, count) };
+        if result >= 0 {
+            return result as size_t;
+        } else {
+            let errno = unsafe { *libc::__errno_location() };
+            if errno == libc::EINTR {
+                continue;
+            }
+            if errno == libc::EINVAL && count > SYS_BUFSIZE_MAX as size_t {
+                count = SYS_BUFSIZE_MAX as size_t;
+            } else {
+                return result as size_t;
+            }
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 80 Attempt 4
+Defids:
+DefId(0:862 ~ rust[fc84]::src::safe_write::safe_write)
+Response:
+<FUNC 1>
+pub fn safe_write(fd: libc::c_int, buf: *const libc::c_void, mut count: size_t) -> size_t {
+    loop {
+        let result = unsafe { libc::write(fd, buf, count) };
+        if result >= 0 {
+            return result as size_t;
+        } else {
+            let errno = unsafe { *libc::__errno_location() };
+            if errno == libc::EINTR {
+                continue;
+            }
+            if errno == libc::EINVAL && count > SYS_BUFSIZE_MAX as size_t {
+                count = SYS_BUFSIZE_MAX as size_t;
+            } else {
+                return result as size_t;
+            }
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 80 Attempt 5
+Defids:
+DefId(0:862 ~ rust[fc84]::src::safe_write::safe_write)
+Response:
+<FUNC 1>
+pub fn safe_write(fd: libc::c_int, buf: *const libc::c_void, mut count: size_t) -> size_t {
+    loop {
+        let result = unsafe { libc::write(fd, buf, count) };
+        if result >= 0 {
+            return result as size_t;
+        } else {
+            let errno = unsafe { *libc::__errno_location() };
+            if errno == libc::EINTR {
+                continue;
+            }
+            if errno == libc::EINVAL && count > SYS_BUFSIZE_MAX as size_t {
+                count = SYS_BUFSIZE_MAX as size_t;
+            } else {
+                return result as size_t;
+            }
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 81 Attempt 1
+Defids:
+DefId(0:95 ~ rust[fc84]::src::closeout::close_stdout)
+Response:
+<FUNC 1>
+pub fn close_stdout() {
+    if unsafe { close_stream(stdout) } != 0
+        && !(unsafe { ignore_EPIPE != 0 && *__errno_location() == 32 })
+    {
+        let write_error = unsafe { gettext(b"write error\0".as_ptr() as *const libc::c_char) };
+        if !file_name.is_null() {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                b"%s: %s\0".as_ptr() as *const libc::c_char,
+                unsafe { quotearg_colon(file_name) },
+                write_error,
+            );
+        } else {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                b"%s\0".as_ptr() as *const libc::c_char,
+                write_error,
+            );
+        }
+        unsafe { _exit(exit_failure) };
+    }
+    if unsafe { SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 } {
+        unsafe { _exit(exit_failure) };
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 81 Attempt 2
+Defids:
+DefId(0:95 ~ rust[fc84]::src::closeout::close_stdout)
+Response:
+<FUNC 1>
+pub fn close_stdout() {
+    if unsafe { close_stream(stdout) } != 0
+        && !(unsafe { ignore_EPIPE != 0 && *__errno_location() == 32 })
+    {
+        let write_error = unsafe { gettext(b"write error\0".as_ptr() as *const libc::c_char) };
+        if !file_name.is_null() {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                b"%s: %s\0".as_ptr() as *const libc::c_char,
+                unsafe { quotearg_colon(file_name) },
+                write_error,
+            );
+        } else {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                b"%s\0".as_ptr() as *const libc::c_char,
+                write_error,
+            );
+        }
+        unsafe { _exit(exit_failure) };
+    }
+    if unsafe { SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 } {
+        unsafe { _exit(exit_failure) };
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 81 Attempt 3
+Defids:
+DefId(0:95 ~ rust[fc84]::src::closeout::close_stdout)
+Response:
+<FUNC 1>
+pub fn close_stdout() {
+    if unsafe { close_stream(stdout) != 0 }
+        && !(unsafe { ignore_EPIPE != 0 && *__errno_location() == 32 })
+    {
+        let write_error = unsafe { gettext(b"write error\0".as_ptr() as *const libc::c_char) };
+        if !file_name.is_null() {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                b"%s: %s\0".as_ptr() as *const libc::c_char,
+                unsafe { quotearg_colon(file_name) },
+                write_error,
+            );
+        } else {
+            error(
+                0,
+                unsafe { *__errno_location() },
+                b"%s\0".as_ptr() as *const libc::c_char,
+                write_error,
+            );
+        }
+        unsafe { _exit(exit_failure) };
+    }
+    if unsafe { SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 } {
+        unsafe { _exit(exit_failure) };
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 81 Attempt 4
+Defids:
+DefId(0:95 ~ rust[fc84]::src::closeout::close_stdout)
+Response:
+<FUNC 1>
+pub fn close_stdout() {
+    unsafe {
+        if close_stream(stdout) != 0
+            && !(ignore_EPIPE != 0 && *__errno_location() == 32)
+        {
+            let write_error = gettext(b"write error\0".as_ptr() as *const libc::c_char);
+            if !file_name.is_null() {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s: %s\0".as_ptr() as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+            } else {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s\0".as_ptr() as *const libc::c_char,
+                    write_error,
+                );
+            }
+            _exit(exit_failure);
+        }
+        if SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 {
+            _exit(exit_failure);
+        }
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 81 Attempt 5
+Defids:
+DefId(0:95 ~ rust[fc84]::src::closeout::close_stdout)
+Response:
+<FUNC 1>
+pub fn close_stdout() {
+    if unsafe { close_stream(stdout) } != 0
+        && !(unsafe { ignore_EPIPE != 0 && *__errno_location() == 32 })
+    {
+        let write_error = unsafe { gettext(b"write error\0".as_ptr() as *const libc::c_char) };
+        if !file_name.is_null() {
+            unsafe {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s: %s\0".as_ptr() as *const libc::c_char,
+                    quotearg_colon(file_name),
+                    write_error,
+                );
+            }
+        } else {
+            unsafe {
+                error(
+                    0,
+                    *__errno_location(),
+                    b"%s\0".as_ptr() as *const libc::c_char,
+                    write_error,
+                );
+            }
+        }
+        unsafe { _exit(exit_failure) };
+    }
+    if unsafe { SANITIZE_ADDRESS == 0 && close_stream(stderr) != 0 } {
+        unsafe { _exit(exit_failure) };
+    }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 82 Attempt 1
+Defids:
+DefId(0:971 ~ rust[fc84]::src::xalloc_die::xalloc_die)
+Response:
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus = exit_failure;
+    error(
+        errstatus,
+        0,
+        "%s",
+        gettext("memory exhausted"),
+    );
+    if errstatus != 0 {
+        unreachable!();
+    }
+
+    abort();
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 82 Attempt 2
+Defids:
+DefId(0:971 ~ rust[fc84]::src::xalloc_die::xalloc_die)
+Response:
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus = exit_failure;
+    error(
+        errstatus,
+        0,
+        "%s",
+        gettext("memory exhausted"),
+    );
+    if errstatus != 0 {
+        unreachable!();
+    }
+
+    abort();
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 82 Attempt 3
+Defids:
+DefId(0:971 ~ rust[fc84]::src::xalloc_die::xalloc_die)
+Response:
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus = exit_failure;
+    error(
+        errstatus,
+        0,
+        "%s",
+        gettext("memory exhausted"),
+    );
+    if errstatus != 0 {
+        unreachable!();
+    }
+
+    abort();
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 82 Attempt 4
+Defids:
+DefId(0:971 ~ rust[fc84]::src::xalloc_die::xalloc_die)
+Response:
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus = exit_failure;
+    error(
+        errstatus,
+        0,
+        "%s",
+        gettext("memory exhausted"),
+    );
+    if errstatus != 0 {
+        unreachable!();
+    }
+
+    abort();
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 82 Attempt 5
+Defids:
+DefId(0:971 ~ rust[fc84]::src::xalloc_die::xalloc_die)
+Response:
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    let errstatus = exit_failure;
+    error(
+        errstatus,
+        0,
+        "%s",
+        gettext("memory exhausted"),
+    );
+    if errstatus != 0 {
+        unreachable!();
+    }
+    abort();
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 83 Attempt 1
+Defids:
+DefId(0:15 ~ rust[fc84]::src::alignalloc::alignalloc)
+Response:
+<FUNC 1>
+pub fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let alignment = alignment.min(usize::MAX as idx_t);
+    let size = size.min(usize::MAX as idx_t);
+    unsafe { aligned_alloc(alignment as usize, size as usize) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 83 Attempt 2
+Defids:
+DefId(0:15 ~ rust[fc84]::src::alignalloc::alignalloc)
+Response:
+<FUNC 1>
+pub fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let alignment = alignment.min(usize::MAX as idx_t);
+    let size = size.min(usize::MAX as idx_t);
+    unsafe { aligned_alloc(alignment as usize, size as usize) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 83 Attempt 3
+Defids:
+DefId(0:15 ~ rust[fc84]::src::alignalloc::alignalloc)
+Response:
+<FUNC 1>
+pub fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let alignment = alignment.min(usize::MAX as idx_t);
+    let size = size.min(usize::MAX as idx_t);
+    unsafe { aligned_alloc(alignment as usize, size as usize) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 83 Attempt 4
+Defids:
+DefId(0:15 ~ rust[fc84]::src::alignalloc::alignalloc)
+Response:
+<FUNC 1>
+pub fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let alignment = alignment.min(usize::MAX as idx_t);
+    let size = size.min(usize::MAX as idx_t);
+    unsafe { aligned_alloc(alignment as usize, size as usize) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 83 Attempt 5
+Defids:
+DefId(0:15 ~ rust[fc84]::src::alignalloc::alignalloc)
+Response:
+<FUNC 1>
+pub fn alignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
+    let alignment = alignment.min(usize::MAX as idx_t);
+    let size = size.min(usize::MAX as idx_t);
+    unsafe { aligned_alloc(alignment as usize, size as usize) }
+}
+</FUNC 1>
+--------------------------------------------------------------------------------
+BUNDLE 84 Attempt 1
+Defids:
+DefId(0:21 ~ rust[fc84]::src::binary_io::set_binary_mode)
+Response:
+<FUNC 1>
+pub fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {
+    __gl_setmode(fd, mode)
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------
+BUNDLE 84 Attempt 2
+Defids:
+DefId(0:21 ~ rust[fc84]::src::binary_io::set_binary_mode)
+Response:
+<FUNC 1>
+pub fn set_binary_mode(fd: libc::c_int, mode: libc::c_int) -> libc::c_int {
+    unsafe { __gl_setmode(fd, mode) }
+}
+</FUNC 1>
+
+--------------------------------------------------------------------------------

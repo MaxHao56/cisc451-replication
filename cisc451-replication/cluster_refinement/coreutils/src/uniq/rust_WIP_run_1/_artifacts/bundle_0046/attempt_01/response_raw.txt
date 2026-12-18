@@ -1,0 +1,254 @@
+<FUNC 1>
+fn version_etc_arn(
+    stream: *mut FILE,
+    command_name: Option<&CStr>,
+    package: &CStr,
+    version: &CStr,
+    authors: &[Option<&CStr>],
+) {
+    if let Some(name) = command_name {
+        fprintf(
+            stream,
+            b"%s (%s) %s\n\0" as *const u8 as *const libc::c_char,
+            name.as_ptr(),
+            package.as_ptr(),
+            version.as_ptr(),
+        );
+    } else {
+        fprintf(
+            stream,
+            b"%s %s\n\0" as *const u8 as *const libc::c_char,
+            package.as_ptr(),
+            version.as_ptr(),
+        );
+    }
+    fprintf(
+        stream,
+        version_etc_copyright.as_ptr(),
+        gettext(b"(C)\0" as *const u8 as *const libc::c_char),
+        COPYRIGHT_YEAR as libc::c_int,
+    );
+    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+    fprintf(
+        stream,
+        gettext(
+            b"License GPLv3+: GNU GPL version 3 or later <%s>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\0"
+                as *const u8 as *const libc::c_char,
+        ),
+        b"https://gnu.org/licenses/gpl.html\0" as *const u8 as *const libc::c_char,
+    );
+    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stream);
+    match authors.len() {
+        0 => {}
+        1 => {
+            if let Some(author) = authors[0] {
+                fprintf(
+                    stream,
+                    gettext(b"Written by %s.\n\0" as *const u8 as *const libc::c_char),
+                    author.as_ptr(),
+                );
+            }
+        }
+        2 => {
+            if let (Some(author1), Some(author2)) = (authors[0], authors[1]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s and %s.\n\0" as *const u8 as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                );
+            }
+        }
+        3 => {
+            if let (Some(author1), Some(author2), Some(author3)) = (authors[0], authors[1], authors[2]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, and %s.\n\0" as *const u8 as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                );
+            }
+        }
+        4 => {
+            if let (Some(author1), Some(author2), Some(author3), Some(author4)) = (authors[0], authors[1], authors[2], authors[3]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\nand %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                    author4.as_ptr(),
+                );
+            }
+        }
+        5 => {
+            if let (Some(author1), Some(author2), Some(author3), Some(author4), Some(author5)) = (authors[0], authors[1], authors[2], authors[3], authors[4]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, and %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                    author4.as_ptr(),
+                    author5.as_ptr(),
+                );
+            }
+        }
+        6 => {
+            if let (Some(author1), Some(author2), Some(author3), Some(author4), Some(author5), Some(author6)) = (authors[0], authors[1], authors[2], authors[3], authors[4], authors[5]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, and %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                    author4.as_ptr(),
+                    author5.as_ptr(),
+                    author6.as_ptr(),
+                );
+            }
+        }
+        7 => {
+            if let (Some(author1), Some(author2), Some(author3), Some(author4), Some(author5), Some(author6), Some(author7)) = (authors[0], authors[1], authors[2], authors[3], authors[4], authors[5], authors[6]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, and %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                    author4.as_ptr(),
+                    author5.as_ptr(),
+                    author6.as_ptr(),
+                    author7.as_ptr(),
+                );
+            }
+        }
+        8 => {
+            if let (Some(author1), Some(author2), Some(author3), Some(author4), Some(author5), Some(author6), Some(author7), Some(author8)) = (authors[0], authors[1], authors[2], authors[3], authors[4], authors[5], authors[6], authors[7]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, %s,\nand %s.\n\0" as *const u8
+                            as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                    author4.as_ptr(),
+                    author5.as_ptr(),
+                    author6.as_ptr(),
+                    author7.as_ptr(),
+                    author8.as_ptr(),
+                );
+            }
+        }
+        9 => {
+            if let (Some(author1), Some(author2), Some(author3), Some(author4), Some(author5), Some(author6), Some(author7), Some(author8), Some(author9)) = (authors[0], authors[1], authors[2], authors[3], authors[4], authors[5], authors[6], authors[7], authors[8]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, and %s.\n\0"
+                            as *const u8 as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                    author4.as_ptr(),
+                    author5.as_ptr(),
+                    author6.as_ptr(),
+                    author7.as_ptr(),
+                    author8.as_ptr(),
+                    author9.as_ptr(),
+                );
+            }
+        }
+        _ => {
+            if let (Some(author1), Some(author2), Some(author3), Some(author4), Some(author5), Some(author6), Some(author7), Some(author8), Some(author9)) = (authors[0], authors[1], authors[2], authors[3], authors[4], authors[5], authors[6], authors[7], authors[8]) {
+                fprintf(
+                    stream,
+                    gettext(
+                        b"Written by %s, %s, %s,\n%s, %s, %s, %s,\n%s, %s, and others.\n\0"
+                            as *const u8 as *const libc::c_char,
+                    ),
+                    author1.as_ptr(),
+                    author2.as_ptr(),
+                    author3.as_ptr(),
+                    author4.as_ptr(),
+                    author5.as_ptr(),
+                    author6.as_ptr(),
+                    author7.as_ptr(),
+                    author8.as_ptr(),
+                    author9.as_ptr(),
+                );
+            }
+        }
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+fn version_etc_va(
+    stream: *mut FILE,
+    command_name: Option<&CStr>,
+    package: &CStr,
+    version: &CStr,
+    authors: ::core::ffi::VaList,
+) {
+    let mut n_authors: usize = 0;
+    let mut authtab: [Option<&CStr>; 10] = [None; 10];
+    while n_authors < 10 {
+        let author = authors.arg::<*const libc::c_char>();
+        if author.is_null() {
+            break;
+        }
+        authtab[n_authors] = Some(CStr::from_ptr(author));
+        n_authors += 1;
+    }
+    version_etc_arn(
+        stream,
+        command_name,
+        package,
+        version,
+        &authtab,
+    );
+}
+</FUNC 2>
+
+<FUNC 3>
+fn version_etc_ar(
+    stream: *mut FILE,
+    command_name: Option<&CStr>,
+    package: &CStr,
+    version: &CStr,
+    authors: &[*const libc::c_char],
+) {
+    let mut n_authors: usize = 0;
+    while n_authors < authors.len() && !authors[n_authors].is_null() {
+        n_authors += 1;
+    }
+
+    let author_cstr: Vec<Option<&CStr>> = authors[..n_authors]
+        .iter()
+        .map(|&ptr| if ptr.is_null() { None } else { Some(CStr::from_ptr(ptr)) })
+        .collect();
+
+    version_etc_arn(stream, command_name, package, version, &author_cstr);
+}
+</FUNC 3>

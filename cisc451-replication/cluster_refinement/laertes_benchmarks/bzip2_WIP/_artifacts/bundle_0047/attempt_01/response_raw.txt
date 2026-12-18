@@ -1,0 +1,130 @@
+<FUNC 1>
+fn BZ2_bzDecompressInit(strm: &mut bz_stream,
+                                              verbosity: i32,
+                                              small: i32)
+ -> i32 {
+    if bz_config_ok() == 0 { return -9 }
+    if strm as *mut _ == std::ptr::null_mut() { return -2 }
+    if small != 0 && small != 1 {
+        return -2
+    }
+    if verbosity < 0 || verbosity > 4 {
+        return -2
+    }
+    if strm.bzalloc.is_none() {
+        strm.bzalloc =
+            Some(default_bzalloc)
+    }
+    if strm.bzfree.is_none() {
+        strm.bzfree =
+            Some(default_bzfree)
+    }
+    let s =
+        strm.bzalloc.expect("non-null function pointer")(strm.opaque,
+                                                            std::mem::size_of::<DState>()
+                                                                as
+                                                                i32,
+                                                            1)
+            as *mut DState;
+    if s.is_null() { return -3 }
+    unsafe {
+        (*s).strm = strm;
+        strm.state = s as *mut std::ffi::c_void;
+        (*s).state = 10;
+        (*s).bsLive = 0;
+        (*s).bsBuff = 0;
+        (*s).calculatedCombinedCRC = 0;
+        strm.total_in_lo32 = 0;
+        strm.total_in_hi32 = 0;
+        strm.total_out_lo32 = 0;
+        strm.total_out_hi32 = 0;
+        (*s).smallDecompress = small != 0;
+        (*s).ll4 = std::ptr::null_mut();
+        (*s).ll16 = std::ptr::null_mut();
+        (*s).tt = std::ptr::null_mut();
+        (*s).currBlockNo = 0;
+        (*s).verbosity = verbosity;
+    }
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+fn BZ2_bzReadOpen(bzerror: &mut i32,
+                                        f: *mut FILE,
+                                        verbosity: i32,
+                                        small: i32,
+                                        unused: *mut std::ffi::c_void,
+                                        nUnused: i32)
+ -> *mut std::ffi::c_void {
+    let mut bzf: *mut bzFile = std::ptr::null_mut();
+    let ret: i32;
+    *bzerror = 0;
+    if !bzf.is_null() { unsafe { (*bzf).lastErr = 0; } }
+    if f.is_null() || small != 0 && small != 1
+           || (verbosity < 0 || verbosity > 4)
+           || unused.is_null() && nUnused != 0 ||
+           !unused.is_null() &&
+               (nUnused < 0 || nUnused > 5000) {
+        *bzerror = -2;
+        if !bzf.is_null() { unsafe { (*bzf).lastErr = -2; } }
+        return std::ptr::null_mut()
+    }
+    unsafe {
+        if ferror(f) != 0 {
+            *bzerror = -6;
+            if !bzf.is_null() { (*bzf).lastErr = -6; }
+            return std::ptr::null_mut()
+        }
+    }
+    bzf =
+        unsafe { malloc(std::mem::size_of::<bzFile>() as u64) as *mut bzFile };
+    if bzf.is_null() {
+        *bzerror = -3;
+        if !bzf.is_null() { unsafe { (*bzf).lastErr = -3; } }
+        return std::ptr::null_mut()
+    }
+    *bzerror = 0;
+    if !bzf.is_null() { unsafe { (*bzf).lastErr = 0; } }
+    unsafe {
+        (*bzf).initialisedOk = false;
+        (*bzf).handle = f;
+        (*bzf).bufN = 0;
+        (*bzf).writing = false;
+        (*bzf).strm.bzalloc = None;
+        (*bzf).strm.bzfree = None;
+        (*bzf).strm.opaque = std::ptr::null_mut();
+    }
+    let mut unused_ptr = unused as *mut u8;
+    unsafe {
+        while nUnused > 0 {
+            (*bzf).buf[(*bzf).bufN as usize] = *unused_ptr as i8;
+            (*bzf).bufN += 1;
+            unused_ptr = unused_ptr.offset(1);
+            nUnused -= 1;
+        }
+    }
+    ret = BZ2_bzDecompressInit(&mut unsafe { (*bzf).strm }, verbosity, small);
+    if ret != 0 {
+        *bzerror = ret;
+        if !bzf.is_null() { unsafe { (*bzf).lastErr = ret; } }
+        unsafe { free(bzf as *mut std::ffi::c_void); }
+        return std::ptr::null_mut()
+    }
+    unsafe {
+        (*bzf).strm.avail_in = (*bzf).bufN as u32;
+        (*bzf).strm.next_in = (*bzf).buf.as_mut_ptr();
+        (*bzf).initialisedOk = true;
+    }
+    bzf as *mut std::ffi::c_void
+}
+</FUNC 2>
+
+<FUNC 3>
+fn default_bzalloc(opaque: *mut std::ffi::c_void,
+                                     items: i32, size: i32)
+ -> *mut std::ffi::c_void {
+    let v = unsafe { malloc((items * size) as u64) };
+    v
+}
+</FUNC 3>

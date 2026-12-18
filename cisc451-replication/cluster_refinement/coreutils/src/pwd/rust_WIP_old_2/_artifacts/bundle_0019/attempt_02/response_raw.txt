@@ -1,0 +1,23 @@
+<FUNC 1>
+pub unsafe extern "C" fn locale_charset() -> *const libc::c_char {
+    let mut codeset: *const libc::c_char = std::ptr::null();
+    codeset = nl_langinfo(CODESET as i32);
+    if codeset.is_null() {
+        codeset = b"\0".as_ptr() as *const libc::c_char;
+    }
+    if *codeset.offset(0) == 0 {
+        codeset = b"ASCII\0".as_ptr() as *const libc::c_char;
+    }
+    codeset
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn c_toupper(c: libc::c_int) -> libc::c_int {
+    if (97..=122).contains(&c) {
+        c - 'a' as i32 + 'A' as i32
+    } else {
+        c
+    }
+}
+</FUNC 2>

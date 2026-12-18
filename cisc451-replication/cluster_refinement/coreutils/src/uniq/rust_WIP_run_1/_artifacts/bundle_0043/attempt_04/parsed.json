@@ -1,0 +1,21 @@
+{
+  "bundle": 43,
+  "attempt": 4,
+  "timestamp": "2026-02-09T04:25:10.227711",
+  "imports_block": "",
+  "spans": [
+    "src/argmatch.rs:135:1: 149:2 (#0)",
+    "src/argmatch.rs:98:1: 133:2 (#0)",
+    "src/argmatch.rs:90:1: 92:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn argmatch_exact(arg: *const i8, arglist: *const *const i8) -> isize {\n    let mut i: usize = 0;\n    i = 0;\n    while !unsafe { (*arglist.offset(i as isize)).is_null() } {\n        if unsafe { strcmp(*arglist.offset(i as isize), arg) == 0 } {\n            return i as isize;\n        }\n        i = i.wrapping_add(1);\n    }\n    return -1;\n}",
+    "fn argmatch(\n    arg: *const i8,\n    arglist: *const *const i8,\n    vallist: *const libc::c_void,\n    valsize: usize,\n) -> isize {\n    let mut i: usize = 0;\n    let mut arglen: usize = 0;\n    let mut matchind: isize = -1;\n    let mut ambiguous: bool = false;\n    arglen = unsafe { strlen(arg) as usize };\n    i = 0;\n    while !unsafe { (*arglist.offset(i as isize)).is_null() } {\n        if unsafe { strncmp(*arglist.offset(i as isize), arg, arglen as u64) == 0 } {\n            if unsafe { strlen(*arglist.offset(i as isize)) as usize } == arglen {\n                return i as isize;\n            } else if matchind == -1 {\n                matchind = i as isize;\n            } else if vallist.is_null()\n                || unsafe {\n                    memcmp(\n                        (vallist as *const i8).offset(valsize.wrapping_mul(matchind as usize) as isize)\n                            as *const libc::c_void,\n                        (vallist as *const i8).offset(valsize.wrapping_mul(i) as isize) as *const libc::c_void,\n                        valsize as u64,\n                    ) != 0\n                }\n            {\n                ambiguous = true;\n            }\n        }\n        i = i.wrapping_add(1);\n    }\n    if ambiguous {\n        return -2;\n    } else {\n        return matchind;\n    }\n}",
+    "fn __argmatch_die() {\n    unsafe { usage(1) };\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

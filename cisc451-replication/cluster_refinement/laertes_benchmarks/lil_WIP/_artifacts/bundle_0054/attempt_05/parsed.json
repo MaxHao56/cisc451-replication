@@ -1,0 +1,17 @@
+{
+  "bundle": 54,
+  "attempt": 5,
+  "timestamp": "2026-03-06T05:03:40.744371",
+  "imports_block": "",
+  "spans": [
+    "main.rs:138:1: 141:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn do_exit(lil: *mut lil_t, val: *mut lil_value_t) {\n    running = 0;\n    exit_code = lil_to_integer(unsafe { *val }) as i32;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

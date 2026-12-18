@@ -1,0 +1,42 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+  --> src/fadvise.rs:62:14
+   |
+62 |     unsafe { posix_fadvise(fd, offset, len, advice as libc::c_int) }
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `()`, found `i32`
+   |
+help: consider using a semicolon here
+   |
+62 |     unsafe { posix_fadvise(fd, offset, len, advice as libc::c_int); }
+   |                                                                   +
+help: try adding a return type
+   |
+61 | pub fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) -> i32 {
+   |                                                                                ++++++
+
+error[E0308]: arguments to this function are incorrect
+  --> src/xalignalloc.rs:20:14
+   |
+20 |     unsafe { aligned_alloc(alignment, size) }
+   |              ^^^^^^^^^^^^^ ---------  ---- expected `u64`, found `usize`
+   |                            |
+   |                            expected `u64`, found `usize`
+   |
+note: function defined here
+  --> src/xalignalloc.rs:3:8
+   |
+3  |     fn aligned_alloc(_: libc::c_ulong, _: libc::c_ulong) -> *mut libc::c_void;
+   |        ^^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+20 |     unsafe { aligned_alloc(alignment.try_into().unwrap(), size) }
+   |                                     ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+20 |     unsafe { aligned_alloc(alignment, size.try_into().unwrap()) }
+   |                                           ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

@@ -1,0 +1,277 @@
+I apologize for the repeated error. It seems I'm having trouble getting the type annotation correct. The correct type should be `*mut libc::c_char`.
+
+<FUNC 1>
+fn string_to_integer(count_lines: bool, n_string: *const libc::c_char) -> u64 {
+    let error_message = if count_lines {
+        gettext(b"invalid number of lines\0" as *const u8 as *const libc::c_char)
+    } else {
+        gettext(b"invalid number of bytes\0" as *const u8 as *const libc::c_char)
+    };
+
+    unsafe {
+        xdectoumax(
+            n_string,
+            0,
+            u64::MAX,
+            b"bkKmMGTPEZYRQ0\0" as *const u8 as *const libc::c_char,
+            error_message,
+            0,
+        )
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn main_0(argc: i32, argv: *mut *mut libc::c_char) -> i32 {
+    let mut header_mode: header_mode = multiple_files;
+    let mut ok: bool = true;
+    let mut c: i32 = 0;
+    let mut i: usize = 0;
+    let mut n_units: u64 = 10;
+    let mut count_lines: bool = true;
+    let mut elide_from_end: bool = false;
+    static mut default_file_list: [*const libc::c_char; 2] = [
+        b"-\0" as *const u8 as *const libc::c_char,
+        0 as *const libc::c_char,
+    ];
+    let mut file_list: *const *const libc::c_char = std::ptr::null();
+
+    unsafe {
+        set_program_name(*argv.offset(0));
+    }
+    setlocale(6, b"\0" as *const u8 as *const libc::c_char);
+    bindtextdomain(
+        b"coreutils\0" as *const u8 as *const libc::c_char,
+        b"/usr/local/share/locale\0" as *const u8 as *const libc::c_char,
+    );
+    textdomain(b"coreutils\0" as *const u8 as *const libc::c_char);
+    atexit(Some(close_stdout as unsafe extern "C" fn() -> ()));
+    have_read_stdin = false;
+    print_headers = false;
+    line_end = '\n' as i32 as libc::c_char;
+
+    if 1 < argc
+        && unsafe { *(*argv.offset(1)).offset(0) as i32 == '-' as i32 }
+        && unsafe { (*(*argv.offset(1)).offset(1) as u32).wrapping_sub('0' as i32 as u32) <= 9 as u32 }
+    {
+        let mut a: *mut libc::c_char = unsafe { *argv.offset(1) };
+        a = unsafe { a.offset(1) };
+        let mut n_string: *mut libc::c_char = a;
+        let mut end_n_string: *mut libc::c_char = std::ptr::null_mut();
+        let mut multiplier_char: libc::c_char = 0;
+
+        loop {
+            a = unsafe { a.offset(1) };
+            if unsafe { !((*a as u32).wrapping_sub('0' as i32 as u32) <= 9 as u32) } {
+                break;
+            }
+        }
+        end_n_string = a;
+
+        unsafe {
+            while *a != 0 {
+                match *a as i32 {
+                    99 => {
+                        count_lines = false;
+                        multiplier_char = 0;
+                    }
+                    98 | 107 | 109 => {
+                        count_lines = false;
+                        multiplier_char = *a;
+                    }
+                    108 => {
+                        count_lines = true;
+                    }
+                    113 => {
+                        header_mode = never;
+                    }
+                    118 => {
+                        header_mode = always;
+                    }
+                    122 => {
+                        line_end = '\0' as i32 as libc::c_char;
+                    }
+                    _ => {
+                        error(
+                            0,
+                            0,
+                            gettext(
+                                b"invalid trailing option -- %c\0" as *const u8
+                                    as *const libc::c_char,
+                            ),
+                            *a as i32,
+                        );
+                        usage(1);
+                    }
+                }
+                a = a.offset(1);
+            }
+        }
+
+        unsafe { *end_n_string = multiplier_char };
+        if multiplier_char != 0 {
+            end_n_string = unsafe { end_n_string.offset(1) };
+            unsafe { *end_n_string = 0 };
+        }
+
+        n_units = string_to_integer(count_lines, n_string);
+        unsafe {
+            *argv.offset(1) = *argv.offset(0);
+            argv = argv.offset(1);
+        }
+        argc -= 1;
+    }
+
+    loop {
+        c = unsafe {
+            getopt_long(
+                argc,
+                argv,
+                b"c:n:qvz0123456789\0" as *const u8 as *const libc::c_char,
+                long_options.as_ptr(),
+                std::ptr::null_mut(),
+            )
+        };
+        if c == -1 {
+            break;
+        }
+
+        match c {
+            256 => {
+                presume_input_pipe = true;
+            }
+            99 => {
+                count_lines = false;
+                elide_from_end = unsafe { *optarg as i32 == '-' as i32 };
+                if elide_from_end {
+                    unsafe { optarg = optarg.offset(1) };
+                }
+                n_units = string_to_integer(count_lines, optarg);
+            }
+            110 => {
+                count_lines = true;
+                elide_from_end = unsafe { *optarg as i32 == '-' as i32 };
+                if elide_from_end {
+                    unsafe { optarg = optarg.offset(1) };
+                }
+                n_units = string_to_integer(count_lines, optarg);
+            }
+            113 => {
+                header_mode = never;
+            }
+            118 => {
+                header_mode = always;
+            }
+            122 => {
+                line_end = '\0' as i32 as libc::c_char;
+            }
+            -2 => {
+                usage(0);
+            }
+            -3 => {
+                version_etc(
+                    stdout,
+                    b"head\0" as *const u8 as *const libc::c_char,
+                    b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+                    Version,
+                    proper_name_lite(
+                        b"David MacKenzie\0" as *const u8 as *const libc::c_char,
+                        b"David MacKenzie\0" as *const u8 as *const libc::c_char,
+                    ),
+                    proper_name_lite(
+                        b"Jim Meyering\0" as *const u8 as *const libc::c_char,
+                        b"Jim Meyering\0" as *const u8 as *const libc::c_char,
+                    ),
+                    std::ptr::null_mut(),
+                );
+                exit(0);
+            }
+            _ => {
+                if (c as u32).wrapping_sub('0' as i32 as u32) <= 9 as u32 {
+                    error(
+                        0,
+                        0,
+                        gettext(
+                            b"invalid trailing option -- %c\0" as *const u8
+                                as *const libc::c_char,
+                        ),
+                        c,
+                    );
+                }
+                usage(1);
+            }
+        }
+    }
+
+    if header_mode as u32 == always as i32 as u32
+        || header_mode as u32 == multiple_files as i32 as u32 && optind < argc - 1
+    {
+        print_headers = true;
+    }
+
+    if !count_lines && elide_from_end
+        && ((0 as off_t).max(-(1 as i32) as off_t) as u64) < n_units
+    {
+        let mut umax_buf: [libc::c_char; 21] = [0; 21];
+        error(
+            1,
+            75,
+            b"%s: %s\0" as *const u8 as *const libc::c_char,
+            gettext(
+                b"invalid number of bytes\0" as *const u8 as *const libc::c_char,
+            ),
+            quote(umaxtostr(n_units, umax_buf.as_mut_ptr())),
+        );
+    }
+
+    file_list = if optind < argc {
+        unsafe { &mut *argv.offset(optind as isize) as *mut *mut libc::c_char as *const *const libc::c_char }
+    } else {
+        unsafe { default_file_list.as_ptr() }
+    };
+
+    xset_binary_mode(1, 0);
+
+    i = 0;
+    while unsafe { !(*file_list.offset(i as isize)).is_null() } {
+        let filename = unsafe { *file_list.offset(i as isize) };
+        ok = ok
+            && head_file(
+                filename,
+                n_units,
+                count_lines,
+                elide_from_end,
+            );
+        i = i.wrapping_add(1);
+    }
+
+    if have_read_stdin && unsafe { close(0) < 0 } {
+        error(
+            1,
+            unsafe { *__errno_location() },
+            b"-\0" as *const u8 as *const libc::c_char,
+        );
+    }
+
+    if ok {
+        0
+    } else {
+        1
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() {
+    let mut args: Vec<*mut libc::c_char> = std::env::args()
+        .map(|arg| {
+            let cstring = std::ffi::CString::new(arg).expect("Failed to convert argument into CString.");
+            cstring.into_raw()
+        })
+        .collect();
+    args.push(std::ptr::null_mut::<libc::c_char>());
+
+    let exit_code = main_0((args.len() - 1) as i32, args.as_mut_ptr() as *mut *mut libc::c_char);
+    std::process::exit(exit_code);
+}
+</FUNC 3>

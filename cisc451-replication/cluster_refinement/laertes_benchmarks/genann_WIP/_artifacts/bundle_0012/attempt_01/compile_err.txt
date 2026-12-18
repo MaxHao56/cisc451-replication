@@ -1,0 +1,713 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0609]: no field `total_weights` on type `*mut example1::genann`
+  --> test.rs:97:12
+   |
+97 |     if ann.total_weights != 2 {
+   |        ----^^^^^^^^^^^^^
+   |        |
+   |        help: `ann` is a raw pointer; try dereferencing it: `(*ann).total_weights`
+
+error[E0609]: no field `total_weights` on type `*mut example1::genann`
+   --> test.rs:104:21
+    |
+104 |                 ann.total_weights,
+    |                 ----^^^^^^^^^^^^^
+    |                 |
+    |                 help: `ann` is a raw pointer; try dereferencing it: `(*ann).total_weights`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:111:9
+    |
+111 |     ann.weight[0] = 0.0;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:112:9
+    |
+112 |     ann.weight[1] = 0.0;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0308]: mismatched types
+   --> test.rs:114:29
+    |
+114 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                  ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:114:16
+    |
+114 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:122:28
+    |
+122 |                 genann_run(&mut ann, &mut a),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0308]: mismatched types
+   --> test.rs:128:29
+    |
+128 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                  ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:128:16
+    |
+128 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:136:28
+    |
+136 |                 genann_run(&mut ann, &mut a),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0308]: mismatched types
+   --> test.rs:142:29
+    |
+142 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                  ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:142:16
+    |
+142 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:150:28
+    |
+150 |                 genann_run(&mut ann, &mut a),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:155:9
+    |
+155 |     ann.weight[0] = 1.0;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:156:9
+    |
+156 |     ann.weight[1] = 1.0;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0308]: mismatched types
+   --> test.rs:158:29
+    |
+158 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                  ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:158:16
+    |
+158 |     if (0.5f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:166:28
+    |
+166 |                 genann_run(&mut ann, &mut a),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:171:9
+    |
+171 |     ann.weight[0] = 1.0;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:172:9
+    |
+172 |     ann.weight[1] = 1.0;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0308]: mismatched types
+   --> test.rs:174:29
+    |
+174 |     if (1.0f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                  ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:174:16
+    |
+174 |     if (1.0f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:182:28
+    |
+182 |                 genann_run(&mut ann, &mut a),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0308]: mismatched types
+   --> test.rs:188:29
+    |
+188 |     if (0.0f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                  ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:188:16
+    |
+188 |     if (0.0f64 - genann_run(&mut ann, &mut a)).abs() > 0.001f64 {
+    |                ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:196:28
+    |
+196 |                 genann_run(&mut ann, &mut a),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0609]: no field `activation_hidden` on type `*mut example1::genann`
+   --> test.rs:205:9
+    |
+205 |     ann.activation_hidden = Some(genann_act_threshold);
+    |     ----^^^^^^^^^^^^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).activation_hidden`
+
+error[E0609]: no field `activation_output` on type `*mut example1::genann`
+   --> test.rs:206:9
+    |
+206 |     ann.activation_output = Some(genann_act_threshold);
+    |     ----^^^^^^^^^^^^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).activation_output`
+
+error[E0609]: no field `total_weights` on type `*mut example1::genann`
+   --> test.rs:208:12
+    |
+208 |     if ann.total_weights != 9 {
+    |        ----^^^^^^^^^^^^^
+    |        |
+    |        help: `ann` is a raw pointer; try dereferencing it: `(*ann).total_weights`
+
+error[E0609]: no field `total_weights` on type `*mut example1::genann`
+   --> test.rs:215:21
+    |
+215 |                 ann.total_weights,
+    |                 ----^^^^^^^^^^^^^
+    |                 |
+    |                 help: `ann` is a raw pointer; try dereferencing it: `(*ann).total_weights`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:221:9
+    |
+221 |     ann.weight[0] = 0.5f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:222:9
+    |
+222 |     ann.weight[1] = 1 as i32 as f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:223:9
+    |
+223 |     ann.weight[2] = 1 as i32 as f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:225:9
+    |
+225 |     ann.weight[3] = 1 as i32 as f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:226:9
+    |
+226 |     ann.weight[4] = 1 as i32 as f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:227:9
+    |
+227 |     ann.weight[5] = 1 as i32 as f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:229:9
+    |
+229 |     ann.weight[6] = 0.5f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:230:9
+    |
+230 |     ann.weight[7] = 1 as i32 as f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0609]: no field `weight` on type `*mut example1::genann`
+   --> test.rs:231:9
+    |
+231 |     ann.weight[8] = -(1 as i32) as f64;
+    |     ----^^^^^^
+    |     |
+    |     help: `ann` is a raw pointer; try dereferencing it: `(*ann).weight`
+
+error[E0308]: mismatched types
+   --> test.rs:245:32
+    |
+245 |     if (output[0] - genann_run(&mut ann, &mut input[0][0])).abs() > 0.001f64 {
+    |                     ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:245:19
+    |
+245 |     if (output[0] - genann_run(&mut ann, &mut input[0][0])).abs() > 0.001f64 {
+    |                   ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:253:28
+    |
+253 |                 genann_run(&mut ann, &mut input[0][0]),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0308]: mismatched types
+   --> test.rs:258:32
+    |
+258 |     if (output[1] - genann_run(&mut ann, &mut input[1][0])).abs() > 0.001f64 {
+    |                     ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:258:19
+    |
+258 |     if (output[1] - genann_run(&mut ann, &mut input[1][0])).abs() > 0.001f64 {
+    |                   ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:266:28
+    |
+266 |                 genann_run(&mut ann, &mut input[1][0]),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0308]: mismatched types
+   --> test.rs:271:32
+    |
+271 |     if (output[2] - genann_run(&mut ann, &mut input[2][0])).abs() > 0.001f64 {
+    |                     ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:271:19
+    |
+271 |     if (output[2] - genann_run(&mut ann, &mut input[2][0])).abs() > 0.001f64 {
+    |                   ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:279:28
+    |
+279 |                 genann_run(&mut ann, &mut input[2][0]),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0308]: mismatched types
+   --> test.rs:284:32
+    |
+284 |     if (output[3] - genann_run(&mut ann, &mut input[3][0])).abs() > 0.001f64 {
+    |                     ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+error[E0277]: cannot subtract `*const f64` from `f64`
+   --> test.rs:284:19
+    |
+284 |     if (output[3] - genann_run(&mut ann, &mut input[3][0])).abs() > 0.001f64 {
+    |                   ^ no implementation for `f64 - *const f64`
+    |
+    = help: the trait `Sub<*const f64>` is not implemented for `f64`
+    = help: the following other types implement trait `Sub<Rhs>`:
+              <&'a f32 as Sub<f32>>
+              <&'a f64 as Sub<f64>>
+              <&'a i128 as Sub<i128>>
+              <&'a i16 as Sub<i16>>
+              <&'a i32 as Sub<i32>>
+              <&'a i64 as Sub<i64>>
+              <&'a i8 as Sub<i8>>
+              <&'a isize as Sub<isize>>
+            and 48 others
+
+error[E0308]: mismatched types
+   --> test.rs:292:28
+    |
+292 |                 genann_run(&mut ann, &mut input[3][0]),
+    |                 ---------- ^^^^^^^^ expected struct `example1::genann`, found *-ptr
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const example1::genann`
+            found mutable reference `&mut *mut example1::genann`
+note: function defined here
+   --> genann.rs:248:26
+    |
+248 | pub unsafe extern "C" fn genann_run(mut ann: *const genann,
+    |                          ^^^^^^^^^^ ----------------------
+249 |                                     mut inputs: *const std::os::raw::c_double)
+    |                                     -----------------------------------------
+
+Some errors have detailed explanations: E0277, E0308, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `c2rust_out` due to 51 previous errors
+

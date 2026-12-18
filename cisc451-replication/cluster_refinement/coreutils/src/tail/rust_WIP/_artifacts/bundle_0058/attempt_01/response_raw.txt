@@ -1,0 +1,5 @@
+<FUNC 1>
+pub fn rotr8(x: u8, n: i32) -> u8 {
+    ((x as u32 >> n | (x as u32) << 8 - n) & 255) as u8
+}
+</FUNC 1>

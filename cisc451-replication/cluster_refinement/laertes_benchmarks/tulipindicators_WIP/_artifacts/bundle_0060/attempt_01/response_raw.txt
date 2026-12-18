@@ -1,0 +1,73 @@
+<FUNC 1>
+pub fn ti_dpo_start(options: &[f64]) -> i32 {
+    options[0] as i32 - 1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_fosc(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let input = unsafe { *inputs.get_unchecked(0) };
+    let period = options[0] as i32;
+    let mut output = unsafe { *outputs.get_unchecked(0) };
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_fosc_start(options) {
+        return 0;
+    }
+
+    let mut x = 0.0;
+    let mut x2 = 0.0;
+    let mut y = 0.0;
+    let mut xy = 0.0;
+    let p = 1.0 / period as f64;
+    let mut tsf = 0.0;
+
+    for i in 0..period - 1 {
+        x += (i + 1) as f64;
+        x2 += ((i + 1) * (i + 1)) as f64;
+        xy += unsafe { *input.offset(i as isize) } * (i + 1) as f64;
+        y += unsafe { *input.offset(i as isize) };
+    }
+
+    x += period as f64;
+    x2 += (period * period) as f64;
+
+    let bd = 1.0 / (period as f64 * x2 - x * x);
+
+    for i in period - 1..size {
+        xy += unsafe { *input.offset(i as isize) } * period as f64;
+        y += unsafe { *input.offset(i as isize) };
+
+        let b = (period as f64 * xy - x * y) * bd;
+        let a = (y - b * x) * p;
+
+        if i >= period {
+            unsafe {
+                *output = 100.0 * (*input.offset(i as isize) - tsf) / *input.offset(i as isize);
+                output = output.offset(1);
+            }
+        }
+
+        tsf = a + b * (period + 1) as f64;
+        xy -= y;
+        y -= unsafe { *input.offset((i - period + 1) as isize) };
+    }
+
+    unsafe {
+        assert!(
+            output.offset_from(*outputs.get_unchecked(0)) as i64
+                == (size - ti_fosc_start(options)) as i64,
+            "output - outputs[0] == size - ti_fosc_start(options)"
+        );
+    }
+
+    0
+}
+</FUNC 2>

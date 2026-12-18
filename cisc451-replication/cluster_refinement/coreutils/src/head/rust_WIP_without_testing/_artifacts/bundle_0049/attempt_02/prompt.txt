@@ -1,0 +1,56 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn version_etc(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    mut args: ...
+) {
+    let mut authors: ::core::ffi::VaListImpl;
+    authors = args.clone();
+    version_etc_va(stream, command_name, package, version, authors.as_va_list());
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn setlocale_null_r(
+    mut category: libc::c_int,
+    mut buf: *mut libc::c_char,
+    mut bufsize: size_t,
+) -> libc::c_int {
+    return setlocale_null_r_unlocked(category, buf, bufsize);
+}
+</FUNC 2>
+
+<FUNC 3>
+pub unsafe extern "C" fn emit_bug_reporting_address() {
+    fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stdout);
+    printf(
+        gettext(b"Report bugs to: %s\n\0" as *const u8 as *const libc::c_char),
+        b"bug-coreutils@gnu.org\0" as *const u8 as *const libc::c_char,
+    );
+    printf(
+        gettext(b"%s home page: <%s>\n\0" as *const u8 as *const libc::c_char),
+        b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+        b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+    );
+    printf(
+        gettext(
+            b"General help using GNU software: <%s>\n\0" as *const u8
+                as *const libc::c_char,
+        ),
+        b"https://www.gnu.org/gethelp/\0" as *const u8 as *const libc::c_char,
+    );
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

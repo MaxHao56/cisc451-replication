@@ -1,0 +1,112 @@
+<FUNC 1>
+fn skip_spaces(mut lil: lil_t) {
+    unsafe {
+        while (*lil).head < (*lil).clen {
+            if (*lil).code[(*lil).head] as i32 == '#' as i32 {
+                if (*lil).code[(*lil).head.wrapping_add(1)] as i32 == '#' as i32
+                    && (*lil).code[(*lil).head.wrapping_add(2)] as i32 != '#' as i32
+                {
+                    (*lil).head = (*lil).head.wrapping_add(2);
+                    while (*lil).head < (*lil).clen {
+                        if (*lil).code[(*lil).head] as i32 == '#' as i32
+                            && (*lil).code[(*lil).head.wrapping_add(1)] as i32 == '#' as i32
+                            && (*lil).code[(*lil).head.wrapping_add(2)] as i32 != '#' as i32
+                        {
+                            (*lil).head = (*lil).head.wrapping_add(2);
+                            break;
+                        } else {
+                            (*lil).head = (*lil).head.wrapping_add(1);
+                        }
+                    }
+                } else {
+                    while (*lil).head < (*lil).clen && ateol(lil) == 0 {
+                        (*lil).head = (*lil).head.wrapping_add(1);
+                    }
+                }
+            } else if (*lil).code[(*lil).head] as i32 == '\\' as i32
+                && ((*lil).code[(*lil).head.wrapping_add(1)] as i32 == '\r' as i32
+                    || (*lil).code[(*lil).head.wrapping_add(1)] as i32 == '\n' as i32)
+            {
+                (*lil).head = (*lil).head.wrapping_add(1);
+                while (*lil).head < (*lil).clen && ateol(lil) != 0 {
+                    (*lil).head = (*lil).head.wrapping_add(1);
+                }
+            } else if (*lil).code[(*lil).head] as i32 == '\r' as i32 || (*lil).code[(*lil).head] as i32 == '\n' as i32 {
+                if (*lil).ignoreeol == 0 {
+                    break;
+                }
+                (*lil).head = (*lil).head.wrapping_add(1);
+            } else {
+                if isspace((*lil).code[(*lil).head] as i32) == 0 {
+                    break;
+                }
+                (*lil).head = (*lil).head.wrapping_add(1);
+            }
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn lil_append_val(mut val: lil_value_t, mut v: lil_value_t) -> i32 {
+    unsafe {
+        if v.is_null() || (*v).l == 0 {
+            return 1;
+        }
+
+        let val_ref = val.as_mut().unwrap();
+        let v_ref = v.as_ref().unwrap();
+
+        let new_size = val_ref.l.wrapping_add(v_ref.l).wrapping_add(1);
+        let new_ptr = realloc(val_ref.d as *mut std::ffi::c_void, new_size) as *mut std::ffi::c_char;
+
+        if new_ptr.is_null() {
+            return 0;
+        }
+
+        let new_ptr_slice = std::slice::from_raw_parts_mut(new_ptr as *mut i8, new_size.try_into().unwrap());
+        let val_d_slice = std::slice::from_raw_parts(val_ref.d as *const u8, val_ref.l.try_into().unwrap());
+        new_ptr_slice[..val_ref.l.try_into().unwrap()].copy_from_slice(val_d_slice);
+
+        let v_d_slice = std::slice::from_raw_parts(v_ref.d as *const u8, (v_ref.l + 1).try_into().unwrap());
+        new_ptr_slice[val_ref.l.try_into().unwrap()..].copy_from_slice(v_d_slice);
+
+        val_ref.d = new_ptr;
+        val_ref.l = val_ref.l.wrapping_add(v_ref.l);
+
+        1
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn get_bracketpart(mut lil: lil_t) -> lil_value_t {
+    unsafe {
+        let mut cnt: size_t = 1;
+        let mut val: lil_value_t = std::ptr::null_mut();
+        let mut cmd: lil_value_t = alloc_value(std::ptr::null());
+        (*lil).head = (*lil).head.wrapping_add(1);
+        while (*lil).head < (*lil).clen {
+            if (*lil).code[(*lil).head] as i32 == '[' as i32 {
+                (*lil).head = (*lil).head.wrapping_add(1);
+                cnt = cnt.wrapping_add(1);
+                lil_append_char(cmd, '[' as i32 as std::os::raw::c_char);
+            } else if (*lil).code[(*lil).head] as i32 == ']' as i32 {
+                (*lil).head = (*lil).head.wrapping_add(1);
+                cnt = cnt.wrapping_sub(1);
+                if cnt == 0 {
+                    break;
+                }
+                lil_append_char(cmd, ']' as i32 as std::os::raw::c_char);
+            } else {
+                let fresh16 = (*lil).head;
+                (*lil).head = (*lil).head.wrapping_add(1);
+                lil_append_char(cmd, (*lil).code[fresh16]);
+            }
+        }
+        val = lil_parse_value(lil, cmd, 0);
+        lil_free_value(cmd);
+        val
+    }
+}
+</FUNC 3>

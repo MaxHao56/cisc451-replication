@@ -1,0 +1,18 @@
+<FUNC 1>
+fn raw_comparator(a: *const libc::c_void, b: *const libc::c_void) -> bool {
+    a == b
+}
+</FUNC 1>
+
+<FUNC 2>
+fn rotr_sz(x: usize, n: i32) -> usize {
+    x.rotate_right(n as u32)
+}
+</FUNC 2>
+
+<FUNC 3>
+fn raw_hasher(data: *const libc::c_void, n: usize) -> usize {
+    let val = rotr_sz(data as usize, 3);
+    val % n
+}
+</FUNC 3>

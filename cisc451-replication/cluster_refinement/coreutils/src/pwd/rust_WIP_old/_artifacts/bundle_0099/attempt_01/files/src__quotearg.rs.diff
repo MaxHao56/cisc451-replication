@@ -1,0 +1,19 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1521,13 +1521,13 @@
+     mut right_quote: *const libc::c_char,
+     mut arg: *const libc::c_char,
+ ) -> *mut libc::c_char {
+-    return quotearg_n_custom_mem(
++    quotearg_n_custom_mem(
+         n,
+         left_quote,
+         right_quote,
+         arg,
+-        18446744073709551615 as libc::c_ulong,
+-    );
++        u64::MAX,
++    )
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_n_custom_mem(

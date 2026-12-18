@@ -1,0 +1,21 @@
+{
+  "bundle": 23,
+  "attempt": 1,
+  "timestamp": "2026-03-01T21:37:20.811065",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:108:1: 114:2 (#0)",
+    "src/quotearg.rs:104:1: 106:2 (#0)",
+    "src/c_ctype.rs:118:1: 126:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mbszero(ps: &mut mbstate_t) {\n    *ps = mbstate_t::default();\n}",
+    "fn c32isprint(wc: wint_t) -> libc::c_int {\n    iswprint(wc)\n}",
+    "pub fn c_toupper(c: libc::c_int) -> libc::c_int {\n    match c {\n        97..=122 => c - 'a' as i32 + 'A' as i32,\n        _ => c,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

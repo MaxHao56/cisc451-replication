@@ -1,0 +1,21 @@
+{
+  "bundle": 31,
+  "attempt": 1,
+  "timestamp": "2026-02-13T20:03:48.492248",
+  "imports_block": "",
+  "spans": [
+    "src/fclose.rs:52:1: 72:2 (#0)",
+    "src/head.rs:415:1: 415:49 (#0)",
+    "src/head.rs:417:1: 421:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn rpl_fclose(fp: *mut FILE) -> libc::c_int {\n    let mut saved_errno: libc::c_int = 0;\n    let mut fd: libc::c_int = 0;\n    let mut result: libc::c_int = 0;\n    fd = fileno(fp);\n    if fd < 0 {\n        return fclose(fp);\n    }\n    if unsafe { !(__freading(fp) != 0)\n        || lseek(fileno(fp), 0, 1) != -1\n    } && rpl_fflush(fp) != 0\n    {\n        saved_errno = unsafe { *__errno_location() };\n    }\n    let result_fclose = fclose(fp);\n    result = result_fclose;\n    if saved_errno != 0 {\n        unsafe { *__errno_location() = saved_errno };\n        result = -1;\n    }\n    return result;\n}",
+    "fn xset_binary_mode_error() {}",
+    "fn xset_binary_mode(fd: libc::c_int, mode: libc::c_int) {\n    if set_binary_mode(fd, mode) < 0 {\n        xset_binary_mode_error();\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

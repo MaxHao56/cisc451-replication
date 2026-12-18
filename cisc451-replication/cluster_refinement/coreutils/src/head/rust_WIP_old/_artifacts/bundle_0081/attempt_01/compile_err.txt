@@ -1,0 +1,16 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0412]: cannot find type `cint` in crate `libc`
+    --> src/head.rs:2005:28
+     |
+2005 |         if fd < 0 as libc::cint {
+     |                            ^^^^ help: a type alias with a similar name exists: `c_int`
+     |
+    ::: /home/jovyan/.cargo/registry/src/github.com-1ecc6299db9ec823/libc-0.2.158/src/unix/mod.rs:10:1
+     |
+10   | pub type c_int = i32;
+     | -------------- similarly named type alias `c_int` defined here
+
+For more information about this error, try `rustc --explain E0412`.
+error: could not compile `rust` due to previous error
+

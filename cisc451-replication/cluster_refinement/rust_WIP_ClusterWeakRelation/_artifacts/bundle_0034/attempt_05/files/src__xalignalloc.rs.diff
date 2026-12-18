@@ -1,0 +1,20 @@
+--- src/xalignalloc.rs.old
++++ src/xalignalloc.rs
+@@ -20,13 +20,10 @@
+     return aligned_alloc(alignment as libc::c_ulong, size as libc::c_ulong);
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn xalignalloc(
+-    mut alignment: idx_t,
+-    mut size: idx_t,
+-) -> *mut libc::c_void {
+-    let mut p: *mut libc::c_void = alignalloc(alignment, size);
++pub fn xalignalloc(alignment: idx_t, size: idx_t) -> *mut libc::c_void {
++    let p = unsafe { alignalloc(alignment, size) };
+     if p.is_null() {
+-        xalloc_die();
++        unsafe { xalloc_die() };
+     }
+-    return p;
++    p
+ }

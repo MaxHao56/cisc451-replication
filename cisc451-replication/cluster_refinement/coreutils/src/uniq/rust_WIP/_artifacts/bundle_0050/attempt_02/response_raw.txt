@@ -1,0 +1,73 @@
+<FUNC 1>
+pub fn emit_bug_reporting_address() {
+    unsafe {
+        fputs_unlocked(b"\n\0" as *const u8 as *const libc::c_char, stdout);
+        printf(
+            gettext(b"Report bugs to: %s\n\0" as *const u8 as *const libc::c_char),
+            b"bug-coreutils@gnu.org\0" as *const u8 as *const libc::c_char,
+        );
+        printf(
+            gettext(b"%s home page: <%s>\n\0" as *const u8 as *const libc::c_char),
+            b"GNU coreutils\0" as *const u8 as *const libc::c_char,
+            b"https://www.gnu.org/software/coreutils/\0" as *const u8 as *const libc::c_char,
+        );
+        printf(
+            gettext(
+                b"General help using GNU software: <%s>\n\0" as *const u8
+                    as *const libc::c_char,
+            ),
+            b"https://www.gnu.org/gethelp/\0" as *const u8 as *const libc::c_char,
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn version_etc_va(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    mut authors: ::core::ffi::VaList,
+) {
+    let mut n_authors: usize = 0;
+    let mut authtab: [*const libc::c_char; 10] = [std::ptr::null(); 10];
+    n_authors = 0;
+    while n_authors < 10
+        && {
+            unsafe {
+                authtab[n_authors as usize] = authors.arg::<*const libc::c_char>();
+            }
+            !(authtab[n_authors as usize]).is_null()
+        }
+    {
+        n_authors = n_authors.wrapping_add(1);
+    }
+    unsafe {
+        version_etc_arn(
+            stream,
+            command_name,
+            package,
+            version,
+            authtab.as_mut_ptr(),
+            n_authors.try_into().unwrap(),
+        );
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn version_etc(
+    mut stream: *mut FILE,
+    mut command_name: *const libc::c_char,
+    mut package: *const libc::c_char,
+    mut version: *const libc::c_char,
+    args: ...
+) {
+    unsafe {
+        let mut authors: ::core::ffi::VaListImpl;
+        authors = args.clone();
+        version_etc_va(stream, command_name, package, version, authors.as_va_list());
+    }
+}
+</FUNC 3>

@@ -1,0 +1,60 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/genann_WIP)
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_sigmoid_cached}` as `unsafe extern "C" fn(f64) -> f64`
+   --> genann.rs:153:14
+    |
+153 |           Some(genann_act_sigmoid_cached as
+    |  ______________^
+154 | |                  unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double);
+    | |__________________________________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_sigmoid_cached}` as `unsafe extern "C" fn(f64) -> f64`
+   --> genann.rs:156:14
+    |
+156 |           Some(genann_act_sigmoid_cached as
+    |  ______________^
+157 | |                  unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double);
+    | |__________________________________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_threshold}` as `unsafe extern "C" fn(f64) -> f64`
+   --> test.rs:174:14
+    |
+174 |           Some(genann_act_threshold as
+    |  ______________^
+175 | |                  unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double);
+    | |__________________________________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_threshold}` as `unsafe extern "C" fn(f64) -> f64`
+   --> test.rs:177:14
+    |
+177 |           Some(genann_act_threshold as
+    |  ______________^
+178 | |                  unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double);
+    | |__________________________________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_threshold}` as `unsafe extern "C" fn(f64) -> f64`
+   --> test.rs:322:14
+    |
+322 |           Some(genann_act_threshold as
+    |  ______________^
+323 | |                  unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double);
+    | |__________________________________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_threshold}` as `unsafe extern "C" fn(f64) -> f64`
+   --> test.rs:407:14
+    |
+407 |           Some(genann_act_threshold as
+    |  ______________^
+408 | |                  unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double);
+    | |__________________________________________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(f64) -> f64 {genann_act_threshold}` as `unsafe extern "C" fn(f64) -> f64`
+   --> test.rs:493:14
+    |
+493 |           Some(genann_act_threshold as
+    |  ______________^
+494 | |                  unsafe extern "C" fn(_: std::os::raw::c_double) -> std::os::raw::c_double);
+    | |__________________________________________________________________________________________^ invalid cast
+
+For more information about this error, try `rustc --explain E0605`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

@@ -1,0 +1,117 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0605]: non-primitive cast: `for<'r> fn(&'r [f64]) -> i32 {ti_div_start}` as `unsafe extern "C" fn(*const f64) -> i32`
+    --> indicators_index.rs:3470:45
+     |
+3470 |   ...                   Some(ti_div_start as
+     |  ____________________________^
+3471 | | ...                            unsafe extern "C" fn(_:
+3472 | | ...                                                     *const std::os::raw::c_double)
+3473 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_div}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:3475:45
+     |
+3475 |   ...                   Some(ti_div as
+     |  ____________________________^
+3476 | | ...                            unsafe extern "C" fn(_:
+3477 | | ...                                                     std::os::raw::c_int,
+3478 | | ...                                                 _:
+...    |
+3483 | | ...                                                     *const *mut std::os::raw::c_double)
+3484 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r, 's, 't0, 't1, 't2> fn(i32, &'r [&'s [f64]], &'t0 [f64], &'t1 mut [&'t2 mut f64]) -> i32 {ti_rsi}` as `unsafe extern "C" fn(i32, *const *const f64, *const f64, *const *mut f64) -> i32`
+    --> indicators_index.rs:7528:45
+     |
+7528 |   ...                   Some(ti_rsi as
+     |  ____________________________^
+7529 | | ...                            unsafe extern "C" fn(_:
+7530 | | ...                                                     std::os::raw::c_int,
+7531 | | ...                                                 _:
+...    |
+7536 | | ...                                                     *const *mut std::os::raw::c_double)
+7537 | | ...                                -> std::os::raw::c_int),
+     | |_________________________________________________________^ invalid cast
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/div.rs:36:9
+   |
+36 |         output[i as usize] = in1[i as usize] / in2[i as usize];
+   |         ^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> indicators/rsi.rs:49:29
+   |
+49 |     if size <= ti_rsi_start(options) {
+   |                ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/rsi.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_rsi_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/rsi.rs:74:5
+   |
+74 |     output[0] = 100.0f64 * (smooth_up / (smooth_up + smooth_down));
+   |     ^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> indicators/rsi.rs:89:34
+   |
+89 |         output[(i - ti_rsi_start(options)) as usize] = 100.0f64 * (smooth_up / (smooth_up + smooth_down));
+   |                     ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                     |
+   |                     arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/rsi.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_rsi_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+error[E0608]: cannot index into a value of type `&mut f64`
+  --> indicators/rsi.rs:89:9
+   |
+89 |         output[(i - ti_rsi_start(options)) as usize] = 100.0f64 * (smooth_up / (smooth_up + smooth_down));
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: the method `len` exists for mutable reference `&mut f64`, but its trait bounds were not satisfied
+  --> indicators/rsi.rs:92:15
+   |
+92 |     if output.len() != (size - ti_rsi_start(options)) as usize {
+   |               ^^^
+   |
+   = note: the following trait bounds were not satisfied:
+           `f64: ExactSizeIterator`
+           which is required by `&mut f64: ExactSizeIterator`
+
+error[E0308]: mismatched types
+  --> indicators/rsi.rs:92:45
+   |
+92 |     if output.len() != (size - ti_rsi_start(options)) as usize {
+   |                                ------------ ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                                |
+   |                                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/rsi.rs:30:26
+   |
+30 | pub unsafe extern "C" fn ti_rsi_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0599, E0605, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 10 previous errors
+

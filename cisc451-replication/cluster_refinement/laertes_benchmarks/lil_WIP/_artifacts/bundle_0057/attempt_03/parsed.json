@@ -1,0 +1,17 @@
+{
+  "bundle": 57,
+  "attempt": 3,
+  "timestamp": "2026-03-06T05:04:34.671610",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:893:1: 897:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn lil_get_var(lil: &mut lil_t, name: &CStr) -> lil_value_t {\n    unsafe { lil_get_var_or(lil, name.as_ptr(), lil.empty) }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

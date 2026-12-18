@@ -1,0 +1,44 @@
+The error message indicates a type mismatch: the function `quotearg_n_custom_mem` expects a `u64` (libc::c_ulong which is likely a u64 on the target architecture) for the `argsize` argument, but we're passing `usize::MAX`, which is a `usize`. The size of `usize` depends on the target architecture (32-bit or 64-bit), and it might not always be a `u64`.
+
+To fix this, we need to convert `usize::MAX` to `u64`. Since `usize` can be smaller than `u64`, we can safely cast it using `as`.
+
+<FUNC 1>
+fn quotearg_n_custom_mem(
+    n: libc::c_int,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    let mut o: quoting_options = default_quoting_options;
+    set_custom_quoting(&mut o, left_quote, right_quote);
+    unsafe { quotearg_n_options(n, arg, argsize, &mut o) }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_n_custom(
+    n: libc::c_int,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        n,
+        left_quote,
+        right_quote,
+        arg,
+        usize::MAX as u64,
+    )
+}
+</FUNC 2>
+
+<FUNC 3>
+fn quotearg_custom(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom(0, left_quote, right_quote, arg)
+}
+</FUNC 3>

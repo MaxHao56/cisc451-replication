@@ -1,0 +1,24 @@
+--- src/sig2str.rs.old
++++ src/sig2str.rs
+@@ -447,15 +447,15 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn str2sig(
+-    mut signame: *const libc::c_char,
+-    mut signum: *mut libc::c_int,
++    signame: *const libc::c_char,
++    signum: *mut libc::c_int,
+ ) -> libc::c_int {
+     *signum = str2signum(signame);
+-    return if *signum < 0 as libc::c_int {
+-        -(1 as libc::c_int)
++    if *signum < 0 {
++        -1
+     } else {
+-        0 as libc::c_int
+-    };
++        0
++    }
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn sig2str(

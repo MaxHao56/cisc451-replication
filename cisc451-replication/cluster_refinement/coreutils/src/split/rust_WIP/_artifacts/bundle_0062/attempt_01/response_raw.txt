@@ -1,0 +1,50 @@
+<FUNC 1>
+pub fn quotearg_custom_mem(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        0,
+        left_quote,
+        right_quote,
+        arg,
+        argsize,
+    )
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn fd_safer_flag(
+    mut fd: libc::c_int,
+    flag: libc::c_int,
+) -> libc::c_int {
+    if 0 <= fd && fd <= 2 {
+        let f = dup_safer_flag(fd, flag);
+        let e = unsafe { *__errno_location() };
+        close(fd);
+        unsafe { *__errno_location() = e };
+        fd = f;
+    }
+    fd
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn set_quoting_flags(
+    mut o: *mut quoting_options,
+    i: libc::c_int,
+) -> libc::c_int {
+    let mut r: libc::c_int = 0;
+    let mut o_local: quoting_options;
+    let o_ptr: *mut quoting_options = if o.is_null() {
+        &mut default_quoting_options
+    } else {
+        o
+    };
+    r = unsafe { (*o_ptr).flags };
+    unsafe { (*o_ptr).flags = i };
+    r
+}
+</FUNC 3>

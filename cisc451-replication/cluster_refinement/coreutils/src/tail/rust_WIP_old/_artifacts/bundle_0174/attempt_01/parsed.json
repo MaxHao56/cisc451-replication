@@ -1,0 +1,17 @@
+{
+  "bundle": 174,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:15:27.694750",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:112:1: 114:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[no_mangle]\npub unsafe extern \"C\" fn hash_get_n_buckets(table: *const Hash_table) -> usize {\n    (*table).n_buckets\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,8 @@
+<FUNC 1>
+pub fn fadvise(fp: *mut FILE, advice: fadvice_t) {
+    if !fp.is_null() {
+        let fd = unsafe { fileno(fp) };
+        fdadvise(fd, 0, 0, advice);
+    }
+}
+</FUNC 1>

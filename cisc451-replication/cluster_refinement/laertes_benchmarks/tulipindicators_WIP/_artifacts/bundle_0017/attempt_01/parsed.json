@@ -1,0 +1,21 @@
+{
+  "bundle": 17,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:21:55.175031",
+  "imports_block": "",
+  "spans": [
+    "indicators/sin.rs:45:1: 48:2 (#0)",
+    "indicators/var.rs:36:1: 87:2 (#0)",
+    "indicators/var.rs:30:1: 34:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_sin_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub fn ti_var(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let input: *const f64 = *inputs.offset(0);\n        let period: i32 = *options.offset(0) as i32;\n        let mut output: *mut f64 = *outputs.offset(0);\n        let scale: f64 = 1.0 / period as f64;\n\n        if period < 1 {\n            return 1;\n        }\n        if size <= ti_var_start(options) {\n            return 0;\n        }\n\n        let mut sum: f64 = 0.0;\n        let mut sum2: f64 = 0.0;\n\n        for i in 0..period {\n            sum += *input.offset(i as isize);\n            sum2 += *input.offset(i as isize) * *input.offset(i as isize);\n        }\n\n        *output = sum2 * scale - sum * scale * (sum * scale);\n        output = output.offset(1);\n\n        for i in period..size {\n            sum += *input.offset(i as isize);\n            sum2 += *input.offset(i as isize) * *input.offset(i as isize);\n            sum -= *input.offset((i - period) as isize);\n            sum2 -= *input.offset((i - period) as isize) * *input.offset((i - period) as isize);\n\n            *output = sum2 * scale - sum * scale * (sum * scale);\n            output = output.offset(1);\n        }\n\n        debug_assert!(\n            output.offset_from(*outputs.offset(0)) as i64 == (size - ti_var_start(options)) as i64,\n            \"output - outputs[0] == size - ti_var_start(options)\"\n        );\n\n        0\n    }\n}",
+    "pub fn ti_var_start(options: *const f64) -> i32 {\n    unsafe { *options.offset(0) as i32 - 1 }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

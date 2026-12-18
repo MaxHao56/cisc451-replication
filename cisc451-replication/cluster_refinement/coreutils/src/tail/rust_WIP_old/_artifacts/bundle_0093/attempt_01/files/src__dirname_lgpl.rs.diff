@@ -1,0 +1,15 @@
+--- src/dirname_lgpl.rs.old
++++ src/dirname_lgpl.rs
+@@ -50,10 +50,10 @@
+     return length;
+ }
+ #[no_mangle]
+-pub unsafe extern "C" fn mdir_name(mut file: *const libc::c_char) -> *mut libc::c_char {
++pub unsafe extern "C" fn mdir_name(file: *const libc::c_char) -> *mut libc::c_char {
+     let mut length: size_t = dir_len(file);
+     let mut append_dot: bool = length == 0 as libc::c_int as libc::c_ulong
+-        || 0 as libc::c_int != 0 && length == 0 as libc::c_int as libc::c_ulong
++        || 0 != 0 && length == 0 as libc::c_int as libc::c_ulong
+             && *file.offset(2 as libc::c_int as isize) as libc::c_int != '\0' as i32
+             && !(*file.offset(2 as libc::c_int as isize) as libc::c_int == '/' as i32);
+     let mut dir: *mut libc::c_char = malloc(

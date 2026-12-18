@@ -1,0 +1,26 @@
+The error is due to type mismatches between `usize` and `u64`. The `reallocarray` function (defined in C) expects `size_t` which is represented as `u64` in the original C code, but the Rust functions are defined to use `usize`. We need to convert between these types, handling potential overflow.
+
+<FUNC 1>
+#[no_mangle]
+pub fn xireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    check_nonnull(ireallocarray(p, n, s))
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub fn xreallocarray(p: *mut libc::c_void, n: usize, s: usize) -> *mut libc::c_void {
+    let r = unsafe { reallocarray(p, n as u64, s as u64) };
+    if r.is_null() && (p.is_null() || (n != 0 && s != 0)) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+#[no_mangle]
+pub fn xnmalloc(n: usize, s: usize) -> *mut libc::c_void {
+    xreallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 3>

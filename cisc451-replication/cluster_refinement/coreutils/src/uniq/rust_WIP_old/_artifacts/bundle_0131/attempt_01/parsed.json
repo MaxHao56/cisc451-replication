@@ -1,0 +1,17 @@
+{
+  "bundle": 131,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:56:00.494547",
+  "imports_block": "",
+  "spans": [
+    "src/uniq.rs:445:1: 463:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn mcel_ch(ch: char32_t, len: size_t) -> mcel_t {\n    assert!(len > 0);\n    assert!(len <= MCEL_LEN_MAX as size_t);\n    assert!(ch <= MCEL_CHAR_MAX as char32_t);\n\n    mcel_t {\n        ch,\n        err: 0,\n        len: len as u8,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

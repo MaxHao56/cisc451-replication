@@ -1,0 +1,73 @@
+<FUNC 1>
+pub unsafe extern "C" fn ti_md_start(mut options: *const std::os::raw::c_double)
+ -> std::os::raw::c_int {
+    return *options.offset(0 as std::os::raw::c_int as isize) as std::os::raw::c_int -
+               1 as std::os::raw::c_int;
+}
+</FUNC 1>
+
+<FUNC 2>
+use std::ffi::CStr;
+
+unsafe fn main_0() -> i32 {
+    println!("This program is an example of looping through");
+    println!("each of the available indicators.\n");
+
+    /* Set info to first indicators in array. */
+    let mut info: *const ti_indicator_info = ti_indicators.as_mut_ptr();
+    /* The last item is all zeros, so we'll stop when we get there. */
+    while !(*info).name.is_null() {
+        let mut i: i32 = 0;
+        println!(
+            "{} ({}) has type {} with: {} inputs, {} options, {} outputs.",
+            CStr::from_ptr((*info).name).to_string_lossy(),
+            CStr::from_ptr((*info).full_name).to_string_lossy(),
+            (*info).type_0,
+            (*info).inputs,
+            (*info).options,
+            (*info).outputs
+        );
+        print!("   inputs: ");
+        i = 0;
+        while i < (*info).inputs {
+            print!(
+                "{}{}",
+                if i != 0 { ", " } else { "" },
+                CStr::from_ptr((*info).input_names[i as usize]).to_string_lossy()
+            );
+            i += 1;
+        }
+        println!();
+        print!("   options: ");
+        i = 0;
+        while i < (*info).options {
+            print!(
+                "{}{}",
+                if i != 0 { ", " } else { "" },
+                CStr::from_ptr((*info).option_names[i as usize]).to_string_lossy()
+            );
+            i += 1;
+        }
+        println!();
+        print!("   outputs: ");
+        i = 0;
+        while i < (*info).outputs {
+            print!(
+                "{}{}",
+                if i != 0 { ", " } else { "" },
+                CStr::from_ptr((*info).output_names[i as usize]).to_string_lossy()
+            );
+            i += 1;
+        }
+        println!();
+        /* Next indicator. */
+        println!();
+        info = info.offset(1);
+    }
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn main() { unsafe { ::std::process::exit(main_0() as i32) } }
+</FUNC 3>

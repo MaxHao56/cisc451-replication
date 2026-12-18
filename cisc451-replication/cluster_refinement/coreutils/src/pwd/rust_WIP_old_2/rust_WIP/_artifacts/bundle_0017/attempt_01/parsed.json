@@ -1,0 +1,17 @@
+{
+  "bundle": 17,
+  "attempt": 1,
+  "timestamp": "2026-01-12T17:16:06.288205",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:74:1: 85:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn c_isgraph(c: libc::c_int) -> bool {\n    match c {\n        48..=57 | 97..=122 | 33..=47 | 58..=64 | 91..=96 | 123..=126 | 65..=90 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

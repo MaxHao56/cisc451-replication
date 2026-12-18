@@ -1,0 +1,42 @@
+<FUNC 1>
+pub fn quotearg_n_custom_mem(
+    n: libc::c_int,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    let mut o: quoting_options = default_quoting_options;
+    unsafe {
+        set_custom_quoting(&mut o, left_quote, right_quote);
+        quotearg_n_options(n, arg, argsize, &mut o)
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg_n_custom(
+    n: libc::c_int,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        n,
+        left_quote,
+        right_quote,
+        arg,
+        usize::MAX,
+    )
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_custom(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom(0, left_quote, right_quote, arg)
+}
+</FUNC 3>

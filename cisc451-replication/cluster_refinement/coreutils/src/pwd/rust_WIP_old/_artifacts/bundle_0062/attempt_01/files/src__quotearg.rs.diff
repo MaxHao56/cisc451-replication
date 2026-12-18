@@ -1,0 +1,21 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -168,10 +168,15 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn set_quoting_style(
+-    mut o: *mut quoting_options,
+-    mut s: quoting_style,
++    o: *mut quoting_options,
++    s: quoting_style,
+ ) {
+-    (*if !o.is_null() { o } else { &mut default_quoting_options }).style = s;
++    let target = if o.is_null() {
++        &mut default_quoting_options
++    } else {
++        &mut *o
++    };
++    target.style = s;
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn set_char_quoting(

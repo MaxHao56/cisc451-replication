@@ -1,0 +1,68 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:173:56
+    |
+173 |             n = (DEFAULT_MXFAST as usize).wrapping_div(s);
+    |                                           ------------ ^ expected `usize`, found `u64`
+    |                                           |
+    |                                           arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:890:5
+    |
+890 | /     uint_impl! { usize, u64, isize, NonZeroUsize, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+891 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+892 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+893 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+894 | |     usize_isize_to_xe_bytes_doc!(), usize_isize_from_xe_bytes_doc!(),
+895 | |     " on 64-bit targets" }
+    | |__________________________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+173 |             n = (DEFAULT_MXFAST as usize).wrapping_div(s.try_into().unwrap());
+    |                                                         ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:173:17
+    |
+170 |     let mut n: size_t = unsafe { *pn };
+    |                ------ expected due to this type
+...
+173 |             n = (DEFAULT_MXFAST as usize).wrapping_div(s);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:174:32
+    |
+174 |             n = n.wrapping_add((n == 0) as usize);
+    |                   ------------ ^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |                   |
+    |                   arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/mod.rs:852:5
+    |
+852 | /     uint_impl! { u64, u64, i64, NonZeroU64, 64, 18446744073709551615, 12, "0xaa00000000006e1", "0x6e10aa",
+853 | |     "0x1234567890123456", "0x5634129078563412", "0x6a2c48091e6a2c48",
+854 | |     "[0x56, 0x34, 0x12, 0x90, 0x78, 0x56, 0x34, 0x12]",
+855 | |     "[0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x56]",
+856 | |     "", "", ""}
+    | |_______________^
+    = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+174 |             n = n.wrapping_add(((n == 0) as usize).try_into().unwrap());
+    |                                +                 +++++++++++++++++++++
+
+error[E0599]: no method named `overflowing_add` found for tuple `(u64, bool)` in the current scope
+   --> src/xmalloc.rs:177:65
+    |
+177 |         let (new_n, overflow) = n.overflowing_add(n >> 1_usize).overflowing_add(1);
+    |                                                                 ^^^^^^^^^^^^^^^ method not found in `(u64, bool)`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 4 previous errors
+

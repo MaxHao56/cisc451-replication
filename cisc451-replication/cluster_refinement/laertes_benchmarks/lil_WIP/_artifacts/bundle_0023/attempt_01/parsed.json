@@ -1,0 +1,21 @@
+{
+  "bundle": 23,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:51:23.911096",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:365:1: 379:2 (#0)",
+    "lil.rs:2889:1: 2914:2 (#0)",
+    "lil.rs:2916:1: 2919:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn hm_destroy(hm: &mut hashmap_t) {\n    for i in 0..256 {\n        for j in 0..hm.cell[i].c {\n            unsafe {\n                free(hm.cell[i].e.offset(j as isize).read().k as *mut std::os::raw::c_void);\n            }\n        }\n        unsafe {\n            free(hm.cell[i].e as *mut std::os::raw::c_void);\n        }\n    }\n}",
+    "pub fn lil_free(lil: lil_t) {\n    if lil.is_null() {\n        return;\n    }\n\n    unsafe {\n        free((*lil).err_msg as *mut std::os::raw::c_void);\n        lil_free_value((*lil).empty);\n\n        let mut env = (*lil).env;\n        while !env.is_null() {\n            let next = (*env).parent;\n            lil_free_env(env);\n            env = next;\n        }\n\n        for i in 0..(*lil).cmds {\n            if !(**(*lil).cmd.offset(i as isize)).argnames.is_null() {\n                lil_free_list((**(*lil).cmd.offset(i as isize)).argnames);\n            }\n            lil_free_value((**(*lil).cmd.offset(i as isize)).code);\n            free((**(*lil).cmd.offset(i as isize)).name as *mut std::os::raw::c_void);\n            free(*(*lil).cmd.offset(i as isize) as *mut std::os::raw::c_void);\n        }\n\n        hm_destroy(&mut (*lil).cmdmap);\n        free((*lil).cmd as *mut std::os::raw::c_void);\n        free((*lil).dollarprefix as *mut std::os::raw::c_void);\n        free((*lil).catcher as *mut std::os::raw::c_void);\n        free(lil as *mut std::os::raw::c_void);\n    }\n}",
+    "pub fn lil_set_data(lil: lil_t, data: *mut std::os::raw::c_void) {\n    unsafe {\n        (*lil).data = data;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

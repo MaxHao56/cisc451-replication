@@ -1,0 +1,109 @@
+<FUNC 1>
+pub fn ti_cos(
+    size: i32,
+    inputs: *const *const f64,
+    _options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let in1 = unsafe { *inputs.offset(0) };
+    let output = unsafe { *outputs.offset(0) };
+
+    for i in 0..size {
+        unsafe {
+            *output.offset(i as isize) = cos(*in1.offset(i as isize));
+        }
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_add(
+    size: i32,
+    inputs: *const *const f64,
+    _options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let in1 = unsafe { *inputs.offset(0) };
+    let in2 = unsafe { *inputs.offset(1) };
+    let output = unsafe { *outputs.offset(0) };
+
+    for i in 0..size {
+        unsafe {
+            *output.offset(i as isize) = *in1.offset(i as isize) + *in2.offset(i as isize);
+        }
+    }
+
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_kama(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    let input = unsafe { *inputs.offset(0) };
+    let period = unsafe { *options.offset(0) as i32 };
+    let outputs_ptr = unsafe { *outputs.offset(0) };
+
+    if period < 1 {
+        return 1;
+    }
+    if size <= ti_kama_start(options) {
+        return 0;
+    }
+
+    let short_per = 2.0 / (2.0 + 1.0);
+    let long_per = 2.0 / (30.0 + 1.0);
+
+    let mut sum = 0.0;
+    for i in 1..period {
+        unsafe {
+            sum += (unsafe { *input.offset(i as isize) } - unsafe { *input.offset((i - 1) as isize) }).abs();
+        }
+    }
+
+    let mut kama;
+    unsafe {
+        kama = *input.offset((period - 1) as isize);
+        *outputs_ptr = kama;
+    }
+    let mut output = unsafe { outputs_ptr.offset(1) };
+
+    let mut er;
+    let mut sc;
+
+    for i in period..size {
+        unsafe {
+            sum += (unsafe { *input.offset(i as isize) } - unsafe { *input.offset((i - 1) as isize) }).abs();
+            if i > period {
+                sum -= (unsafe { *input.offset((i - period) as isize) } - unsafe { *input.offset((i - period - 1) as isize) }).abs();
+            }
+
+            if sum != 0.0 {
+                er = (unsafe { *input.offset(i as isize) } - unsafe { *input.offset((i - period) as isize) }).abs() / sum;
+            } else {
+                er = 1.0;
+            }
+
+            sc = (er * (short_per - long_per) + long_per).powi(2);
+            kama += sc * (unsafe { *input.offset(i as isize) } - kama);
+            *output = kama;
+            output = output.offset(1);
+        }
+    }
+
+    unsafe {
+        assert!(
+            output.offset_from(outputs_ptr) == (size - ti_kama_start(options)) as isize,
+            "output - outputs[0] == size - ti_kama_start(options)"
+        );
+    }
+
+    0
+}
+</FUNC 3>

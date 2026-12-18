@@ -1,0 +1,39 @@
+<FUNC 1>
+fn lil_find_local_var(lil: lil_t, env: *mut lil_env_t, name: *const std::os::raw::c_char) -> lil_var_t {
+    unsafe { hm_get(&mut (*env).varmap, name) as lil_var_t }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn lil_find_var(lil: lil_t, env: *mut lil_env_t, name: *const std::os::raw::c_char) -> lil_var_t {
+    let mut r: lil_var_t = lil_find_local_var(lil, env, name);
+    if !r.is_null() {
+        r
+    } else if unsafe { env == lil.rootenv } {
+        0 as lil_var_t
+    } else {
+        lil_find_var(lil, unsafe { lil.rootenv }, name)
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_get_var_or(lil: lil_t, name: *const std::os::raw::c_char, defvalue: lil_value_t) -> lil_value_t {
+    let var: lil_var_t = lil_find_var(lil, unsafe { lil.env }, name);
+    let mut retval: lil_value_t = if !var.is_null() {
+        unsafe { (*var).v }
+    } else {
+        defvalue
+    };
+
+    if unsafe { lil.callback[7].is_some() && (var.is_null() || (*var).env == lil.rootenv) } {
+        let proc_0: lil_getvar_callback_proc_t =
+            unsafe { std::mem::transmute::<lil_callback_proc_t, lil_getvar_callback_proc_t>(lil.callback[7].unwrap()) };
+        let mut newretval: lil_value_t = retval;
+        if unsafe { proc_0(lil, name, &mut newretval) != 0 } {
+            retval = newretval;
+        }
+    }
+    retval
+}
+</FUNC 3>

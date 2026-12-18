@@ -1,0 +1,31 @@
+--- src/ialloc.rs.old
++++ src/ialloc.rs
+@@ -34,20 +34,20 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn icalloc(mut n: idx_t, mut s: idx_t) -> *mut libc::c_void {
+-    if (18446744073709551615 as libc::c_ulong) < n as libc::c_ulong {
+-        if s != 0 as libc::c_int as libc::c_long {
++pub fn icalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {
++    if usize::MAX < n as usize {
++        if s != 0 {
+             return _gl_alloc_nomem();
+         }
+-        n = 0 as libc::c_int as idx_t;
++        let n = 0 as idx_t;
+     }
+-    if (18446744073709551615 as libc::c_ulong) < s as libc::c_ulong {
+-        if n != 0 as libc::c_int as libc::c_long {
++    if usize::MAX < s as usize {
++        if n != 0 {
+             return _gl_alloc_nomem();
+         }
+-        s = 0 as libc::c_int as idx_t;
++        let s = 0 as idx_t;
+     }
+-    return calloc(n as libc::c_ulong, s as libc::c_ulong);
++    unsafe { calloc(n as libc::c_ulong, s as libc::c_ulong) }
+ }
+ #[no_mangle]
+ #[inline]

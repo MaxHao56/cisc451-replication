@@ -1,0 +1,59 @@
+```rust
+<FUNC 1>
+pub fn ti_emv(
+    size: i32,
+    inputs: &[*const f64],
+    options: &[f64],
+    outputs: &[*mut f64],
+) -> i32 {
+    let high = unsafe { *inputs.get_unchecked(0) };
+    let low = unsafe { *inputs.get_unchecked(1) };
+    let volume = unsafe { *inputs.get_unchecked(2) };
+    let output = unsafe { *outputs.get_unchecked(0) };
+
+    if size <= ti_emv_start(options) {
+        return 0;
+    }
+
+    let mut last = unsafe { (*high.offset(0) + *low.offset(0)) * 0.5 };
+
+    for i in 1..size {
+        let hl = unsafe { (*high.offset(i as isize) + *low.offset(i as isize)) * 0.5 };
+        let br = unsafe { *volume.offset(i as isize) / 10000.0 / (*high.offset(i as isize) - *low.offset(i as isize)) };
+        unsafe { *output.offset(i as isize - 1) = (hl - last) / br };
+        last = hl;
+    }
+
+    let output_start = unsafe { *outputs.get_unchecked(0) };
+    let diff = size - ti_emv_start(options);
+    let mut current_output = unsafe { *outputs.get_unchecked(0) };
+    unsafe { current_output = current_output.offset(diff as isize - 1) };
+    let diff2 = unsafe { current_output.offset_from(output_start) };
+
+    if diff2 != (size - ti_emv_start(options)) as isize - 1 {
+        unsafe {
+            __assert_rtn(
+                (b"ti_emv\x00").as_ptr() as *const i8,
+                (b"indicators/emv.c\x00").as_ptr() as *const i8,
+                56,
+                (b"output - outputs[0] == size - ti_emv_start(options)\x00").as_ptr() as *const i8,
+            );
+        }
+    }
+
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_fosc_start(options: &[f64]) -> i32 {
+    options[0] as i32
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_emv_start(options: &[f64]) -> i32 {
+    1
+}
+</FUNC 3>
+```

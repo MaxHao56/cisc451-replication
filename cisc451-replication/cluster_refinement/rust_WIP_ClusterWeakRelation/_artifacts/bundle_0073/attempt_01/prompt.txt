@@ -1,0 +1,19 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn xset_binary_mode_error() {}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn _gl_alloc_nomem() -> *mut libc::c_void {
+    *__errno_location() = 12 as libc::c_int;
+    return 0 as *mut libc::c_void;
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

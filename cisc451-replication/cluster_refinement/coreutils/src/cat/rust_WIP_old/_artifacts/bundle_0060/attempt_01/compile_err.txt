@@ -1,0 +1,14 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/cat/rust_WIP)
+error[E0308]: mismatched types
+   --> src/fcntl.rs:207:51
+    |
+207 | static INIT_ARRAY: [unsafe extern "C" fn(); 1] = [run_static_initializers];
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^ expected "C" fn, found "Rust" fn
+    |
+    = note: expected fn pointer `unsafe extern "C" fn()`
+                  found fn item `fn() {run_static_initializers}`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

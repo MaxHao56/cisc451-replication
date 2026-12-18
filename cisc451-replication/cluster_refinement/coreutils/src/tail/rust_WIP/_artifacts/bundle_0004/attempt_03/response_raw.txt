@@ -1,0 +1,45 @@
+<FUNC 1>
+pub fn setlocale_null_r(
+    category: libc::c_int,
+    buf: *mut libc::c_char,
+    bufsize: usize,
+) -> libc::c_int {
+    unsafe { setlocale_null_r_unlocked(category, buf, bufsize.try_into().unwrap()) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn setlocale_null(category: libc::c_int) -> *const libc::c_char {
+    unsafe { setlocale_null_unlocked(category) }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn xstrtod(
+    str: *const libc::c_char,
+    ptr: *mut *const libc::c_char,
+    result: *mut libc::c_double,
+    convert: Option<unsafe extern "C" fn(*const libc::c_char, *mut *mut libc::c_char) -> libc::c_double>,
+) -> bool {
+    let mut val: libc::c_double = 0.0;
+    let mut terminator: *mut libc::c_char = std::ptr::null_mut();
+    let mut ok: bool = true;
+    unsafe {
+        *__errno_location() = 0;
+        val = convert.expect("non-null function pointer")(str, &mut terminator);
+        if terminator == str as *mut libc::c_char
+            || ptr.is_null() && terminator.is_null()
+        {
+            ok = false;
+        } else if val != 0.0 && *__errno_location() == 34
+        {
+            ok = false;
+        }
+        if !ptr.is_null() {
+            *ptr = terminator;
+        }
+        *result = val;
+    }
+    return ok;
+}
+</FUNC 3>

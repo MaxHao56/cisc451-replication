@@ -1,0 +1,18 @@
+--- src/xmalloc.rs.old
++++ src/xmalloc.rs
+@@ -139,11 +139,11 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xireallocarray(
+-    mut p: *mut libc::c_void,
+-    mut n: idx_t,
+-    mut s: idx_t,
++    p: *mut libc::c_void,
++    n: idx_t,
++    s: idx_t,
+ ) -> *mut libc::c_void {
+-    return check_nonnull(ireallocarray(p, n, s));
++    check_nonnull(ireallocarray(p, n, s))
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn xnmalloc(mut n: size_t, mut s: size_t) -> *mut libc::c_void {

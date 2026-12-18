@@ -1,0 +1,19 @@
+{
+  "bundle": 47,
+  "attempt": 3,
+  "timestamp": "2026-01-18T22:15:41.670728",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:156:1: 164:2 (#0)",
+    "src/xmalloc.rs:158:1: 160:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_toupper(c: libc::c_int) -> libc::c_int {\n    if (b'a'..=b'z').contains(&(c as u8)) {\n        c - b'a' as i32 + b'A' as i32\n    } else {\n        c\n    }\n}",
+    "pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    xireallocarray(std::ptr::null_mut(), n, s)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

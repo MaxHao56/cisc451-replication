@@ -1,0 +1,34 @@
+<FUNC 1>
+fn skip_buf_matching(
+    buf: *const libc::c_char,
+    lim: *const libc::c_char,
+    predicate: Option<unsafe fn(mcel_t) -> bool>,
+    ok: bool,
+) -> *mut libc::c_char {
+    let mut s = buf;
+    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };
+    while s < lim {
+        g = mcel_scan(s, lim);
+        if predicate.expect("non-null function pointer")(g) != ok {
+            break;
+        }
+        s = s.wrapping_add(g.len as usize);
+    }
+    s as *mut libc::c_char
+}
+</FUNC 1>
+
+<FUNC 2>
+fn strict_posix2() -> bool {
+    let posix_ver = posix2_version();
+    200112 <= posix_ver && posix_ver < 200809
+}
+</FUNC 2>
+
+<FUNC 3>
+fn swap_lines(a: &mut *mut linebuffer, b: &mut *mut linebuffer) {
+    let tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+</FUNC 3>

@@ -1,0 +1,36 @@
+<FUNC 1>
+fn protect_fd(fd: i32) -> bool {
+    let value = open(
+        b"/dev/null\0" as *const u8 as *const i8,
+        0,
+    );
+    if value != fd {
+        if 0 <= value {
+            close(value);
+            unsafe { *__errno_location() = 9 };
+        }
+        false
+    } else {
+        true
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn quotearg_style_mem(
+    s: quoting_style,
+    arg: *const i8,
+    argsize: usize,
+) -> *mut i8 {
+    quotearg_n_style_mem(0, s, arg, argsize)
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_style(
+    s: quoting_style,
+    arg: *const i8,
+) -> *mut i8 {
+    quotearg_n_style(0, s, arg)
+}
+</FUNC 3>

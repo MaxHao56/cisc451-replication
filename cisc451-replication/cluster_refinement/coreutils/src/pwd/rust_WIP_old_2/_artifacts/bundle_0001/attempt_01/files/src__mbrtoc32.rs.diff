@@ -1,0 +1,29 @@
+--- src/mbrtoc32.rs.old
++++ src/mbrtoc32.rs
+@@ -51,6 +51,9 @@
+     mut n: size_t,
+     mut ps: *mut mbstate_t,
+ ) -> size_t {
++    let mut pwc = pwc;
++    let mut s = s;
++    let mut n = n;
+     if s.is_null() {
+         pwc = 0 as *mut char32_t;
+         s = b"\0" as *const u8 as *const libc::c_char;
+@@ -60,13 +63,13 @@
+         ps = &mut internal_state;
+     }
+     let mut ret: size_t = mbrtoc32(pwc, s, n, ps);
+-    if ret < -(3 as libc::c_int) as size_t && mbsinit(ps) == 0 {
++    if ret < (-(3 as libc::c_int) as size_t) && mbsinit(ps) == 0 {
+         mbszero(ps);
+     }
+-    if ret == -(3 as libc::c_int) as size_t {
++    if ret == (-(3 as libc::c_int) as size_t) {
+         abort();
+     }
+-    if -(2 as libc::c_int) as size_t <= ret && n != 0 as libc::c_int as libc::c_ulong
++    if (-(2 as libc::c_int) as size_t) <= ret && n != 0 as libc::c_int as libc::c_ulong
+         && !hard_locale(0 as libc::c_int)
+     {
+         if !pwc.is_null() {

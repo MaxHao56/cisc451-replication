@@ -1,0 +1,19 @@
+{
+  "bundle": 15,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:45:00.348089",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:3435:1: 3448:2 (#0)",
+    "lil.rs:4632:1: 4636:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn fnc_quote(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    if argc < 1 {\n        return std::ptr::null_mut();\n    }\n\n    let r = alloc_value(std::ptr::null());\n    let mut i = 0;\n    while i < argc {\n        if i != 0 {\n            lil_append_char(r, ' ' as i32 as std::os::raw::c_char);\n        }\n        lil_append_val(r, unsafe { *argv.offset(i as isize) });\n        i += 1;\n    }\n    r\n}",
+    "fn fnc_rand(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {\n    let rand_val = unsafe { rand() };\n    lil_alloc_double(rand_val as f64 / 0x7fffffff as f64)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,45 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/cat/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:108:17
+    |
+108 |         xmalloc(n) as *mut libc::c_char
+    |         ------- ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:98:26
+    |
+98  | pub unsafe extern "C" fn xmalloc(mut s: size_t) -> *mut libc::c_void {
+    |                          ^^^^^^^ -------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+108 |         xmalloc(n.try_into().unwrap()) as *mut libc::c_char
+    |                  ++++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> src/xmalloc.rs:110:9
+    |
+110 |         xnmalloc(n, std::mem::size_of::<libc::c_char>()) as *mut libc::c_char
+    |         ^^^^^^^^ -  ----------------------------------- expected `u64`, found `usize`
+    |                  |
+    |                  expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/xmalloc.rs:149:26
+    |
+149 | pub unsafe extern "C" fn xnmalloc(mut n: size_t, mut s: size_t) -> *mut libc::c_void {
+    |                          ^^^^^^^^ -------------  -------------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+110 |         xnmalloc(n.try_into().unwrap(), std::mem::size_of::<libc::c_char>()) as *mut libc::c_char
+    |                   ++++++++++++++++++++
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+110 |         xnmalloc(n, std::mem::size_of::<libc::c_char>().try_into().unwrap()) as *mut libc::c_char
+    |                                                        ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

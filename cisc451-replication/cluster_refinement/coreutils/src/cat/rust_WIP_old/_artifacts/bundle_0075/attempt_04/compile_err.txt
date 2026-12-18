@@ -1,0 +1,10 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/cat/rust_WIP)
+error[E0433]: failed to resolve: could not find `funcs` in `libc`
+   --> src/version_etc.rs:311:32
+    |
+311 |         let stdout_ptr = libc::funcs::c95::stdio::stdout;
+    |                                ^^^^^ could not find `funcs` in `libc`
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `rust` due to previous error
+

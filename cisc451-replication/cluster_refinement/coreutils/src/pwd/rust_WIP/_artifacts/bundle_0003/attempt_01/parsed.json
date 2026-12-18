@@ -1,0 +1,21 @@
+{
+  "bundle": 3,
+  "attempt": 1,
+  "timestamp": "2026-02-13T04:39:31.484896",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:184:1: 213:2 (#0)",
+    "src/quotearg.rs:1464:1: 1479:2 (#0)",
+    "src/quotearg.rs:1501:1: 1521:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_char_quoting(\n    mut o: Option<&mut quoting_options>,\n    c: libc::c_char,\n    i: libc::c_int,\n) -> libc::c_int {\n    let uc: libc::c_uchar = c as libc::c_uchar;\n    let o = o.map_or(&mut default_quoting_options, |o| o);\n    let p: &mut libc::c_uint = &mut o.quote_these_too[\n        (uc as libc::c_ulong / (core::mem::size_of::<libc::c_int>() as libc::c_ulong * 8)) as usize\n    ];\n    let shift: libc::c_int = (uc as libc::c_ulong % (core::mem::size_of::<libc::c_int>() as libc::c_ulong * 8)) as libc::c_int;\n    let r: libc::c_int = ((*p >> shift) & 1) as libc::c_int;\n    *p ^= ((i & 1 ^ r) << shift) as libc::c_uint;\n    r\n}",
+    "pub fn quotearg_char_mem(\n    arg: *const libc::c_char,\n    argsize: size_t,\n    ch: libc::c_char,\n) -> *mut libc::c_char {\n    let mut options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: 0 as *const libc::c_char,\n        right_quote: 0 as *const libc::c_char,\n    };\n    options = default_quoting_options;\n    set_char_quoting(Some(&mut options), ch, 1 as libc::c_int);\n    quotearg_n_options(0 as libc::c_int, arg, argsize, &options)\n}",
+    "pub fn quotearg_n_style_colon(\n    n: libc::c_int,\n    s: quoting_style,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    let mut options = quoting_options {\n        style: literal_quoting_style,\n        flags: 0,\n        quote_these_too: [0; 8],\n        left_quote: 0 as *const libc::c_char,\n        right_quote: 0 as *const libc::c_char,\n    };\n    options = quoting_options_from_style(s);\n    set_char_quoting(Some(&mut options), ':' as i32 as libc::c_char, 1 as libc::c_int);\n    quotearg_n_options(\n        n,\n        arg,\n        18446744073709551615 as libc::c_ulong,\n        &options,\n    )\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

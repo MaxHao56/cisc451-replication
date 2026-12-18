@@ -1,0 +1,21 @@
+{
+  "bundle": 49,
+  "attempt": 2,
+  "timestamp": "2026-02-10T02:46:32.379499",
+  "imports_block": "",
+  "spans": [
+    "src/xalignalloc.rs:10:1: 21:2 (#0)",
+    "src/fadvise.rs:61:1: 68:2 (#0)",
+    "src/xalignalloc.rs:23:1: 32:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn alignalloc(alignment: usize, size: usize) -> *mut libc::c_void {\n    let mut alignment = alignment;\n    let mut size = size;\n\n    if usize::MAX < alignment {\n        alignment = usize::MAX;\n    }\n    if usize::MAX < size {\n        size = usize::MAX;\n    }\n    unsafe { aligned_alloc(alignment.try_into().unwrap(), size.try_into().unwrap()) }\n}",
+    "pub fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) {\n    unsafe { posix_fadvise(fd, offset, len, advice as libc::c_int); }\n}",
+    "pub fn xalignalloc(alignment: usize, size: usize) -> *mut libc::c_void {\n    let p = alignalloc(alignment, size);\n    if p.is_null() {\n        unsafe { xalloc_die() };\n    }\n    p\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,29 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/pwd/rust_WIP)
+error[E0308]: mismatched types
+   --> src/version_etc.rs:301:60
+    |
+301 |     version_etc_va(stream, command_name, package, version, authors);
+    |     --------------                                         ^^^^^^^ expected struct `VaList`, found struct `VaListImpl`
+    |     |
+    |     arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/version_etc.rs:264:26
+    |
+264 | pub unsafe extern "C" fn version_etc_va(
+    |                          ^^^^^^^^^^^^^^
+265 |     mut stream: *mut FILE,
+    |     ---------------------
+266 |     mut command_name: *const libc::c_char,
+    |     -------------------------------------
+267 |     mut package: *const libc::c_char,
+    |     --------------------------------
+268 |     mut version: *const libc::c_char,
+    |     --------------------------------
+269 |     mut authors: ::core::ffi::VaList,
+    |     --------------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

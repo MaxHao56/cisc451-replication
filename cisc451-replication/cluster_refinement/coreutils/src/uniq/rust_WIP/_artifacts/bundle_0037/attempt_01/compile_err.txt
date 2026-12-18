@@ -1,0 +1,93 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0605]: non-primitive cast: `fn() {__argmatch_die}` as `unsafe extern "C" fn()`
+  --> src/argmatch.rs:95:10
+   |
+95 |     Some(__argmatch_die as unsafe extern "C" fn() -> ())
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+
+error[E0308]: mismatched types
+   --> src/argmatch.rs:108:23
+    |
+108 |     arglen = unsafe { strlen(arg) };
+    |                       ^^^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+108 |     arglen = unsafe { strlen(arg).try_into().unwrap() };
+    |                                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/argmatch.rs:111:63
+    |
+111 |         if unsafe { strncmp(*arglist.offset(i as isize), arg, arglen) == 0 } {
+    |                     -------                                   ^^^^^^ expected `u64`, found `usize`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/argmatch.rs:18:8
+    |
+18  |     fn strncmp(
+    |        ^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+111 |         if unsafe { strncmp(*arglist.offset(i as isize), arg, arglen.try_into().unwrap()) == 0 } {
+    |                                                                     ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/argmatch.rs:112:66
+    |
+112 |             if unsafe { strlen(*arglist.offset(i as isize)) } == arglen {
+    |                                                                  ^^^^^^ expected `u64`, found `usize`
+    |
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+112 |             if unsafe { strlen(*arglist.offset(i as isize)) } == arglen.try_into().unwrap() {
+    |                                                                        ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/argmatch.rs:122:25
+    |
+118 |                     memcmp(
+    |                     ------ arguments to this function are incorrect
+...
+122 |                         valsize,
+    |                         ^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/argmatch.rs:12:8
+    |
+12  |     fn memcmp(
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+122 |                         valsize.try_into().unwrap(),
+    |                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/argmatch.rs:233:18
+    |
+233 |         unsafe { argmatch(arg, arglist.as_ptr(), vallist, valsize.try_into().unwrap()) }
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i64`, found `isize`
+    |
+help: you can convert an `isize` to an `i64` and panic if the converted value doesn't fit
+    |
+233 |         unsafe { argmatch(arg, arglist.as_ptr(), vallist, valsize.try_into().unwrap()).try_into().unwrap() }
+    |                                                                                       ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/argmatch.rs:235:18
+    |
+235 |         unsafe { argmatch_exact(arg, arglist.as_ptr()) }
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i64`, found `isize`
+    |
+help: you can convert an `isize` to an `i64` and panic if the converted value doesn't fit
+    |
+235 |         unsafe { argmatch_exact(arg, arglist.as_ptr()).try_into().unwrap() }
+    |                                                       ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 7 previous errors
+

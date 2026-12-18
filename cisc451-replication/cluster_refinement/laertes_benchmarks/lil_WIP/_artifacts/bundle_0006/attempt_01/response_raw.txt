@@ -1,0 +1,65 @@
+<FUNC 1>
+fn fnc_try(mut lil: *mut _lil_t, mut argc: usize,
+                             mut argv: *mut *mut _lil_value_t) -> *mut _lil_value_t {
+    let mut r: *mut _lil_value_t = std::ptr::null_mut();
+    if argc < 1 { return std::ptr::null_mut() }
+    if unsafe { (*lil).error != 0 } { return std::ptr::null_mut() }
+    r =
+        unsafe { lil_parse_value(lil, *argv.offset(0 as isize),
+                        0 as std::os::raw::c_int) };
+    if unsafe { (*lil).error != 0 } {
+        unsafe { (*lil).error = 0 };
+        unsafe { lil_free_value(r) };
+        if argc > 1 {
+            r =
+                unsafe { lil_parse_value(lil, *argv.offset(1 as isize),
+                                0 as std::os::raw::c_int) }
+        } else { r = std::ptr::null_mut() }
+    }
+    return r;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn lil_list_size(mut list: *mut _lil_list_t) -> usize {
+    unsafe { return (*list).c; }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_jaileval(mut lil: *mut _lil_t, mut argc: usize,
+                                  mut argv: *mut *mut _lil_value_t) -> *mut _lil_value_t {
+    let mut i: usize = 0;
+    let mut sublil: *mut _lil_t = std::ptr::null_mut();
+    let mut r: *mut _lil_value_t = std::ptr::null_mut();
+    let mut base: usize = 0;
+    if argc == 0 { return std::ptr::null_mut() }
+    unsafe {
+        if strcmp(lil_to_string(*argv.offset(0 as isize)),
+                  b"clean\x00" as *const u8 as *const std::os::raw::c_char) == 0 {
+            base = 1;
+            if argc == 1 {
+                return std::ptr::null_mut()
+            }
+        }
+    }
+    sublil = lil_new();
+    if base != 1 {
+        unsafe {
+            i = (*lil).syscmds;
+            while i < (*lil).cmds {
+                let mut fnc: *mut _lil_func_t = *(*lil).cmd.offset(i as isize);
+                if !(*fnc).proc_0.is_none() {
+                    lil_register(sublil, (*fnc).name, (*fnc).proc_0);
+                }
+                i = i.wrapping_add(1)
+            }
+        }
+    }
+    r =
+        unsafe { lil_parse_value(sublil, *argv.offset(base as isize),
+                        1 as std::os::raw::c_int) };
+    lil_free(sublil);
+    return r;
+}
+</FUNC 3>

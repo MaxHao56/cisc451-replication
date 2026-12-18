@@ -1,0 +1,15 @@
+<FUNC 1>
+unsafe fn direxists(dir: *const libc::c_char) -> bool {
+    let mut buf: stat = std::mem::zeroed();
+    stat(dir, &mut buf) == 0
+        && buf.st_mode & 0o170000 == 0o40000
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn stdc_leading_zeros_ull(
+    n: libc::c_ulonglong,
+) -> libc::c_uint {
+    __gl_stdbit_clzll(n) as libc::c_uint
+}
+</FUNC 2>

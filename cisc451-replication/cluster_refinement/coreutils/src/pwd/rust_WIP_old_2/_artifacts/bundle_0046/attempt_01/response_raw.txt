@@ -1,0 +1,19 @@
+<FUNC 1>
+pub unsafe extern "C" fn setlocale_null_unlocked(
+    category: libc::c_int,
+) -> *const libc::c_char {
+    setlocale(category, std::ptr::null())
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quotearg_n_style_mem(
+    n: libc::c_int,
+    s: quoting_style,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    let o = quoting_options_from_style(s);
+    quotearg_n_options(n, arg, argsize, &o)
+}
+</FUNC 2>

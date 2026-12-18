@@ -1,0 +1,17 @@
+{
+  "bundle": 36,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:30:17.890278",
+  "imports_block": "",
+  "spans": [
+    "indicators/roc.rs:30:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_roc_start(options: *const f64) -> i32 {\n    unsafe { *options.offset(0) as i32 }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

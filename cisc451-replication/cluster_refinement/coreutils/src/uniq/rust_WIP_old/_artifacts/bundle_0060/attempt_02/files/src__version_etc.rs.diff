@@ -1,0 +1,11 @@
+--- src/version_etc.rs.old
++++ src/version_etc.rs
+@@ -295,7 +295,7 @@
+     mut command_name: *const libc::c_char,
+     mut package: *const libc::c_char,
+     mut version: *const libc::c_char,
+-    mut args: ...
++    args: ...
+ ) {
+     let mut authors: ::core::ffi::VaListImpl;
+     authors = args.clone();

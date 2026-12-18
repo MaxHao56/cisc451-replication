@@ -1,0 +1,21 @@
+{
+  "bundle": 31,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:53:30.603271",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:347:1: 362:2 (#0)",
+    "lil.rs:410:1: 426:2 (#0)",
+    "lil.rs:427:1: 442:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn hm_hash(key: *const i8) -> u64 {\n    let mut hash: u64 = 5381;\n    let mut ptr = key;\n    loop {\n        let c = unsafe { *ptr };\n        if c == 0 {\n            break;\n        }\n        hash = hash.wrapping_shl(5).wrapping_add(hash).wrapping_add(c as u64);\n        ptr = unsafe { ptr.offset(1) };\n    }\n    hash\n}",
+    "fn hm_get(hm: *mut hashmap_t, key: *const i8) -> *mut std::ffi::c_void {\n    let hm = unsafe { &mut *hm };\n    let index = (hm_hash(key) & 0xff) as isize;\n    let cell = unsafe { hm.cell.as_mut_ptr().offset(index) };\n    let cell = unsafe { &mut *cell };\n\n    let mut i: usize = 0;\n    while i < cell.c {\n        let element = unsafe { &mut *cell.e.offset(i as isize) };\n        if unsafe { strcmp(key, element.k) == 0 } {\n            return element.v;\n        }\n        i = i.wrapping_add(1);\n    }\n    std::ptr::null_mut()\n}",
+    "fn hm_has(hm: *mut hashmap_t, key: *const i8) -> i32 {\n    let hm = unsafe { &mut *hm };\n    let index = (hm_hash(key) & 0xff) as isize;\n    let cell = unsafe { hm.cell.as_mut_ptr().offset(index) };\n    let cell = unsafe { &mut *cell };\n\n    let mut i: usize = 0;\n    while i < cell.c {\n        let element = unsafe { &mut *cell.e.offset(i as isize) };\n        if unsafe { strcmp(key, element.k) == 0 } {\n            return 1;\n        }\n        i = i.wrapping_add(1);\n    }\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,19 @@
+--- src/stdc_leading_zeros.rs.old
++++ src/stdc_leading_zeros.rs
+@@ -1,12 +1,11 @@
+ use ::libc;
+ #[inline]
+ unsafe extern "C" fn __gl_stdbit_clz(mut n: libc::c_uint) -> libc::c_int {
+-    return (if n != 0 {
+-        n.leading_zeros() as i32 as libc::c_ulong
++    if n != 0 {
++        n.leading_zeros() as i32
+     } else {
+-        (8 as libc::c_int as libc::c_ulong)
+-            .wrapping_mul(::core::mem::size_of::<libc::c_uint>() as libc::c_ulong)
+-    }) as libc::c_int;
++        (8 * core::mem::size_of::<libc::c_uint>()) as libc::c_int
++    }
+ }
+ #[inline]
+ unsafe extern "C" fn __gl_stdbit_clzl(n: libc::c_ulong) -> libc::c_int {

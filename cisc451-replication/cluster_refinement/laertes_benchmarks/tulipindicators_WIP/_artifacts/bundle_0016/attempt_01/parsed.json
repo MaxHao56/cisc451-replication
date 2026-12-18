@@ -1,0 +1,21 @@
+{
+  "bundle": 16,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:21:24.676624",
+  "imports_block": "",
+  "spans": [
+    "indicators/aroonosc.rs:38:1: 116:2 (#0)",
+    "indicators/aroonosc.rs:33:1: 36:2 (#0)",
+    "indicators/sin.rs:29:1: 45:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn ti_aroonosc(\n    size: i32,\n    inputs: &[&[f64]],\n    options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let high = inputs[0];\n    let low = inputs[1];\n    let output = outputs[0];\n    let period = options[0] as i32;\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_aroon_start(options) {\n        return 0;\n    }\n\n    let scale = 100.0 / period as f64;\n    let mut trail = 0;\n    let mut maxi = -1;\n    let mut mini = -1;\n    let mut max = high[0];\n    let mut min = low[0];\n\n    let mut i = period;\n    while i < size {\n        /* Maintain highest. */\n        let mut bar = high[i as usize];\n        if maxi < trail {\n            maxi = trail;\n            max = high[maxi as usize];\n            let mut j = trail;\n            loop {\n                j += 1;\n                if !(j <= i) {\n                    break;\n                }\n                bar = high[j as usize];\n                if bar >= max {\n                    max = bar;\n                    maxi = j;\n                }\n            }\n        } else if bar >= max {\n            maxi = i;\n            max = bar;\n        }\n        /* Maintain lowest. */\n        bar = low[i as usize];\n        if mini < trail {\n            mini = trail;\n            min = low[mini as usize];\n            let mut j = trail;\n            loop {\n                j += 1;\n                if !(j <= i) {\n                    break;\n                }\n                bar = low[j as usize];\n                if bar <= min {\n                    min = bar;\n                    mini = j;\n                }\n            }\n        } else if bar <= min {\n            mini = i;\n            min = bar;\n        }\n        /* Calculate the indicator. */\n        /*\n            const TI_REAL adown = ((TI_REAL)period - (i-mini)) * scale;\n            const TI_REAL aup = ((TI_REAL)period - (i-maxi)) * scale;\n            *output = aup - adown\n        That simplifies to:\n            (maxi-mini) * scale\n        */\n        output[i as usize - ti_aroonosc_start(options) as usize] = (maxi - mini) as f64 * scale;\n        i += 1;\n        trail += 1;\n    }\n\n    assert_eq!(\n        output.len(),\n        (size - ti_aroonosc_start(options)) as usize\n    );\n\n    0\n}",
+    "fn ti_aroonosc_start(options: &[f64]) -> i32 {\n    options[0] as i32\n}",
+    "fn ti_sin(\n    size: i32,\n    inputs: &[&[f64]],\n    _options: &[f64],\n    outputs: &mut [&mut [f64]],\n) -> i32 {\n    let in1 = inputs[0];\n    let output = outputs[0];\n\n    for i in 0..size {\n        output[i as usize] = in1[i as usize].sin();\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

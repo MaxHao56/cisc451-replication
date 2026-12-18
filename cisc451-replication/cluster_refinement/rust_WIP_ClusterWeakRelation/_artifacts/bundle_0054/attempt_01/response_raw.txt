@@ -1,0 +1,14 @@
+<FUNC 1>
+pub fn c_isspace(c: libc::c_int) -> bool {
+    match c {
+        32 | 9 | 10 | 11 | 12 | 13 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe fn x2realloc(p: *mut libc::c_void, ps: *mut size_t) -> *mut libc::c_void {
+    x2nrealloc(p, ps, 1)
+}
+</FUNC 2>

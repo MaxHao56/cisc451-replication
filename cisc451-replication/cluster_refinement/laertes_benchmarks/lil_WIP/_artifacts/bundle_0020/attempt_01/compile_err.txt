@@ -1,0 +1,67 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1590:12
+     |
+1590 |         if ee.code[ee.head as usize] as i32 == '.' as i32 {
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1596:27
+     |
+1596 |         } else if isdigit(ee.code[ee.head as usize] as i32) == 0 {
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1600:39
+     |
+1600 |             ee.ival = ee.ival * 10 + (ee.code[ee.head as usize] as i32 - '0' as i32) as lilint_t;
+     |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1602:35
+     |
+1602 |             fpart = fpart * 10 + (ee.code[ee.head as usize] as i32 - '0' as i32) as lilint_t;
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `*const i8`
+    --> lil.rs:1612:16
+     |
+1612 |     if isdigit(ee.code[ee.head as usize] as i32) != 0 {
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> lil.rs:1628:17
+     |
+1628 |         ee_expr(ee);
+     |         ------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |         |
+     |         arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2712:4
+     |
+2712 | fn ee_expr(ee: &mut expreval_t) {
+     |    ^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:1634:25
+     |
+1634 |     } else { ee_element(ee); };
+     |              ---------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |              |
+     |              arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:1611:4
+     |
+1611 | fn ee_element(ee: &mut expreval_t) {
+     |    ^^^^^^^^^^ -------------------
+
+Some errors have detailed explanations: E0308, E0608.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 7 previous errors
+

@@ -1,0 +1,17 @@
+{
+  "bundle": 66,
+  "attempt": 4,
+  "timestamp": "2026-01-17T06:09:09.677396",
+  "imports_block": "",
+  "spans": [
+    "src/propername_lite.rs:8:1: 24:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn proper_name_lite(\n    name_ascii: *const libc::c_char,\n    name_utf8: *const libc::c_char,\n) -> *const libc::c_char {\n    let translation = gettext(name_ascii);\n    if translation != name_ascii {\n        translation\n    } else if c_strcasecmp(\n        locale_charset(),\n        b\"UTF-8\\0\" as *const u8 as *const libc::c_char,\n    ) == 0\n    {\n        name_utf8\n    } else {\n        name_ascii\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

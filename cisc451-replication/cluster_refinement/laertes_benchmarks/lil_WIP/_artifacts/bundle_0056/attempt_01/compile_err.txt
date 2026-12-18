@@ -1,0 +1,60 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0412]: cannot find type `LilValue` in this scope
+   --> lil.rs:504:38
+    |
+504 | pub fn lil_append_char(mut val: &mut LilValue, ch: i8) -> i32 {
+    |                                      ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+   --> lil.rs:527:44
+    |
+527 | pub fn lil_append_string_len(mut val: &mut LilValue, s: *const i8, len: usize) -> i32 {
+    |                                            ^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValue` in this scope
+   --> lil.rs:556:40
+    |
+556 | pub fn lil_append_string(mut val: &mut LilValue, s: *const i8) -> i32 {
+    |                                        ^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+   --> lil.rs:547:13
+    |
+544 |         memcpy(
+    |         ------ arguments to this function are incorrect
+...
+547 |             len.wrapping_add(1),
+    |             ^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> lil.rs:50:8
+    |
+50  |     fn memcpy(_: *mut std::os::raw::c_void, _: *const std::os::raw::c_void, _: std::os::raw::c_ulong)
+    |        ^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+547 |             len.wrapping_add(1).try_into().unwrap(),
+    |                                ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:558:35
+    |
+558 |     lil_append_string_len(val, s, len)
+    |     ---------------------         ^^^ expected `usize`, found `u64`
+    |     |
+    |     arguments to this function are incorrect
+    |
+note: function defined here
+   --> lil.rs:527:8
+    |
+527 | pub fn lil_append_string_len(mut val: &mut LilValue, s: *const i8, len: usize) -> i32 {
+    |        ^^^^^^^^^^^^^^^^^^^^^ ----------------------  ------------  ----------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+558 |     lil_append_string_len(val, s, len.try_into().unwrap())
+    |                                      ++++++++++++++++++++
+
+Some errors have detailed explanations: E0308, E0412.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 5 previous errors
+

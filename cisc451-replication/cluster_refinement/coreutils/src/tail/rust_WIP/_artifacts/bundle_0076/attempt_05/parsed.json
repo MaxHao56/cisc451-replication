@@ -1,0 +1,21 @@
+{
+  "bundle": 76,
+  "attempt": 5,
+  "timestamp": "2026-02-09T06:16:33.028215",
+  "imports_block": "",
+  "spans": [
+    "src/hash.rs:388:1: 398:2 (#0)",
+    "src/hash.rs:433:1: 474:2 (#0)",
+    "src/hash.rs:476:1: 530:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn next_prime(mut candidate: usize) -> usize {\n    if candidate < 10 {\n        candidate = 10;\n    }\n    candidate |= 1;\n    while usize::MAX != candidate && !is_prime(candidate as u64) {\n        candidate = candidate.wrapping_add(2);\n    }\n    candidate\n}",
+    "fn compute_bucket_size(mut candidate: usize, tuning: &Hash_tuning) -> usize {\n    if !tuning.is_n_buckets {\n        let new_candidate: f32 = candidate as f32 / tuning.growth_threshold;\n        if usize::MAX as f32 <= new_candidate {\n            unsafe { *__errno_location() = 12 };\n            return 0;\n        } else {\n            candidate = new_candidate as usize;\n        }\n    }\n\n    candidate = next_prime(candidate);\n    if core::mem::size_of::<*mut hash_entry>() != 0\n        && (usize::MAX / core::mem::size_of::<*mut hash_entry>()) >= candidate\n    {\n        return candidate;\n    }\n\n    unsafe { *__errno_location() = 12 };\n    0\n}",
+    "pub fn hash_initialize(\n    candidate: usize,\n    tuning: Option<&Hash_tuning>,\n    hasher: Option<Hash_hasher>,\n    comparator: Option<Hash_comparator>,\n    data_freer: Option<Hash_data_freer>,\n) -> *mut Hash_table {\n    let mut table: *mut Hash_table = core::ptr::null_mut();\n\n    let hasher = hasher.unwrap_or_else(|| Some(raw_hasher));\n    let comparator = comparator.unwrap_or_else(|| Some(raw_comparator));\n\n    table = unsafe { malloc(core::mem::size_of::<Hash_table>() as u64) as *mut Hash_table };\n    if table.is_null() {\n        return core::ptr::null_mut();\n    }\n\n    let tuning = tuning.unwrap_or(&default_tuning);\n\n    unsafe {\n        (*table).tuning = tuning;\n        if !check_tuning(table) {\n            *__errno_location() = 22;\n        } else {\n            (*table).n_buckets = compute_bucket_size(candidate, tuning) as u64;\n            if (*table).n_buckets != 0 {\n                (*table).bucket = calloc(\n                    (*table).n_buckets,\n                    core::mem::size_of::<hash_entry>() as u64,\n                ) as *mut hash_entry;\n                if !((*table).bucket).is_null() {\n                    (*table).bucket_limit = (*table).bucket.offset((*table).n_buckets as isize);\n                    (*table).n_buckets_used = 0;\n                    (*table).n_entries = 0;\n                    (*table).hasher = Some(hasher.unwrap());\n                    (*table).comparator = Some(comparator.unwrap());\n                    (*table).data_freer = data_freer;\n                    (*table).free_entry_list = core::ptr::null_mut();\n                    return table;\n                }\n            }\n        }\n        free(table as *mut core::ffi::c_void);\n    }\n    core::ptr::null_mut()\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

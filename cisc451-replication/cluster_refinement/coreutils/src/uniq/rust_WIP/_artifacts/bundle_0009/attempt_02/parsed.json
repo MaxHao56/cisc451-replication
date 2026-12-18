@@ -1,0 +1,17 @@
+{
+  "bundle": 9,
+  "attempt": 2,
+  "timestamp": "2026-02-13T21:48:56.264873",
+  "imports_block": "",
+  "spans": [
+    "src/freopen_safer.rs:75:1: 142:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[no_mangle]\npub fn freopen_safer(\n    name: *const libc::c_char,\n    mode: *const libc::c_char,\n    mut f: *mut FILE,\n) -> *mut FILE {\n    let mut protect_in: bool = false;\n    let mut protect_out: bool = false;\n    let mut protect_err: bool = false;\n    let mut saved_errno: libc::c_int = 0;\n    let mut current_block_8: u64;\n\n    unsafe {\n        match fileno(f) {\n            2 => {\n                current_block_8 = 8409498848974359248;\n            }\n            1 => {\n                current_block_8 = 878006807312935268;\n            }\n            0 => {\n                current_block_8 = 2868539653012386629;\n            }\n            _ => {\n                if dup2(2, 2) != 2 {\n                    protect_err = true;\n                }\n                current_block_8 = 8409498848974359248;\n            }\n        }\n\n        match current_block_8 {\n            8409498848974359248 => {\n                if dup2(1, 1) != 1 {\n                    protect_out = true;\n                }\n                current_block_8 = 878006807312935268;\n            }\n            _ => {}\n        }\n\n        match current_block_8 {\n            878006807312935268 => {\n                if dup2(0, 0) != 0 {\n                    protect_in = true;\n                }\n            }\n            _ => {}\n        }\n\n        if protect_in && !protect_fd(0) {\n            return std::ptr::null_mut();\n        } else if protect_out && !protect_fd(1) {\n            return std::ptr::null_mut();\n        } else if protect_err && !protect_fd(2) {\n            return std::ptr::null_mut();\n        } else {\n            f = freopen(name, mode, f);\n        }\n\n        saved_errno = *__errno_location();\n\n        if protect_err {\n            close(2);\n        }\n        if protect_out {\n            close(1);\n        }\n        if protect_in {\n            close(0);\n        }\n\n        if f.is_null() {\n            *__errno_location() = saved_errno;\n        }\n\n        return f;\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

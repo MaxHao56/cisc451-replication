@@ -1,0 +1,53 @@
+<FUNC 1>
+pub fn set_char_quoting(
+    o: &mut quoting_options,
+    c: libc::c_char,
+    i: libc::c_int,
+) -> libc::c_int {
+    let uc: libc::c_uchar = c as libc::c_uchar;
+    let p: &mut libc::c_uint = &mut o.quote_these_too[
+        (uc as usize / (std::mem::size_of::<libc::c_int>() * 8)) as usize
+    ];
+    let shift: libc::c_int = (uc as usize % (std::mem::size_of::<libc::c_int>() * 8)) as libc::c_int;
+    let r: libc::c_int = ((*p >> shift) & 1) as libc::c_int;
+    *p ^= ((i & 1 ^ r) << shift) as libc::c_uint;
+    return r;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn set_quoting_flags(
+    o: &mut quoting_options,
+    i: libc::c_int,
+) -> libc::c_int {
+    let r: libc::c_int = o.flags;
+    o.flags = i;
+    return r;
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn quotearg_n_style_colon(
+    n: libc::c_int,
+    s: quoting_style,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    let mut options: quoting_options = quoting_options {
+        style: literal_quoting_style,
+        flags: 0,
+        quote_these_too: [0; 8],
+        left_quote: std::ptr::null(),
+        right_quote: std::ptr::null(),
+    };
+    options = quoting_options_from_style(s);
+    set_char_quoting(&mut options, ':' as i32 as libc::c_char, 1 as libc::c_int);
+    unsafe {
+        return quotearg_n_options(
+            n,
+            arg,
+            18446744073709551615 as libc::c_ulong,
+            &mut options,
+        );
+    }
+}
+</FUNC 3>

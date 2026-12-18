@@ -1,0 +1,188 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0412]: cannot find type `CStr` in this scope
+  --> src/version_etc.rs:67:27
+   |
+67 |     command_name: Option<&CStr>,
+   |                           ^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::ffi::CStr;
+   |
+1  | use std::ffi::CStr;
+   |
+
+error[E0412]: cannot find type `CStr` in this scope
+  --> src/version_etc.rs:68:15
+   |
+68 |     package: &CStr,
+   |               ^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::ffi::CStr;
+   |
+1  | use std::ffi::CStr;
+   |
+
+error[E0412]: cannot find type `CStr` in this scope
+  --> src/version_etc.rs:69:15
+   |
+69 |     version: &CStr,
+   |               ^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::ffi::CStr;
+   |
+1  | use std::ffi::CStr;
+   |
+
+error[E0412]: cannot find type `CStr` in this scope
+  --> src/version_etc.rs:70:24
+   |
+70 |     authors: &[Option<&CStr>],
+   |                        ^^^^ not found in this scope
+   |
+help: consider importing one of these items
+   |
+1  | use core::ffi::CStr;
+   |
+1  | use std::ffi::CStr;
+   |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:270:27
+    |
+270 |     command_name: Option<&CStr>,
+    |                           ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:271:15
+    |
+271 |     package: &CStr,
+    |               ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:272:15
+    |
+272 |     version: &CStr,
+    |               ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:280:34
+    |
+280 |     let author_cstr: Vec<Option<&CStr>> = authors[..n_authors]
+    |                                  ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+   --> src/version_etc.rs:282:59
+    |
+282 |         .map(|&ptr| if ptr.is_null() { None } else { Some(CStr::from_ptr(ptr)) })
+    |                                                           ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:290:27
+    |
+290 |     command_name: Option<&CStr>,
+    |                           ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:291:15
+    |
+291 |     package: &CStr,
+    |               ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:292:15
+    |
+292 |     version: &CStr,
+    |               ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0412]: cannot find type `CStr` in this scope
+   --> src/version_etc.rs:296:31
+    |
+296 |     let mut authtab: [Option<&CStr>; 10] = [None; 10];
+    |                               ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+error[E0433]: failed to resolve: use of undeclared type `CStr`
+   --> src/version_etc.rs:302:35
+    |
+302 |         authtab[n_authors] = Some(CStr::from_ptr(author));
+    |                                   ^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+1   | use core::ffi::CStr;
+    |
+1   | use std::ffi::CStr;
+    |
+
+Some errors have detailed explanations: E0412, E0433.
+For more information about an error, try `rustc --explain E0412`.
+error: could not compile `rust` due to 14 previous errors
+

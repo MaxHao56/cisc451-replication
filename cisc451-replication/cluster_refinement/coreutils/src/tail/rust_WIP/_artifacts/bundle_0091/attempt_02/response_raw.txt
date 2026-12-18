@@ -1,0 +1,27 @@
+<FUNC 1>
+pub fn cl_strtod(nptr: *const i8, endptr: *mut *mut i8) -> f64 {
+    let mut end: *mut i8 = std::ptr::null_mut();
+    let mut d: f64 = unsafe { strtod(nptr, &mut end) };
+    if !end.is_null() {
+        let strtod_errno: i32 = unsafe { *__errno_location() };
+        let mut c_end: *mut i8 = std::ptr::null_mut();
+        let mut c: f64 = unsafe { c_strtod(nptr, &mut c_end) };
+        if end < c_end {
+            d = c;
+            end = c_end;
+        } else {
+            unsafe { *__errno_location() = strtod_errno };
+        }
+    }
+    if !endptr.is_null() {
+        unsafe { *endptr = end };
+    }
+    return d;
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn dup_safer(fd: i32) -> i32 {
+    unsafe { rpl_fcntl(fd, 0, 3) }
+}
+</FUNC 2>

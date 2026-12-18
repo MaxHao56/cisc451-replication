@@ -1,0 +1,11 @@
+<FUNC 1>
+pub fn set_quoting_flags(mut o: Option<&mut quoting_options>, i: i32) -> i32 {
+    let o = match o {
+        Some(ptr) => ptr,
+        None => unsafe { &mut default_quoting_options },
+    };
+    let r = o.flags;
+    o.flags = i;
+    r
+}
+</FUNC 1>

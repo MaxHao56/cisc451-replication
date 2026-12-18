@@ -1,0 +1,13 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -1067,9 +1067,7 @@
+     if !monitor_output {
+         return;
+     }
+-    if iopoll(-(1 as libc::c_int), 1 as libc::c_int, 0 as libc::c_int != 0)
+-        == -(2 as libc::c_int)
+-    {
++    if iopoll(-1, 1, false) == -2 {
+         die_pipe();
+     }
+ }

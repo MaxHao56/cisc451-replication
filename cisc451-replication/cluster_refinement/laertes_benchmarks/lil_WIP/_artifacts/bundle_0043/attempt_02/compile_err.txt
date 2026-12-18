@@ -1,0 +1,70 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error: expected expression, found `as`
+    --> lil.rs:3828:30
+     |
+3828 |         unsafe { (*list).c } as lilint_t
+     |                              ^^ expected expression
+     |
+help: parentheses are required to parse this as an expression
+     |
+3828 |         (unsafe { (*list).c }) as lilint_t
+     |         +                    +
+
+error[E0364]: `lil_list_to_value` is only public within the crate, and cannot be re-exported outside
+  --> main.rs:81:9
+   |
+81 | pub use crate::lil::lil_list_to_value;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: consider marking `lil_list_to_value` as `pub` in the imported module
+  --> main.rs:81:9
+   |
+81 | pub use crate::lil::lil_list_to_value;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> lil.rs:649:24
+    |
+649 |     while i < unsafe { (*list).c } {
+    |                        ^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+649 |     while i < unsafe { (*list).c.try_into().unwrap() } {
+    |                                 ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> lil.rs:663:32
+    |
+663 |             while j < unsafe { (*(*(*list).v.offset(i as isize))).l } {
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+663 |             while j < unsafe { (*(*(*list).v.offset(i as isize))).l.try_into().unwrap() } {
+    |                                                                    ++++++++++++++++++++
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_append}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4827:23
+     |
+4827 |                    Some(fnc_append as
+     |  _______________________^
+4828 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4829 | |                                                _: *mut lil_value_t)
+4830 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_slice}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4832:23
+     |
+4832 |                    Some(fnc_slice as
+     |  _______________________^
+4833 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4834 | |                                                _: *mut lil_value_t)
+4835 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0364, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

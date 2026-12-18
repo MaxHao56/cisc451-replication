@@ -1,0 +1,58 @@
+<FUNC 1>
+pub fn lil_callback(lil: *mut lil_t, cb: i32, proc_0: lil_callback_proc_t) {
+    if cb < 0 || cb > 8 {
+        return;
+    }
+    unsafe {
+        (*lil).callback[cb as usize] = proc_0;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn fnc_strpos(lil: *mut lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 2 {
+        return unsafe { lil_alloc_integer(-1) };
+    }
+
+    unsafe {
+        let hay = lil_to_string(*argv.offset(0));
+        let mut min: usize = 0;
+
+        if argc > 2 {
+            min = atoll(lil_to_string(*argv.offset(2))) as usize;
+            if min >= strlen(hay).try_into().unwrap() {
+                return lil_alloc_integer(-1);
+            }
+        }
+
+        let str_ptr = strstr(hay.offset(min as isize), lil_to_string(*argv.offset(1)));
+
+        if str_ptr.is_null() {
+            return lil_alloc_integer(-1);
+        }
+
+        let result = str_ptr.offset_from(hay) as lilint_t;
+        lil_alloc_integer(result)
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_length(lil: *mut lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    let mut i: usize = 0;
+    let mut total: usize = 0;
+
+    while i < argc {
+        if i != 0 {
+            total += 1;
+        }
+        unsafe {
+            total = total.wrapping_add(strlen(lil_to_string(*argv.offset(i as isize))).try_into().unwrap());
+        }
+        i += 1;
+    }
+
+    unsafe { lil_alloc_integer(total as lilint_t) }
+}
+</FUNC 3>

@@ -1,0 +1,236 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:285:19
+    |
+285 |     let mut lil = lil_new();
+    |                   ^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:287:5
+    |
+287 | /     lil_register(
+288 | |         lil,
+289 | |         b"writechar\x00".as_ptr() as *const i8,
+290 | |         Some(fnc_writechar),
+291 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:292:5
+    |
+292 | /     lil_register(
+293 | |         lil,
+294 | |         b"system\x00".as_ptr() as *const i8,
+295 | |         Some(fnc_system),
+296 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:297:5
+    |
+297 | /     lil_register(
+298 | |         lil,
+299 | |         b"readline\x00".as_ptr() as *const i8,
+300 | |         Some(fnc_readline),
+301 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:312:14
+    |
+312 |         Some(std::mem::transmute(do_exit as unsafe extern "C" fn(_: lil_t, _: lil_value_t) -> ())),
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:309:5
+    |
+309 | /     lil_callback(
+310 | |         lil,
+311 | |         0,
+312 | |         Some(std::mem::transmute(do_exit as unsafe extern "C" fn(_: lil_t, _: lil_value_t) -> ())),
+313 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> main.rs:315:11
+    |
+315 |     while running != 0 {
+    |           ^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:329:18
+    |
+329 |         result = lil_parse(lil, buffer.as_mut_ptr(), 0, 0);
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:330:18
+    |
+330 |         strres = lil_to_string(result);
+    |                  ^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:338:9
+    |
+338 |         lil_free_value(result);
+    |         ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:340:12
+    |
+340 |         if lil_error(lil, &mut err_msg, &mut pos as *mut usize as *mut u64) != 0 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:347:5
+    |
+347 |     lil_free(lil);
+    |     ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> main.rs:348:5
+    |
+348 |     exit_code
+    |     ^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:351:19
+    |
+351 |     let mut lil = lil_new();
+    |                   ^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:355:23
+    |
+355 |     let mut arglist = lil_alloc_list();
+    |                       ^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:361:5
+    |
+361 | /     lil_register(
+362 | |         lil,
+363 | |         b"writechar\x00".as_ptr() as *const i8,
+364 | |         Some(fnc_writechar),
+365 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:366:5
+    |
+366 | /     lil_register(
+367 | |         lil,
+368 | |         b"system\x00".as_ptr() as *const i8,
+369 | |         Some(fnc_system),
+370 | |     );
+    | |_____^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:380:12
+    |
+380 |     args = lil_list_to_value(arglist, 1);
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:381:5
+    |
+381 |     lil_free_list(arglist);
+    |     ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:382:5
+    |
+382 |     lil_set_var(lil, b"argv\x00".as_ptr() as *const i8, args, 0);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:383:5
+    |
+383 |     lil_free_value(args);
+    |     ^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:395:14
+    |
+395 |     result = lil_parse(lil, tmpcode, 0, 1);
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:399:5
+    |
+399 |     lil_free_value(result);
+    |     ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:401:8
+    |
+401 |     if lil_error(lil, &mut err_msg, &mut pos as *mut usize as *mut u64) != 0 {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> main.rs:412:5
+    |
+412 |     lil_free(lil);
+    |     ^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+   --> main.rs:413:5
+    |
+413 |     exit_code
+    |     ^^^^^^^^^ use of mutable static
+    |
+    = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 26 previous errors
+

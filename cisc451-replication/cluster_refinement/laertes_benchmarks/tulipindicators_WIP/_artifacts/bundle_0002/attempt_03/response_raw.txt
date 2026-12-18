@@ -1,0 +1,139 @@
+<FUNC 1>
+pub extern "C" fn ti_medprice_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_di(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let high = &**inputs.offset(0);
+        let low = &**inputs.offset(1);
+        let close = &**inputs.offset(2);
+        let period = *options.offset(0) as i32;
+        let plus_di = &mut **outputs.offset(0);
+        let minus_di = &mut **outputs.offset(1);
+
+        if period < 1 {
+            return 1;
+        }
+        if size <= ti_di_start(options) {
+            return 0;
+        }
+
+        let per = (period as f64 - 1.0) / period as f64;
+        let mut atr = 0.0;
+        let mut dmup = 0.0;
+        let mut dmdown = 0.0;
+
+        for i in 1..period {
+            let i_usize = i as usize;
+            let l = *low.offset(i as isize);
+            let h = *high.offset(i as isize);
+            let c = *close.offset((i - 1) as isize);
+            let ych = f64::abs(h - c);
+            let ycl = f64::abs(l - c);
+            let mut v = h - l;
+            if ych > v {
+                v = ych;
+            }
+            if ycl > v {
+                v = ycl;
+            }
+            let truerange = v;
+            atr += truerange;
+
+            let mut dp = 0.0;
+            let mut dm = 0.0;
+            dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);
+            dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);
+
+            if dp < 0.0 {
+                dp = 0.0;
+            } else if dp > dm {
+                dm = 0.0;
+            }
+            if dm < 0.0 {
+                dm = 0.0;
+            } else if dm > dp {
+                dp = 0.0;
+            }
+
+            dmup += dp;
+            dmdown += dm;
+        }
+
+        *plus_di.offset(0) = 100.0 * dmup / atr;
+        *minus_di.offset(0) = 100.0 * dmdown / atr;
+
+        for i in period..size {
+            let i_usize = i as usize;
+            let l = *low.offset(i as isize);
+            let h = *high.offset(i as isize);
+            let c = *close.offset((i - 1) as isize);
+            let ych = f64::abs(h - c);
+            let ycl = f64::abs(l - c);
+            let mut v = h - l;
+            if ych > v {
+                v = ych;
+            }
+            if ycl > v {
+                v = ycl;
+            }
+            let truerange = v;
+            atr = atr * per + truerange;
+
+            let mut dp = 0.0;
+            let mut dm = 0.0;
+            dp = *high.offset(i as isize) - *high.offset((i - 1) as isize);
+            dm = *low.offset((i - 1) as isize) - *low.offset(i as isize);
+
+            if dp < 0.0 {
+                dp = 0.0;
+            } else if dp > dm {
+                dm = 0.0;
+            }
+            if dm < 0.0 {
+                dm = 0.0;
+            } else if dm > dp {
+                dp = 0.0;
+            }
+
+            dmup = dmup * per + dp;
+            dmdown = dmdown * per + dm;
+
+            *plus_di.offset((i - ti_di_start(options)) as isize) = 100.0 * dmup / atr;
+            *minus_di.offset((i - ti_di_start(options)) as isize) = 100.0 * dmdown / atr;
+        }
+
+        0
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+pub extern "C" fn ti_medprice(
+    size: i32,
+    inputs: *const *const f64,
+    options: *const f64,
+    outputs: *const *mut f64,
+) -> i32 {
+    unsafe {
+        let high = &**inputs.offset(0);
+        let low = &**inputs.offset(1);
+        let output = &mut **outputs.offset(0);
+
+        for i in 0..size {
+            let i_usize = i as usize;
+            *output.offset(i as isize) = (*high.offset(i as isize) + *low.offset(i as isize)) * 0.5;
+        }
+
+        0
+    }
+}
+</FUNC 3>

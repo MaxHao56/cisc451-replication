@@ -1,0 +1,21 @@
+{
+  "bundle": 4,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:11:44.806482",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:208:1: 222:2 (#0)",
+    "src/quotearg.rs:1425:1: 1430:2 (#0)",
+    "src/quotearg.rs:1432:1: 1438:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn set_custom_quoting(\n    o: Option<&mut quoting_options>,\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n) {\n    let mut options = match o {\n        Some(opt) => opt,\n        None => &mut default_quoting_options,\n    };\n\n    options.style = custom_quoting_style;\n    if left_quote.is_null() || right_quote.is_null() {\n        abort();\n    }\n    options.left_quote = left_quote;\n    options.right_quote = right_quote;\n}",
+    "pub fn quotearg_style(s: quoting_style, arg: *const libc::c_char) -> *mut libc::c_char {\n    quotearg_n_style(0, s, arg)\n}",
+    "pub fn quotearg_style_mem(\n    s: quoting_style,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *mut libc::c_char {\n    quotearg_n_style_mem(0, s, arg, argsize)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

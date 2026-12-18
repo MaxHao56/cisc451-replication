@@ -1,0 +1,41 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:108:17
+    |
+108 |         xmalloc(n) as *mut i8
+    |         ------- ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:98:8
+    |
+98  | pub fn xmalloc(s: size_t) -> *mut libc::c_void {
+    |        ^^^^^^^ ---------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+108 |         xmalloc(n.try_into().unwrap()) as *mut i8
+    |                  ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/xmalloc.rs:110:18
+    |
+110 |         xnmalloc(n, core::mem::size_of::<i8>() as u64) as *mut i8
+    |         -------- ^ expected `u64`, found `usize`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/xmalloc.rs:148:8
+    |
+148 | pub fn xnmalloc(n: size_t, s: size_t) -> *mut libc::c_void {
+    |        ^^^^^^^^ ---------  ---------
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+110 |         xnmalloc(n.try_into().unwrap(), core::mem::size_of::<i8>() as u64) as *mut i8
+    |                   ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 2 previous errors
+

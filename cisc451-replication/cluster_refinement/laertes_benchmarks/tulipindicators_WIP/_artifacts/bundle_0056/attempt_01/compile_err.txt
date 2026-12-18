@@ -1,0 +1,101 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0603]: function `ti_natr` is private
+   --> indicators_index.rs:540:34
+    |
+540 | pub use crate::indicators::natr::ti_natr;
+    |                                  ^^^^^^^ private function
+    |
+note: the function `ti_natr` is defined here
+   --> indicators/natr.rs:38:1
+    |
+38  | / fn ti_natr(
+39  | |     size: i32,
+40  | |     inputs: &[*const f64],
+41  | |     options: &[f64],
+...   |
+118 | |     0
+119 | | }
+    | |_^
+
+error[E0603]: function `ti_typprice` is private
+   --> indicators_index.rs:602:38
+    |
+602 | pub use crate::indicators::typprice::ti_typprice;
+    |                                      ^^^^^^^^^^^ private function
+    |
+note: the function `ti_typprice` is defined here
+   --> indicators/typprice.rs:29:1
+    |
+29  | / fn ti_typprice(
+30  | |     size: i32,
+31  | |     inputs: &[*const f64],
+32  | |     options: &[f64],
+...   |
+49  | |     0
+50  | | }
+    | |_^
+
+error[E0603]: function `ti_typprice_start` is private
+   --> indicators_index.rs:603:38
+    |
+603 | pub use crate::indicators::typprice::ti_typprice_start;
+    |                                      ^^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `ti_typprice_start` is defined here
+   --> indicators/typprice.rs:25:1
+    |
+25  | fn ti_typprice_start(options: &[f64]) -> i32 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> indicators/natr.rs:53:30
+   |
+53 |     if size <= ti_natr_start(options) {
+   |                ------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+   |                |
+   |                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const f64`
+                found reference `&[f64]`
+note: function defined here
+  --> indicators/natr.rs:32:26
+   |
+32 | pub unsafe extern "C" fn ti_natr_start(mut options: *const std::os::raw::c_double)
+   |                          ^^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+   --> indicators/natr.rs:109:47
+    |
+109 |             *output.offset((i - ti_natr_start(options)) as isize) = 100.0 * val / *close.offset(i as isize);
+    |                                 ------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                                 |
+    |                                 arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/natr.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_natr_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^^^ ------------------------------------------
+
+error[E0308]: mismatched types
+   --> indicators/natr.rs:114:90
+    |
+114 |     if unsafe { output.offset_from(*outputs.get_unchecked(0)) } != (size - ti_natr_start(options)) as isize {
+    |                                                                            ------------- ^^^^^^^ expected `f64`, found slice `[f64]`
+    |                                                                            |
+    |                                                                            arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const f64`
+                 found reference `&[f64]`
+note: function defined here
+   --> indicators/natr.rs:32:26
+    |
+32  | pub unsafe extern "C" fn ti_natr_start(mut options: *const std::os::raw::c_double)
+    |                          ^^^^^^^^^^^^^ ------------------------------------------
+
+Some errors have detailed explanations: E0308, E0603.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 6 previous errors
+

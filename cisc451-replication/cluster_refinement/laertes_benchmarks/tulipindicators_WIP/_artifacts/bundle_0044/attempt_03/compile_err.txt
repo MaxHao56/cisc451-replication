@@ -1,0 +1,58 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:57:23
+   |
+57 |         let mut max = high[0 as usize];
+   |                       ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:58:23
+   |
+58 |         let mut min = low[0 as usize];
+   |                       ^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:64:19
+   |
+64 |             bar = high[i as usize];
+   |                   ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:67:23
+   |
+67 |                 max = high[maxi as usize];
+   |                       ^^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:69:27
+   |
+69 |                     bar = high[j as usize];
+   |                           ^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:80:19
+   |
+80 |             bar = low[i as usize];
+   |                   ^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:83:23
+   |
+83 |                 min = low[mini as usize];
+   |                       ^^^^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+  --> indicators/willr.rs:85:27
+   |
+85 |                     bar = low[j as usize];
+   |                           ^^^^^^^^^^^^^^^
+
+error[E0608]: cannot index into a value of type `&f64`
+   --> indicators/willr.rs:100:34
+    |
+100 |                 -100.0 * ((max - close[i as usize]) / highlow)
+    |                                  ^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0608`.
+error: could not compile `c2rust_out` due to 9 previous errors
+

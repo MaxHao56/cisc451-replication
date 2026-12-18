@@ -1,0 +1,38 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn lil_set_error(mut lil: lil_t,
+                                       mut msg: *const std::os::raw::c_char) {
+    if (*lil).error != 0 { return }
+    free((*lil).err_msg as *mut std::os::raw::c_void);
+    (*lil).error = 2 as std::os::raw::c_int;
+    (*lil).err_head = 0 as std::os::raw::c_int as size_t;
+    (*lil).err_msg =
+        strclone(if !msg.is_null() {
+                     msg
+                 } else { b"\x00" as *const u8 as *const std::os::raw::c_char });
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn lil_set_error_at(mut lil: lil_t, mut pos: size_t,
+                                          mut msg: *const std::os::raw::c_char) {
+    if (*lil).error != 0 { return }
+    free((*lil).err_msg as *mut std::os::raw::c_void);
+    (*lil).error = 1 as std::os::raw::c_int;
+    (*lil).err_head = pos;
+    (*lil).err_msg =
+        strclone(if !msg.is_null() {
+                     msg
+                 } else { b"\x00" as *const u8 as *const std::os::raw::c_char });
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

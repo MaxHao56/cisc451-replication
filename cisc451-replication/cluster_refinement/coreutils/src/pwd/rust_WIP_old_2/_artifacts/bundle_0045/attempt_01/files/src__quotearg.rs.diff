@@ -1,0 +1,37 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -1392,23 +1392,23 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_n(
+-    mut n: libc::c_int,
+-    mut arg: *const libc::c_char,
+-) -> *mut libc::c_char {
+-    return quotearg_n_options(
++    n: libc::c_int,
++    arg: *const libc::c_char,
++) -> *mut libc::c_char {
++    quotearg_n_options(
+         n,
+         arg,
+-        18446744073709551615 as libc::c_ulong,
++        u64::MAX,
+         &mut default_quoting_options,
+-    );
++    )
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg_n_mem(
+-    mut n: libc::c_int,
+-    mut arg: *const libc::c_char,
+-    mut argsize: size_t,
+-) -> *mut libc::c_char {
+-    return quotearg_n_options(n, arg, argsize, &mut default_quoting_options);
++    n: libc::c_int,
++    arg: *const libc::c_char,
++    argsize: size_t,
++) -> *mut libc::c_char {
++    quotearg_n_options(n, arg, argsize, &mut default_quoting_options)
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn quotearg(arg: *const libc::c_char) -> *mut libc::c_char {

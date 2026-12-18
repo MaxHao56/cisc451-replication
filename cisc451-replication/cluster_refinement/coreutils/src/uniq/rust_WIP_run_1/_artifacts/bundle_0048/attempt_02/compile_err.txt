@@ -1,0 +1,20 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/skipchars.rs:124:32
+    |
+124 |     (0..MCEL_ERR_MIN).contains(&(c as i32))
+    |                       -------- ^^^^^^^^^^^ expected `u32`, found `i32`
+    |                       |
+    |                       arguments to this function are incorrect
+    |
+    = note: expected reference `&u32`
+               found reference `&i32`
+note: associated function defined here
+   --> /home/jovyan/.rustup/toolchains/nightly-2022-08-08-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:119:12
+    |
+119 |     pub fn contains<U>(&self, item: &U) -> bool
+    |            ^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

@@ -1,0 +1,21 @@
+{
+  "bundle": 80,
+  "attempt": 2,
+  "timestamp": "2026-03-06T06:50:53.632702",
+  "imports_block": "",
+  "spans": [
+    "indicators/ceil.rs:47:1: 50:2 (#0)",
+    "indicators/cmo.rs:13:1: 95:2 (#0)",
+    "indicators/cmo.rs:8:1: 11:2 (#0)"
+  ],
+  "func_blocks": [
+    "#[no_mangle]\npub extern \"C\" fn ti_ceil_start(options: *const f64) -> i32 {\n    0\n}",
+    "#[no_mangle]\npub extern \"C\" fn ti_cmo(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    unsafe {\n        let input: *const f64 = *inputs.offset(0);\n        let output: *mut f64 = *outputs.offset(0);\n        let period: i32 = *options.offset(0) as i32;\n\n        if period < 1 {\n            return 1;\n        }\n        if size <= ti_cmo_start(options) {\n            return 0;\n        }\n\n        let mut up_sum: f64 = 0.0;\n        let mut down_sum: f64 = 0.0;\n        let mut i: i32 = 1;\n\n        while i <= period {\n            up_sum += if *input.offset(i as isize) > *input.offset((i - 1) as isize) {\n                *input.offset(i as isize) - *input.offset((i - 1) as isize)\n            } else {\n                0.0\n            };\n            down_sum += if *input.offset(i as isize) < *input.offset((i - 1) as isize) {\n                *input.offset((i - 1) as isize) - *input.offset(i as isize)\n            } else {\n                0.0\n            };\n            i += 1;\n        }\n\n        *output = 100.0 * (up_sum - down_sum) / (up_sum + down_sum);\n        let mut output = output.offset(1);\n\n        i = period + 1;\n        while i < size {\n            up_sum -= if *input.offset((i - period) as isize) > *input.offset((i - period - 1) as isize) {\n                *input.offset((i - period) as isize) - *input.offset((i - period - 1) as isize)\n            } else {\n                0.0\n            };\n            down_sum -= if *input.offset((i - period) as isize) < *input.offset((i - period - 1) as isize) {\n                *input.offset((i - period - 1) as isize) - *input.offset((i - period) as isize)\n            } else {\n                0.0\n            };\n            up_sum += if *input.offset(i as isize) > *input.offset((i - 1) as isize) {\n                *input.offset(i as isize) - *input.offset((i - 1) as isize)\n            } else {\n                0.0\n            };\n            down_sum += if *input.offset(i as isize) < *input.offset((i - 1) as isize) {\n                *input.offset((i - 1) as isize) - *input.offset(i as isize)\n            } else {\n                0.0\n            };\n\n            *output = 100.0 * (up_sum - down_sum) / (up_sum + down_sum);\n            output = output.offset(1);\n            i += 1;\n        }\n\n        debug_assert!(\n            output.offset_from(*outputs.offset(0)) as i64\n                == (size - ti_cmo_start(options)) as i64,\n            \"output - outputs[0] == size - ti_cmo_start(options)\"\n        );\n\n        0\n    }\n}",
+    "#[no_mangle]\npub extern \"C\" fn ti_cmo_start(options: *const f64) -> i32 {\n    unsafe { *options.offset(0) as i32 }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

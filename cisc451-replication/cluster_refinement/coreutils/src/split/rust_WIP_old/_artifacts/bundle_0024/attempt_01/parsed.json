@@ -1,0 +1,17 @@
+{
+  "bundle": 24,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:01:50.303461",
+  "imports_block": "",
+  "spans": [
+    "src/fd_safer_flag.rs:8:1: 20:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn fd_safer_flag(\n    mut fd: libc::c_int,\n    mut flag: libc::c_int,\n) -> libc::c_int {\n    if 0 <= fd && fd <= 2 {\n        let mut f: libc::c_int = dup_safer_flag(fd, flag);\n        let mut e: libc::c_int = *__errno_location();\n        close(fd);\n        *__errno_location() = e;\n        fd = f;\n    }\n    return fd;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

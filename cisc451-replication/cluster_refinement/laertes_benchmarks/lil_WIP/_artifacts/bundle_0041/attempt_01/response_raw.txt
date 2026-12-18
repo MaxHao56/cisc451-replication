@@ -1,0 +1,66 @@
+<FUNC 1>
+pub fn lil_alloc_list() -> *mut _lil_list_t {
+    let list = unsafe {
+        libc::calloc(1, std::mem::size_of::<_lil_list_t>()) as *mut _lil_list_t
+    };
+    if !list.is_null() {
+        unsafe {
+            (*list).v = std::ptr::null_mut();
+        }
+    }
+    list
+}
+</FUNC 1>
+
+<FUNC 2>
+fn substitute(lil: &mut lil_t) -> *mut _lil_list_t {
+    let mut words = lil_alloc_list();
+    skip_spaces(lil);
+    while lil.head < lil.clen && ateol(lil) == 0 && lil.error == 0 {
+        let mut w = alloc_value(std::ptr::null());
+        loop {
+            let head = lil.head;
+            let mut wp = next_word(lil);
+            if head == lil.head {
+                /* something wrong, the parser can't proceed */
+                lil_free_value(w);
+                lil_free_value(wp);
+                lil_free_list(words);
+                return std::ptr::null_mut();
+            }
+            lil_append_val(w, wp);
+            lil_free_value(wp);
+            if !(lil.head < lil.clen && ateol(lil) == 0 &&
+                 unsafe { libc::isspace(*lil.code.add(lil.head) as i32) == 0 } && lil.error == 0) {
+                break;
+            }
+        }
+        skip_spaces(lil);
+        lil_list_append(words, w);
+    }
+    words
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn lil_subst_to_list(lil: &mut lil_t, code: lil_value_t) -> *mut _lil_list_t {
+    let save_code = lil.code;
+    let save_clen = lil.clen;
+    let save_head = lil.head;
+    let save_igeol = lil.ignoreeol;
+    let mut words;
+    lil.code = lil_to_string(code);
+    lil.clen = unsafe { (*code).l };
+    lil.head = 0;
+    lil.ignoreeol = 1;
+    words = substitute(lil);
+    if words.is_null() {
+        words = lil_alloc_list();
+    }
+    lil.code = save_code;
+    lil.clen = save_clen;
+    lil.head = save_head;
+    lil.ignoreeol = save_igeol;
+    words
+}
+</FUNC 3>

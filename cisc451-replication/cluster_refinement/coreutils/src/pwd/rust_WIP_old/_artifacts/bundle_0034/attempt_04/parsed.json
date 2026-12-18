@@ -1,0 +1,17 @@
+{
+  "bundle": 34,
+  "attempt": 4,
+  "timestamp": "2026-01-12T18:23:42.667730",
+  "imports_block": "",
+  "spans": [
+    "src/xalloc_die.rs:14:1: 54:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xalloc_die() {\n    if false {\n        error(\n            exit_failure,\n            0,\n            b\"%s\\0\".as_ptr() as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\".as_ptr() as *const libc::c_char),\n        );\n        if exit_failure != 0 {\n            unreachable!();\n        }\n    } else {\n        let err_status = exit_failure;\n        error(\n            err_status,\n            0,\n            b\"%s\\0\".as_ptr() as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\".as_ptr() as *const libc::c_char),\n        );\n        if err_status != 0 {\n            unreachable!();\n        }\n\n        let err_status = exit_failure;\n        error(\n            err_status,\n            0,\n            b\"%s\\0\".as_ptr() as *const libc::c_char,\n            gettext(b\"memory exhausted\\0\".as_ptr() as *const libc::c_char),\n        );\n        if err_status != 0 {\n            unreachable!();\n        }\n    };\n    abort();\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

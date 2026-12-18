@@ -1,0 +1,18 @@
+<FUNC 1>
+pub unsafe extern "C" fn c_isgraph(c: libc::c_int) -> bool {
+    match c {
+        48..=57 | 97..=122 | 33..=47 | 58..=64 | 91..=96 | 123..=126 | 65..=90 => true,
+        _ => false,
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub unsafe extern "C" fn quotearg_style_mem(
+    s: quoting_style,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_style_mem(0, s, arg, argsize)
+}
+</FUNC 2>

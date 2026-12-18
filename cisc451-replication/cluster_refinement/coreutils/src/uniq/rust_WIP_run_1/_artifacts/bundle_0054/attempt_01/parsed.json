@@ -1,0 +1,17 @@
+{
+  "bundle": 54,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:31:39.853623",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1471:1: 1476:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_colon_mem(arg: *const libc::c_char, argsize: usize) -> *mut libc::c_char {\n    quotearg_char_mem(arg, argsize, ':' as i32 as libc::c_char)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

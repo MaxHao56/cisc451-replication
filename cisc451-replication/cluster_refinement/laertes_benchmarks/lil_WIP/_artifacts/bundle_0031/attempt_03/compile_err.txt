@@ -1,0 +1,15 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0252]: the name `TryInto` is defined multiple times
+   --> lil.rs:425:5
+    |
+407 | use std::convert::TryInto;
+    |     --------------------- previous import of the trait `TryInto` here
+...
+425 | use std::convert::TryInto;
+    |     ^^^^^^^^^^^^^^^^^^^^^ `TryInto` reimported here
+    |
+    = note: `TryInto` must be defined only once in the type namespace of this module
+
+For more information about this error, try `rustc --explain E0252`.
+error: could not compile `c2rust_out` due to previous error
+

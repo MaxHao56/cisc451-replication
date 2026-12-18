@@ -1,0 +1,197 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:5294:13
+     |
+5293 |         error(
+     |         ----- arguments to this function are incorrect
+5294 |             true,
+     |             ^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5479:25
+     |
+5478 |                     error(
+     |                     ----- arguments to this function are incorrect
+5479 |                         true,
+     |                         ^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5533:21
+     |
+5532 |                 error(
+     |                 ----- arguments to this function are incorrect
+5533 |                     true,
+     |                     ^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5558:17
+     |
+5557 |             error(
+     |             ----- arguments to this function are incorrect
+5558 |                 false,
+     |                 ^^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5569:17
+     |
+5568 |             error(
+     |             ----- arguments to this function are incorrect
+5569 |                 false,
+     |                 ^^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5580:13
+     |
+5579 |         error(
+     |         ----- arguments to this function are incorrect
+5580 |             false,
+     |             ^^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5592:13
+     |
+5591 |         error(
+     |         ----- arguments to this function are incorrect
+5592 |             false,
+     |             ^^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5694:13
+     |
+5693 |         error(
+     |         ----- arguments to this function are incorrect
+5694 |             true,
+     |             ^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5735:17
+     |
+5734 |             error(
+     |             ----- arguments to this function are incorrect
+5735 |                 false,
+     |                 ^^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5793:17
+     |
+5792 |             error(
+     |             ----- arguments to this function are incorrect
+5793 |                 true,
+     |                 ^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5802:47
+     |
+5802 |             && (tailable_stdin(F, n_files) != 0
+     |                                               ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5803:51
+     |
+5803 |                 || any_remote_file(F, n_files) != 0
+     |                                                   ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5805:48
+     |
+5805 |                 || any_symlinks(F, n_files) != 0
+     |                                                ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5806:56
+     |
+5806 |                 || any_non_regular_fifo(F, n_files) != 0
+     |                                                        ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5824:17
+     |
+5823 |             error(
+     |             ----- arguments to this function are incorrect
+5824 |                 false,
+     |                 ^^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+error[E0308]: mismatched types
+    --> src/tail.rs:5837:13
+     |
+5836 |         error(
+     |         ----- arguments to this function are incorrect
+5837 |             true,
+     |             ^^^^ expected `i32`, found `bool`
+     |
+note: function defined here
+    --> src/tail.rs:113:8
+     |
+113  |     fn error(
+     |        ^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 16 previous errors
+

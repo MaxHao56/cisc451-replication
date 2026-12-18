@@ -1,0 +1,17 @@
+{
+  "bundle": 21,
+  "attempt": 4,
+  "timestamp": "2026-01-12T18:21:22.766453",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:154:1: 162:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_toupper(c: libc::c_int) -> libc::c_int {\n    if (c >= 'a' as i32) && (c <= 'z' as i32) {\n        c - 'a' as i32 + 'A' as i32\n    } else {\n        c\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

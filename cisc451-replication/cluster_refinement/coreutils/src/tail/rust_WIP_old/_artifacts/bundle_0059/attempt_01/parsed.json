@@ -1,0 +1,17 @@
+{
+  "bundle": 59,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:44:13.083895",
+  "imports_block": "",
+  "spans": [
+    "src/xmalloc.rs:194:1: 899:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xpalloc(\n    mut pa: *mut libc::c_void,\n    mut pn: *mut idx_t,\n    mut n_incr_min: idx_t,\n    mut n_max: ptrdiff_t,\n    mut s: idx_t,\n) -> *mut libc::c_void {\n    let mut n0: idx_t = *pn;\n    let mut n: idx_t = 0;\n    let (fresh2, fresh3) = n0.overflowing_add(n0 >> 1);\n    n = fresh2;\n    if fresh3 {\n        n = idx_t::MAX;\n    }\n    if 0 <= n_max && n_max < n as ptrdiff_t {\n        n = n_max as idx_t;\n    }\n    let mut nbytes: idx_t = 0;\n    let mut adjusted_nbytes: idx_t = if n.checked_mul(s).is_none() {\n        if idx_t::MAX as u64\n            < u64::MAX\n        {\n            idx_t::MAX\n        } else {\n            u64::MAX as idx_t\n        }\n    } else {\n        (if nbytes < DEFAULT_MXFAST_0 as idx_t {\n            DEFAULT_MXFAST_0 as idx_t\n        } else {\n            0\n        })\n    };\n\n    if adjusted_nbytes != 0 {\n        n = adjusted_nbytes / s;\n        nbytes = adjusted_nbytes - adjusted_nbytes % s;\n    }\n    if pa.is_null() {\n        *pn = 0;\n    }\n    if n - n0 < n_incr_min\n        && {\n            let (fresh12, fresh13) = n0.overflowing_add(n_incr_min);\n            n = fresh12;\n            fresh13\n                || 0 <= n_max && n_max < n as ptrdiff_t\n                || n.checked_mul(s).is_none()\n        }\n    {\n        xalloc_die();\n    }\n    pa = xrealloc(pa, nbytes as size_t);\n    *pn = n;\n    return pa;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

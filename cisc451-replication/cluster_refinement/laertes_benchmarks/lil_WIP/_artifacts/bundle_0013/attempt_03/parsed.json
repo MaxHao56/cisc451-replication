@@ -1,0 +1,21 @@
+{
+  "bundle": 13,
+  "attempt": 3,
+  "timestamp": "2026-03-06T04:43:57.352819",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:444:1: 468:2 (#0)",
+    "lil.rs:2862:1: 2868:2 (#0)",
+    "lil.rs:2856:1: 2860:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn alloc_value_len(str: *const i8, len: usize) -> *mut _lil_value_t {\n    let val: *mut _lil_value_t =\n        calloc(1, std::mem::size_of::<_lil_value_t>().try_into().unwrap()) as *mut _lil_value_t;\n    if val.is_null() {\n        return std::ptr::null_mut();\n    }\n\n    if !str.is_null() {\n        unsafe {\n            (*val).l = len.try_into().unwrap();\n            (*val).d = malloc(len.wrapping_add(1).try_into().unwrap()) as *mut i8;\n            if (*val).d.is_null() {\n                free(val as *mut std::ffi::c_void);\n                return std::ptr::null_mut();\n            }\n            memcpy((*val).d as *mut std::ffi::c_void,\n                   str as *const std::ffi::c_void,\n                   len.try_into().unwrap());\n            *(*val).d.offset(len as isize) = 0;\n        }\n    } else {\n        unsafe {\n            (*val).l = 0;\n            (*val).d = std::ptr::null_mut();\n        }\n    }\n    val\n}",
+    "pub fn lil_alloc_double(num: f64) -> *mut _lil_value_t {\n    let mut buff: [i8; 128] = [0; 128];\n    unsafe {\n        sprintf(buff.as_mut_ptr(), b\"%f\\x00\" as *const u8 as *const i8, num);\n    }\n    alloc_value(buff.as_mut_ptr())\n}",
+    "pub fn lil_alloc_string_len(str: *const i8, len: usize) -> *mut _lil_value_t {\n    alloc_value_len(str, len)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

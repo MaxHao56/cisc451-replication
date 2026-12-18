@@ -1,0 +1,21 @@
+{
+  "bundle": 30,
+  "attempt": 2,
+  "timestamp": "2026-03-06T05:43:03.260750",
+  "imports_block": "",
+  "spans": [
+    "bzlib.rs:2245:1: 2247:2 (#0)",
+    "bzip2.rs:2114:1: 2119:2 (#0)",
+    "bzip2.rs:2108:1: 2112:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn BZ2_bzlibVersion() -> &'static str {\n    \"1.0.8, 13-Jul-2019\"\n}",
+    "fn usage(full_prog_name: *mut Char) {\n    let version = BZ2_bzlibVersion();\n    let prog_name = unsafe { std::ffi::CStr::from_ptr(full_prog_name).to_str().unwrap() };\n    eprintln!(\n        \"bzip2, a block-sorting file compressor.  Version {}.\\n\\n   usage: {} [flags and input files in any order]\\n\\n   -h --help           print this message\\n   -d --decompress     force decompression\\n   -z --compress       force compression\\n   -k --keep           keep (don't delete) input files\\n   -f --force          overwrite existing output files\\n   -t --test           test compressed file integrity\\n   -c --stdout         output to standard out\\n   -q --quiet          suppress noncritical error messages\\n   -v --verbose        be verbose (a 2nd -v gives more)\\n   -L --license        display software version & license\\n   -V --version        display software version & license\\n   -s --small          use less memory (at most 2500k)\\n   -1 .. -9            set block size to 100k .. 900k\\n   --fast              alias for -1\\n   --best              alias for -9\\n\\n   If invoked as `bzip2\\', default action is to compress.\\n              as `bunzip2\\',  default action is to decompress.\\n              as `bzcat\\', default action is to decompress to stdout.\\n\\n   If no file names are given, bzip2 compresses or decompresses\\n   from standard input to standard output.  You can combine\\n   short flags, so `-v -4\\' means the same as -v4 or -4v, &c.\\n\",\n        version, prog_name\n    );\n}",
+    "fn license() {\n    let version = BZ2_bzlibVersion();\n    eprintln!(\n        \"bzip2, a block-sorting file compressor.  Version {}.\\n   \\n   Copyright (C) 1996-2019 by Julian Seward.\\n   \\n   This program is free software; you can redistribute it and/or modify\\n   it under the terms set out in the LICENSE file, which is included\\n   in the bzip2 source distribution.\\n   \\n   This program is distributed in the hope that it will be useful,\\n   but WITHOUT ANY WARRANTY; without even the implied warranty of\\n   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\\n   LICENSE file for more details.\\n\",\n        version\n    );\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

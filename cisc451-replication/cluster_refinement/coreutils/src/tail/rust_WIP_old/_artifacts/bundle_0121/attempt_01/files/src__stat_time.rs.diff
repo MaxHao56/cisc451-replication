@@ -1,0 +1,13 @@
+--- src/stat_time.rs.old
++++ src/stat_time.rs
+@@ -75,8 +75,8 @@
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn get_stat_birthtime_ns(mut _st: *const stat) -> libc::c_long {
+-    return 0 as libc::c_int as libc::c_long;
++pub unsafe extern "C" fn get_stat_birthtime_ns(_st: *const stat) -> libc::c_long {
++    0
+ }
+ #[no_mangle]
+ #[inline]

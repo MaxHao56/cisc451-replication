@@ -1,0 +1,11 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0599]: no method named `is_null` found for type `i8` in the current scope
+  --> src/basename_lgpl.rs:19:17
+   |
+19 |     while !(*p).is_null() {
+   |                 ^^^^^^^ method not found in `i8`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rust` due to previous error
+

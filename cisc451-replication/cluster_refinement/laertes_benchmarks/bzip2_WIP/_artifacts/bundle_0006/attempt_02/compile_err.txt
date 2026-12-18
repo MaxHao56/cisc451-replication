@@ -1,0 +1,54 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0252]: the name `CStr` is defined multiple times
+    --> bzlib.rs:2346:16
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                ------
+     |                |
+     |                previous import of the type `CStr` here
+     |                help: remove unnecessary import
+...
+2346 | use std::ffi::{CStr, c_void};
+     |                ^^^^ `CStr` reimported here
+     |
+     = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+    --> bzlib.rs:2346:22
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                      ------ previous import of the type `c_void` here
+...
+2346 | use std::ffi::{CStr, c_void};
+     |                      ^^^^^^ `c_void` reimported here
+     |
+     = note: `c_void` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `CStr` is defined multiple times
+    --> bzlib.rs:2353:16
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                ------
+     |                |
+     |                previous import of the type `CStr` here
+     |                help: remove unnecessary import
+...
+2353 | use std::ffi::{CStr, c_void};
+     |                ^^^^ `CStr` reimported here
+     |
+     = note: `CStr` must be defined only once in the type namespace of this module
+
+error[E0252]: the name `c_void` is defined multiple times
+    --> bzlib.rs:2353:22
+     |
+2235 | use std::ffi::{CStr, c_void};
+     |                      ------ previous import of the type `c_void` here
+...
+2353 | use std::ffi::{CStr, c_void};
+     |                      ^^^^^^ `c_void` reimported here
+     |
+     = note: `c_void` must be defined only once in the type namespace of this module
+
+For more information about this error, try `rustc --explain E0252`.
+error: could not compile `c2rust_out` due to 4 previous errors
+

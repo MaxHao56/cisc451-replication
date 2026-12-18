@@ -1,0 +1,65 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn applySavedFileAttrToOutputFile(mut fd: IntNative) {
+    let mut retVal: IntNative = 0;
+    retVal = fchmod(fd, fileMetaInfo.st_mode);
+    if retVal != 0 as std::os::raw::c_int { ioError(); }
+    fchown(fd, fileMetaInfo.st_uid, fileMetaInfo.st_gid);
+    /* chown() will in many cases return with EPERM, which can
+      be safely ignored.
+   */
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn uInt64_to_double(mut n: *mut UInt64) -> std::os::raw::c_double {
+    let mut i: Int32 = 0;
+    let mut base: std::os::raw::c_double = 1.0f64;
+    let mut sum: std::os::raw::c_double = 0.0f64;
+    i = 0 as std::os::raw::c_int;
+    while i < 8 as std::os::raw::c_int {
+        sum += base * (*n).b[i as usize] as std::os::raw::c_double;
+        base *= 256.0f64;
+        i += 1
+    }
+    return sum;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn uInt64_from_UInt32s(mut n: *mut UInt64, mut lo32: UInt32,
+                                         mut hi32: UInt32) {
+    (*n).b[7 as std::os::raw::c_int as usize] =
+        (hi32 >> 24 as std::os::raw::c_int & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as
+            UChar;
+    (*n).b[6 as std::os::raw::c_int as usize] =
+        (hi32 >> 16 as std::os::raw::c_int & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as
+            UChar;
+    (*n).b[5 as std::os::raw::c_int as usize] =
+        (hi32 >> 8 as std::os::raw::c_int & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as
+            UChar;
+    (*n).b[4 as std::os::raw::c_int as usize] =
+        (hi32 & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as UChar;
+    (*n).b[3 as std::os::raw::c_int as usize] =
+        (lo32 >> 24 as std::os::raw::c_int & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as
+            UChar;
+    (*n).b[2 as std::os::raw::c_int as usize] =
+        (lo32 >> 16 as std::os::raw::c_int & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as
+            UChar;
+    (*n).b[1 as std::os::raw::c_int as usize] =
+        (lo32 >> 8 as std::os::raw::c_int & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as
+            UChar;
+    (*n).b[0 as std::os::raw::c_int as usize] =
+        (lo32 & 0xff as std::os::raw::c_int as std::os::raw::c_uint) as UChar;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

@@ -1,0 +1,31 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -3455,20 +3455,15 @@
+     };
+ }
+ unsafe extern "C" fn any_remote_file(
+-    mut f: *const File_spec,
+-    mut n_files: size_t,
++    f: *const File_spec,
++    n_files: size_t,
+ ) -> bool {
+-    let mut i: size_t = 0 as libc::c_int as size_t;
+-    while i < n_files {
+-        if 0 as libc::c_int <= (*f.offset(i as isize)).fd
+-            && (*f.offset(i as isize)).remote as libc::c_int != 0
+-        {
+-            return 1 as libc::c_int != 0;
+-        }
+-        i = i.wrapping_add(1);
+-        i;
+-    }
+-    return 0 as libc::c_int != 0;
++    for i in 0..n_files {
++        if (*f.offset(i as isize)).fd >= 0 && (*f.offset(i as isize)).remote {
++            return true;
++        }
++    }
++    false
+ }
+ unsafe extern "C" fn any_non_remote_file(
+     f: *const File_spec,

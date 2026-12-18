@@ -1,0 +1,245 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2111:11
+     |
+2111 |         ((unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2111:11
+     |
+2111 |         ((unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2113:11
+     |
+2113 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '>' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2113:11
+     |
+2113 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '>' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2115:11
+     |
+2115 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2115:11
+     |
+2115 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2116:13
+     |
+2116 |             unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=') ||
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2116:13
+     |
+2116 |             unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=') ||
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2117:11
+     |
+2117 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '>' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2117:11
+     |
+2117 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '>' &&
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2118:13
+     |
+2118 |             unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '='))
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2118:13
+     |
+2118 |             unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '='))
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2123:12
+     |
+2123 |         if unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2123:12
+     |
+2123 |         if unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2126:19
+     |
+2126 |         } else if unsafe { *ee.code.offset(ee.head as isize) } as char == '>' &&
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2126:19
+     |
+2126 |         } else if unsafe { *ee.code.offset(ee.head as isize) } as char == '>' &&
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2129:19
+     |
+2129 |         } else if unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2129:19
+     |
+2129 |         } else if unsafe { *ee.code.offset(ee.head as isize) } as char == '<' &&
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2130:13
+     |
+2130 |             unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=' {
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2130:13
+     |
+2130 |             unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=' {
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2278:11
+     |
+2278 | ...   ((unsafe { *ee.code.offset(ee.head as isize) } as char == '=' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=') ||
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2278:11
+     |
+2278 | ...   ((unsafe { *ee.code.offset(ee.head as isize) } as char == '=' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=') ||
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2278:74
+     |
+2278 | ... as isize) } as char == '=' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=') ||
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2278:74
+     |
+2278 | ...   ((unsafe { *ee.code.offset(ee.head as isize) } as char == '=' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '=') ||
+     |                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2279:11
+     |
+2279 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '!' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '='))
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2279:11
+     |
+2279 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '!' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '='))
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2279:74
+     |
+2279 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '!' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '='))
+     |                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2279:74
+     |
+2279 |          (unsafe { *ee.code.offset(ee.head as isize) } as char == '!' && unsafe { *ee.code.offset((ee.head + 1) as isize) } as char == '='))
+     |                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2283:21
+     |
+2283 |         let op = if unsafe { *ee.code.offset(ee.head as isize) } as char == '=' { 1 } else { 2 };
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2283:21
+     |
+2283 |         let op = if unsafe { *ee.code.offset(ee.head as isize) } as char == '=' { 1 } else { 2 };
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0604]: only `u8` can be cast as `char`, not `i8`
+    --> lil.rs:2362:10
+     |
+2362 | ...   (unsafe { *ee.code.offset(ee.head as isize) } as char == '&' && ee_invalidpunct(unsafe { *ee.code.offset((ee.head + 1) as isize) } ...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid cast
+     |
+help: try casting from `u8` instead
+    --> lil.rs:2362:10
+     |
+2362 | ...   (unsafe { *ee.code.offset(ee.head as isize) } as char == '&' && ee_invalidpunct(unsafe { *ee.code.offset((ee.head + 1) as isize) } ...
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+    --> lil.rs:2398:15
+     |
+2398 |     ee_bitand(ee);
+     |     --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |     |
+     |     arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2415:27
+     |
+2415 |                 ee_bitand(ee);
+     |                 --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+error[E0308]: mismatched types
+    --> lil.rs:2428:27
+     |
+2428 |                 ee_bitand(ee);
+     |                 --------- ^^ expected `&mut _expreval_t`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected mutable reference `&mut _expreval_t`
+                      found raw pointer `*mut _expreval_t`
+note: function defined here
+    --> lil.rs:2358:4
+     |
+2358 | fn ee_bitand(ee: &mut expreval_t) {
+     |    ^^^^^^^^^ -------------------
+
+Some errors have detailed explanations: E0308, E0604.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 19 previous errors
+

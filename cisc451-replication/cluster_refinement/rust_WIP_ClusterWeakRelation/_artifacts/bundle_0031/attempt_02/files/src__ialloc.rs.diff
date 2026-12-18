@@ -1,0 +1,39 @@
+--- src/ialloc.rs.old
++++ src/ialloc.rs
+@@ -56,25 +56,25 @@
+ #[inline]
+ #[linkage = "external"]
+ pub unsafe extern "C" fn irealloc(
+-    mut p: *mut libc::c_void,
+-    mut s: idx_t,
++    p: *mut libc::c_void,
++    s: idx_t,
+ ) -> *mut libc::c_void {
+-    if s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong {
+-        p = realloc(p, (s | (s == 0) as libc::c_int as libc::c_long) as libc::c_ulong);
+-        return p;
++    if s <= usize::MAX as idx_t {
++        let new_size = if s == 0 { 1 } else { s as usize };
++        realloc(p, new_size.try_into().unwrap())
+     } else {
+-        return _gl_alloc_nomem()
+-    };
++        _gl_alloc_nomem()
++    }
+ }
+ #[no_mangle]
+ #[inline]
+ #[linkage = "external"]
+-pub unsafe extern "C" fn imalloc(mut s: idx_t) -> *mut libc::c_void {
+-    return if s as libc::c_ulong <= 18446744073709551615 as libc::c_ulong {
+-        malloc(s as libc::c_ulong)
++pub unsafe extern "C" fn imalloc(s: idx_t) -> *mut libc::c_void {
++    if s <= usize::MAX as idx_t {
++        malloc((s as usize).try_into().unwrap())
+     } else {
+         _gl_alloc_nomem()
+-    };
++    }
+ }
+ #[no_mangle]
+ #[cold]

@@ -1,0 +1,17 @@
+{
+  "bundle": 119,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:31:35.531426",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:530:1: 570:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn write_error() {\n    let saved_errno: libc::c_int = *__errno_location();\n    fflush_unlocked(stdout);\n    fpurge(stdout);\n    clearerr_unlocked(stdout);\n    if false {\n        error(\n            1,\n            saved_errno,\n            gettext(b\"write error\\0\" as *const u8 as *const libc::c_char),\n        );\n        unreachable!();\n    } else {\n        let __errstatus: libc::c_int = 1;\n        error(\n            __errstatus,\n            saved_errno,\n            gettext(b\"write error\\0\" as *const u8 as *const libc::c_char),\n        );\n        unreachable!();\n\n        let __errstatus: libc::c_int = 1;\n        error(\n            __errstatus,\n            saved_errno,\n            gettext(b\"write error\\0\" as *const u8 as *const libc::c_char),\n        );\n        unreachable!();\n    };\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

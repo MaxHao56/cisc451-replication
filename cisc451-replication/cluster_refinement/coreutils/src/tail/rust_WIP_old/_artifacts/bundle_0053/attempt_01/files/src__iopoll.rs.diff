@@ -1,0 +1,17 @@
+--- src/iopoll.rs.old
++++ src/iopoll.rs
+@@ -285,12 +285,12 @@
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn fclose_wait(mut f: *mut FILE) -> bool {
+-    while !(fflush_unlocked(f) == 0 as libc::c_int) {
++    while fflush_unlocked(f) != 0 {
+         if !fwait_for_nonblocking_write(f) {
+             break;
+         }
+     }
+-    return rpl_fclose(f) == 0 as libc::c_int;
++    rpl_fclose(f) == 0
+ }
+ #[no_mangle]
+ pub unsafe extern "C" fn fwrite_wait(

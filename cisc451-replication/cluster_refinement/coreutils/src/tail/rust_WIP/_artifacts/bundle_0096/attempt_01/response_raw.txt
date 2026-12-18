@@ -1,0 +1,64 @@
+<FUNC 1>
+fn safe_hasher(table: &Hash_table, key: *const libc::c_void) -> *mut hash_entry {
+    let n = (table.hasher)
+        .expect("non-null function pointer")(key, table.n_buckets);
+    if !(n < table.n_buckets) {
+        abort();
+    }
+    unsafe { table.bucket.offset(n as isize) }
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn hash_get_next(table: &Hash_table, entry: *const libc::c_void) -> *mut libc::c_void {
+    let bucket = safe_hasher(table, entry);
+    let mut cursor: *const hash_entry;
+    unsafe {
+        cursor = bucket;
+        loop {
+            if (*cursor).data == entry as *mut libc::c_void && !((*cursor).next).is_null() {
+                return (*(*cursor).next).data;
+            }
+            cursor = (*cursor).next;
+            if cursor.is_null() {
+                break;
+            }
+        }
+        let mut bucket = bucket;
+        loop {
+            bucket = bucket.offset(1);
+            if !(bucket < table.bucket_limit) {
+                break;
+            }
+            if !((*bucket).data).is_null() {
+                return (*bucket).data;
+            }
+        }
+    }
+    0 as *mut libc::c_void
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn hash_lookup(table: &Hash_table, entry: *const libc::c_void) -> *mut libc::c_void {
+    let bucket = safe_hasher(table, entry);
+    let mut cursor: *const hash_entry;
+    unsafe {
+        if ((*bucket).data).is_null() {
+            return 0 as *mut libc::c_void;
+        }
+        cursor = bucket;
+        while !cursor.is_null() {
+            if entry == (*cursor).data as *const libc::c_void
+                || (table.comparator)
+                    .expect("non-null function pointer")(entry, (*cursor).data)
+                    as libc::c_int != 0
+            {
+                return (*cursor).data;
+            }
+            cursor = (*cursor).next;
+        }
+    }
+    0 as *mut libc::c_void
+}
+</FUNC 3>

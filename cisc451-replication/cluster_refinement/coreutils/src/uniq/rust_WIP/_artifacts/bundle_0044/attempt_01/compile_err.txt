@@ -1,0 +1,53 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/uniq.rs:482:13
+    |
+479 |         mbrtoc32(
+    |         -------- arguments to this function are incorrect
+...
+482 |             lim.offset_from(p) as libc::c_long as usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/uniq.rs:109:8
+    |
+109 |     fn mbrtoc32(
+    |        ^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+482 |             (lim.offset_from(p) as libc::c_long as usize).try_into().unwrap(),
+    |             +                                           +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:486:26
+    |
+486 |     if (usize::MAX / 2 < len) as i32 as i64 != 0 {
+    |                          ^^^ expected `usize`, found `u64`
+    |
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+486 |     if (usize::MAX / 2 < len.try_into().unwrap()) as i32 as i64 != 0 {
+    |                             ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:489:17
+    |
+489 |     mcel_ch(ch, len)
+    |     -------     ^^^ expected `usize`, found `u64`
+    |     |
+    |     arguments to this function are incorrect
+    |
+note: function defined here
+   --> src/uniq.rs:429:4
+    |
+429 | fn mcel_ch(ch: char32_t, len: usize) -> mcel_t {
+    |    ^^^^^^^ ------------  ----------
+help: you can convert a `u64` to a `usize` and panic if the converted value doesn't fit
+    |
+489 |     mcel_ch(ch, len.try_into().unwrap())
+    |                    ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 3 previous errors
+

@@ -1,0 +1,34 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+extern "C" fn islilspecial(mut ch: std::os::raw::c_char) -> std::os::raw::c_int {
+    return (ch as std::os::raw::c_int == '$' as i32 || ch as std::os::raw::c_int == '{' as i32
+                || ch as std::os::raw::c_int == '}' as i32 ||
+                ch as std::os::raw::c_int == '[' as i32 ||
+                ch as std::os::raw::c_int == ']' as i32 ||
+                ch as std::os::raw::c_int == '\"' as i32 ||
+                ch as std::os::raw::c_int == '\'' as i32 ||
+                ch as std::os::raw::c_int == ';' as i32) as std::os::raw::c_int;
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn ateol(mut lil: lil_t) -> std::os::raw::c_int {
+    return ((*lil).ignoreeol == 0 &&
+                (*(*lil).code.offset((*lil).head as isize) as std::os::raw::c_int ==
+                     '\n' as i32 ||
+                     *(*lil).code.offset((*lil).head as isize) as std::os::raw::c_int
+                         == '\r' as i32 ||
+                     *(*lil).code.offset((*lil).head as isize) as std::os::raw::c_int
+                         == ';' as i32)) as std::os::raw::c_int;
+}
+</FUNC 2>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

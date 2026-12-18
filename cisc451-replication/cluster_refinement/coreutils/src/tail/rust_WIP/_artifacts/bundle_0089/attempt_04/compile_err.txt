@@ -1,0 +1,20 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+  --> src/fflush.rs:62:33
+   |
+62 |                 if !(__freading(stream_ref) != 0) {
+   |                      ---------- ^^^^^^^^^^ types differ in mutability
+   |                      |
+   |                      arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut fflush::_IO_FILE`
+                found reference `&&mut fflush::_IO_FILE`
+note: function defined here
+  --> src/fflush.rs:8:8
+   |
+8  |     fn __freading(__fp: *mut FILE) -> libc::c_int;
+   |        ^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

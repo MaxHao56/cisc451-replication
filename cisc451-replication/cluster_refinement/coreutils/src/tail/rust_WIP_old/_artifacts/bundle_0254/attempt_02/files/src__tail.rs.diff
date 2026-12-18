@@ -1,0 +1,117 @@
+--- src/tail.rs.old
++++ src/tail.rs
+@@ -1228,24 +1228,24 @@
+ ) -> uintmax_t {
+     let mut n_written: uintmax_t = 0;
+     let mut n_remaining: uintmax_t = n_bytes;
+-    n_written = 0 as libc::c_int as uintmax_t;
++    n_written = 0;
+     loop {
+         let mut buffer: [libc::c_char; 8192] = [0; 8192];
+-        let mut n: size_t = if n_remaining < 8192 as libc::c_int as libc::c_ulong {
++        let mut n: size_t = if n_remaining < 8192 {
+             n_remaining
+         } else {
+-            8192 as libc::c_int as libc::c_ulong
++            8192
+         };
+-        let mut bytes_read: size_t = safe_read(
++        let bytes_read: size_t = safe_read(
+             fd,
+             buffer.as_mut_ptr() as *mut libc::c_void,
+             n,
+         );
+-        if bytes_read == -(1 as libc::c_int) as size_t {
+-            if *__errno_location() != 11 as libc::c_int {
++        if bytes_read == usize::MAX {
++            if *__errno_location() != 11 {
+                 if 0 != 0 {
+                     error(
+-                        1 as libc::c_int,
++                        1,
+                         *__errno_location(),
+                         gettext(
+                             b"error reading %s\0" as *const u8 as *const libc::c_char,
+@@ -1255,12 +1255,12 @@
+                             pretty_filename,
+                         ),
+                     );
+-                    if 1 as libc::c_int != 0 as libc::c_int {
++                    if 1 != 0 {
+                         unreachable!();
+-                    } else {};
++                    }
+                 } else {
+                     ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
++                        let __errstatus: libc::c_int = 1;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+@@ -1272,13 +1272,12 @@
+                                 pretty_filename,
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                     ({
+-                        let __errstatus: libc::c_int = 1 as libc::c_int;
++                        let __errstatus: libc::c_int = 1;
+                         error(
+                             __errstatus,
+                             *__errno_location(),
+@@ -1290,36 +1289,32 @@
+                                 pretty_filename,
+                             ),
+                         );
+-                        if __errstatus != 0 as libc::c_int {
++                        if __errstatus != 0 {
+                             unreachable!();
+-                        } else {};
+-                        
++                        }
+                     });
+                 };
+             }
+             break;
+         } else {
+-            if bytes_read == 0 as libc::c_int as libc::c_ulong {
++            if bytes_read == 0 {
+                 break;
+             }
+             if want_header {
+                 write_header(pretty_filename);
+-                want_header = 0 as libc::c_int != 0;
++                want_header = false;
+             }
+             xwrite_stdout(buffer.as_mut_ptr(), bytes_read);
+-            n_written = (n_written as libc::c_ulong).wrapping_add(bytes_read)
+-                as uintmax_t as uintmax_t;
+-            if !(n_bytes != 18446744073709551615 as libc::c_ulong) {
++            n_written = n_written.wrapping_add(bytes_read as uintmax_t);
++            if n_bytes != u64::MAX {
++                n_remaining = n_remaining.wrapping_sub(bytes_read as uintmax_t);
++                if n_remaining == 0
++                    || n_bytes == u64::MAX.wrapping_sub(1)
++                {
++                    break;
++                }
++            } else {
+                 continue;
+-            }
+-            n_remaining = (n_remaining as libc::c_ulong).wrapping_sub(bytes_read)
+-                as uintmax_t as uintmax_t;
+-            if n_remaining == 0 as libc::c_int as libc::c_ulong
+-                || n_bytes
+-                    == (18446744073709551615 as libc::c_ulong)
+-                        .wrapping_sub(1 as libc::c_int as libc::c_ulong)
+-            {
+-                break;
+             }
+         }
+     }

@@ -1,0 +1,7 @@
+<FUNC 1>
+pub fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) {
+    unsafe {
+        posix_fadvise(fd, offset, len, advice as libc::c_int);
+    }
+}
+</FUNC 1>

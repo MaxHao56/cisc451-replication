@@ -1,0 +1,19 @@
+{
+  "bundle": 81,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:28:03.685754",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1575:1: 1581:2 (#0)",
+    "src/xstrtoumax.rs:39:1: 435:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn quote_n_mem(\n    mut n: libc::c_int,\n    mut arg: *const libc::c_char,\n    mut argsize: size_t,\n) -> *const libc::c_char {\n    quotearg_n_options(n, arg, argsize, &mut quote_quoting_options)\n}",
+    "unsafe extern \"C\" fn bkm_scale(\n    mut x: *mut uintmax_t,\n    mut scale_factor: libc::c_int,\n) -> strtol_error {\n    let mut scaled: uintmax_t = 0;\n    if x.is_null() {\n        return LONGINT_ERROR;\n    }\n\n    let x_val = *x;\n\n    if let Some(scaled_result) = x_val.checked_mul(scale_factor as uintmax_t) {\n        scaled = scaled_result;\n    } else {\n        *x = if x_val < 0 {\n            uintmax_t::max_value()\n        } else {\n            uintmax_t::max_value()\n        };\n        return LONGINT_OVERFLOW;\n    }\n\n    *x = scaled;\n    LONGINT_OK\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

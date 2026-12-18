@@ -1,0 +1,21 @@
+{
+  "bundle": 48,
+  "attempt": 3,
+  "timestamp": "2026-03-06T06:35:34.323235",
+  "imports_block": "",
+  "spans": [
+    "indicators/sum.rs:36:1: 77:2 (#0)",
+    "indicators/torad.rs:45:1: 48:2 (#0)",
+    "indicators/torad.rs:25:1: 43:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn ti_sum(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let input = unsafe { *inputs.offset(0) };\n    let period = unsafe { *options.offset(0) as i32 };\n    let output = unsafe { *outputs.offset(0) };\n\n    if period < 1 {\n        return 1;\n    }\n    if size <= ti_sum_start(options) {\n        return 0;\n    }\n\n    let mut sum = 0.0;\n    for i in 0..period {\n        sum += unsafe { *input.offset(i as isize) };\n    }\n\n    unsafe {\n        *output = sum;\n    }\n\n    let mut output_ptr = unsafe { output.offset(1) };\n\n    for i in period..size {\n        unsafe {\n            sum += *input.offset(i as isize);\n            sum -= *input.offset((i - period) as isize);\n            *output_ptr = sum;\n            output_ptr = output_ptr.offset(1);\n        }\n    }\n\n    let outputs_start = unsafe { *outputs.offset(0) };\n    let diff = unsafe { output_ptr.offset_from(outputs_start) };\n\n    if diff != (size - ti_sum_start(options)) as isize {\n        unsafe {\n            __assert_rtn(\n                (b\"ti_sum\\x00\").as_ptr() as *const i8,\n                b\"indicators/sum.c\\x00\" as *const u8 as *const i8,\n                56,\n                b\"output - outputs[0] == size - ti_sum_start(options)\\x00\" as *const u8\n                    as *const i8,\n            );\n        }\n    }\n\n    0\n}",
+    "pub extern \"C\" fn ti_torad_start(options: *const f64) -> i32 {\n    0\n}",
+    "pub unsafe extern \"C\" fn ti_torad(\n    size: i32,\n    inputs: *const *const f64,\n    options: *const f64,\n    outputs: *const *mut f64,\n) -> i32 {\n    let in1 = unsafe { *inputs.offset(0) };\n    let output = unsafe { *outputs.offset(0) };\n\n    for i in 0..size {\n        unsafe {\n            *output.offset(i as isize) =\n                *in1.offset(i as isize) * (std::f64::consts::PI / 180.0);\n        }\n    }\n\n    0\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

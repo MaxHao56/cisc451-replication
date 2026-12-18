@@ -1,0 +1,46 @@
+The errors indicate that we're using a mutable static variable (`default_quoting_options`) and calling an unsafe function (`set_custom_quoting`) without an `unsafe` block.
+
+To fix this, we need to wrap the code that uses the mutable static and calls the unsafe function in an `unsafe` block.
+
+<FUNC 1>
+fn quotearg_n_custom_mem(
+    n: libc::c_int,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    unsafe {
+        let mut o: quoting_options = default_quoting_options;
+        set_custom_quoting(&mut o, left_quote, right_quote);
+        quotearg_n_options(n, arg, argsize, &mut o)
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn quotearg_n_custom(
+    n: libc::c_int,
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        n,
+        left_quote,
+        right_quote,
+        arg,
+        usize::MAX as u64,
+    )
+}
+</FUNC 2>
+
+<FUNC 3>
+fn quotearg_custom(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+) -> *mut libc::c_char {
+    quotearg_n_custom(0, left_quote, right_quote, arg)
+}
+</FUNC 3>

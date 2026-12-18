@@ -1,0 +1,138 @@
+<FUNC 1>
+fn findSubWindow(display: *mut Display,
+                                   top_window: Window,
+                                   window_to_check: Window,
+                                   x: *mut i32,
+                                   y: *mut i32) -> Window {
+    let mut newx: i32 = 0;
+    let mut newy: i32 = 0;
+    let mut window: Window = 0;
+    if top_window == 0 {
+        return 0;
+    }
+    if window_to_check == 0 {
+        return 0;
+    }
+    /* initialize automatics */
+    window = window_to_check;
+    while unsafe { XTranslateCoordinates(display, top_window, window_to_check, *x, *y,
+                                &mut newx, &mut newy, &mut window) !=
+              0 } && window != 0 {
+        if window != 0 {
+            top_window = window_to_check;
+            window_to_check = window;
+            unsafe { *x = newx };
+            unsafe { *y = newy };
+        }
+    }
+    if window == 0 { window = window_to_check }
+    unsafe { *x = newx };
+    unsafe { *y = newy };
+    return window;
+}
+</FUNC 1>
+
+<FUNC 2>
+fn selectWindow(display: *mut Display,
+                                  x: *mut i32,
+                                  y: *mut i32) -> Window {
+    let mut target_cursor: Cursor = 0;
+    let mut status: i32 = 0;
+    let mut target_window: Window = 0;
+    let mut root_window: Window = 0;
+    let mut event: XEvent = _XEvent{type_0: 0,};
+    target_window = 0;
+    if cross_cursor == 0 {
+        unsafe {
+            cross_cursor =
+                XCreateFontCursor(display, 130 as i32 as u32);
+        }
+        if cross_cursor == 0 {
+            unsafe {
+                fprintf(stderr,
+                    b"Failed to create Cross Cursor!\n\x00" as *const u8 as
+                        *const i8);
+            }
+            return 0;
+        }
+    }
+    target_cursor = cross_cursor;
+    unsafe { root_window = XRootWindow(display, XDefaultScreen(display)) };
+    unsafe {
+        status =
+            XGrabPointer(display, root_window, 0,
+                     ((1 as i64) << 2) as u32, 0, 1,
+                     root_window, target_cursor, 0);
+    }
+    if status == 0 {
+        unsafe { XAllowEvents(display, 1, 0) };
+        unsafe {
+            XWindowEvent(display, root_window,
+                     (1 as i64) << 2, &mut event);
+        }
+        if event.type_0 == 4 {
+            unsafe {
+                target_window =
+                    findSubWindow(display, root_window, event.xbutton.subwindow,
+                              &mut event.xbutton.x, &mut event.xbutton.y);
+            }
+            if target_window == 0 {
+                unsafe {
+                    fprintf(stderr,
+                        b"Failed to get target window, getting root window!\n\x00"
+                            as *const u8 as *const i8);
+                }
+                target_window = root_window
+            }
+            unsafe { XUngrabPointer(display, 0) };
+        }
+    } else {
+        unsafe {
+            fprintf(stderr,
+                b"Failed to grab mouse!\n\x00" as *const u8 as
+                    *const i8);
+            exit(1);
+        }
+    }
+    /* free things we do not need, always a good practice */
+    unsafe { XFreeCursor(display, cross_cursor) };
+    unsafe { *x = event.xbutton.x };
+    unsafe { *y = event.xbutton.y };
+    return target_window;
+}
+</FUNC 2>
+
+<FUNC 3>
+fn getWindowColor(display: *mut Display,
+                                    color: *mut XColor) -> i32 {
+    let mut root_window: Window = 0;
+    let mut target_window: Window = 0;
+    let mut ximage: *mut XImage = 0 as *mut XImage;
+    let mut x: i32 = 0;
+    let mut y: i32 = 0;
+    let mut status: i32 = 0;
+    unsafe { root_window = XRootWindow(display, XDefaultScreen(display)) };
+    unsafe { target_window = selectWindow(display, &mut x, &mut y) };
+    if target_window == 0 {
+        return 0;
+    }
+    unsafe {
+        ximage =
+            XGetImage(display, target_window, x, y,
+                  1 as u32,
+                  1 as u32,
+                  !(0 as i64) as u64, 2);
+    }
+    if ximage.is_null() { return 0 }
+    unsafe {
+        (*color).pixel =
+        (Some((*ximage).f.get_pixel.expect("non-null function pointer")).unwrap())(ximage,
+                                                                                                            0,
+                                                                                                            0);
+    }
+    unsafe {
+        (Some((*ximage).f.destroy_image.expect("non-null function pointer")).unwrap())(ximage);
+    }
+    return 1;
+}
+</FUNC 3>

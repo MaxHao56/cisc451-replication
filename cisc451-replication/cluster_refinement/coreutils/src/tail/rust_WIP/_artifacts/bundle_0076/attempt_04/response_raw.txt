@@ -1,0 +1,85 @@
+<FUNC 1>
+fn next_prime(mut candidate: usize) -> usize {
+    if candidate < 10 {
+        candidate = 10;
+    }
+    candidate |= 1;
+    while usize::MAX != candidate && !is_prime(candidate as u64) {
+        candidate = candidate.wrapping_add(2);
+    }
+    candidate
+}
+</FUNC 1>
+
+<FUNC 2>
+fn compute_bucket_size(mut candidate: usize, tuning: &Hash_tuning) -> usize {
+    if !tuning.is_n_buckets {
+        let new_candidate: f32 = candidate as f32 / tuning.growth_threshold;
+        if usize::MAX as f32 <= new_candidate {
+            unsafe { *__errno_location() = 12 };
+            return 0;
+        } else {
+            candidate = new_candidate as usize;
+        }
+    }
+
+    candidate = next_prime(candidate);
+    if core::mem::size_of::<*mut hash_entry>() != 0
+        && (usize::MAX / core::mem::size_of::<*mut hash_entry>()) >= candidate
+    {
+        return candidate;
+    }
+
+    unsafe { *__errno_location() = 12 };
+    0
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn hash_initialize(
+    candidate: usize,
+    tuning: Option<&Hash_tuning>,
+    hasher: Option<Hash_hasher>,
+    comparator: Option<Hash_comparator>,
+    data_freer: Option<Hash_data_freer>,
+) -> *mut Hash_table {
+    let mut table: *mut Hash_table = core::ptr::null_mut();
+
+    let hasher = hasher.unwrap_or_else(|| Some(raw_hasher));
+    let comparator = comparator.unwrap_or_else(|| Some(raw_comparator));
+
+    table = unsafe { malloc(core::mem::size_of::<Hash_table>() as u64) as *mut Hash_table };
+    if table.is_null() {
+        return core::ptr::null_mut();
+    }
+
+    let tuning = tuning.unwrap_or(&default_tuning);
+
+    unsafe {
+        (*table).tuning = tuning;
+        if !check_tuning(table) {
+            *__errno_location() = 22;
+        } else {
+            (*table).n_buckets = compute_bucket_size(candidate, tuning) as u64;
+            if (*table).n_buckets != 0 {
+                (*table).bucket = calloc(
+                    (*table).n_buckets,
+                    core::mem::size_of::<hash_entry>() as u64,
+                ) as *mut hash_entry;
+                if !((*table).bucket).is_null() {
+                    (*table).bucket_limit = (*table).bucket.offset((*table).n_buckets as isize);
+                    (*table).n_buckets_used = 0;
+                    (*table).n_entries = 0;
+                    (*table).hasher = hasher.unwrap();
+                    (*table).comparator = comparator.unwrap();
+                    (*table).data_freer = data_freer;
+                    (*table).free_entry_list = core::ptr::null_mut();
+                    return table;
+                }
+            }
+        }
+        free(table as *mut core::ffi::c_void);
+    }
+    core::ptr::null_mut()
+}
+</FUNC 3>

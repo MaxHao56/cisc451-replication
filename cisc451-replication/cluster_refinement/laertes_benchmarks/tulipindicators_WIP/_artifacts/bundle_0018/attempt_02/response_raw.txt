@@ -1,0 +1,29 @@
+<FUNC 1>
+pub extern "C" fn ti_decay_start(options: *const f64) -> i32 {
+    0
+}
+</FUNC 1>
+
+<FUNC 2>
+pub extern "C" fn ti_marketfi(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {
+    unsafe {
+        let high: *const f64 = *inputs.offset(0);
+        let low: *const f64 = *inputs.offset(1);
+        let volume: *const f64 = *inputs.offset(2);
+        let mut output: *mut f64 = *outputs.offset(0);
+
+        if size <= ti_marketfi_start(options) {
+            return 0;
+        }
+
+        for i in 0..size {
+            *output = (*high.offset(i as isize) - *low.offset(i as isize)) / *volume.offset(i as isize);
+            output = output.offset(1);
+        }
+
+        assert!(output.offset_from(*outputs.offset(0)) as i64 == (size - ti_marketfi_start(options)) as i64, "output - outputs[0] == size - ti_marketfi_start(options)");
+
+        0
+    }
+}
+</FUNC 2>

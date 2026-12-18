@@ -1,0 +1,17 @@
+{
+  "bundle": 194,
+  "attempt": 1,
+  "timestamp": "2026-01-15T05:58:28.275049",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:990:1: 1033:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn copy_to_tmpfile(\n    mut fd: libc::c_int,\n    mut buf: *mut libc::c_char,\n    mut bufsize: idx_t,\n) -> off_t {\n    let mut tmp: *mut FILE = std::ptr::null_mut();\n    if !temp_stream(&mut tmp, std::ptr::null_mut()) {\n        return -1;\n    }\n    let mut copied: off_t = 0;\n    let mut r: off_t = 0;\n    loop {\n        r = read(fd, buf as *mut libc::c_void, bufsize as size_t);\n        if !(0 < r) {\n            break;\n        }\n        if fwrite_unlocked(\n            buf as *const libc::c_void,\n            1 as size_t,\n            r as size_t,\n            tmp,\n        ) != r as libc::c_ulong\n        {\n            return -1;\n        }\n        copied = match copied.overflowing_add(r) {\n            (val, false) => val,\n            (_, true) => {\n                *__errno_location() = 75;\n                return -1;\n            }\n        };\n    }\n    if r < 0 {\n        return r;\n    }\n    r = dup2(fileno(tmp), fd) as off_t;\n    if r < 0 {\n        return r;\n    }\n    if rpl_fclose(tmp) < 0 {\n        return -1;\n    }\n    return copied;\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

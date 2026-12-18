@@ -1,0 +1,41 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/split/rust_WIP)
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:34:9
+   |
+34 |         c1 as i32 - c2 as i32
+   |         ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:34:21
+   |
+34 |         c1 as i32 - c2 as i32
+   |                     ^^ help: a local variable with a similar name exists: `p2`
+
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:36:10
+   |
+36 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |          ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:36:15
+   |
+36 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |               ^^ help: a local variable with a similar name exists: `p2`
+
+error[E0425]: cannot find value `c1` in this scope
+  --> src/c_strcasecmp.rs:36:29
+   |
+36 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |                             ^^ help: a local variable with a similar name exists: `p1`
+
+error[E0425]: cannot find value `c2` in this scope
+  --> src/c_strcasecmp.rs:36:34
+   |
+36 |         (c1 > c2) as i32 - (c1 < c2) as i32
+   |                                  ^^ help: a local variable with a similar name exists: `p2`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `rust` due to 6 previous errors
+

@@ -1,0 +1,21 @@
+{
+  "bundle": 74,
+  "attempt": 1,
+  "timestamp": "2026-03-06T06:48:43.401822",
+  "imports_block": "",
+  "spans": [
+    "indicators/kvo.rs:32:1: 35:2 (#0)",
+    "indicators/wad.rs:35:1: 86:2 (#0)",
+    "indicators/wad.rs:30:1: 33:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn ti_kvo_start(options: *const f64) -> i32 {\n    1\n}",
+    "pub fn ti_wad(size: i32, inputs: *const *const f64, options: *const f64, outputs: *const *mut f64) -> i32 {\n    unsafe {\n        let high: *const f64 = *inputs.offset(0);\n        let low: *const f64 = *inputs.offset(1);\n        let close: *const f64 = *inputs.offset(2);\n\n        if size <= ti_wad_start(options) {\n            return 0;\n        }\n\n        let mut output: *mut f64 = *outputs.offset(0);\n        let mut sum: f64 = 0.0;\n        let mut yc: f64 = *close.offset(0);\n\n        for i in 1..size {\n            let c: f64 = *close.offset(i as isize);\n\n            if c > yc {\n                sum += c - if yc < *low.offset(i as isize) { yc } else { *low.offset(i as isize) };\n            } else if c < yc {\n                sum += c - if yc > *high.offset(i as isize) { yc } else { *high.offset(i as isize) };\n            }\n\n            *output = sum;\n            output = output.offset(1);\n            yc = *close.offset(i as isize);\n        }\n\n        if output.offset_from(*outputs.offset(0)) as i64 != (size - ti_wad_start(options)) as i64 {\n            __assert_rtn(\n                (b\"ti_wad\\x00\" as *const u8).cast(),\n                (b\"indicators/wad.c\\x00\" as *const u8).cast(),\n                66,\n                (b\"output - outputs[0] == size - ti_wad_start(options)\\x00\" as *const u8).cast(),\n            );\n        }\n\n        0\n    }\n}",
+    "pub fn ti_wad_start(options: *const f64) -> i32 {\n    1\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

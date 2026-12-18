@@ -1,0 +1,21 @@
+{
+  "bundle": 8,
+  "attempt": 1,
+  "timestamp": "2026-02-13T21:48:33.072054",
+  "imports_block": "",
+  "spans": [
+    "src/freopen_safer.rs:55:1: 68:2 (#0)",
+    "src/quotearg.rs:1452:1: 1458:2 (#0)",
+    "src/quotearg.rs:1445:1: 1450:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn protect_fd(fd: i32) -> bool {\n    let value = open(\n        b\"/dev/null\\0\" as *const u8 as *const i8,\n        0,\n    );\n    if value != fd {\n        if 0 <= value {\n            close(value);\n            unsafe { *__errno_location() = 9 };\n        }\n        false\n    } else {\n        true\n    }\n}",
+    "pub fn quotearg_style_mem(\n    s: quoting_style,\n    arg: *const i8,\n    argsize: usize,\n) -> *mut i8 {\n    quotearg_n_style_mem(0, s, arg, argsize)\n}",
+    "pub fn quotearg_style(\n    s: quoting_style,\n    arg: *const i8,\n) -> *mut i8 {\n    quotearg_n_style(0, s, arg)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

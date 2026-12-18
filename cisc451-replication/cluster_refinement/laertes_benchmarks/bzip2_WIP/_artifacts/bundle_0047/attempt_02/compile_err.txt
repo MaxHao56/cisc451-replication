@@ -1,0 +1,26 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/bzip2_WIP)
+error[E0384]: cannot assign to immutable argument `nUnused`
+    --> bzlib.rs:1961:13
+     |
+1915 |                                         nUnused: i32)
+     |                                         ------- help: consider making this binding mutable: `mut nUnused`
+...
+1961 |             nUnused -= 1;
+     |             ^^^^^^^^^^^^ cannot assign to immutable argument
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+   --> bzlib.rs:752:9
+    |
+752 | /         strm.bzalloc.expect("non-null function pointer")(strm.opaque,
+753 | |                                                             std::mem::size_of::<DState>()
+754 | |                                                                 as
+755 | |                                                                 i32,
+756 | |                                                             1)
+    | |______________________________________________________________^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0384.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

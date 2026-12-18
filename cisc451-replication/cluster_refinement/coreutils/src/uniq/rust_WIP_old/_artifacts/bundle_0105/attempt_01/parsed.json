@@ -1,0 +1,17 @@
+{
+  "bundle": 105,
+  "attempt": 1,
+  "timestamp": "2026-01-17T06:36:58.968531",
+  "imports_block": "",
+  "spans": [
+    "src/fadvise.rs:61:1: 68:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn fdadvise(fd: libc::c_int, offset: off_t, len: off_t, advice: fadvice_t) {\n    unsafe {\n        posix_fadvise(fd, offset, len, advice as libc::c_int);\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

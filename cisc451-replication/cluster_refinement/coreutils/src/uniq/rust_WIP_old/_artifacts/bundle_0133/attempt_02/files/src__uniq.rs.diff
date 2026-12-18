@@ -1,0 +1,492 @@
+--- src/uniq.rs.old
++++ src/uniq.rs
+@@ -1361,22 +1361,6 @@
+                         if __errstatus != 0 as libc::c_int {
+                             unreachable!();
+                         } else {};
+-                        
+-                    });
+-                    ({
+-                        let __errstatus: libc::c_int = 0 as libc::c_int;
+-                        error(
+-                            __errstatus,
+-                            0 as libc::c_int,
+-                            gettext(
+-                                b"extra operand %s\0" as *const u8 as *const libc::c_char,
+-                            ),
+-                            quote(*argv.offset(optind as isize)),
+-                        );
+-                        if __errstatus != 0 as libc::c_int {
+-                            unreachable!();
+-                        } else {};
+-                        
+                     });
+                 };
+                 usage(1 as libc::c_int);
+@@ -1433,22 +1417,6 @@
+                                 if __errstatus != 0 as libc::c_int {
+                                     unreachable!();
+                                 } else {};
+-                                
+-                            });
+-                            ({
+-                                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                                error(
+-                                    __errstatus,
+-                                    0 as libc::c_int,
+-                                    gettext(
+-                                        b"extra operand %s\0" as *const u8 as *const libc::c_char,
+-                                    ),
+-                                    quote(optarg),
+-                                );
+-                                if __errstatus != 0 as libc::c_int {
+-                                    unreachable!();
+-                                } else {};
+-                                
+                             });
+                         };
+                         usage(1 as libc::c_int);
+@@ -1464,350 +1432,41 @@
+                     {
+                         skip_fields = 0 as libc::c_int as idx_t;
+                     }
+-                    if !(!((if (0 as libc::c_int as idx_t) < -(1 as libc::c_int) as idx_t
+-                        && ((if 1 as libc::c_int != 0 {
++                    if !({
++                        let overflow = (0 as idx_t).overflowing_sub(1);
++                        overflow.1 || (0 as idx_t) < overflow.0
++                    } && {
++                        let overflow = (if 1 as libc::c_int != 0 {
+                             0 as libc::c_int as libc::c_long
+                         } else {
+                             skip_fields
+-                        }) - 1 as libc::c_int as libc::c_long)
+-                            < 0 as libc::c_int as libc::c_long
+-                        && ((if 1 as libc::c_int != 0 {
+-                            0 as libc::c_int
++                        }).overflowing_sub(1);
++                        overflow.1 || (if 1 as libc::c_int != 0 {
++                            0 as libc::c_int as libc::c_long
+                         } else {
+-                            10 as libc::c_int
+-                        }) - 1 as libc::c_int) < 0 as libc::c_int
+-                        && (if (10 as libc::c_int) < 0 as libc::c_int {
+-                            if skip_fields < 0 as libc::c_int as libc::c_long {
+-                                if ((if 1 as libc::c_int != 0 {
+-                                    0 as libc::c_int as libc::c_long
+-                                } else {
+-                                    (if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int as libc::c_long
+-                                    } else {
+-                                        -(1 as libc::c_int) as idx_t
+-                                    }) + 10 as libc::c_int as libc::c_long
+-                                }) - 1 as libc::c_int as libc::c_long)
+-                                    < 0 as libc::c_int as libc::c_long
+-                                {
+-                                    (skip_fields
+-                                        < -(1 as libc::c_int) as idx_t
+-                                            / 10 as libc::c_int as libc::c_long) as libc::c_int
+-                                } else {
+-                                    ((if (if (if ((if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int
+-                                    } else {
+-                                        10 as libc::c_int
+-                                    }) - 1 as libc::c_int) < 0 as libc::c_int
+-                                    {
+-                                        !(((((if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int
+-                                        } else {
+-                                            10 as libc::c_int
+-                                        }) + 1 as libc::c_int)
+-                                            << (::core::mem::size_of::<libc::c_int>() as libc::c_ulong)
+-                                                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                                                .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+-                                            - 1 as libc::c_int) * 2 as libc::c_int + 1 as libc::c_int)
+-                                    } else {
+-                                        (if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int
+-                                        } else {
+-                                            10 as libc::c_int
+-                                        }) + 0 as libc::c_int
+-                                    }) < 0 as libc::c_int
+-                                    {
+-                                        ((10 as libc::c_int)
+-                                            < -(if ((if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int
+-                                            } else {
+-                                                10 as libc::c_int
+-                                            }) - 1 as libc::c_int) < 0 as libc::c_int
+-                                            {
+-                                                ((((if 1 as libc::c_int != 0 {
+-                                                    0 as libc::c_int
+-                                                } else {
+-                                                    10 as libc::c_int
+-                                                }) + 1 as libc::c_int)
+-                                                    << (::core::mem::size_of::<libc::c_int>() as libc::c_ulong)
+-                                                        .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                                                        .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+-                                                    - 1 as libc::c_int) * 2 as libc::c_int + 1 as libc::c_int
+-                                            } else {
+-                                                (if 1 as libc::c_int != 0 {
+-                                                    0 as libc::c_int
+-                                                } else {
+-                                                    10 as libc::c_int
+-                                                }) - 1 as libc::c_int
+-                                            })) as libc::c_int
+-                                    } else {
+-                                        ((0 as libc::c_int) < 10 as libc::c_int) as libc::c_int
+-                                    }) != 0
+-                                    {
+-                                        (if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int
+-                                        } else {
+-                                            10 as libc::c_int
+-                                        }) as libc::c_long + -(1 as libc::c_int) as idx_t
+-                                            >> (::core::mem::size_of::<libc::c_int>() as libc::c_ulong)
+-                                                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                                                .wrapping_sub(1 as libc::c_int as libc::c_ulong)
+-                                    } else {
+-                                        -(1 as libc::c_int) as idx_t
+-                                            / -(10 as libc::c_int) as libc::c_long
+-                                    }) <= -(1 as libc::c_int) as libc::c_long - skip_fields)
+-                                        as libc::c_int
+-                                }
+-                            } else {
+-                                if (if (if ((if 1 as libc::c_int != 0 {
+-                                    0 as libc::c_int as libc::c_long
+-                                } else {
+-                                    (if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int
+-                                    } else {
+-                                        10 as libc::c_int
+-                                    }) as libc::c_long + 0 as libc::c_int as idx_t
+-                                }) - 1 as libc::c_int as libc::c_long)
+-                                    < 0 as libc::c_int as libc::c_long
+-                                {
+-                                    !(((((if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int as libc::c_long
+-                                    } else {
+-                                        (if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int
+-                                        } else {
+-                                            10 as libc::c_int
+-                                        }) as libc::c_long + 0 as libc::c_int as idx_t
+-                                    }) + 1 as libc::c_int as libc::c_long)
+-                                        << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+-                                            .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                                            .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+-                                        - 1 as libc::c_int as libc::c_long)
+-                                        * 2 as libc::c_int as libc::c_long
+-                                        + 1 as libc::c_int as libc::c_long)
+-                                } else {
+-                                    (if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int as libc::c_long
+-                                    } else {
+-                                        (if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int
+-                                        } else {
+-                                            10 as libc::c_int
+-                                        }) as libc::c_long + 0 as libc::c_int as idx_t
+-                                    }) + 0 as libc::c_int as libc::c_long
+-                                }) < 0 as libc::c_int as libc::c_long
+-                                {
+-                                    (((if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int
+-                                    } else {
+-                                        10 as libc::c_int
+-                                    }) as libc::c_long + 0 as libc::c_int as idx_t)
+-                                        < -(if ((if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int as libc::c_long
+-                                        } else {
+-                                            (if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int
+-                                            } else {
+-                                                10 as libc::c_int
+-                                            }) as libc::c_long + 0 as libc::c_int as idx_t
+-                                        }) - 1 as libc::c_int as libc::c_long)
+-                                            < 0 as libc::c_int as libc::c_long
+-                                        {
+-                                            ((((if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int as libc::c_long
+-                                            } else {
+-                                                (if 1 as libc::c_int != 0 {
+-                                                    0 as libc::c_int
+-                                                } else {
+-                                                    10 as libc::c_int
+-                                                }) as libc::c_long + 0 as libc::c_int as idx_t
+-                                            }) + 1 as libc::c_int as libc::c_long)
+-                                                << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+-                                                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                                                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+-                                                - 1 as libc::c_int as libc::c_long)
+-                                                * 2 as libc::c_int as libc::c_long
+-                                                + 1 as libc::c_int as libc::c_long
+-                                        } else {
+-                                            (if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int as libc::c_long
+-                                            } else {
+-                                                (if 1 as libc::c_int != 0 {
+-                                                    0 as libc::c_int
+-                                                } else {
+-                                                    10 as libc::c_int
+-                                                }) as libc::c_long + 0 as libc::c_int as idx_t
+-                                            }) - 1 as libc::c_int as libc::c_long
+-                                        })) as libc::c_int
+-                                } else {
+-                                    ((0 as libc::c_int as libc::c_long)
+-                                        < (if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int
+-                                        } else {
+-                                            10 as libc::c_int
+-                                        }) as libc::c_long + 0 as libc::c_int as idx_t)
+-                                        as libc::c_int
+-                                }) != 0 && 10 as libc::c_int == -(1 as libc::c_int)
+-                                {
+-                                    if ((if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int as libc::c_long
+-                                    } else {
+-                                        skip_fields
+-                                    }) - 1 as libc::c_int as libc::c_long)
+-                                        < 0 as libc::c_int as libc::c_long
+-                                    {
+-                                        ((0 as libc::c_int as libc::c_long)
+-                                            < skip_fields + 0 as libc::c_int as idx_t) as libc::c_int
+-                                    } else {
+-                                        ((0 as libc::c_int as libc::c_long) < skip_fields
+-                                            && (-(1 as libc::c_int) as libc::c_long
+-                                                - 0 as libc::c_int as idx_t)
+-                                                < skip_fields - 1 as libc::c_int as libc::c_long)
+-                                            as libc::c_int
+-                                    }
+-                                } else {
+-                                    ((0 as libc::c_int as idx_t
+-                                        / 10 as libc::c_int as libc::c_long) < skip_fields)
+-                                        as libc::c_int
+-                                }
+-                            }
+-                        } else {
+-                            if 10 as libc::c_int == 0 as libc::c_int {
+-                                0 as libc::c_int
+-                            } else {
+-                                if skip_fields < 0 as libc::c_int as libc::c_long {
+-                                    if (if (if ((if 1 as libc::c_int != 0 {
+-                                        0 as libc::c_int as libc::c_long
+-                                    } else {
+-                                        (if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int as libc::c_long
+-                                        } else {
+-                                            skip_fields
+-                                        }) + 0 as libc::c_int as idx_t
+-                                    }) - 1 as libc::c_int as libc::c_long)
+-                                        < 0 as libc::c_int as libc::c_long
+-                                    {
+-                                        !(((((if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int as libc::c_long
+-                                        } else {
+-                                            (if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int as libc::c_long
+-                                            } else {
+-                                                skip_fields
+-                                            }) + 0 as libc::c_int as idx_t
+-                                        }) + 1 as libc::c_int as libc::c_long)
+-                                            << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+-                                                .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                                                .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+-                                            - 1 as libc::c_int as libc::c_long)
+-                                            * 2 as libc::c_int as libc::c_long
+-                                            + 1 as libc::c_int as libc::c_long)
+-                                    } else {
+-                                        (if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int as libc::c_long
+-                                        } else {
+-                                            (if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int as libc::c_long
+-                                            } else {
+-                                                skip_fields
+-                                            }) + 0 as libc::c_int as idx_t
+-                                        }) + 0 as libc::c_int as libc::c_long
+-                                    }) < 0 as libc::c_int as libc::c_long
+-                                    {
+-                                        (((if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int as libc::c_long
+-                                        } else {
+-                                            skip_fields
+-                                        }) + 0 as libc::c_int as idx_t)
+-                                            < -(if ((if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int as libc::c_long
+-                                            } else {
+-                                                (if 1 as libc::c_int != 0 {
+-                                                    0 as libc::c_int as libc::c_long
+-                                                } else {
+-                                                    skip_fields
+-                                                }) + 0 as libc::c_int as idx_t
+-                                            }) - 1 as libc::c_int as libc::c_long)
+-                                                < 0 as libc::c_int as libc::c_long
+-                                            {
+-                                                ((((if 1 as libc::c_int != 0 {
+-                                                    0 as libc::c_int as libc::c_long
+-                                                } else {
+-                                                    (if 1 as libc::c_int != 0 {
+-                                                        0 as libc::c_int as libc::c_long
+-                                                    } else {
+-                                                        skip_fields
+-                                                    }) + 0 as libc::c_int as idx_t
+-                                                }) + 1 as libc::c_int as libc::c_long)
+-                                                    << (::core::mem::size_of::<libc::c_long>() as libc::c_ulong)
+-                                                        .wrapping_mul(8 as libc::c_int as libc::c_ulong)
+-                                                        .wrapping_sub(2 as libc::c_int as libc::c_ulong))
+-                                                    - 1 as libc::c_int as libc::c_long)
+-                                                    * 2 as libc::c_int as libc::c_long
+-                                                    + 1 as libc::c_int as libc::c_long
+-                                            } else {
+-                                                (if 1 as libc::c_int != 0 {
+-                                                    0 as libc::c_int as libc::c_long
+-                                                } else {
+-                                                    (if 1 as libc::c_int != 0 {
+-                                                        0 as libc::c_int as libc::c_long
+-                                                    } else {
+-                                                        skip_fields
+-                                                    }) + 0 as libc::c_int as idx_t
+-                                                }) - 1 as libc::c_int as libc::c_long
+-                                            })) as libc::c_int
+-                                    } else {
+-                                        ((0 as libc::c_int as libc::c_long)
+-                                            < (if 1 as libc::c_int != 0 {
+-                                                0 as libc::c_int as libc::c_long
+-                                            } else {
+-                                                skip_fields
+-                                            }) + 0 as libc::c_int as idx_t) as libc::c_int
+-                                    }) != 0
+-                                        && skip_fields == -(1 as libc::c_int) as libc::c_long
+-                                    {
+-                                        if ((if 1 as libc::c_int != 0 {
+-                                            0 as libc::c_int
+-                                        } else {
+-                                            10 as libc::c_int
+-                                        }) - 1 as libc::c_int) < 0 as libc::c_int
+-                                        {
+-                                            ((0 as libc::c_int as libc::c_long)
+-                                                < 10 as libc::c_int as libc::c_long
+-                                                    + 0 as libc::c_int as idx_t) as libc::c_int
+-                                        } else {
+-                                            ((-(1 as libc::c_int) as libc::c_long
+-                                                - 0 as libc::c_int as idx_t)
+-                                                < (10 as libc::c_int - 1 as libc::c_int) as libc::c_long)
+-                                                as libc::c_int
+-                                        }
+-                                    } else {
+-                                        (0 as libc::c_int as idx_t / skip_fields
+-                                            < 10 as libc::c_int as libc::c_long) as libc::c_int
+-                                    }
+-                                } else {
+-                                    ((-(1 as libc::c_int) as idx_t
+-                                        / 10 as libc::c_int as libc::c_long) < skip_fields)
+-                                        as libc::c_int
+-                                }
+-                            }
+-                        }) != 0
+-                    {
+-                        let (fresh7, _fresh8) = skip_fields
+-                            .overflowing_mul((10 as libc::c_int).into());
+-                        *(&mut skip_fields as *mut idx_t) = fresh7;
++                            skip_fields
++                        }) < overflow.0
++                    } && {
++                        let overflow = (10 as libc::c_int).overflowing_sub(1);
++                        overflow.1 || (10 as libc::c_int) < overflow.0
++                    } && {
++                        let overflow = (10 as libc::c_int).overflowing_sub(1);
++                        overflow.1 || (10 as libc::c_int) < overflow.0
++                    }) {
++                        let (fresh7, _fresh8) = skip_fields.overflowing_mul((10 as libc::c_int).into());
++                        skip_fields = fresh7;
+                         1 as libc::c_int
+                     } else {
+-                        let (fresh9, fresh10) = skip_fields
+-                            .overflowing_mul((10 as libc::c_int).into());
+-                        *(&mut skip_fields as *mut idx_t) = fresh9;
++                        let (fresh9, fresh10) = skip_fields.overflowing_mul((10 as libc::c_int).into());
++                        skip_fields = fresh9;
+                         fresh10 as libc::c_int
+-                    }) != 0)
++                    } != 0
+                         && {
+                             let (fresh11, fresh12) = skip_fields
+                                 .overflowing_add((optc - '0' as i32).into());
+-                            *(&mut skip_fields as *mut idx_t) = fresh11;
++                            skip_fields = fresh11;
+                             !fresh12
+-                        })
++                        }
+                     {
+                         skip_fields = 9223372036854775807 as libc::c_long;
+                     }
+@@ -1942,22 +1601,6 @@
+                 if __errstatus != 0 as libc::c_int {
+                     unreachable!();
+                 } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"--group is mutually exclusive with -c/-d/-D/-u\0" as *const u8
+-                            as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+             });
+         };
+         usage(1 as libc::c_int);
+@@ -1991,22 +1634,6 @@
+                 if __errstatus != 0 as libc::c_int {
+                     unreachable!();
+                 } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"grouping and printing repeat counts is meaningless\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+             });
+         };
+         usage(1 as libc::c_int);
+@@ -2039,22 +1666,6 @@
+                 if __errstatus != 0 as libc::c_int {
+                     unreachable!();
+                 } else {};
+-                
+-            });
+-            ({
+-                let __errstatus: libc::c_int = 0 as libc::c_int;
+-                error(
+-                    __errstatus,
+-                    0 as libc::c_int,
+-                    gettext(
+-                        b"printing all duplicated lines and repeat counts is meaningless\0"
+-                            as *const u8 as *const libc::c_char,
+-                    ),
+-                );
+-                if __errstatus != 0 as libc::c_int {
+-                    unreachable!();
+-                } else {};
+-                
+             });
+         };
+         usage(1 as libc::c_int);

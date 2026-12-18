@@ -1,0 +1,17 @@
+{
+  "bundle": 150,
+  "attempt": 1,
+  "timestamp": "2026-01-17T05:08:50.897260",
+  "imports_block": "",
+  "spans": [
+    "src/tail.rs:3564:1: 3571:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn wd_comparator(e1: *const libc::c_void, e2: *const libc::c_void) -> bool {\n    let spec1: *const File_spec = e1 as *const File_spec;\n    let spec2: *const File_spec = e2 as *const File_spec;\n    (*spec1).wd == (*spec2).wd\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

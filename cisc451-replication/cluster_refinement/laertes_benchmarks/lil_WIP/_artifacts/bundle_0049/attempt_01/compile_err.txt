@@ -1,0 +1,94 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0412]: cannot find type `LilT` in this scope
+    --> lil.rs:3179:28
+     |
+3179 | pub fn lil_write(lil: &mut LilT, msg: *const std::os::raw::c_char) {
+     |                            ^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilWriteCallbackProcT` in this scope
+    --> lil.rs:3181:28
+     |
+3179 | pub fn lil_write(lil: &mut LilT, msg: *const std::os::raw::c_char) {
+     |                 - help: you might be missing a type parameter: `<LilWriteCallbackProcT>`
+3180 |     if lil.callback[1].is_some() {
+3181 |         let proc_0: Option<LilWriteCallbackProcT> =
+     |                            ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilT` in this scope
+    --> lil.rs:3518:24
+     |
+3518 | fn fnc_write(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+     |                        ^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValueT` in this scope
+    --> lil.rs:3518:54
+     |
+3518 | fn fnc_write(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+     |                                                      ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValueT` in this scope
+    --> lil.rs:3518:68
+     |
+3518 | fn fnc_write(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+     |                                                                    ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValueT` in this scope
+    --> lil.rs:3520:18
+     |
+3520 |     let mut msg: LilValueT = lil_alloc_string(std::ptr::null());
+     |                  ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValueT` in this scope
+    --> lil.rs:3531:10
+     |
+3531 |     0 as LilValueT
+     |          ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilT` in this scope
+    --> lil.rs:3533:24
+     |
+3533 | fn fnc_print(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+     |                        ^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValueT` in this scope
+    --> lil.rs:3533:54
+     |
+3533 | fn fnc_print(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+     |                                                      ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValueT` in this scope
+    --> lil.rs:3533:68
+     |
+3533 | fn fnc_print(lil: &mut LilT, argc: usize, argv: *mut LilValueT) -> LilValueT {
+     |                                                                    ^^^^^^^^^ not found in this scope
+
+error[E0412]: cannot find type `LilValueT` in this scope
+    --> lil.rs:3536:10
+     |
+3536 |     0 as LilValueT
+     |          ^^^^^^^^^ not found in this scope
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r mut [type error], usize, *mut [type error]) -> [type error] {fnc_write}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4754:23
+     |
+4754 |                    Some(fnc_write as
+     |  _______________________^
+4755 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4756 | |                                                _: *mut lil_value_t)
+4757 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+error[E0605]: non-primitive cast: `for<'r> fn(&'r mut [type error], usize, *mut [type error]) -> [type error] {fnc_print}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4759:23
+     |
+4759 |                    Some(fnc_print as
+     |  _______________________^
+4760 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4761 | |                                                _: *mut lil_value_t)
+4762 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0412, E0605.
+For more information about an error, try `rustc --explain E0412`.
+error: could not compile `c2rust_out` due to 13 previous errors
+

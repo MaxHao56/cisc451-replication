@@ -1,0 +1,146 @@
+<FUNC 1>
+pub fn ti_cvi_start(options: &[f64]) -> i32 {
+    let n = options[0] as i32;
+    n * 2 - 1
+}
+</FUNC 1>
+
+<FUNC 2>
+pub fn ti_stochrsi_start(options: &[f64]) -> i32 {
+    options[0] as i32 * 2 - 1
+}
+</FUNC 2>
+
+<FUNC 3>
+pub fn ti_stochrsi(
+    size: i32,
+    inputs: &[&[f64]],
+    options: &[f64],
+    outputs: &mut [&mut f64],
+) -> i32 {
+    let input = inputs[0];
+    let period = options[0] as i32;
+    let mut output = outputs[0];
+    let per = 1.0 / period as f64;
+
+    if period < 2 {
+        return 1;
+    }
+    if size <= ti_stochrsi_start(options) {
+        return 0;
+    }
+
+    let mut rsi = ti_buffer_new(period);
+    let mut smooth_up = 0.0;
+    let mut smooth_down = 0.0;
+
+    for i in 1..=period {
+        let upward = if input[i as usize] > input[(i - 1) as usize] {
+            input[i as usize] - input[(i - 1) as usize]
+        } else {
+            0.0
+        };
+        let downward = if input[i as usize] < input[(i - 1) as usize] {
+            input[(i - 1) as usize] - input[i as usize]
+        } else {
+            0.0
+        };
+        smooth_up += upward;
+        smooth_down += downward;
+    }
+
+    smooth_up /= period as f64;
+    smooth_down /= period as f64;
+
+    let mut r = 100.0 * (smooth_up / (smooth_up + smooth_down));
+
+    if rsi.pushes >= rsi.size {
+        rsi.sum -= rsi.vals[rsi.index as usize];
+    }
+    rsi.sum += r;
+    rsi.vals[rsi.index as usize] = r;
+    rsi.pushes += 1;
+    rsi.index = rsi.index + 1;
+    if rsi.index >= rsi.size {
+        rsi.index = 0;
+    }
+
+    let mut min = r;
+    let mut max = r;
+    let mut mini = 0;
+    let mut maxi = 0;
+
+    for i in period + 1..size {
+        let upward_0 = if input[i as usize] > input[(i - 1) as usize] {
+            input[i as usize] - input[(i - 1) as usize]
+        } else {
+            0.0
+        };
+        let downward_0 = if input[i as usize] < input[(i - 1) as usize] {
+            input[(i - 1) as usize] - input[i as usize]
+        } else {
+            0.0
+        };
+
+        smooth_up = (upward_0 - smooth_up) * per + smooth_up;
+        smooth_down = (downward_0 - smooth_down) * per + smooth_down;
+        r = 100.0 * (smooth_up / (smooth_up + smooth_down));
+
+        if r > max {
+            max = r;
+            maxi = rsi.index;
+        } else if maxi == rsi.index {
+            max = r;
+            for j in 0..rsi.size {
+                if j != rsi.index {
+                    if rsi.vals[j as usize] > max {
+                        max = rsi.vals[j as usize];
+                        maxi = j;
+                    }
+                }
+            }
+        }
+
+        if r < min {
+            min = r;
+            mini = rsi.index;
+        } else if mini == rsi.index {
+            min = r;
+            for j_0 in 0..rsi.size {
+                if j_0 != rsi.index {
+                    if rsi.vals[j_0 as usize] < min {
+                        min = rsi.vals[j_0 as usize];
+                        mini = j_0;
+                    }
+                }
+            }
+        }
+
+        rsi.vals[rsi.index as usize] = r;
+        rsi.index = rsi.index + 1;
+        if rsi.index >= rsi.size {
+            rsi.index = 0;
+        }
+
+        if i > period * 2 - 2 {
+            let diff = max - min;
+            if diff == 0.0 {
+                *output = 0.0;
+            } else {
+                *output = (r - min) / diff;
+            }
+            output = &mut output[1..][0];
+        }
+    }
+
+    ti_buffer_free(rsi);
+
+    assert_eq!(
+        output.len(),
+        (size - ti_stochrsi_start(options)) as usize,
+        "output - outputs[0] == size - ti_stochrsi_start(options)"
+    );
+
+    0
+}
+</FUNC 3>

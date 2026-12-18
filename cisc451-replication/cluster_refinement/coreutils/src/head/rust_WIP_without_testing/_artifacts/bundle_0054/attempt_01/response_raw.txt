@@ -1,0 +1,50 @@
+<FUNC 1>
+fn xalloc_die() -> ! {
+    if false {
+        error(
+            exit_failure,
+            0,
+            b"%s\0" as *const u8 as *const libc::c_char,
+            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+        );
+        if exit_failure != 0 {
+            unreachable!();
+        }
+    } else {
+        let __errstatus: i32 = exit_failure;
+        error(
+            __errstatus,
+            0,
+            b"%s\0" as *const u8 as *const libc::c_char,
+            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+
+        let __errstatus: i32 = exit_failure;
+        error(
+            __errstatus,
+            0,
+            b"%s\0" as *const u8 as *const libc::c_char,
+            gettext(b"memory exhausted\0" as *const u8 as *const libc::c_char),
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+    };
+    abort();
+}
+</FUNC 1>
+
+<FUNC 2>
+fn xset_binary_mode_error() {}
+</FUNC 2>
+
+<FUNC 3>
+fn xset_binary_mode(fd: i32, mode: i32) {
+    if set_binary_mode(fd, mode) < 0 {
+        xset_binary_mode_error();
+    }
+}
+</FUNC 3>

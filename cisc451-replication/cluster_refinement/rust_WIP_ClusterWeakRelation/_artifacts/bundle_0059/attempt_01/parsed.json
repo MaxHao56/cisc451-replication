@@ -1,0 +1,19 @@
+{
+  "bundle": 59,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:19:06.481586",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:372:1: 374:2 (#0)",
+    "src/split.rs:661:1: 666:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn psame_inode(mut a: *const stat, mut b: *const stat) -> bool {\n    ((*a).st_dev ^ (*b).st_dev) | ((*a).st_ino ^ (*b).st_ino) == 0\n}",
+    "unsafe extern \"C\" fn set_binary_mode(\n    mut fd: libc::c_int,\n    mut mode: libc::c_int,\n) -> libc::c_int {\n    __gl_setmode(fd, mode)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

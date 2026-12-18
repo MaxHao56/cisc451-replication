@@ -1,0 +1,19 @@
+{
+  "bundle": 33,
+  "attempt": 2,
+  "timestamp": "2026-01-18T22:11:37.715735",
+  "imports_block": "",
+  "spans": [
+    "src/stdbit.rs:58:1: 65:2 (#0)",
+    "src/basename_lgpl.rs:31:1: 55:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn __gl_stdbit_ctzll(n: libc::c_ulonglong) -> libc::c_int {\n    if n != 0 {\n        n.trailing_zeros() as i32\n    } else {\n        (8 * ::core::mem::size_of::<libc::c_ulonglong>()) as i32\n    }\n}",
+    "pub unsafe extern \"C\" fn base_len(name: *const libc::c_char) -> size_t {\n    let mut len: size_t = 0;\n    let prefix_len: size_t = 0;\n    len = strlen(name);\n    while 1 < len && *name.offset(len.wrapping_sub(1) as isize) as i32 == '/' as i32 {\n        len = len.wrapping_sub(1);\n    }\n\n    if false && len == 1 && *name.offset(0) as i32 == '/' as i32 && *name.offset(1) as i32 == '/' as i32 && *name.offset(2) == 0 {\n        return 2;\n    }\n\n    if false && prefix_len != 0 && len == prefix_len && *name.offset(prefix_len as isize) as i32 == '/' as i32 {\n        return prefix_len.wrapping_add(1);\n    }\n\n    len\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

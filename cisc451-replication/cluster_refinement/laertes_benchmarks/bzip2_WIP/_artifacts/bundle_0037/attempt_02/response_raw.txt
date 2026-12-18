@@ -1,0 +1,36 @@
+<FUNC 1>
+fn bsPutBit(bs: &mut BitStream, bit: i32) {
+    if bs.buffLive == 8 {
+        let ret_val = putc(bs.buffer as u8 as i32, bs.handle);
+        if ret_val == -1 {
+            writeError();
+        }
+        bytesOut = bytesOut.wrapping_add(1);
+        bs.buffLive = 1;
+        bs.buffer = bit & 0x1;
+    } else {
+        bs.buffer = bs.buffer << 1 | bit & 0x1;
+        bs.buffLive += 1;
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn bsGetBit(bs: &mut BitStream) -> i32 {
+    if bs.buffLive > 0 {
+        bs.buffLive -= 1;
+        (bs.buffer >> bs.buffLive) & 0x1
+    } else {
+        let ret_val = getc(bs.handle);
+        if ret_val == -1 {
+            if unsafe { *__error() } != 0 {
+                readError();
+            }
+            return 2;
+        }
+        bs.buffLive = 7;
+        bs.buffer = ret_val;
+        (bs.buffer >> 7) & 0x1
+    }
+}
+</FUNC 2>

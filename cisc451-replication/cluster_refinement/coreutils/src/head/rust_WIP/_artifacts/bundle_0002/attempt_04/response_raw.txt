@@ -1,0 +1,29 @@
+You're right, I missed specifying the type for `n_usize` and `s_usize`. The `try_into()` method can infer the target type from the context, but in this case, it needs an explicit type annotation. We want to convert to `usize`.
+
+<FUNC 1>
+#[no_mangle]
+pub fn xireallocarray(p: *mut libc::c_void, n: idx_t, s: idx_t) -> *mut libc::c_void {
+    check_nonnull(ireallocarray(p, n, s))
+}
+</FUNC 1>
+
+<FUNC 2>
+#[no_mangle]
+pub fn xreallocarray(p: *mut libc::c_void, n: u64, s: u64) -> *mut libc::c_void {
+    let n_usize: usize = n.try_into().unwrap();
+    let s_usize: usize = s.try_into().unwrap();
+
+    let r = unsafe { reallocarray(p, n, s) };
+    if r.is_null() && (p.is_null() || (n != 0 && s != 0)) {
+        xalloc_die();
+    }
+    r
+}
+</FUNC 2>
+
+<FUNC 3>
+#[no_mangle]
+pub fn xnmalloc(n: u64, s: u64) -> *mut libc::c_void {
+    xreallocarray(std::ptr::null_mut(), n, s)
+}
+</FUNC 3>

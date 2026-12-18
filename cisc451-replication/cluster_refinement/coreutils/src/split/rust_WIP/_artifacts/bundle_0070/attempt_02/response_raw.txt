@@ -1,0 +1,44 @@
+<FUNC 1>
+fn proper_name_lite(name_ascii: *const i8, name_utf8: *const i8) -> *const i8 {
+    unsafe {
+        let translation = gettext(name_ascii);
+        if translation != name_ascii as *mut i8 {
+            translation
+        } else if c_strcasecmp(
+            locale_charset(),
+            b"UTF-8\0".as_ptr() as *const i8,
+        ) == 0 {
+            name_utf8
+        } else {
+            name_ascii
+        }
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn write_error() {
+    unsafe {
+        let saved_errno = *__errno_location();
+        fflush_unlocked(stdout);
+        fpurge(stdout);
+        clearerr_unlocked(stdout);
+        if false {
+            error(
+                1,
+                saved_errno,
+                gettext(b"write error\0".as_ptr() as *const i8),
+            );
+            unreachable!();
+        } else {
+            let __errstatus: i32 = 1;
+            error(
+                __errstatus,
+                saved_errno,
+                gettext(b"write error\0".as_ptr() as *const i8),
+            );
+            unreachable!();
+        };
+    }
+}
+</FUNC 2>

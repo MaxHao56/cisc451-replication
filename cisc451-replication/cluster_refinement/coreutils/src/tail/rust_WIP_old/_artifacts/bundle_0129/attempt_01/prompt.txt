@@ -1,0 +1,29 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+pub unsafe extern "C" fn hash_get_first(
+    mut table: *const Hash_table,
+) -> *mut libc::c_void {
+    let mut bucket: *const hash_entry = 0 as *const hash_entry;
+    if (*table).n_entries == 0 as libc::c_int as libc::c_ulong {
+        return 0 as *mut libc::c_void;
+    }
+    bucket = (*table).bucket;
+    loop {
+        if !(bucket < (*table).bucket_limit) {
+            abort();
+        } else if !((*bucket).data).is_null() {
+            return (*bucket).data
+        }
+        bucket = bucket.offset(1);
+        bucket;
+    };
+}
+</FUNC 1>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

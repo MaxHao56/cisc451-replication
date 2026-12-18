@@ -1,0 +1,441 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+    --> src/tail.rs:2345:79
+     |
+2345 |                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                   ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                   |
+     |                                                                   arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2360:87
+     |
+2360 |                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                           ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                           |
+     |                                                                           arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2370:87
+     |
+2370 |                     quotearg_n_style_colon(0, shell_escape_quoting_style, pretty_name(f)),
+     |                                                                           ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                           |
+     |                                                                           arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2395:83
+     |
+2395 |                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                       ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                       |
+     |                                                                       arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2407:56
+     |
+2407 |         unsafe { (*f).remote = fremote(fd, pretty_name(f)) };
+     |                                            ----------- ^ expected `&File_spec`, found *-ptr
+     |                                            |
+     |                                            arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2419:83
+     |
+2419 |                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                       ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                       |
+     |                                                                       arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2431:38
+     |
+2431 |             close_fd(fd, pretty_name(f));
+     |                          ----------- ^ expected `&File_spec`, found *-ptr
+     |                          |
+     |                          arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2432:43
+     |
+2432 |             close_fd((*f).fd, pretty_name(f));
+     |                               ----------- ^ expected `&File_spec`, found *-ptr
+     |                               |
+     |                               arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2454:79
+     |
+2454 |                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                   ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                   |
+     |                                                                   arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2466:79
+     |
+2466 |                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                   ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                   |
+     |                                                                   arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2479:79
+     |
+2479 |                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                   ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                   |
+     |                                                                   arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2481:43
+     |
+2481 |             close_fd((*f).fd, pretty_name(f));
+     |                               ----------- ^ expected `&File_spec`, found *-ptr
+     |                               |
+     |                               arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2484:43
+     |
+2484 |         unsafe { close_fd(fd, pretty_name(f)) };
+     |                               ----------- ^ expected `&File_spec`, found *-ptr
+     |                               |
+     |                               arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2489:17
+     |
+2488 |             record_open_fd(
+     |             -------------- arguments to this function are incorrect
+2489 |                 f,
+     |                 ^ expected `&mut File_spec`, found *-ptr
+     |
+     = note: expected mutable reference `&mut File_spec`
+                      found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1093:4
+     |
+1093 | fn record_open_fd(
+     |    ^^^^^^^^^^^^^^
+1094 |     f: &mut File_spec,
+     |     -----------------
+1095 |     fd: libc::c_int,
+     |     ---------------
+1096 |     size: off_t,
+     |     -----------
+1097 |     st: &stat,
+     |     ---------
+1098 |     blocking: libc::c_int,
+     |     ---------------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:2501:51
+     |
+2501 |             unsafe { xlseek(fd, 0, 0, pretty_name(f)) };
+     |                                       ----------- ^ expected `&File_spec`, found *-ptr
+     |                                       |
+     |                                       arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:3179:24
+     |
+3179 |     name = pretty_name(fspec);
+     |            ----------- ^^^^^ expected `&File_spec`, found *-ptr
+     |            |
+     |            arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4110:56
+     |
+4110 |                     close_fd((*prev_0).fd, pretty_name(prev_0));
+     |                                            ----------- ^^^^^^ expected `&File_spec`, found *-ptr
+     |                                            |
+     |                                            arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4494:79
+     |
+4494 |                 quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                   ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                   |
+     |                                                                   arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4501:47
+     |
+4501 |             unsafe { write_header(pretty_name(f)) };
+     |                                   ----------- ^ expected `&File_spec`, found *-ptr
+     |                                   |
+     |                                   arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4503:40
+     |
+4503 |         ok = unsafe { tail(pretty_name(f), fd, n_units, &mut read_pos) };
+     |                            ----------- ^ expected `&File_spec`, found *-ptr
+     |                            |
+     |                            arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4532:87
+     |
+4532 |                         quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                           ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                           |
+     |                                                                           arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4552:91
+     |
+4552 |                         quotearg_n_style_colon(0, shell_escape_quoting_style, pretty_name(f)),
+     |                                                                               ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                               |
+     |                                                                               arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4566:46
+     |
+4566 |                     close_fd(fd, pretty_name(f));
+     |                                  ----------- ^ expected `&File_spec`, found *-ptr
+     |                                  |
+     |                                  arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4572:25
+     |
+4571 |                     record_open_fd(
+     |                     -------------- arguments to this function are incorrect
+4572 |                         f,
+     |                         ^ expected `&mut File_spec`, found *-ptr
+     |
+     = note: expected mutable reference `&mut File_spec`
+                      found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1093:4
+     |
+1093 | fn record_open_fd(
+     |    ^^^^^^^^^^^^^^
+1094 |     f: &mut File_spec,
+     |     -----------------
+1095 |     fd: libc::c_int,
+     |     ---------------
+1096 |     size: off_t,
+     |     -----------
+1097 |     st: &stat,
+     |     ---------
+1098 |     blocking: libc::c_int,
+     |     ---------------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4583:64
+     |
+4583 |                 unsafe { (*f).remote = fremote(fd, pretty_name(f)) };
+     |                                                    ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                    |
+     |                                                    arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+error[E0308]: mismatched types
+    --> src/tail.rs:4591:83
+     |
+4591 |                     quotearg_style(shell_escape_always_quoting_style, pretty_name(f)),
+     |                                                                       ----------- ^ expected `&File_spec`, found *-ptr
+     |                                                                       |
+     |                                                                       arguments to this function are incorrect
+     |
+     = note: expected reference `&File_spec`
+              found raw pointer `*mut File_spec`
+note: function defined here
+    --> src/tail.rs:1086:4
+     |
+1086 | fn pretty_name(f: &File_spec) -> *const libc::c_char {
+     |    ^^^^^^^^^^^ -------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 26 previous errors
+

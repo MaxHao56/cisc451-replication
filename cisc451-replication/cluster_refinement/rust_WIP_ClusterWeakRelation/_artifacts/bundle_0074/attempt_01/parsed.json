@@ -1,0 +1,19 @@
+{
+  "bundle": 74,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:23:40.954323",
+  "imports_block": "",
+  "spans": [
+    "src/xdectoimax.rs:28:1: 128:2 (#0)",
+    "src/xalignalloc.rs:10:1: 21:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xnumtoimax(\n    mut n_str: *const libc::c_char,\n    mut base: libc::c_int,\n    mut min: intmax_t,\n    mut max: intmax_t,\n    mut suffixes: *const libc::c_char,\n    mut err: *const libc::c_char,\n    mut err_exit: libc::c_int,\n) -> intmax_t {\n    let mut s_err: strtol_error = LONGINT_OK;\n    let mut tnum: intmax_t = 0;\n    s_err = xstrtoimax(n_str, std::ptr::null_mut(), base, &mut tnum, suffixes);\n    if s_err as libc::c_uint == LONGINT_OK as libc::c_int as libc::c_uint {\n        if tnum < min || max < tnum {\n            s_err = LONGINT_OVERFLOW;\n            if tnum > (i32::MAX / 2) as intmax_t {\n                *__errno_location() = 75;\n            } else if tnum < (i32::MIN / 2) as intmax_t {\n                *__errno_location() = 75;\n            } else {\n                *__errno_location() = 34;\n            }\n        }\n    } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {\n        *__errno_location() = 75;\n    } else if s_err as libc::c_uint\n        == LONGINT_INVALID_SUFFIX_CHAR_WITH_OVERFLOW as libc::c_int as libc::c_uint\n    {\n        *__errno_location() = 0;\n    }\n    if s_err as libc::c_uint != LONGINT_OK as libc::c_int as libc::c_uint {\n        if 0 != 0 {\n            error(\n                if err_exit != 0 { err_exit } else { 1 },\n                if *__errno_location() == 22 {\n                    0\n                } else {\n                    *__errno_location()\n                },\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                err,\n                quote(n_str),\n            );\n            if (if err_exit != 0 { err_exit } else { 1 }) != 0 {\n                unreachable!();\n            }\n        } else {\n            let __errstatus: libc::c_int = if err_exit != 0 {\n                err_exit\n            } else {\n                1\n            };\n            error(\n                __errstatus,\n                if *__errno_location() == 22 {\n                    0\n                } else {\n                    *__errno_location()\n                },\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                err,\n                quote(n_str),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n            let __errstatus: libc::c_int = if err_exit != 0 {\n                err_exit\n            } else {\n                1\n            };\n            error(\n                __errstatus,\n                if *__errno_location() == 22 {\n                    0\n                } else {\n                    *__errno_location()\n                },\n                b\"%s: %s\\0\" as *const u8 as *const libc::c_char,\n                err,\n                quote(n_str),\n            );\n            if __errstatus != 0 {\n                unreachable!();\n            }\n        };\n        unreachable!();\n    }\n    return tnum;\n}",
+    "unsafe extern \"C\" fn alignalloc(\n    mut alignment: idx_t,\n    mut size: idx_t,\n) -> *mut libc::c_void {\n    if usize::MAX < alignment as usize {\n        alignment = usize::MAX as idx_t;\n    }\n    if usize::MAX < size as usize {\n        size = usize::MAX as idx_t;\n    }\n    aligned_alloc(alignment as usize, size as usize)\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

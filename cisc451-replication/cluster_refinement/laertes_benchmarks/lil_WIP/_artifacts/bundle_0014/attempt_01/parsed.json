@@ -1,0 +1,21 @@
+{
+  "bundle": 14,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:44:15.026683",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:968:1: 1049:2 (#0)",
+    "lil.rs:548:1: 565:2 (#0)",
+    "lil.rs:1050:1: 1076:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn skip_spaces(mut lil: lil_t) {\n    while lil.head < lil.clen {\n        if lil.code[lil.head] as i32 == '#' as i32 {\n            if lil.code[lil.head.wrapping_add(1)] as i32 == '#' as i32\n                && lil.code[lil.head.wrapping_add(2)] as i32 != '#' as i32\n            {\n                lil.head = lil.head.wrapping_add(2);\n                while lil.head < lil.clen {\n                    if lil.code[lil.head] as i32 == '#' as i32\n                        && lil.code[lil.head.wrapping_add(1)] as i32 == '#' as i32\n                        && lil.code[lil.head.wrapping_add(2)] as i32 != '#' as i32\n                    {\n                        lil.head = lil.head.wrapping_add(2);\n                        break;\n                    } else {\n                        lil.head = lil.head.wrapping_add(1);\n                    }\n                }\n            } else {\n                while lil.head < lil.clen && ateol(lil) == 0 {\n                    lil.head = lil.head.wrapping_add(1);\n                }\n            }\n        } else if lil.code[lil.head] as i32 == '\\\\' as i32\n            && (lil.code[lil.head.wrapping_add(1)] as i32 == '\\r' as i32\n                || lil.code[lil.head.wrapping_add(1)] as i32 == '\\n' as i32)\n        {\n            lil.head = lil.head.wrapping_add(1);\n            while lil.head < lil.clen && ateol(lil) != 0 {\n                lil.head = lil.head.wrapping_add(1);\n            }\n        } else if lil.code[lil.head] as i32 == '\\r' as i32 || lil.code[lil.head] as i32 == '\\n' as i32 {\n            if lil.ignoreeol == 0 {\n                break;\n            }\n            lil.head = lil.head.wrapping_add(1);\n        } else {\n            if isspace(lil.code[lil.head] as i32) == 0 {\n                break;\n            }\n            lil.head = lil.head.wrapping_add(1);\n        }\n    }\n}",
+    "pub fn lil_append_val(mut val: lil_value_t, mut v: lil_value_t) -> i32 {\n    if v.is_null() || v.as_ref().unwrap().l == 0 {\n        return 1;\n    }\n\n    let val_ref = val.as_mut().unwrap();\n    let v_ref = v.as_ref().unwrap();\n\n    let new_size = val_ref.l.wrapping_add(v_ref.l).wrapping_add(1);\n    let new_ptr = realloc(val_ref.d as *mut std::ffi::c_void, new_size) as *mut std::ffi::c_char;\n\n    if new_ptr.is_null() {\n        return 0;\n    }\n\n    let new_ptr_slice = unsafe { std::slice::from_raw_parts_mut(new_ptr, new_size) };\n    let val_d_slice = unsafe { std::slice::from_raw_parts(val_ref.d as *const u8, val_ref.l) };\n    new_ptr_slice[..val_ref.l].copy_from_slice(val_d_slice);\n\n    let v_d_slice = unsafe { std::slice::from_raw_parts(v_ref.d as *const u8, v_ref.l + 1) };\n    new_ptr_slice[val_ref.l..].copy_from_slice(v_d_slice);\n\n    val_ref.d = new_ptr;\n    val_ref.l = val_ref.l.wrapping_add(v_ref.l);\n\n    1\n}",
+    "fn get_bracketpart(mut lil: lil_t) -> lil_value_t {\n    let mut cnt: size_t = 1;\n    let mut val: lil_value_t = std::ptr::null_mut();\n    let mut cmd: lil_value_t = alloc_value(std::ptr::null());\n    lil.head = lil.head.wrapping_add(1);\n    while lil.head < lil.clen {\n        if lil.code[lil.head] as i32 == '[' as i32 {\n            lil.head = lil.head.wrapping_add(1);\n            cnt = cnt.wrapping_add(1);\n            lil_append_char(cmd, '[' as i32 as std::os::raw::c_char);\n        } else if lil.code[lil.head] as i32 == ']' as i32 {\n            lil.head = lil.head.wrapping_add(1);\n            cnt = cnt.wrapping_sub(1);\n            if cnt == 0 {\n                break;\n            }\n            lil_append_char(cmd, ']' as i32 as std::os::raw::c_char);\n        } else {\n            let fresh16 = lil.head;\n            lil.head = lil.head.wrapping_add(1);\n            lil_append_char(cmd, lil.code[fresh16]);\n        }\n    }\n    val = lil_parse_value(lil, cmd, 0);\n    lil_free_value(cmd);\n    val\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

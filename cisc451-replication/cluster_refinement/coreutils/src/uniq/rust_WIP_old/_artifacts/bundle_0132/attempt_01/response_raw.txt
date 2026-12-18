@@ -1,0 +1,5 @@
+<FUNC 1>
+unsafe extern "C" fn c32isblank(mut wc: wint_t) -> libc::c_int {
+    iswblank(wc)
+}
+</FUNC 1>

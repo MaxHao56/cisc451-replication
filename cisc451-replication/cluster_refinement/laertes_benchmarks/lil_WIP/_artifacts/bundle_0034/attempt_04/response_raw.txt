@@ -1,0 +1,42 @@
+<FUNC 1>
+fn lil_to_double(val: lil_value_t) -> f64 {
+    let s = unsafe { std::ffi::CStr::from_ptr(lil_to_string(val)) }.to_str().unwrap_or("0.0");
+    s.parse().unwrap_or(0.0)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn real_inc(lil: lil_t, varname: &str, v: f32) -> lil_value_t {
+    let varname_cstr = std::ffi::CString::new(varname).unwrap();
+    let pv: lil_value_t = lil_get_var(lil, varname_cstr.as_ptr() as _);
+    let dv: f64 = lil_to_double(pv) + v as f64;
+    let pv = if dv.fract() != 0.0 {
+        lil_alloc_double(dv)
+    } else {
+        lil_alloc_integer(dv as lilint_t)
+    };
+    lil_set_var(lil, varname_cstr.as_ptr() as _, pv, 1);
+    pv
+}
+</FUNC 2>
+
+<FUNC 3>
+fn fnc_inc(lil: lil_t, argc: usize, argv: *mut lil_value_t) -> lil_value_t {
+    if argc < 1 {
+        return 0 as lil_value_t;
+    }
+
+    let arg0 = unsafe { *argv.offset(0) };
+    let varname_ptr = lil_to_string(arg0);
+    let varname = unsafe { std::ffi::CStr::from_ptr(varname_ptr).to_str().unwrap() };
+
+    let increment = if argc > 1 {
+        let arg1 = unsafe { *argv.offset(1) };
+        lil_to_double(arg1) as f32
+    } else {
+        1.0
+    };
+
+    real_inc(lil, varname, increment)
+}
+</FUNC 3>

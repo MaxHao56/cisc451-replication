@@ -1,0 +1,23 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/tail/rust_WIP)
+error[E0308]: mismatched types
+  --> src/setlocale_null.rs:17:55
+   |
+17 |     unsafe { setlocale_null_r_unlocked(category, buf, bufsize) }
+   |              -------------------------                ^^^^^^^ expected `u64`, found `usize`
+   |              |
+   |              arguments to this function are incorrect
+   |
+note: function defined here
+  --> src/setlocale_null.rs:3:8
+   |
+3  |     fn setlocale_null_r_unlocked(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+   |
+17 |     unsafe { setlocale_null_r_unlocked(category, buf, bufsize.try_into().unwrap()) }
+   |                                                              ++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to previous error
+

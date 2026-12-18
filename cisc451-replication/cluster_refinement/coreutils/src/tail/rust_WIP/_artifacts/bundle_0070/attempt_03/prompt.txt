@@ -1,0 +1,49 @@
+Here are related functions from the codebase:
+
+<FUNC 1>
+unsafe extern "C" fn pretty_name(mut f: *const File_spec) -> *const libc::c_char {
+    return if strcmp((*f).name, b"-\0" as *const u8 as *const libc::c_char)
+        == 0 as libc::c_int
+    {
+        gettext(b"standard input\0" as *const u8 as *const libc::c_char)
+    } else {
+        (*f).name
+    };
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe extern "C" fn get_stat_mtime(mut st: *const stat) -> timespec {
+    return (*st).st_mtim;
+}
+</FUNC 2>
+
+<FUNC 3>
+unsafe extern "C" fn record_open_fd(
+    mut f: *mut File_spec,
+    mut fd: libc::c_int,
+    mut size: off_t,
+    mut st: *const stat,
+    mut blocking: libc::c_int,
+) {
+    (*f).fd = fd;
+    (*f).size = size;
+    (*f).mtime = get_stat_mtime(st);
+    (*f).dev = (*st).st_dev;
+    (*f).ino = (*st).st_ino;
+    (*f).mode = (*st).st_mode;
+    (*f).blocking = blocking;
+    (*f).n_unchanged_stats = 0 as libc::c_int as uintmax_t;
+    (*f).ignore = 0 as libc::c_int != 0;
+}
+</FUNC 3>
+
+Convert ALL of the above functions to idiomatic Rust, in the same order.
+Do not rename functions.
+make sure to use other the function blocks to have the correct types.
+Use cluster information to avoid using extern ABI.
+do not contain unsafe keyword in the function, avoid having Foreign Function Interface types.
+Each translation MUST be placed between the corresponding <FUNC i>...</FUNC i> tags.
+Any functions or variables without definitions are defined elsewhere in the code. Do not redefine them.
+DO NOT include markdown fences like ``` or ```rust.
+Do NOT add or modify imports; assume required imports already exist.

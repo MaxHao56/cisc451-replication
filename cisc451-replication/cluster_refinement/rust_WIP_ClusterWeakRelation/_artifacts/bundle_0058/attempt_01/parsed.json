@@ -1,0 +1,19 @@
+{
+  "bundle": 58,
+  "attempt": 1,
+  "timestamp": "2026-01-18T22:18:47.643477",
+  "imports_block": "",
+  "spans": [
+    "src/split.rs:368:1: 370:2 (#0)",
+    "src/split.rs:522:1: 528:2 (#0)"
+  ],
+  "func_blocks": [
+    "unsafe extern \"C\" fn to_uchar(ch: libc::c_char) -> libc::c_uchar {\n    ch as libc::c_uchar\n}",
+    "unsafe extern \"C\" fn usable_st_size(sb: *const stat) -> bool {\n    let mode = (*sb).st_mode;\n    mode & 0o170000 as libc::c_uint == 0o100000 as libc::c_uint\n        || mode & 0o170000 as libc::c_uint == 0o120000 as libc::c_uint\n        || mode.wrapping_sub(mode) != 0\n        || false\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "bundle": 39,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:23:38.735227",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:1517:1: 1527:2 (#0)",
+    "src/quotearg.rs:1502:1: 1515:2 (#0)",
+    "src/quotearg.rs:1529:1: 1535:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn quotearg_n_custom_mem(\n    n: libc::c_int,\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n    arg: *const libc::c_char,\n    argsize: size_t,\n) -> *mut libc::c_char {\n    let mut o: quoting_options = default_quoting_options;\n    set_custom_quoting(&mut o, left_quote, right_quote);\n    quotearg_n_options(n, arg, argsize, &mut o)\n}",
+    "pub fn quotearg_n_custom(\n    n: libc::c_int,\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    quotearg_n_custom_mem(\n        n,\n        left_quote,\n        right_quote,\n        arg,\n        usize::MAX,\n    )\n}",
+    "pub fn quotearg_custom(\n    left_quote: *const libc::c_char,\n    right_quote: *const libc::c_char,\n    arg: *const libc::c_char,\n) -> *mut libc::c_char {\n    quotearg_n_custom(0, left_quote, right_quote, arg)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

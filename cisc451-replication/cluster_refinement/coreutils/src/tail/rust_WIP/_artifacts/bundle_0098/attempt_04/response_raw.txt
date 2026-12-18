@@ -1,0 +1,20 @@
+<FUNC 1>
+pub fn hash_get_first(table: &Hash_table) -> Option<*mut libc::c_void> {
+    if table.n_entries == 0 {
+        return None;
+    }
+
+    let mut bucket = table.bucket as *mut hash_entry;
+    let bucket_limit = table.bucket_limit as *mut hash_entry;
+
+    while bucket < bucket_limit {
+        if !unsafe { (*bucket).data }.is_null() {
+            return Some(unsafe { (*bucket).data });
+        }
+        bucket = unsafe { bucket.offset(1) };
+    }
+
+    unsafe { abort() };
+    None // unreachable, but required for compilation
+}
+</FUNC 1>

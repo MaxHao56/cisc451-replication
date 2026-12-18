@@ -1,0 +1,23 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/tulipindicators_WIP)
+error[E0508]: cannot move out of type `[&mut [f64]]`, a non-copy slice
+  --> indicators/floor.rs:49:18
+   |
+49 |     let output = outputs[0];
+   |                  ^^^^^^^^^^
+   |                  |
+   |                  cannot move out of here
+   |                  move occurs because `outputs[_]` has type `&mut [f64]`, which does not implement the `Copy` trait
+   |                  help: consider borrowing here: `&outputs[0]`
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+  --> indicators/floor.rs:51:30
+   |
+51 |         output[i as usize] = floor(in1[i as usize]);
+   |                              ^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+Some errors have detailed explanations: E0133, E0508.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

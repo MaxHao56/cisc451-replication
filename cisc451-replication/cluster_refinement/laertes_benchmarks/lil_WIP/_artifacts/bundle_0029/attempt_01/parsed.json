@@ -1,0 +1,19 @@
+{
+  "bundle": 29,
+  "attempt": 1,
+  "timestamp": "2026-03-06T04:52:51.128663",
+  "imports_block": "",
+  "spans": [
+    "lil.rs:296:2: 298:2 (#0)",
+    "lil.rs:629:1: 644:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn isascii(_c: i32) -> i32 {\n    ((_c & !0x7f) == 0) as i32\n}",
+    "fn needs_escape(str: *const i8) -> i32 {\n    if str.is_null() || unsafe { *str.offset(0) } == 0 {\n        return 1;\n    }\n    let mut i: usize = 0;\n    unsafe {\n        while *str.offset(i as isize) != 0 {\n            if ispunct(*str.offset(i as isize) as i32) != 0 ||\n                isspace(*str.offset(i as isize) as i32) != 0 {\n                return 1;\n            }\n            i = i.wrapping_add(1);\n        }\n    }\n    return 0;\n}"
+  ],
+  "counts": {
+    "num_spans": 2,
+    "num_func_blocks": 2,
+    "imports_nonempty": false
+  }
+}

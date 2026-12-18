@@ -1,0 +1,32 @@
+   Compiling c2rust_out v0.0.0 (/home/jovyan/c2saferrust_referenced_from/laertes_benchmarks/lil_WIP)
+error[E0308]: mismatched types
+    --> lil.rs:3365:29
+     |
+3364 |               lil_unused_name(lil,
+     |               --------------- arguments to this function are incorrect
+3365 | /                             b"anonymous-function\x00" as *const u8 as
+3366 | |                                 *const std::os::raw::c_char);
+     | |___________________________________________________________^ expected `&str`, found *-ptr
+     |
+     = note: expected reference `&str`
+              found raw pointer `*const i8`
+note: function defined here
+    --> lil.rs:2786:4
+     |
+2786 | fn lil_unused_name(lil: lil_t, part: &str) -> lil_value_t {
+     |    ^^^^^^^^^^^^^^^ ----------  ----------
+
+error[E0605]: non-primitive cast: `fn(*mut _lil_t, usize, *mut *mut _lil_value_t) -> *mut _lil_value_t {fnc_unusedname}` as `unsafe extern "C" fn(*mut _lil_t, u64, *mut *mut _lil_value_t) -> *mut _lil_value_t`
+    --> lil.rs:4699:23
+     |
+4699 |                    Some(fnc_unusedname as
+     |  _______________________^
+4700 | |                           unsafe extern "C" fn(_: lil_t, _: size_t,
+4701 | |                                                _: *mut lil_value_t)
+4702 | |                               -> lil_value_t));
+     | |____________________________________________^ invalid cast
+
+Some errors have detailed explanations: E0308, E0605.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `c2rust_out` due to 2 previous errors
+

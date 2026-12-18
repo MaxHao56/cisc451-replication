@@ -1,0 +1,11 @@
+--- src/fd_safer_flag.rs.old
++++ src/fd_safer_flag.rs
+@@ -9,7 +9,7 @@
+     mut fd: libc::c_int,
+     mut flag: libc::c_int,
+ ) -> libc::c_int {
+-    if 0 as libc::c_int <= fd && fd <= 2 as libc::c_int {
++    if 0 <= fd && fd <= 2 {
+         let mut f: libc::c_int = dup_safer_flag(fd, flag);
+         let mut e: libc::c_int = *__errno_location();
+         close(fd);

@@ -1,0 +1,21 @@
+{
+  "bundle": 36,
+  "attempt": 1,
+  "timestamp": "2026-02-09T04:22:59.762681",
+  "imports_block": "",
+  "spans": [
+    "src/c_ctype.rs:134:1: 140:2 (#0)",
+    "src/c_ctype.rs:154:1: 162:2 (#0)",
+    "src/c_ctype.rs:144:1: 150:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn c_isupper(c: i32) -> bool {\n    match c {\n        65..=90 => true,\n        _ => false,\n    }\n}",
+    "pub fn c_tolower(c: i32) -> i32 {\n    match c {\n        65..=90 => c - 'A' as i32 + 'a' as i32,\n        _ => c,\n    }\n}",
+    "pub fn c_isxdigit(c: i32) -> bool {\n    match c {\n        48..=57 | 97..=102 | 65..=70 => true,\n        _ => false,\n    }\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

@@ -1,0 +1,81 @@
+   Compiling libc v0.2.158
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/uniq/rust_WIP)
+error[E0308]: mismatched types
+   --> src/uniq.rs:913:21
+    |
+910 |                 memcasecmp(
+    |                 ---------- arguments to this function are incorrect
+...
+913 |                     oldlen as usize,
+    |                     ^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/uniq.rs:128:8
+    |
+128 |     fn memcasecmp(
+    |        ^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+913 |                     (oldlen as usize).try_into().unwrap(),
+    |                     +               +++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:934:10
+    |
+934 |     } == 0
+    |          ^ expected `bool`, found integer
+
+error[E0308]: mismatched types
+   --> src/uniq.rs:950:13
+    |
+947 |         if fwrite_unlocked(
+    |            --------------- arguments to this function are incorrect
+...
+950 |             line.length as usize,
+    |             ^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `usize`
+    |
+note: function defined here
+   --> src/uniq.rs:53:8
+    |
+53  |     fn fwrite_unlocked(
+    |        ^^^^^^^^^^^^^^^
+help: you can convert a `usize` to a `u64` and panic if the converted value doesn't fit
+    |
+950 |             (line.length as usize).try_into().unwrap(),
+    |             +                    +++++++++++++++++++++
+
+error[E0308]: mismatched types
+    --> src/uniq.rs:1240:31
+     |
+1240 |                     writeline(prevline, match_0, match_count);
+     |                     --------- ^^^^^^^^ expected `&linebuffer`, found *-ptr
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+     = note: expected reference `&linebuffer`
+              found raw pointer `*mut linebuffer`
+note: function defined here
+    --> src/uniq.rs:927:4
+     |
+927  | fn writeline(line: &linebuffer, match_0: bool, linecount: intmax_t) {
+     |    ^^^^^^^^^ -----------------  -------------  -------------------
+
+error[E0308]: mismatched types
+    --> src/uniq.rs:1253:27
+     |
+1253 |                 writeline(prevline, 0 as libc::c_int != 0, match_count);
+     |                 --------- ^^^^^^^^ expected `&linebuffer`, found *-ptr
+     |                 |
+     |                 arguments to this function are incorrect
+     |
+     = note: expected reference `&linebuffer`
+              found raw pointer `*mut linebuffer`
+note: function defined here
+    --> src/uniq.rs:927:4
+     |
+927  | fn writeline(line: &linebuffer, match_0: bool, linecount: intmax_t) {
+     |    ^^^^^^^^^ -----------------  -------------  -------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rust` due to 5 previous errors
+

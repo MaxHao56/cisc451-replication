@@ -1,0 +1,17 @@
+{
+  "bundle": 68,
+  "attempt": 1,
+  "timestamp": "2026-01-17T04:46:45.015552",
+  "imports_block": "",
+  "spans": [
+    "src/xnanosleep.rs:18:1: 51:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub unsafe extern \"C\" fn xnanosleep(mut seconds: libc::c_double) -> libc::c_int {\n    if 1.0f64\n        + (if (0 as libc::c_int as time_t) < -(1 as libc::c_int) as time_t {\n            -(1 as libc::c_int) as time_t\n        } else {\n            (((1 as libc::c_int as time_t)\n                << (::core::mem::size_of::<time_t>() as libc::c_ulong)\n                    .wrapping_mul(8 as libc::c_int as libc::c_ulong)\n                    .wrapping_sub(2 as libc::c_int as libc::c_ulong))\n                - 1 as libc::c_int as libc::c_long) * 2 as libc::c_int as libc::c_long\n                + 1 as libc::c_int as libc::c_long\n        }) as libc::c_double <= seconds\n    {\n        loop {\n            pause();\n            if !(*__errno_location() == 4 as libc::c_int) {\n                break;\n            }\n        }\n    }\n    let mut ts_sleep: timespec = dtotimespec(seconds);\n    loop {\n        *__errno_location() = 0 as libc::c_int;\n        if rpl_nanosleep(&mut ts_sleep, &mut ts_sleep) == 0 as libc::c_int {\n            break;\n        }\n        if *__errno_location() != 4 as libc::c_int\n            && *__errno_location() != 0 as libc::c_int\n        {\n            return -(1 as libc::c_int);\n        }\n    }\n    0 as libc::c_int\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

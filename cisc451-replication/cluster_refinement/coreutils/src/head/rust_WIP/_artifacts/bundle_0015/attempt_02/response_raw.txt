@@ -1,0 +1,53 @@
+The core issue is type mismatch between `usize` and `u64`. `size_t` in C translates to `usize` in Rust, but `DEFAULT_MXFAST` is likely a `u64`. Also, boolean to integer conversion results in `i32` which needs to be converted to `usize` and then to `u64`.
+
+<FUNC 1>
+fn quotearg_custom_mem(
+    left_quote: *const libc::c_char,
+    right_quote: *const libc::c_char,
+    arg: *const libc::c_char,
+    argsize: size_t,
+) -> *mut libc::c_char {
+    quotearg_n_custom_mem(
+        0,
+        left_quote,
+        right_quote,
+        arg,
+        argsize,
+    )
+}
+</FUNC 1>
+
+<FUNC 2>
+fn x2nrealloc(
+    p: *mut libc::c_void,
+    pn: &mut size_t,
+    s: size_t,
+) -> *mut libc::c_void {
+    let mut n: size_t = *pn;
+    let mut p = p;
+    if p.is_null() {
+        if n == 0 {
+            n = (DEFAULT_MXFAST as usize).wrapping_div(s);
+            n = n.wrapping_add(((n == 0) as i32) as usize);
+        }
+    } else {
+        let (new_n, overflow) = n.overflowing_add(n.wrapping_shr(1).wrapping_add(1));
+        n = new_n;
+        if overflow {
+            xalloc_die();
+        }
+    }
+    p = xreallocarray(p, n, s);
+    *pn = n;
+    p
+}
+</FUNC 2>
+
+<FUNC 3>
+fn x2realloc(
+    p: *mut libc::c_void,
+    ps: &mut size_t,
+) -> *mut libc::c_void {
+    x2nrealloc(p, ps, 1)
+}
+</FUNC 3>

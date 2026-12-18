@@ -1,0 +1,38 @@
+<FUNC 1>
+pub fn xalloc_die() -> ! {
+    if false {
+        error(
+            exit_failure,
+            0,
+            "%s\0",
+            gettext("memory exhausted\0"),
+        );
+        if exit_failure != 0 {
+            unreachable!();
+        }
+    } else {
+        let __errstatus: i32 = exit_failure;
+        error(
+            __errstatus,
+            0,
+            "%s\0",
+            gettext("memory exhausted\0"),
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+
+        let __errstatus: i32 = exit_failure;
+        error(
+            __errstatus,
+            0,
+            "%s\0",
+            gettext("memory exhausted\0"),
+        );
+        if __errstatus != 0 {
+            unreachable!();
+        }
+    };
+    abort();
+}
+</FUNC 1>

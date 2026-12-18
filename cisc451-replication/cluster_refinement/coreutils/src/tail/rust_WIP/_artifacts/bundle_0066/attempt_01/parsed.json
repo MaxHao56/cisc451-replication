@@ -1,0 +1,17 @@
+{
+  "bundle": 66,
+  "attempt": 1,
+  "timestamp": "2026-02-09T06:06:01.565022",
+  "imports_block": "",
+  "spans": [
+    "src/bitrotate.rs:56:1: 58:2 (#0)"
+  ],
+  "func_blocks": [
+    "pub fn rotl32(x: u32, n: i32) -> u32 {\n    x.rotate_left(n as u32)\n}"
+  ],
+  "counts": {
+    "num_spans": 1,
+    "num_func_blocks": 1,
+    "imports_nonempty": false
+  }
+}

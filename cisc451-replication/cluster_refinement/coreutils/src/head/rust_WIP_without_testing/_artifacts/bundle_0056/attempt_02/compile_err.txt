@@ -1,0 +1,49 @@
+   Compiling rust v0.0.0 (/home/jovyan/c2saferrust_referenced_from/coreutils/src/head/rust_WIP)
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/head.rs:1723:27
+     |
+1723 |         let read_result = safe_read(fd, buffer.as_mut_ptr() as *mut libc::c_void, bytes_to_read.try_into().unwrap());
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/head.rs:1731:17
+     |
+1731 |                 gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/head.rs:1732:17
+     |
+1732 |                 quotearg_style(shell_escape_always_quoting_style, filename),
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/head.rs:1728:13
+     |
+1728 | /             error(
+1729 | |                 errstatus,
+1730 | |                 unsafe { *__errno_location() },
+1731 | |                 gettext(b"error reading %s\0" as *const u8 as *const libc::c_char),
+1732 | |                 quotearg_style(shell_escape_always_quoting_style, filename),
+1733 | |             );
+     | |_____________^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function is unsafe and requires unsafe function or block
+    --> src/head.rs:1741:9
+     |
+1741 |         xwrite_stdout(buffer.as_mut_ptr(), bytes_read.try_into().unwrap());
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+     |
+     = note: consult the function's documentation for information on how to avoid undefined behavior
+
+For more information about this error, try `rustc --explain E0133`.
+error: could not compile `rust` due to 5 previous errors
+

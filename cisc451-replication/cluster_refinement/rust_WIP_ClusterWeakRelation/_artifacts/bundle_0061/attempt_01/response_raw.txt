@@ -1,0 +1,25 @@
+<FUNC 1>
+pub unsafe extern "C" fn quote_n(
+    n: libc::c_int,
+    arg: *const libc::c_char,
+) -> *const libc::c_char {
+    quote_n_mem(n, arg, u64::MAX)
+}
+</FUNC 1>
+
+<FUNC 2>
+unsafe fn bkm_scale_by_power(
+    x: *mut uintmax_t,
+    base: libc::c_int,
+    power: libc::c_int,
+) -> strtol_error {
+    let mut err: strtol_error = LONGINT_OK;
+    let mut power = power;
+    for _ in 0..power {
+        err = core::mem::transmute::<libc::c_uint, strtol_error>(
+            err as libc::c_uint | bkm_scale(x, base) as libc::c_uint,
+        );
+    }
+    err
+}
+</FUNC 2>

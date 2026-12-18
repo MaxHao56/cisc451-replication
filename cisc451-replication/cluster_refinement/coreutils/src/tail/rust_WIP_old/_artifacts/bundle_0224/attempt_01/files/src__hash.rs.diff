@@ -1,0 +1,34 @@
+--- src/hash.rs.old
++++ src/hash.rs
+@@ -593,10 +593,10 @@
+     mut delete: bool,
+ ) -> *mut libc::c_void {
+     let mut bucket: *mut hash_entry = safe_hasher(table, entry);
+-    let mut cursor: *mut hash_entry = 0 as *mut hash_entry;
++    let mut cursor: *mut hash_entry = std::ptr::null_mut();
+     *bucket_head = bucket;
+-    if ((*bucket).data).is_null() {
+-        return 0 as *mut libc::c_void;
++    if (*bucket).data.is_null() {
++        return std::ptr::null_mut();
+     }
+     if entry == (*bucket).data as *const libc::c_void
+         || ((*table).comparator)
+@@ -610,7 +610,7 @@
+                 *bucket = *next;
+                 free_entry(table, next);
+             } else {
+-                (*bucket).data = 0 as *mut libc::c_void;
++                (*bucket).data = std::ptr::null_mut();
+             }
+         }
+         return data;
+@@ -632,7 +632,7 @@
+         }
+         cursor = (*cursor).next;
+     }
+-    return 0 as *mut libc::c_void;
++    std::ptr::null_mut()
+ }
+ unsafe extern "C" fn transfer_entries(
+     mut dst: *mut Hash_table,

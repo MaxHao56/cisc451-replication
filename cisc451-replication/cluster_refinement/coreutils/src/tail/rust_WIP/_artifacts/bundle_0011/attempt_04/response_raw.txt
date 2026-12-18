@@ -1,0 +1,27 @@
+<FUNC 1>
+fn valid_file_spec(f: &File_spec) -> bool {
+    (f.fd == -1) ^ (f.errnum == 0)
+}
+</FUNC 1>
+
+<FUNC 2>
+fn die_pipe() {
+    unsafe {
+        raise(13);
+        exit(1);
+    }
+}
+</FUNC 2>
+
+<FUNC 3>
+fn check_output_alive() {
+    if !monitor_output {
+        return;
+    }
+    unsafe {
+        if iopoll(-1, 1, false) == -2 {
+            die_pipe();
+        }
+    }
+}
+</FUNC 3>

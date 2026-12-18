@@ -1,0 +1,29 @@
+<FUNC 1>
+pub unsafe extern "C" fn rpl_nanosleep(
+    requested_delay: *const timespec,
+    remaining_delay: *mut timespec,
+) -> libc::c_int {
+    if (*requested_delay).tv_nsec < 0 || BILLION as i64 <= (*requested_delay).tv_nsec {
+        *__errno_location() = 22;
+        return -1;
+    }
+    let limit: time_t = (24 * 24 * 60 * 60) as time_t;
+    let mut seconds: time_t = (*requested_delay).tv_sec;
+    let mut intermediate: timespec = *(*requested_delay);
+    while limit < seconds {
+        let mut result: libc::c_int = 0;
+        intermediate.tv_sec = limit;
+        result = nanosleep(&mut intermediate, remaining_delay);
+        seconds -= limit;
+        if result != 0 {
+            if !remaining_delay.is_null() {
+                (*remaining_delay).tv_sec += seconds;
+            }
+            return result;
+        }
+        intermediate.tv_nsec = 0;
+    }
+    intermediate.tv_sec = seconds;
+    return nanosleep(&mut intermediate, remaining_delay);
+}
+</FUNC 1>

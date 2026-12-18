@@ -1,0 +1,38 @@
+<FUNC 1>
+fn mbszero(ps: &mut mbstate_t) {
+    unsafe {
+        memset(
+            ps as *mut mbstate_t as *mut libc::c_void,
+            0,
+            ::core::mem::size_of::<mbstate_t>() as libc::c_ulong,
+        );
+    }
+}
+</FUNC 1>
+
+<FUNC 2>
+fn skip_buf_matching(
+    buf: *const libc::c_char,
+    lim: *const libc::c_char,
+    predicate: Option<unsafe extern "C" fn(mcel_t) -> bool>,
+    ok: bool,
+) -> *mut libc::c_char {
+    let mut s: *const libc::c_char = buf;
+    let mut g: mcel_t = mcel_t { ch: 0, err: 0, len: 0 };
+    unsafe {
+        while s < lim
+            && predicate.expect("non-null function pointer")(g) == ok
+        {
+            g = mcel_scan(s, lim);
+            s = s.offset(g.len as isize);
+        }
+    }
+    s as *mut libc::c_char
+}
+</FUNC 2>
+
+<FUNC 3>
+fn mcel_isbasic(c: libc::c_char) -> bool {
+    (0 <= c as i32 && (c as i32) < MCEL_ERR_MIN as i32)
+}
+</FUNC 3>

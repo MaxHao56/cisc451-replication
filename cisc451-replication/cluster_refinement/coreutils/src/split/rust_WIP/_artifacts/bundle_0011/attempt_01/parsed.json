@@ -1,0 +1,21 @@
+{
+  "bundle": 11,
+  "attempt": 1,
+  "timestamp": "2026-02-10T02:17:41.556203",
+  "imports_block": "",
+  "spans": [
+    "src/quotearg.rs:108:1: 114:2 (#0)",
+    "src/quotearg.rs:104:1: 106:2 (#0)",
+    "src/xmalloc.rs:156:1: 158:2 (#0)"
+  ],
+  "func_blocks": [
+    "fn mbszero(ps: &mut mbstate_t) {\n    ps.as_bytes_mut().fill(0);\n}",
+    "fn c32isprint(wc: wint_t) -> libc::c_int {\n    iswprint(wc)\n}",
+    "pub fn xinmalloc(n: idx_t, s: idx_t) -> *mut libc::c_void {\n    xireallocarray(std::ptr::null_mut(), n, s)\n}"
+  ],
+  "counts": {
+    "num_spans": 3,
+    "num_func_blocks": 3,
+    "imports_nonempty": false
+  }
+}

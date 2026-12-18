@@ -1,0 +1,34 @@
+--- src/quotearg.rs.old
++++ src/quotearg.rs
+@@ -260,8 +260,8 @@
+     o
+ }
+ unsafe extern "C" fn gettext_quote(
+-    mut msgid: *const libc::c_char,
+-    mut s: quoting_style,
++    msgid: *const libc::c_char,
++    s: quoting_style,
+ ) -> *const libc::c_char {
+     let mut translation: *const libc::c_char = gettext(msgid);
+     let mut locale_code: *const libc::c_char = 0 as *const libc::c_char;
+@@ -269,18 +269,14 @@
+         return translation;
+     }
+     locale_code = locale_charset();
+-    if c_strcasecmp(locale_code, b"UTF-8\0" as *const u8 as *const libc::c_char)
+-        == 0 as libc::c_int
+-    {
++    if c_strcasecmp(locale_code, b"UTF-8\0" as *const u8 as *const libc::c_char) == 0 {
+         return if *msgid.offset(0 as libc::c_int as isize) as libc::c_int == '`' as i32 {
+             b"\xE2\x80\x98\0" as *const u8 as *const libc::c_char
+         } else {
+             b"\xE2\x80\x99\0" as *const u8 as *const libc::c_char
+         };
+     }
+-    if c_strcasecmp(locale_code, b"GB18030\0" as *const u8 as *const libc::c_char)
+-        == 0 as libc::c_int
+-    {
++    if c_strcasecmp(locale_code, b"GB18030\0" as *const u8 as *const libc::c_char) == 0 {
+         return if *msgid.offset(0 as libc::c_int as isize) as libc::c_int == '`' as i32 {
+             b"\xA1\x07e\0" as *const u8 as *const libc::c_char
+         } else {
